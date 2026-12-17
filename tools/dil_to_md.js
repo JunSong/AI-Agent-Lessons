@@ -1,0 +1,133 @@
+#!/usr/bin/env node
+/* DIL 课程源 -> GitHub 友好的纯 Markdown。
+   复用 dil_render.js 的 parse()/evalExpr()，在 AST 层把交互组件降级，
+   避免旧版「删标签留残片」造成的 ,{t:"等",v:6}... 之类噪音。 */
+const fs = require('fs');
+const path = require('path');
+const DIL = require('./dil_render.js');
+
+const REPO = path.basename(__dirname) === 'tools' ? path.join(__dirname, '..') : __dirname;
+const OUT = process.argv[2] || path.join(REPO, 'data', 'lessons_md');
+fs.mkdirSync(OUT, { recursive: true });
+const lessons = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'lessons_raw.json'), 'utf8'));
+
+// 纯视觉/交互组件：GitHub Markdown 无法承载，直接丢弃
+const IGNORE = new Set(['svg', 'Chart', 'Cite', 'icon', 'spacer', 'slider',
+  'favicon', 'entity', 'marker', 'threshold', 'space', 'CodeBlock']);
+// 选项类组件降级为无序列表
+const AS_ITEM = new Set(['radio', 'checkbox', 'list-item']);
+
+// Entity 组件承载真实内容（如 ReAct 论文标题、pgvector、LangGraph 等专有名词），
+// 不能像纯装饰组件那样丢弃：表格单元格内的标签不会被 AST 解析，需要在文本层还原。
+// 隐私清洗：原文多处包含作者本机绝对路径（Obsidian 库位置）。
+// 开源版必须去掉，否则会泄露作者用户名与目录结构。
+function scrubLocalPaths(s) {
+  return String(s)
+    .replace(/\/Users\/[^\s`'")]*?\/Documents\/Obsidian Vault\/AI-Agent从零到企业实战[^\s`'")]*/g, '<课程库目录>')
+    .replace(/\/Users\/[^\s`'")]*?\/Documents[^\s`'")]*/g, '<文档目录>')
+    .replace(/\/Users\/[^\s`'")]+/g, '<用户目录>');
+}
+
+function restoreEntity(s) {
+  return scrubLocalPaths(String(s)
+    .replace(/<Entity\s+value="([^"]*)"[^>]*\/>\s*/g, '$1 ')
+    .replace(/<Entity\s+value="([^"]*)"[^>]*>\s*<\/Entity>\s*/g, '$1 ')
+    .replace(/<Entity\s+value="([^"]*)"[^>]*>/g, '$1 ')
+    .replace(/<\/Entity>\s*/g, '')
+    // 其他纯引用型标签：保留可见文字
+    .replace(/<Cite[^>]*>\s*<\/Cite>/g, '')
+    .replace(/<MemoryCite[^>]*>\s*<\/MemoryCite>/g, ''));
+}
+
+function normText(s) {
+  return restoreEntity(s).split('\n').map(l => l.replace(/^[ \t]+/, '')).join('\n');
+}
+
+function render(list, scope) {
+  let out = '';
+  for (const n of list) {
+    switch (n.t) {
+      case 'text':
+        out += normText(n.v);
+        break;
+      case 'expr': {
+        let v = '';
+        try { const r = DIL.evalExpr(n.code, scope); v = r == null ? '' : String(r); } catch (e) {}
+        out += v;
+        break;
+      }
+      case 'body':
+        break; // 状态管理代码，非课程内容
+      case 'code':
+      case 'codeblock': {
+        const lang = String(n.lang || '').replace(/[^a-zA-Z0-9+#-]/g, '');
+        out += '\n\n```' + lang + '\n' + String(n.code).replace(/\n+$/, '') + '\n```\n\n';
+        break;
+      }
+      case 'math':
+        out += n.display ? '\n\n$$\n' + n.tex + '\n$$\n\n' : '$' + n.tex + '$';
+        break;
+      case 'mdtable': {
+        const cell = x => restoreEntity(x).replace(/\n/g, ' ');
+        out += '\n\n| ' + n.head.map(cell).join(' | ') + ' |\n';
+        out += '|' + n.head.map(() => '---').join('|') + '|\n';
+        n.rows.forEach(r => { out += '| ' + r.map(cell).join(' | ') + ' |\n'; });
+        out += '\n';
+        break;
+      }
+      case 'each': {
+        const m = /^([\s\S]+?)\s+as\s+(\w+)(?:\s*,\s*(\w+))?$/.exec(n.expr || '');
+        let arr = [];
+        try { arr = DIL.evalExpr(m ? m[1] : n.expr, scope); } catch (e) {}
+        if (!Array.isArray(arr)) arr = [];
+        arr.forEach((it, k) => {
+          const child = Object.create(scope);
+          if (m) { child[m[2]] = it; if (m[3]) child[m[3]] = k; }
+          out += render(n.ch || [], child);
+        });
+        break;
+      }
+      case 'if':
+      case 'cond': {
+        let take = n.ch || [];
+        try { if (n.expr && !DIL.evalExpr(n.expr, scope)) take = n.alt || []; } catch (e) {}
+        out += render(take, scope);
+        break;
+      }
+      case 'comp': {
+        const name = n.name;
+        // Entity 承载真实专有名词（论文标题、组件名等），需还原成可读文本
+        if (name === 'Entity') {
+          const m = /value="([^"]*)"/.exec(n.raw || '');
+          if (m) out += m[1];
+          break;
+        }
+        // 下载按钮：指向 ChatGPT 沙箱临时文件（sandbox:/mnt/data/...），
+        // 在 GitHub 上必然失效，且降级后只剩一个孤立的"下载"字样。
+        // 整块丢弃，由文案层改写为"源码见上文代码块"。
+        if (name === 'button' && /sandbox:\/mnt\/data/.test(n.raw || '')) break;
+        if (IGNORE.has(name)) break;
+        if (name === 'divider') { out += '\n\n---\n\n'; break; }
+        const inner = render(n.ch || [], scope);
+        if (AS_ITEM.has(name) && inner.trim()) {
+          out += '\n- ' + inner.trim().replace(/\s*\n\s*/g, ' ') + '\n';
+        } else out += inner;
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+let total = 0;
+for (const k of Object.keys(lessons)) {
+  const ast = DIL.parse(lessons[k]);
+  let md = render(ast, Object.create(null));
+  md = md.replace(/\r/g, '')
+         .replace(/[ \t]+\n/g, '\n')
+         .replace(/\n{3,}/g, '\n\n')
+         .trim() + '\n';
+  fs.writeFileSync(path.join(OUT, k + '.md'), md);
+  total += md.length;
+}
+console.log('生成 ' + Object.keys(lessons).length + ' 篇，共 ' + total + ' 字符 -> ' + OUT);

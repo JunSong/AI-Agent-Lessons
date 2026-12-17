@@ -1,0 +1,79 @@
+name: Build & Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 允许读取仓库内容、部署到 Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时间只跑一个部署，取消旧的排队任务
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build site
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+
+          # 1) 生成单文件交互式阅读器
+          #    （KaTeX 字体与 highlight.js 已内联，产物无任何外部请求）
+          python3 tools/build_reader.py dist/reader.html
+
+          # 2) 84 篇 Markdown 课文一并发布，方便直接阅读 / 复制 / 导入 Obsidian
+          cp -r lessons dist/lessons
+          cp README.md dist/README.md
+          cp -r docs dist/docs
+          cp LICENSE CONTENT_LICENSE.md COMMERCIAL-LICENSE.md dist/
+          cp curriculum.yaml catalog.json dist/
+
+          # 3) 站点首页
+          cp tools/site_index.html dist/index.html
+
+          # 4) 校验产物
+          test -s dist/reader.html
+          test -s dist/index.html
+          echo "产物大小："
+          du -sh dist
+          ls -lh dist/index.html dist/reader.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

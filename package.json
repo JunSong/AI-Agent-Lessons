@@ -1,0 +1,16 @@
+{
+  "name": "ai-agent-lessons-build",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Agent 课程仓库的构建工具链",
+  "scripts": {
+    "vendor": "python3 tools/build_vendor.py",
+    "reader": "python3 build_reader.py dist/index.html",
+    "md": "node dil_to_md.js && python3 build_opensource.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "highlight.js": "11.13.0",
+    "katex": "0.16.47"
+  }
+}

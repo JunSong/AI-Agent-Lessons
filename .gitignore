@@ -15,7 +15,13 @@
 *.tmp
 *.bak
 
-# Build artifacts (reading toolchain, if added later)
+# Node / Python
 node_modules/
 __pycache__/
 *.pyc
+
+# 构建中间产物（由 tools/dil_to_md.js 生成，不入库）
+data/lessons_md/
+
+# Pages 构建输出（由 Actions 生成）
+dist/

@@ -207,7 +207,20 @@ AI-Agent-Lessons/
 │   └── …
 ├── docs/LICENSE-CHOICES.md 开源协议选型对比与决策记录
 ├── docs/REVIEW.md           内容审核报告（准确性与逻辑一致性）
-└── assets/sponsor/         赞赏码图片
+├── assets/sponsor/         赞赏码图片
+│
+├── tools/                  构建工具链
+│   ├── build_reader.py     构建单文件交互式阅读器
+│   ├── dil_render.js       DIL 渲染引擎（ChatGPT 组件 → HTML）
+│   ├── dil_to_md.js        DIL → Markdown 转换
+│   ├── build_opensource.py 课文清洗与仓库生成
+│   ├── prepare_data.py     课程源数据预处理（隐私脱敏）
+│   ├── build_vendor.py     生成 vendor/ 离线资源
+│   └── site_index.html     站点首页模板
+├── data/lessons_raw.json   课程源数据（84 课 DIL 原文，已脱敏）
+├── vendor/                 离线第三方资源（KaTeX / highlight.js）
+├── package.json            构建依赖声明
+└── .github/workflows/      Pages 自动部署流水线
 ```
 
 每篇课文的 frontmatter 含 `lesson` / `week` / `day` / `title`，
