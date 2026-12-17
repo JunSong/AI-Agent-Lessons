@@ -43,6 +43,15 @@ def inline(text):
         codes.append(m.group(1))
         return f'\x00CODE{len(codes)-1}\x00'
     s = re.sub(r'`([^`]+)`', _code, s)
+    # 行内公式 $...$：只认含 LaTeX 特征的，避免把货币符号 $ 误判为公式
+    imaths = []
+    def _imath2(m):
+        tex = m.group(1)
+        if re.search(r'[\\^{}_]', tex) and not re.search(r'[\u4e00-\u9fa5]', tex):
+            imaths.append(tex)
+            return f'\x00IM{len(imaths)-1}\x00'
+        return m.group(0)
+    s = re.sub(r'(?<!\$)\$([^$\n]+)\$(?!\$)', _imath2, s)
     s = html.escape(s, quote=False)
     s = re.sub(r'\[([^\]]+)\]\(([^)]+)\)',
                lambda m: f'<a href="{html.escape(m.group(2), quote=True)}" '
@@ -52,6 +61,9 @@ def inline(text):
     def _restore(m):
         return '<code>' + html.escape(codes[int(m.group(1))], quote=False) + '</code>'
     s = re.sub(r'\x00CODE(\d+)\x00', _restore, s)
+    def _im_restore(m):
+        return '<span class="math-inline">' + html.escape(imaths[int(m.group(1))], quote=False) + '</span>'
+    s = re.sub(r'\x00IM(\d+)\x00', _im_restore, s)
     return s
 
 def render_md(md):
@@ -272,6 +284,8 @@ th,td{border:1px solid var(--border);padding:8px 11px;text-align:left;vertical-a
 th{background:var(--code);font-weight:600}
 blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:6px 16px;color:var(--t2);background:var(--panel)}
 .math-block{background:var(--code);border-radius:8px;padding:10px 14px;margin:14px 0;font-family:"SF Mono",Menlo,monospace;font-size:13px;white-space:pre-wrap}
+.math-block .katex-display{margin:0}
+.math-inline{color:var(--t1)}
 .quiz{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:28px 0}
 .quiz h2{margin-top:0}
 .qa{border-top:1px solid var(--border);padding:14px 0 4px}
@@ -281,7 +295,7 @@ blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:6px 16px;co
 .qa .ans b{color:var(--t1)}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:13px}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:12px;color:var(--t3)}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#171a21;--t1:#e6e8ee;--t2:#b6bcc9;--t3:#8b93a3;--accent:#6ea8fe;--border:#2a2f3a;--code-bg:#0b0d12}.qa .ans{color:#a5d6a7}}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#171a21;--t1:#e6e8ee;--t2:#b6bcc9;--t3:#8b93a3;--accent:#6ea8fe;--border:#2a2f3a;--code:#0b0d12}.qa .ans{color:#a5d6a7}}
 """
 
 PAGE = '''<!DOCTYPE html>
@@ -292,6 +306,7 @@ PAGE = '''<!DOCTYPE html>
 <title>{title}｜{site_name}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
+<link rel="stylesheet" href="{katex_css}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -314,6 +329,21 @@ PAGE = '''<!DOCTYPE html>
 <p style="margin-top:18px"><a href="{reader}">→ 打开交互式阅读器（滑块、自测、图表完整体验）</a> · <a href="{md_rel}">本课 Markdown 原文</a></p>
 <footer>作者：{author} · 内容协议 <a href="{license_url}">CC BY-NC-SA 4.0</a> · <a href="{home}">课程首页</a></footer>
 </div>
+<script src="{katex_js}"></script>
+<script>
+if (window.katex) {{
+  document.querySelectorAll('.math-block code').forEach(function(el) {{
+    var tex = el.textContent;
+    try {{ katex.render(tex, el.parentElement, {{displayMode:true, throwOnError:false, trust:false}}); }}
+    catch (e) {{ el.parentElement.textContent = tex; }}
+  }});
+  document.querySelectorAll('.math-inline').forEach(function(el) {{
+    var tex = el.textContent;
+    try {{ katex.render(tex, el, {{displayMode:false, throwOnError:false, trust:false}}); }}
+    catch (e) {{ el.textContent = tex; }}
+  }});
+}}
+</script>
 </body>
 </html>
 '''
@@ -400,7 +430,9 @@ def build_one(l, out_dir):
         quiz=qa_html(qs), prev_link=prev_link, next_link=next_link,
         reader=SITE + '/reader.html#day-' + str(n),
         md_rel=html.escape(os.path.basename(l['file'])),
-        license_url=SITE + '/CONTENT_LICENSE.md')
+        license_url=SITE + '/CONTENT_LICENSE.md',
+        katex_css='../../assets/katex_inline.css',
+        katex_js='../../assets/katex.min.js')
     week_dir = os.path.join(out_dir, f'week-{w:02d}')
     os.makedirs(week_dir, exist_ok=True)
     out = os.path.join(week_dir, f'day-{n:02d}.html')
@@ -445,13 +477,27 @@ def build_glossary(out_dir):
     open(out, 'w', encoding='utf-8').write(page)
     return out
 
+def copy_katex_assets(dist_dir):
+    """把 KaTeX 静态资源复制到站点 assets/，供静态课页相对引用。"""
+    import shutil
+    assets = os.path.join(dist_dir, 'assets')
+    os.makedirs(assets, exist_ok=True)
+    for name in ('katex_inline.css', 'katex.min.js'):
+        src = os.path.join(BASE, 'vendor', name)
+        dst = os.path.join(assets, name)
+        if os.path.exists(src) and (not os.path.exists(dst) or
+                                    os.path.getmtime(src) > os.path.getmtime(dst)):
+            shutil.copyfile(src, dst)
+    return assets
+
 def main():
     out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, 'dist', 'lessons')
     os.makedirs(out_dir, exist_ok=True)
+    dist_dir = os.path.dirname(out_dir)
+    copy_katex_assets(dist_dir)
     made = [build_one(l, out_dir) for l in LESSONS]
     total_q = sum(len(extract_questions(l['n'])) for l in LESSONS)
     print(f'生成静态课页: {len(made)} 篇, 自测问答 {total_q} 组 -> {out_dir}')
-    dist_dir = os.path.dirname(out_dir)
     print(f'生成概念索引: {build_glossary(dist_dir)}')
 
 if __name__ == '__main__':
