@@ -21,6 +21,9 @@ BASE = os.path.dirname(_HERE) if os.path.basename(_HERE) == 'tools' else _HERE
 
 SITE = 'https://junsong.github.io/AI-Agent-Lessons'
 AUTHOR = '阿熊学AI'
+AUTHOR_URL = 'https://github.com/JunSong'
+AUTHOR_LINK = (f'<a href="{AUTHOR_URL}" target="_blank" '
+              f'rel="noopener noreferrer">{AUTHOR}</a>')
 CATALOG = json.load(open(os.path.join(BASE, 'catalog.json'), encoding='utf-8'))
 RAW = json.load(open(os.path.join(BASE, 'data', 'lessons_raw.json'), encoding='utf-8'))
 
@@ -599,13 +602,13 @@ PAGE = '''<!DOCTYPE html>
 <div class="wrap">
 <nav class="crumb"><a href="{home}">首页</a> / <a href="{home}#week-{w}">第 {w} 周 · {week_name}</a> / 第 {n:02d} 课</nav>
 <h1>{h1}</h1>
-<div class="meta"><span>第 {n:02d} / 84 课</span><span>难度 {level}</span><span>API 费用 {cost}</span><span>作者 {author}</span></div>
+<div class="meta"><span>第 {n:02d} / 84 课</span><span>难度 {level}</span><span>API 费用 {cost}</span><span>作者 {author_link}</span></div>
 {tldr}
 <article>{body}</article>
 {quiz}
 <div class="pager">{prev_link}{next_link}</div>
 <p style="margin-top:18px"><a href="{reader}">→ 打开交互式阅读器（滑块、自测、图表完整体验）</a> · <a href="{md_rel}">本课 Markdown 原文</a></p>
-<footer>作者：{author} · 内容协议 <a href="{license_url}">CC BY-NC-SA 4.0</a> · <a href="{home}">课程首页</a></footer>
+<footer>作者：{author_link} · 内容协议 <a href="{license_url}">CC BY-NC-SA 4.0</a> · <a href="{home}">课程首页</a></footer>
 </div>
 <script defer src="{hljs_js}"></script>
 <script src="{katex_js}"></script>
@@ -928,8 +931,8 @@ def build_one(l, out_dir):
     ld = {
         '@context': 'https://schema.org', '@type': 'TechArticle',
         'headline': h1, 'description': desc,
-        'author': {'@type': 'Organization', 'name': AUTHOR},
-        'publisher': {'@type': 'Organization', 'name': AUTHOR},
+        'author': {'@type': 'Organization', 'name': AUTHOR, 'url': AUTHOR_URL},
+        'publisher': {'@type': 'Organization', 'name': AUTHOR, 'url': AUTHOR_URL},
         'inLanguage': 'zh-CN', 'url': url,
         'isPartOf': {'@type': 'Course', 'name': 'AI Agent 从零到企业实战',
                      'url': SITE + '/'},
@@ -948,7 +951,7 @@ def build_one(l, out_dir):
         w=w, week_name=html.escape(WEEK_NAMES.get(w, '')), n=n,
         h1=html.escape(h1), level=html.escape(meta.get('level', l.get('level', '入门'))),
         cost=html.escape(meta.get('api_cost', l.get('api_cost', '0 元'))),
-        author=AUTHOR, tldr=tldr, body=body_html,
+        author=AUTHOR, author_link=AUTHOR_LINK, tldr=tldr, body=body_html,
         quiz=quiz_html, prev_link=prev_link, next_link=next_link,
         reader=SITE + '/reader.html#day-' + str(n),
         md_rel=html.escape(os.path.basename(l['file'])),
@@ -996,7 +999,7 @@ def build_glossary(out_dir):
 <h1>AI Agent 概念索引</h1>
 <p class="d-p sub">按课程整理的 84 个核心概念，点击标题查看完整讲解与示例。</p>
 {content}
-<footer>作者：{AUTHOR} · <a href="{SITE}/">课程首页</a></footer>
+<footer>作者：{AUTHOR_LINK} · <a href="{SITE}/">课程首页</a></footer>
 </div></body></html>'''
     out = os.path.join(out_dir, 'glossary.html')
     open(out, 'w', encoding='utf-8').write(page)

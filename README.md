@@ -206,7 +206,6 @@ AI-Agent-Lessons/
 │   ├── week-01/day-01.md … day-07.md
 │   └── …
 ├── docs/LICENSE-CHOICES.md 开源协议选型对比与决策记录
-├── docs/REVIEW.md           内容审核报告（准确性与逻辑一致性）
 ├── assets/sponsor/         赞赏码图片
 │
 ├── tools/                  构建工具链
@@ -270,9 +269,6 @@ node tools/dil_to_md.js && python3 tools/build_opensource.py   # 重新生成 Ma
 - **商业授权**：企业内训、付费课程、付费专栏、商业产品集成等商业场景需另行取得授权，见 [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)。
 
 完整选型对比与决策记录见 [docs/LICENSE-CHOICES.md](docs/LICENSE-CHOICES.md)。
-
-课程内容经过一轮系统审核（知识准确性、逻辑一致性、结构完整性），
-审核方法、已修复问题与待确认事项见 [docs/REVIEW.md](docs/REVIEW.md)。
 
 ## 贡献
 

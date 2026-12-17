@@ -159,10 +159,10 @@ PAGE = """<!DOCTYPE html>
 __TOC__
 
   <footer>
+    作者 <a href="https://github.com/JunSong" target="_blank" rel="noopener noreferrer">阿熊学AI</a> ·
     内容协议 <a href="CONTENT_LICENSE.md">CC BY-NC-SA 4.0</a> ·
     代码协议 <a href="LICENSE">MIT</a> ·
-    <a href="README.md">项目说明</a> ·
-    <a href="docs/REVIEW.md">内容审核报告</a>
+    <a href="README.md">项目说明</a>
   </footer>
 </div>
 
@@ -200,7 +200,7 @@ def build_structured_data(catalog):
     return json.dumps({
         '@context': 'https://schema.org', '@graph': [
             {'@type': 'Organization', '@id': site + '/#org', 'name': '阿熊学AI',
-             'url': site + '/'},
+             'url': site + '/', 'sameAs': ['https://github.com/JunSong']},
             {'@type': 'Course', '@id': site + '/#course', 'name': 'AI Agent 从零到企业实战',
              'description': '84 课、12 周的中文 AI Agent 系统课程，从大模型基础到企业级架构、安全、评测与部署实战。',
              'inLanguage': 'zh-CN', 'url': site + '/',
