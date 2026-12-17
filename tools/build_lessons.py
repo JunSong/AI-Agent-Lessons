@@ -478,13 +478,27 @@ blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:6px 16px;co
 .chart-data .table-wrap{margin-top:8px}
 .diagram{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin:16px 0;overflow-x:auto}
 .diagram svg{display:block;width:100%;max-width:680px;height:auto;margin:0 auto}
-.quiz{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:28px 0}
-.quiz h2{margin-top:0}
-.qa{border-top:1px solid var(--border);padding:14px 0 4px}
-.qa h3{font-size:14px;margin:0 0 8px}
-.qa .opts{font-size:13px;color:var(--t2);margin:0 0 8px}
-.qa .ans{font-size:13px;color:#0a7d33;line-height:1.7}
-.qa .ans b{color:var(--t1)}
+.quiz.widget{margin:24px 0}
+.quiz .d-card{padding:18px 20px}
+.quiz h2{margin:0 0 6px;font-size:16px}
+.quiz-hint{font-size:12.5px;color:var(--d-t3);margin:0 0 12px}
+.quiz-q-title{font-weight:600;color:var(--d-t1);font-size:14px;margin:12px 0 4px}
+.quiz .d-radiogroup{gap:5px;margin:8px 0 10px}
+.quiz .d-choice{cursor:pointer;font-size:13px}
+.quiz .d-choice:hover{border-color:var(--d-accent)}
+.quiz .d-divider{margin:14px 0}
+.quiz-reveal,.quiz-result{display:none}
+.quiz.submitted .quiz-reveal{display:block}
+.quiz.submitted .quiz-result{display:block}
+.quiz.submitted .quiz-submit{display:none}
+.quiz-verdict{display:block;font-size:12.5px;font-weight:600;margin:4px 0 2px}
+.quiz-verdict.ok{color:#16a34a}
+.quiz-verdict.no{color:#dc2626}
+.quiz .d-caption{text-align:left;margin:4px 0 0;font-size:12px;color:var(--d-t2);line-height:1.7}
+.quiz .d-btn{cursor:pointer}
+.quiz .d-btn:disabled{cursor:not-allowed}
+.quiz-result .d-title{text-align:left}
+.quiz-score{color:var(--d-t1);font-weight:700}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:13px}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:12px;color:var(--t3)}
 /* ---- DIL widget 静态快照样式（与阅读器同源，作用范围限 .widget） ---- */
@@ -558,7 +572,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-
 .widget .d-cond{display:block}
 .widget .d-cond-t,.widget .d-cond-f{display:block}
 .widget .d-box.d-theme-dark{--d-t1:#e6e8ee;--d-t2:#b6bcc9;--d-t3:#8b93a3;--d-accent:#6ea8fe;--d-accent-bg:rgba(110,168,254,.12);--d-panel:#1d2129;--d-panel2:#232833;--d-border:#3b4250;color:var(--d-t1)}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#171a21;--t1:#e6e8ee;--t2:#b6bcc9;--t3:#8b93a3;--accent:#6ea8fe;--border:#2a2f3a;--code:#0b0d12;--d-bg:#0f1115;--d-panel:#171a21;--d-panel2:#1d2129;--d-border:#2a2f3a;--d-t1:#e6e8ee;--d-t2:#b6bcc9;--d-t3:#8b93a3;--d-accent:#6ea8fe;--d-accent-bg:rgba(110,168,254,.12);--d-track:#343a46;--d-code-bg:#0b0d12}.qa .ans{color:#a5d6a7}.chart-s0{fill:#6ea8fe;stroke:#6ea8fe}.chart-s1{fill:#ffb454;stroke:#ffb454}.chart-s2{fill:#c792ea;stroke:#c792ea}.chart-s3{fill:#7ee0a1;stroke:#7ee0a1}}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#171a21;--t1:#e6e8ee;--t2:#b6bcc9;--t3:#8b93a3;--accent:#6ea8fe;--border:#2a2f3a;--code:#0b0d12;--d-bg:#0f1115;--d-panel:#171a21;--d-panel2:#1d2129;--d-border:#2a2f3a;--d-t1:#e6e8ee;--d-t2:#b6bcc9;--d-t3:#8b93a3;--d-accent:#6ea8fe;--d-accent-bg:rgba(110,168,254,.12);--d-track:#343a46;--d-code-bg:#0b0d12}.quiz-verdict.ok{color:#4ade80}.quiz-verdict.no{color:#f87171}.chart-s0{fill:#6ea8fe;stroke:#6ea8fe}.chart-s1{fill:#ffb454;stroke:#ffb454}.chart-s2{fill:#c792ea;stroke:#c792ea}.chart-s3{fill:#7ee0a1;stroke:#7ee0a1}}
 """
 
 PAGE = '''<!DOCTYPE html>
@@ -671,6 +685,68 @@ if (window.katex) {{
   document.addEventListener('DOMContentLoaded', function(){{ highlightCode(); bindCopy(); }});
   window.addEventListener('load', function(){{ highlightCode(); bindCopy(); }});
 }})();
+
+(function(){{
+  // 课后自测：与阅读器一致 —— 选完所有题才可提交，提交后才展开答案与解析。
+  // 答案文本本身已由服务端直出（.quiz-reveal 仅 CSS 隐藏），不靠 JS 生成内容。
+  function initQuiz(){{
+    var quiz = document.querySelector('section.quiz[data-quiz]');
+    if (!quiz || quiz.dataset.bound === '1') return;
+    quiz.dataset.bound = '1';
+    var groups = [].slice.call(quiz.querySelectorAll('.d-radiogroup'));
+    var submit = quiz.querySelector('.quiz-submit .d-btn');
+    var reset = quiz.querySelector('.quiz-result .d-btn');
+    var score = quiz.querySelector('.quiz-score');
+    function picked(g){{
+      var c = g.querySelector('.d-choice.sel');
+      return c ? c.dataset.rval : null;
+    }}
+    function sync(){{
+      if (submit) submit.disabled = groups.some(function(g){{ return picked(g) === null; }});
+    }}
+    groups.forEach(function(g){{
+      g.querySelectorAll('.d-choice').forEach(function(ch){{
+        ch.addEventListener('click', function(){{
+          g.querySelectorAll('.d-choice').forEach(function(x){{ x.classList.remove('sel'); }});
+          ch.classList.add('sel');
+          sync();
+        }});
+      }});
+    }});
+    if (submit) submit.addEventListener('click', function(){{
+      if (submit.disabled) return;
+      var right = 0;
+      quiz.querySelectorAll('.quiz-q').forEach(function(q){{
+        var g = q.querySelector('.d-radiogroup');
+        var v = g ? picked(g) : null;
+        var ok = v !== null && String(v) === String(q.dataset.answer);
+        if (ok) right++;
+        var el = q.querySelector('.quiz-verdict');
+        if (el){{
+          el.textContent = ok ? '回答正确' : (el.dataset.fallback || '');
+          el.className = 'quiz-verdict ' + (ok ? 'ok' : 'no');
+        }}
+      }});
+      if (score) score.textContent = String(right * 20) + ' 分';
+      quiz.classList.add('submitted');
+    }});
+    if (reset) reset.addEventListener('click', function(){{
+      quiz.classList.remove('submitted');
+      groups.forEach(function(g){{
+        g.querySelectorAll('.d-choice').forEach(function(x){{ x.classList.remove('sel'); }});
+      }});
+      quiz.querySelectorAll('.quiz-verdict').forEach(function(el){{
+        el.textContent = el.dataset.fallback || '';
+        el.className = 'quiz-verdict no';
+      }});
+      if (score) score.textContent = '0 分';
+      sync();
+    }});
+    sync();
+  }}
+  document.addEventListener('DOMContentLoaded', initQuiz);
+  window.addEventListener('load', initQuiz);
+}})();
 </script>
 <script type="module">
 (function(){{
@@ -717,7 +793,10 @@ if (window.katex) {{
 '''
 
 def qa_items(qs):
-    """问答条目片段（不含外层区块），供插入正文自测章节。"""
+    """自测题条目：复用阅读器的 d-* 组件 DOM，答案与解析默认隐藏（提交后展开）。
+
+    答案/解析文本仍由服务端直出在 HTML 里（仅 CSS 隐藏），保证 SEO/GEO 可抓取。
+    """
     if not qs: return ''
     parts = []
     for idx, q in enumerate(qs, 1):
@@ -725,38 +804,89 @@ def qa_items(qs):
         opts = q['options']
         try: ai = int(a)
         except Exception: ai = -1
-        correct = opts[ai] if 0 <= ai < len(opts) else str(a)
-        options_html = '<br>'.join(
-            f'{chr(65+j)}. {html.escape(str(o))}' + (' ✓' if j == ai else '')
+        if 0 <= ai < len(opts):
+            fallback = '正确答案：' + chr(65 + ai)
+        else:
+            fallback = '参考答案：' + html.escape(str(a))
+        choices = ''.join(
+            f'<label class="d-choice d-radio" data-rval="{j}"><span class="d-radio-dot"></span>'
+            f'<span>{chr(65+j)}. {html.escape(str(o))}</span></label>'
             for j, o in enumerate(opts))
+        why = html.escape(str(q['why'])).strip() if q['why'] else ''
         parts.append(
-            f'<div class="qa"><h3>Q{idx}. {html.escape(str(q["q"]))}</h3>'
-            f'<p class="opts">{options_html}</p>'
-            f'<p class="ans"><b>答案：{html.escape(str(correct))}</b>'
-            + (f'<br>解析：{html.escape(str(q["why"])).strip()}' if q['why'] else '') + '</p></div>')
+            f'<div class="quiz-q" data-answer="{ai}">'
+            f'<div class="quiz-q-title">{idx}. {html.escape(str(q["q"]))}</div>'
+            f'<div class="d-radiogroup" data-rgid="qz{idx}">{choices}</div>'
+            f'<div class="quiz-reveal"><span class="quiz-verdict no"'
+            f' data-fallback="{html.escape(fallback, quote=True)}">{html.escape(fallback)}</span>'
+            + (f'<div class="d-caption">{why}</div>' if why else '')
+            + '</div>'
+            + ('<hr class="d-divider">' if idx < len(qs) else '')
+            + '</div>')
     return '\n'.join(parts)
+
+def quiz_controls():
+    """提交 / 得分 / 重新答题控件，与阅读器 DIL 状态的两个分支一致。"""
+    return (
+        '<div class="quiz-submit"><button class="d-btn d-btn-block" type="button"'
+        ' disabled>提交并查看答案</button></div>'
+        '<div class="quiz-result"><div class="d-row" style="align-items:center">'
+        '<div class="d-title quiz-score" style="font-size:1.55em;text-align:left">0 分</div>'
+        '<div style="flex:1"></div>'
+        '<button class="d-btn d-btn-outline" type="button">重新答题</button>'
+        '</div></div>')
 
 def qa_html(qs):
     """独立问答区块（找不到正文自测章节时的兜底，保留自己的标题）。"""
     items = qa_items(qs)
     if not items: return ''
-    return '<section class="quiz"><h2>课后自测 · 问答与解析</h2>\n' + items + '\n</section>'
+    return ('<section class="quiz widget" data-quiz><div class="d-box d-card">'
+            '<h2>课后自测 · 问答与解析</h2>'
+            '<p class="quiz-hint">先独立完成以下五道题，再查看参考答案。</p>\n'
+            + items + '\n' + quiz_controls() + '</div></section>')
+
+def strip_widgets(html_str):
+    """去掉 <div class="widget"> 快照（内部可嵌套 div），用于判断章节残片。"""
+    out, i = [], 0
+    while True:
+        j = html_str.find('<div class="widget">', i)
+        if j < 0:
+            out.append(html_str[i:]); break
+        out.append(html_str[i:j])
+        k, depth = j, 0
+        while k < len(html_str):
+            o = html_str.find('<div', k)
+            c = html_str.find('</div>', k)
+            if o >= 0 and (c < 0 or o < c): depth += 1; k = o + 4
+            elif c >= 0: depth -= 1; k = c + 6
+            else: k = len(html_str)
+            if depth == 0: break
+        i = k
+    return ''.join(out)
 
 def inject_quiz(body_html, qs):
     """把问答放回正文「课后自测」章节，替换 DIL 组件降级后的残片文字。
 
     正文标题形如 <h2 ...>十一、课后知识自测</h2>，其后原交互组件被压成
-    「提交并查看答案」之类的孤立文字。返回 (新正文, 兜底 quiz HTML)。
-    仅当残片是纯文本时才替换，避免误伤已有富内容。
+    「提交并查看答案」之类的孤立文字；部分课还残留自测组件的 widget 快照。
+    仅当剩余内容不含正文富内容时才替换，避免误伤已有内容。
     """
+    # 清掉自测交互按钮降级后残留的孤立文字（少数课正文重复时会出现多处）
+    body_html = body_html.replace('<p>提交并查看答案</p>', '')
     if not qs: return body_html, qa_html(qs)
     m = re.search(r'(<h2[^>]*>[^<]*自测[^<]*</h2>)([\s\S]*?)(?=<h2\b|<hr\b|\Z)', body_html)
     if not m: return body_html, qa_html(qs)
     residue = m.group(2)
-    if any(t in residue for t in ('<div', '<figure', '<section', '<pre', '<svg', '<table')):
+    rest = strip_widgets(residue)
+    rich = ('<figure', '<pre', '<svg', '<table', '<section', '<ul', '<ol',
+            '<blockquote', '<codewrap', '<h2', '<h3')
+    plain = re.sub(r'<[^>]+>', '', rest).strip()
+    if any(t in rest for t in rich) or len(plain) > 120:
         return body_html, qa_html(qs)
     cut = m.start(1) + len(m.group(1))
-    block = '\n<section class="quiz">\n' + qa_items(qs) + '\n</section>\n'
+    block = ('\n<section class="quiz widget" data-quiz><div class="d-box d-card">'
+             '<p class="quiz-hint">先独立完成以下五道题，再查看参考答案。</p>\n'
+             + qa_items(qs) + '\n' + quiz_controls() + '</div></section>\n')
     return body_html[:cut] + block + body_html[m.end():], ''
 
 def build_one(l, out_dir):
