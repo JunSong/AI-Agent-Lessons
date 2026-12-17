@@ -32,9 +32,21 @@ def title_of(n):
     return m.group(2).strip().rstrip('｜|') if m else f'第{n}课'
 
 # 构造课程数据（编号、标题、周、原文）
+# 先做会话噪音清洗——阅读器与 Markdown 课文共用 tools/clean_source.py，
+# 否则这里会残留"下一课预告""课程推送进度""归档目录"等内部信息。
+sys.path.insert(0, TOOLS)
+import clean_source
+CLEAN_LESSONS, ANSWERS, CLEAN_STATS = clean_source.clean_all(LESSONS)
+print('清洗统计:', CLEAN_STATS)
+
 course_data = []
 for n in range(1,85):
-    course_data.append({"n":n,"title":title_of(n),"week":week_of(n),"src":LESSONS[str(n)]})
+    src = CLEAN_LESSONS[str(n)]
+    # 自测答案在整节删除时可能被一并删掉，补回文末
+    ans = ANSWERS.get(str(n))
+    if ans:
+        src += '\n\n## 参考答案\n\n' + ans[0] + '\n'
+    course_data.append({"n":n,"title":title_of(n),"week":week_of(n),"src":src})
 DATA_JSON = json.dumps(course_data, ensure_ascii=False).replace('</','<\\/')
 
 CSS = r"""

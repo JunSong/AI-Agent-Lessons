@@ -7,11 +7,15 @@
       docs/LICENSE-CHOICES.md、assets/sponsor 说明。
       根目录 LICENSE / CONTENT_LICENSE.md / COMMERCIAL-LICENSE.md 与赞赏码图片为独立文件。
 """
-import os, re, json, shutil
+import os, re, json, shutil, sys
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+# 本脚本位于 tools/ 下；BASE 必须是**仓库根**，否则会把自己的源码目录
+# 当成输出目录清理掉。TOOLS 指向脚本所在目录。
+_HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = _HERE if os.path.basename(_HERE) == 'tools' else os.path.join(_HERE, 'tools')
+BASE = os.path.dirname(_HERE) if os.path.basename(_HERE) == 'tools' else _HERE
 SRC = '/tmp/opensrc_md'
-ROOT = os.path.join(BASE, 'AI-Agent-Lessons')
+ROOT = BASE                        # 仓库根
 
 WEEKS = {
     1: '大模型基础', 2: 'Prompt 与工具调用', 3: 'Agent 基础与控制循环',
@@ -377,6 +381,10 @@ def main():
                 continue
             p = os.path.join(ROOT, name)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    # 安全护栏：ROOT 必须是仓库根且包含 tools/，否则说明路径解析错了
+    if os.path.basename(ROOT) == 'tools' or not os.path.isdir(os.path.join(ROOT, 'tools')):
+        raise SystemExit(f'路径解析错误：ROOT={ROOT} 不是仓库根，已中止以免误删源码')
+
     for w in range(1, 13):
         os.makedirs(os.path.join(ROOT, 'lessons', f'week-{w:02d}'), exist_ok=True)
     os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
