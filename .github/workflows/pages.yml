@@ -57,6 +57,18 @@ jobs:
           python3 tools/build_index.py dist/index.html
 
           # 5) 校验产物
+          #    内联脚本由 Python 模板字符串拼出，曾因 \n 被 Python 解释成换行导致
+          #    整块 JS 语法错误（构建仍成功但行号/复制/公式全部失效），故做语法检查。
+          python3 - <<'PY'
+          import re, pathlib
+          s = pathlib.Path('dist/lessons/week-01/day-02.html').read_text()
+          b = re.findall(r'<script(?![^>]*type="application/ld\+json")(?![^>]*src=)(?![^>]*type="module")[^>]*>(.*?)</script>', s, re.S)
+          assert len(b) == 1, f'内联脚本块异常: {len(b)}'
+          pathlib.Path('/tmp/inline_check.js').write_text(b[0])
+          print('内联脚本长度:', len(b[0]))
+          PY
+          node --check /tmp/inline_check.js
+
           test -s dist/reader.html
           test -s dist/index.html
           test -s dist/glossary.html

@@ -609,8 +609,8 @@ if (window.katex) {{
     var code = wrap.querySelector('code');
     var gutter = wrap.querySelector('.codegutter');
     if (!code || !gutter) return;
-    var text = code.textContent.replace(/\n+$/, '');
-    var lineCount = Math.max(1, text.split('\n').length);
+    var text = code.textContent.replace(/\\n+$/, '');
+    var lineCount = Math.max(1, text.split('\\n').length);
     if (gutter.childElementCount === lineCount) return;
     var html = '';
     for (var i = 1; i <= lineCount; i++) html += '<span>' + i + '</span>';
@@ -640,7 +640,7 @@ if (window.katex) {{
         var wrap = btn.closest('.codewrap');
         var code = wrap && wrap.querySelector('code');
         if (!code) return;
-        var text = code.textContent.replace(/\n+$/, '');
+        var text = code.textContent.replace(/\\n+$/, '');
         var done = function(ok) {{
           btn.textContent = ok ? '已复制' : '复制失败';
           btn.classList.toggle('done', ok);
