@@ -5,6 +5,7 @@
   vendor/katex.min.js      —— KaTeX 0.16.47
   vendor/katex_inline.css  —— KaTeX CSS，字体以 base64 内嵌（离线可用）
   vendor/hljs_bundle.js    —— highlight.js 11.13.0，esbuild 打包为 IIFE
+  vendor/mermaid_bundle.js —— Mermaid，esbuild 打包为单文件 IIFE
 
 这些资源已随仓库提交，因此 CI 不需要联网下载第三方包。
 需要重新生成时：npm install && python3 tools/build_vendor.py
@@ -74,11 +75,28 @@ def build_hljs():
           f'{", ".join(HLJS_LANGS)}）')
 
 
+def build_mermaid():
+    need('mermaid')
+    entry = os.path.join(BASE, 'tools', '_mermaid_entry.js')
+    with open(entry, 'w', encoding='utf-8') as f:
+        f.write("import mermaid from 'mermaid';\n")
+        f.write('globalThis.mermaid = mermaid;\n')
+    out = os.path.join(VENDOR, 'mermaid_bundle.js')
+    subprocess.run(
+        ['npx', 'esbuild', entry, '--bundle', '--minify',
+         '--format=iife', '--platform=browser', '--outfile=' + out],
+        check=True, cwd=BASE, stdout=subprocess.DEVNULL)
+    os.remove(entry)
+    size = os.path.getsize(out) / 1024 / 1024
+    print(f'  mermaid_bundle.js    {size:.1f} MB（单文件，含流程图/时序图）')
+
+
 def main():
     os.makedirs(VENDOR, exist_ok=True)
     print(f'KaTeX {KATEX_VERSION} / highlight.js {HLJS_VERSION}')
     build_katex()
     build_hljs()
+    build_mermaid()
     print('完成')
 
 

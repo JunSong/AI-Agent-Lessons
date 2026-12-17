@@ -286,6 +286,8 @@ blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:6px 16px;co
 .math-block{background:var(--code);border-radius:8px;padding:10px 14px;margin:14px 0;font-family:"SF Mono",Menlo,monospace;font-size:13px;white-space:pre-wrap}
 .math-block .katex-display{margin:0}
 .math-inline{color:var(--t1)}
+.mermaid{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin:16px 0;overflow-x:auto;text-align:center}
+.mermaid svg{display:block;max-width:100%;height:auto;margin:0 auto}
 .quiz{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:28px 0}
 .quiz h2{margin-top:0}
 .qa{border-top:1px solid var(--border);padding:14px 0 4px}
@@ -361,6 +363,46 @@ if (window.katex) {{
   }}
   document.addEventListener('DOMContentLoaded', highlightCode);
   window.addEventListener('load', highlightCode);
+}})();
+</script>
+<script type="module">
+(function(){{
+  var pres = [];
+  document.querySelectorAll('code.language-mermaid').forEach(function(el){{
+    if (el.parentElement && el.parentElement.tagName === 'PRE') pres.push(el.parentElement);
+  }});
+  if (!pres.length) return;
+  // 2.5 MB 的 Mermaid 只在含图页面按需加载，其他 75 课不受影响。
+  import('{mermaid_js}').then(function(){{
+    var mermaid = window.mermaid;
+    if (!mermaid) return;
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    mermaid.initialize({{
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: dark ? 'dark' : 'default',
+      themeVariables: {{
+        background: dark ? '#171a21' : '#ffffff',
+        primaryColor: dark ? '#1d2129' : '#f4f6f9',
+        primaryTextColor: dark ? '#e6e8ee' : '#1a1d24',
+        primaryBorderColor: dark ? '#3b4250' : '#cbd5e1',
+        lineColor: dark ? '#8b93a3' : '#64748b',
+        textColor: dark ? '#e6e8ee' : '#1a1d24',
+        noteBkgColor: dark ? '#2a2f3a' : '#fff7cc',
+        noteTextColor: dark ? '#e6e8ee' : '#4a3b00'
+      }},
+      flowchart: {{ curve: 'basis', htmlLabels: true }},
+      sequence: {{ diagramMarginX: 12, diagramMarginY: 12, actorMargin: 48, noteMargin: 12 }}
+    }});
+    pres.forEach(function(pre){{
+      var code = pre.querySelector('code');
+      var div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = code ? code.textContent : pre.textContent;
+      pre.replaceWith(div);
+    }});
+    mermaid.run({{ querySelector: '.mermaid' }}).catch(function(){{}});
+  }}).catch(function(){{}});
 }})();
 </script>
 </body>
@@ -453,7 +495,8 @@ def build_one(l, out_dir):
         katex_css='../../assets/katex_inline.css',
         katex_js='../../assets/katex.min.js',
         hljs_css='../../assets/hljs_inline.css',
-        hljs_js='../../assets/hljs_bundle.js')
+        hljs_js='../../assets/hljs_bundle.js',
+        mermaid_js='../../assets/mermaid_bundle.js')
     week_dir = os.path.join(out_dir, f'week-{w:02d}')
     os.makedirs(week_dir, exist_ok=True)
     out = os.path.join(week_dir, f'day-{n:02d}.html')
@@ -503,7 +546,8 @@ def copy_shared_assets(dist_dir):
     import shutil
     assets = os.path.join(dist_dir, 'assets')
     os.makedirs(assets, exist_ok=True)
-    for name in ('katex_inline.css', 'katex.min.js', 'hljs_inline.css', 'hljs_bundle.js'):
+    for name in ('katex_inline.css', 'katex.min.js', 'hljs_inline.css', 'hljs_bundle.js',
+                 'mermaid_bundle.js'):
         src = os.path.join(BASE, 'vendor', name)
         dst = os.path.join(assets, name)
         if os.path.exists(src) and (not os.path.exists(dst) or
