@@ -281,7 +281,7 @@ Agent 控制逻辑
 
 Python 支持通过 `typing.Protocol` 描述对象应当具备的接口。
 
-```python
+```text
 from typing import Protocol
 
 class Model(Protocol):
@@ -854,5 +854,3 @@ Fake
 | 3 | A | 安全行为断言 |
 | 4 | D | 故障注入 |
 | 5 | B | 单元测试与模型评测的边界 |
-
-**当前课程推送进度：27/84。下一课为第28课《构建个人 Agent API 服务》。**

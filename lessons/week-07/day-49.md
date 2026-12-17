@@ -588,7 +588,7 @@ if __name__ == "__main__":
 
 ### 11.1 使用接口隔离数据源
 
-```python
+```text
 async def research(topic, dimension, semaphore):
     ...
 ```
@@ -641,7 +641,7 @@ results = await asyncio.gather(
 
 ### 11.5 人工审核必须由程序控制
 
-```python
+```sql
 UPDATE jobs SET status='COMPLETED'
 WHERE job_id=? AND status='REVIEW'
 ```

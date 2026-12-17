@@ -12,7 +12,7 @@ license: CC-BY-NC-SA-4.0
 
 这就是今天要学习的可观测性（Observability）。
 
-**课程资料：[下载第67课 Markdown 文档](sandbox:/mnt/data/Day67-可观测性.md) · [下载 Python 实践源码](sandbox:/mnt/data/trace_demo.py)**
+**课程资料：本课源码（见上文代码块） · 本课源码（见上文代码块）**
 
 ## 一、学习目标
 
@@ -99,7 +99,6 @@ ERROR Database query timeout
 例如：
 
 任务成功率
-94.2%
 业务质量指标
 
 P95 响应延迟
@@ -107,7 +106,6 @@ P95 响应延迟
 性能指标
 
 工具调用失败率
-2.1%
 可靠性指标
 
 平均任务 Token 消耗

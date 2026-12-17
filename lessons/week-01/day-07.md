@@ -416,21 +416,14 @@ INTEGER
 
 ## 十一、动手实践
 
-### 11.1 下载真实源码
-
+### 11.1 实践源码说明
 **cli.py**
 完整可运行的 CLI 主程序
-
-下载
 
 ---
 
 **test_cli.py**
 7 项自动化测试
-
-下载
-
-普通下载链接：[CLI 主程序](sandbox:/mnt/data/day07/cli.py) · [自动化测试源码](sandbox:/mnt/data/day07/test_cli.py)
 
 ### 11.2 项目目录
 
@@ -641,7 +634,7 @@ class Session:
 
 ## 十三、运行程序
 
-将下载的两个 Python 文件放到同一目录。
+将两个 Python 文件放到同一目录。
 
 ```bash
 cd day07
@@ -713,7 +706,7 @@ python3 -c "import sqlite3; print(sqlite3.connect('session.db').execute('SELECT 
 
 ## 十四、连接真实模型
 
-下载的主程序已经包含 OpenAI Responses API 适配器。
+上文给出的主程序已经包含 OpenAI Responses API 适配器。
 
 其核心实现如下：
 
@@ -975,11 +968,6 @@ if q == "/stats":
 ---
 
 ## 二十、第一周学习总结
-
-**12 周课程推送进度**
-
-8.33%
-
 W01
 
 大模型基础
@@ -1033,21 +1021,12 @@ W09
 安全加固
 
 0/7
-
-W10
-
 评测与可观测性
 
 0/7
-
-W11
-
 生产部署
 
 0/7
-
-W12
-
 企业综合项目
 
 0/7

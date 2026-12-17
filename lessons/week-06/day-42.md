@@ -1066,7 +1066,7 @@ OK
 
 目前的 Model Adapter 是：
 
-```python
+```text
 class MockModel:
 
     def extract(self, text, context):
@@ -1075,7 +1075,7 @@ class MockModel:
 
 由于运行时通过统一接口调用模型，因此未来可以实现新的适配器：
 
-```python
+```text
 class RealModel:
 
     def extract(self, text, context):
@@ -1163,34 +1163,16 @@ assistant = Assistant(
 ---
 
 ## 十七、前六周知识体系总览
-
-W1
-
 **大模型基础**
 LLM、Token、上下文、API
-
-W2
-
 **模型交互与工具**
 Prompt、Few-shot、Tool Calling
-
-W3
-
 **Agent 核心原理**
 控制循环、状态机、工具注册
-
-W4
-
 **Agent 工程实现**
 API 服务、SDK、日志、测试
-
-W5
-
 **企业知识库 RAG**
 Embedding、检索、引用溯源
-
-W6
-
 **记忆与持续任务**
 记忆、状态、规划、人工审批
 
@@ -1231,5 +1213,3 @@ W7—W12 · 编排、业务集成、安全、评测、部署与最终项目
 | 3 | A | 持久化与任务恢复 |
 | 4 | B | 数据库事务与并发控制 |
 | 5 | D | 模型能力与运行时职责分离 |
-
-**第42课已推送，第六周课程正文已全部覆盖。下一课从第43课继续，学习状态保持为“未开始”，不自动标记作业或项目为已完成。**

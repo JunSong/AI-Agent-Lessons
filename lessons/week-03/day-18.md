@@ -7,8 +7,6 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 18 课：状态机：让 Agent 的执行过程可控
-已推送课程占比 21.43%，不代表实际学习完成率。
-
 上一课，我们实现了一个简单的 Agent Loop，让 Agent 能够根据工具返回的结果不断调整下一步行动。
 
 但如果我们要将这个 Agent 部署到企业环境中，就会遇到一些新的问题：
@@ -560,7 +558,7 @@ class TaskStore:
 
 在 `TaskStore` 类中继续添加下面的方法，注意保持四个空格的类内缩进。
 
-```python
+```text
     def dispatch(
         self,
         task_id,

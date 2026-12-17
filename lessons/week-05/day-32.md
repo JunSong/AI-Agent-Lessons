@@ -7,10 +7,7 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 32 课：向量数据库：百万级向量如何实现快速检索？
-**[下载本课完整 Markdown 文档](sandbox:/mnt/data/Day32-向量数据库.md)**
 包含 YAML 元数据、Mermaid 图解、源码、作业及答案
-
-**[下载 Python 实践源码](sandbox:/mnt/data/day32.py)**
 已实际运行，3项基础测试全部通过
 
 前面三节课，我们已经学习了 Embedding、向量相似度和 Chunking。
@@ -453,8 +450,6 @@ $$
 ---
 
 共同命中3条记录
-60%
-
 注意，这里的 Recall@K 衡量的是 ANN 相对于精确向量搜索的召回情况，而不是企业问题的答案正确率。
 
 如果 Embedding 模型本身没有准确表达文本语义，即使 ANN Recall@K 达到100%，也可能检索不到正确的业务证据。
@@ -531,12 +526,12 @@ Agent 应当识别员工的问题，调用有权限的知识库检索工具，�
 
 | 方案 | 技术定位 | 适用场景 |
 |---|---|---|
-| <Entity value="pgvector" category="software"/> | PostgreSQL 向量扩展 | 已有 PostgreSQL 的业务系统 |
-| <Entity value="Qdrant" category="software"/> | 专用向量数据库 | 独立向量检索服务 |
-| <Entity value="Milvus" category="software"/> | 向量数据库 | 大规模向量检索系统 |
-| <Entity value="Chroma" category="software"/> | 向量存储与检索 | 原型验证、本地开发 |
-| <Entity value="Weaviate" category="software"/> | 向量搜索数据库 | 语义搜索及混合检索 |
-| <Entity value="Faiss" category="software"/> | 向量相似度搜索库 | 算法实验、自定义检索引擎 |
+| pgvector  | PostgreSQL 向量扩展 | 已有 PostgreSQL 的业务系统 |
+| Qdrant  | 专用向量数据库 | 独立向量检索服务 |
+| Milvus  | 向量数据库 | 大规模向量检索系统 |
+| Chroma  | 向量存储与检索 | 原型验证、本地开发 |
+| Weaviate  | 向量搜索数据库 | 语义搜索及混合检索 |
+| Faiss  | 向量相似度搜索库 | 算法实验、自定义检索引擎 |
 
 Faiss 严格来说是向量搜索库，并不是完整的企业级数据库服务。它不直接提供完整的租户管理、业务权限和数据库事务能力。
 
@@ -579,7 +574,7 @@ SQL 元数据过滤
 
 ### 12.3 完整源码
 
-创建 `day32.py`，或者直接下载本课提供的源码文件。
+创建 `day32.py`，按上文步骤创建代码文件后。
 
 ```python
 import sqlite3
@@ -799,5 +794,3 @@ Top-K 知识证据
 | 3 | A | HNSW 搜索宽度 |
 | 4 | D | IVF 聚类漏检 |
 | 5 | C | 元数据过滤与权限隔离 |
-
-**第32课推送及文件交付完成，作业待提交，Obsidian 待归档。下一节为第33课《RAG 检索增强生成》。**

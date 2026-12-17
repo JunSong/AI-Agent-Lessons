@@ -7,16 +7,12 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 45 课：LangGraph 与无框架开发对比
-已推送53.57%，实际学习完成情况以作业验收为准。
+53.57%，实际学习完成情况以作业验收为准。
 
 **本节课程 Markdown 文档**
 包含 YAML 元数据、Mermaid 图解、完整源码、作业及参考资料
-[下载 Day45 课程文档](sandbox:/mnt/data/Day45-LangGraph与无框架开发对比.md)
-
 **Python 实践源码**
 包含纯 Python 和 LangGraph 两种实现
-[下载 day45.py](sandbox:/mnt/data/day45.py)
-
 前两节课，我们已经学习了如何自行实现 DAG 工作流执行器，以及如何通过异步编程提高执行效率。
 
 今天需要思考一个更贴近实际软件开发的问题：
@@ -485,9 +481,6 @@ python -m pip freeze > requirements.lock.txt
 PASS
 
 已使用 Python 3.13.5 实际执行纯 Python 测试。当前环境未安装 LangGraph，因此框架版本尚未执行验证。
-
-[下载完整实践源码 day45.py](sandbox:/mnt/data/day45.py)
-
 需要特别注意：本节中的“等待人工审批”只是业务状态返回，并不是真正的工作流中断和恢复。我们将在后续课程中实现真正的持久化执行。
 
 ---
@@ -558,7 +551,7 @@ Agent 框架选型辅助评估
 
 例如，可以先定义一个自己的工作流执行接口：
 
-```python
+```text
 from typing import Protocol
 
 class WorkflowEngine(Protocol):

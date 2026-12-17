@@ -7,8 +7,6 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 43 课：工作流编排：Workflow Orchestration 的原理与实现
-课程覆盖进度51.2%，不代表实际学习完成度。
-
 从今天开始，我们正式进入课程的后半程：企业级 Agent 工程。
 
 上一课，我们实现了一个具有多轮交互、任务状态持久化和人工确认能力的 IT 工单助手。但是，当企业需要接入几十种业务流程、数百个工具以及不同的审批规则时，继续在原来的 Agent Runtime 中堆叠 `if/else`，就会逐渐出现架构问题。
@@ -865,8 +863,6 @@ Status: SUCCEEDED
 ¥35,000
 
 利润率
-29.17%
-
 收入构成100%
 
 成本 70.83%
@@ -1127,25 +1123,25 @@ idempotency_key = f"{run_id}:create_expense"
 
 今天先了解定位，不急于安装。
 
-****
+**Apache Airflow**
 主要用于批处理、数据工程和任务依赖调度，典型使用方式是定义 DAG。
 [官方文档](https://airflow.apache.org/docs/)
 
 ---
 
-****
+**Temporal**
 强调持久化执行、故障恢复和长时间运行的业务工作流。
 [官方文档](https://docs.temporal.io/)
 
 ---
 
-****
+**LangGraph**
 面向有状态的 Agent 编排，支持条件路由、循环和检查点等能力。
 [官方文档](https://docs.langchain.com/oss/python/langgraph/overview)
 
 ---
 
-****
+**n8n**
 面向可视化工作流与系统集成，适合连接多个业务应用和自动化服务。
 [官方文档](https://docs.n8n.io/)
 
@@ -1239,5 +1235,3 @@ idempotency_key = f"{run_id}:create_expense"
 | 3 | D | 持久化与事件驱动恢复 |
 | 4 | A | 幂等性与外部业务一致性 |
 | 5 | C | 任务依赖与并发执行的区别 |
-
-**第43课已推送，下一课从第44课继续。未将尚未提交的作业标记为完成。**

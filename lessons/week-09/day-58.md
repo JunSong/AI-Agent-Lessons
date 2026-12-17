@@ -11,22 +11,14 @@ license: CC-BY-NC-SA-4.0
 这一课，我们进一步解决一个企业 Agent 开发中的核心问题：**如何让大模型具备调用工具的能力，同时又不能滥用这些能力？**
 
 **W9 Day2 · 企业 Agent 安全体系**
-
-58 / 84 课
-
-课程推送进度：69.05%
-
 预计学习：60分钟
 
 **Markdown 课程讲义**
 YAML 元数据、Mermaid 图解、理论、源码及作业
-[下载 Day58-工具与权限隔离.md](sandbox:/mnt/data/Day58-工具与权限隔离.md)
-
 ---
 
 **Python 实践源码**
 无需 API Key，7项自动化测试通过
-[下载 day58.py](sandbox:/mnt/data/day58.py)
 
 ## 一、学习目标
 
@@ -566,7 +558,7 @@ class Tests(unittest.TestCase):
 
 ### 7.5 启动与测试
 
-下载完整源码：[day58.py](sandbox:/mnt/data/day58.py)。
+下载完整源码：[day58.py本课源码（见上文代码块）。
 
 在终端执行：
 

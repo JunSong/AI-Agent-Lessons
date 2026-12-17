@@ -565,7 +565,7 @@ if __name__ == "__main__":
 
 ### 10.1 为什么 `AuthContext` 不属于模型工具参数？
 
-```python
+```text
 def query_orders(auth, request):
 ```
 

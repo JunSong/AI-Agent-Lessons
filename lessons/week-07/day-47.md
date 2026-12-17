@@ -7,14 +7,9 @@ duration: "60分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 47 课：多 Agent 协作的原理与适用场景
-已推送55.95%，不代表实际学习完成率。
-
-**[下载本节课 Markdown 文档](sandbox:/mnt/data/Day47-多Agent协作.md)**
 包含 YAML 元数据、Mermaid 图解、实践源码及作业。
 
 ---
-
-**[下载 Python 实践源码](sandbox:/mnt/data/day47.py)**
 无需 API Key，三个运行测试已通过。
 
 上一节课，我们学习了 Agent 状态持久化与断点恢复。今天开始研究一个在 AI 领域非常热门、但也容易被过度使用的技术：Multi-Agent（多智能体协作）。
@@ -423,13 +418,11 @@ if __name__ == "__main__":
     print("3 tests passed")
 ```
 
-[下载完整源码 day47.py](sandbox:/mnt/data/day47.py)
-
 ### 8.4 关键代码讲解
 
 **第一处：定义可替换的模型接口。**
 
-```python
+```text
 class Model(Protocol):
     def call(self, role: str, data: dict) -> dict:
         ...

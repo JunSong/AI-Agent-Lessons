@@ -8,8 +8,6 @@ license: CC-BY-NC-SA-4.0
 ---
 # 第 26 课：Agent 日志与 Trace
 包含 YAML 元数据、Mermaid 图示、理论、源码、作业及答案
-[下载 Day26-Agent日志与Trace.md](sandbox:/mnt/data/Day26-Agent日志与Trace.md)
-
 上一节课，我们学习了文件与网页检索工具，让 Agent 具备了获取外部知识的能力。
 
 但随着 Agent 能够调用的工具越来越多，系统也会变得越来越复杂。
@@ -150,8 +148,6 @@ Observability
 12,580
 
 请求成功率
-98.6%
-
 P95 响应延迟
 4.8s
 
@@ -621,12 +617,8 @@ if __name__ == "__main__":
 
 ### 9.5 启动与测试
 
-你也可以直接下载本课源码。
-
-**[trace_demo.py](sandbox:/mnt/data/trace_demo.py)**
+按上文步骤创建代码文件后。
 Agent 与 Span 追踪模块
-
-**[test_trace.py](sandbox:/mnt/data/test_trace.py)**
 自动化测试源码
 
 将两个文件放在同一个目录下，执行：
@@ -836,12 +828,12 @@ Tempo / Jaeger
 
 | 工具 | 主要用途 |
 |---|---|
-| <Entity value="OpenTelemetry" category="software"/> | 标准化遥测数据采集与传输 |
-| <Entity value="Jaeger" category="software"/> | 分布式链路追踪 |
-| <Entity value="Prometheus" category="software"/> | 指标采集与查询 |
-| <Entity value="Grafana" category="software"/> | 数据可视化与监控 |
-| <Entity value="Langfuse" category="software"/> | 面向 LLM 应用的可观测性与评测 |
-| <Entity value="Arize Phoenix" category="software"/> | AI 应用追踪与评测 |
+| OpenTelemetry  | 标准化遥测数据采集与传输 |
+| Jaeger  | 分布式链路追踪 |
+| Prometheus  | 指标采集与查询 |
+| Grafana  | 数据可视化与监控 |
+| Langfuse  | 面向 LLM 应用的可观测性与评测 |
+| Arize Phoenix  | AI 应用追踪与评测 |
 
 目前不需要急着安装这些工具。
 
@@ -935,5 +927,3 @@ Trace、Span 与分布式链路追踪的基础概念。
 | 3 | A | 父子 Span 耗时关系 |
 | 4 | D | 结构化日志与安全 |
 | 5 | B | 执行成功不等于答案正确 |
-
-**当前课程推送进度：26/84。下一课为第27课《Agent 单元测试与 Mock》。**

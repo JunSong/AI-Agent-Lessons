@@ -792,7 +792,7 @@ class TicketExtractor:
 
 ### 9.1 为什么要定义 ModelClient？
 
-```python
+```text
 class ModelClient(Protocol):
     ...
 ```
@@ -1235,8 +1235,6 @@ Day 07
 完整 LLM 问答 CLI
 
 ---
-
-以上为课程内容推送进度，不代表作业已完成或全部代码已经通过实测。
 
 经过今天的学习，我们已经具备了构建 LLM 应用基础层所需的大部分理论知识。
 

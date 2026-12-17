@@ -230,7 +230,7 @@ result = model_client.generate(messages)
 
 Python 中可以使用 `Protocol` 或抽象基类实现类似的设计。
 
-```python
+```text
 from typing import Protocol
 
 class ModelClient(Protocol):
@@ -552,7 +552,7 @@ python -m pip show openai
 
 文件：`model_client.py`
 
-```python
+```text
 from dataclasses import dataclass
 from typing import Protocol, Literal
 
@@ -1178,5 +1178,3 @@ Protocol 与结构化类型系统，延伸阅读。
 | 3 | C | Token 用量真实性 |
 | 4 | D | 多层重试放大 |
 | 5 | C | Mock 测试边界 |
-
-**课程推送进度：23/84。下一课为 W4 Day3、第24课《Agent 工具执行层》。**

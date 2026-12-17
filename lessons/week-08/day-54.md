@@ -8,21 +8,14 @@ license: CC-BY-NC-SA-4.0
 ---
 # 第 54 课：审批链：让 Agent 安全执行高风险操作
 企业业务系统集成
-
-课程推送进度
-
 **54 / 84（64.3%）**
 
-预计学习时间：65 分钟｜学习状态：未开始
+预计学习时间：65 分钟
 
 **本课 Markdown 讲义**
 包含 YAML 元数据、Mermaid 流程图、完整源码、作业及答案
-[下载 Day54-审批链.md](sandbox:/mnt/data/Day54-审批链.md)
-
 **本课 Python 实践源码**
 已实际运行，6 项自动化测试全部通过
-[下载 approval.py](sandbox:/mnt/data/approval.py)
-
 前两节课，我们分别学习了 RBAC 权限控制与租户隔离。
 
 但即使一个 Agent 已经通过身份认证、角色授权和租户检查，也不意味着它可以直接执行所有业务操作。
@@ -454,7 +447,7 @@ WHERE id = ?
 
 **第三处：状态变更与账本写入必须在同一个事务中。**
 
-```python
+```text
 with self.db:
     # 更新申请状态
     # 写入退款账本
@@ -466,7 +459,7 @@ with self.db:
 
 ### 4.4 自动化测试
 
-完整下载文件中已经包含以下测试代码。
+以下测试代码与上文实现配套使用。
 
 ```python
 class Tests(unittest.TestCase):
@@ -530,9 +523,6 @@ if __name__ == "__main__":
 ```
 
 ### 4.5 启动与实际测试结果
-
-下载源码：[approval.py](sandbox:/mnt/data/approval.py)
-
 执行：
 
 ```bash
@@ -541,7 +531,6 @@ python3 approval.py -v
 ```
 
 本次实际测试通过率
-100%
 Python 3.13.5 · 耗时 0.009 秒
 
 ---

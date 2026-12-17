@@ -12,20 +12,12 @@ license: CC-BY-NC-SA-4.0
 上一课，我们实现了具备 RBAC、租户隔离、受控 SQL 查询和基础审计能力的企业运营 Agent。接下来，我们将站在安全工程的角度，研究这个系统还存在哪些风险，以及如何逐步加固。
 
 **W9 Day1 · Agent 安全**
-
-57 / 84 课
-
-课程推送进度：67.9%｜预计学习时间：60分钟｜学习状态：未开始
-
 **本课 Markdown 讲义**
 包含 YAML 元数据、Mermaid 图解、源码、作业及答案
-[下载 Day57-Prompt-Injection.md](sandbox:/mnt/data/Day57-Prompt-Injection.md)
-
 ---
 
 **本课 Python 实践源码**
 无需 API Key，4项自动化测试已通过
-[下载 day57.py](sandbox:/mnt/data/day57.py)
 
 ## 一、学习目标
 
@@ -425,10 +417,7 @@ if __name__ == "__main__":
 
 即使模型提出的是合法工具，只要它试图提供不允许的额外参数，系统也应该拒绝。
 
-### 8.4 下载与运行
-
-[下载完整实践源码 day57.py](sandbox:/mnt/data/day57.py)
-
+### 8.4 运行方式
 在终端执行：
 
 ```bash

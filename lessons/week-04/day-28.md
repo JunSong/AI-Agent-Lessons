@@ -148,7 +148,7 @@ SQLite
 
 而通过模型适配层，我们可以让 Agent 依赖统一接口：
 
-```python
+```text
 class Model(Protocol):
     def decide(self, question: str) -> dict:
         ...
@@ -1067,5 +1067,3 @@ Embedding、向量检索、RAG
 | 3 | A | 资源级访问控制 |
 | 4 | D | Mock 测试的能力边界 |
 | 5 | B | 请求级日志追踪 |
-
-**第四周课程推送结束，累计推送进度28/84。下一课进入第五周《Embedding：如何将语言转换成向量？》。**

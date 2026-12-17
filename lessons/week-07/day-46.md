@@ -7,16 +7,10 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 46 课：Agent 状态持久化与断点恢复
-已推送54.76%，不代表实际学习完成率。
-
 **本节课程 Markdown 文档**
 包含 YAML 元数据、Mermaid 图解、源码及课后作业
-[下载第46课 Markdown](sandbox:/mnt/data/Day46-Agent状态持久化与断点恢复.md)
-
 **Python 实践源码**
 无需 API Key，无第三方依赖，已实际运行测试
-[下载 day46.py](sandbox:/mnt/data/day46.py)
-
 上一节课，我们学习了 LangGraph 与自研 Agent 执行引擎的区别，其中提到了一个非常重要的能力：Checkpoint（检查点）。
 
 今天，我们不依赖任何 Agent 框架，而是从底层原理出发，亲手实现一个能够跨进程恢复的工作流。
@@ -455,13 +449,11 @@ if __name__ == "__main__":
     )
 ```
 
-[下载完整 Python 源码](sandbox:/mnt/data/day46.py)
-
 ### 7.4 逐步理解关键代码
 
 **第一处：初始化任务**
 
-```python
+```sql
 INSERT OR IGNORE INTO jobs
 VALUES (?, 0, NULL)
 ```
@@ -481,7 +473,7 @@ step, draft = db.execute(
 
 **第三处：原子更新**
 
-```python
+```sql
 UPDATE jobs
 SET step = ?, draft = ?
 WHERE id = ?

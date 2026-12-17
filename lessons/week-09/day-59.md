@@ -15,22 +15,14 @@ license: CC-BY-NC-SA-4.0
 今天，我们就来解决这个问题。
 
 **W9 Day3 · 企业 Agent 安全体系**
-
-59 / 84 课
-
-课程推送进度：70.24%
-
 预计学习：60分钟
 
 **Markdown 课程讲义**
 包含 YAML 元数据、Mermaid 图解、理论、完整源码及作业
-[下载 Day59-敏感数据与PII.md](sandbox:/mnt/data/Day59-敏感数据与PII.md)
-
 ---
 
 **Python 实践源码**
 无需 API Key，6项自动化测试已通过
-[下载 day59.py](sandbox:/mnt/data/day59.py)
 
 ## 一、学习目标
 
@@ -572,7 +564,7 @@ def test_boundary(self):
 
 ### 8.5 启动与测试
 
-下载完整源码：[day59.py](sandbox:/mnt/data/day59.py)。
+下载完整源码：[day59.py本课源码（见上文代码块）。
 
 执行：
 

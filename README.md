@@ -7,7 +7,7 @@
 > 一套 84 课、12 周的中文 AI Agent 系统课程：从大模型基础原理，
 > 一路走到企业级 Agent 的架构、安全、评测、部署与 Capstone 实战。
 
-> 全部课文约 119.3 万字，纯 Markdown，可直接用 GitHub / Obsidian / VS Code 阅读。
+> 全部课文约 118.8 万字，纯 Markdown，可直接用 GitHub / Obsidian / VS Code 阅读。
 
 ## 这套课程讲什么
 
@@ -206,6 +206,7 @@ AI-Agent-Lessons/
 │   ├── week-01/day-01.md … day-07.md
 │   └── …
 ├── docs/LICENSE-CHOICES.md 开源协议选型对比与决策记录
+├── docs/REVIEW.md           内容审核报告（准确性与逻辑一致性）
 └── assets/sponsor/         赞赏码图片
 ```
 
@@ -236,6 +237,9 @@ AI-Agent-Lessons/
 - **商业授权**：企业内训、付费课程、付费专栏、商业产品集成等商业场景需另行取得授权，见 [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)。
 
 完整选型对比与决策记录见 [docs/LICENSE-CHOICES.md](docs/LICENSE-CHOICES.md)。
+
+课程内容经过一轮系统审核（知识准确性、逻辑一致性、结构完整性），
+审核方法、已修复问题与待确认事项见 [docs/REVIEW.md](docs/REVIEW.md)。
 
 ## 贡献
 

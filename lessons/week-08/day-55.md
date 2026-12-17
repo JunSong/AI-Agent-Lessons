@@ -8,14 +8,10 @@ license: CC-BY-NC-SA-4.0
 ---
 # 第 55 课：审计日志：让企业 Agent 的每一次操作都有迹可循
 包含 YAML 元数据、Mermaid 图示、源码及作业
-[下载 Day55-审计日志.md](sandbox:/mnt/data/Day55-审计日志.md)
-
 ---
 
 **Python 实践源码**
 无需 API Key，已实际运行，5项测试通过
-[下载 audit55.py](sandbox:/mnt/data/audit55.py)
-
 上一课，我们学习了审批链，解决了 Agent 能否执行某一次高风险业务操作的问题。
 
 但是，假如某天企业发现一笔异常退款，应该如何调查？
@@ -452,7 +448,7 @@ SQLite 写事务控制使读取上一条哈希与追加记录处于同一个受�
 
 ### 5.4 启动与测试
 
-下载完整源码：[audit55.py](sandbox:/mnt/data/audit55.py)。
+下载完整源码：[audit55.py本课源码（见上文代码块）。
 
 ```bash
 python3 --version

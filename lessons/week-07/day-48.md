@@ -7,7 +7,7 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 48 课：MCP 工具协议：让 Agent 标准化接入外部世界
-已推送57.14%，实际学习进度以作业和学习记录为准。
+57.14%，实际学习进度以作业和学习记录为准。
 
 上一节课，我们学习了多 Agent 协作，理解了不同 Agent 如何拆分任务、分配权限以及交换执行结果。
 
@@ -543,8 +543,6 @@ MCP 的标准化能力越强，企业就越需要重视安全问题。
 | 传输方式 | stdio |
 | 业务数据 | Mock 工单 |
 | 协议基准 | MCP 2025-11-25 |
-
-**[下载完整实践源码 day48.py](sandbox:/mnt/data/day48.py)**
 包含 Client、Server、初始化、工具发现、工具调用及测试。
 
 ### 10.2 实验架构
@@ -749,7 +747,7 @@ Client 与 Server 不是直接调用同一个进程中的函数，而是通过�
 
 **第二处：方法路由。**
 
-```python
+```text
 method = req["method"]
 
 if method == "initialize":
@@ -766,7 +764,7 @@ Server 根据 JSON-RPC 的 `method` 字段选择对应处理逻辑。
 
 **第三处：工具参数校验。**
 
-```python
+```text
 if (
     p.get("name") != "get_ticket"
     or not isinstance(a, dict)
@@ -802,7 +800,7 @@ if (
 
 ### 10.5 启动与测试
 
-下载源码后，在终端执行：
+按上文步骤创建代码文件后，在终端执行：
 
 ```bash
 python3 day48.py

@@ -8,14 +8,10 @@ license: CC-BY-NC-SA-4.0
 ---
 # 第 34 课：引用溯源与幻觉：如何让企业 AI 的答案可信？
 包含 YAML 元数据、Mermaid 图解、完整源码、作业及答案
-[下载 Markdown 文档](sandbox:/mnt/data/Day34-引用溯源与幻觉.md)
-
 ---
 
 **完整课程资源包**
 Markdown + Python 实践源码 · 已实际通过7项测试
-[下载 ZIP 资源包](sandbox:/mnt/data/Day34.zip)
-
 上一节课，我们已经实现了一套最小 RAG 系统。但是，这套系统存在一个非常严重的缺陷：即使模型引用了正确的文档，也可能给出错误的答案。
 
 例如，公司制度明确规定住宿报销上限为400元，模型却回答500元，并附上真实的文档引用。
@@ -65,17 +61,8 @@ Markdown + Python 实践源码 · 已实际通过7项测试
 候选 Token 概率
 
 400
-
-65%
-
 500
-
-25%
-
 300
-
-10%
-
 可能生成错误金额
 教学假设概率，并非真实模型测量数据。
 
@@ -463,9 +450,6 @@ Schema 校验
 | API Key | 不需要 |
 | 模型调用 | Mock Generator |
 | 本次实际测试环境 | Python 3.13.5 |
-
-[下载完整 Python 源码 day34.py](sandbox:/mnt/data/day34.py)
-
 本课暂时不引入 FastAPI、LangChain 或真实模型 SDK，因为今天的重点是独立验证层的设计。
 
 ### 11.2 定义可信证据
@@ -739,7 +723,7 @@ f"住宿上限{cited.amount}元/晚"
 
 ### 12.3 为什么要通过依赖注入传入 Generator？
 
-```python
+```text
 def answer(tenant, scope, generate):
     ...
 ```

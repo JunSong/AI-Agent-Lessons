@@ -867,7 +867,7 @@ OK
 
 本课设计的 Provider 接口为：
 
-```python
+```text
 provider(stage, payload) -> str
 ```
 

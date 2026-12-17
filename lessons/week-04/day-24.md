@@ -7,8 +7,6 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 24 课：Agent 工具执行层（Tool Execution Layer）
-[完整 Markdown 课程文档](sandbox:/mnt/data/Day24-工具执行层.md)
-[Python 实践源码](sandbox:/mnt/data/tool_layer.py)
 已实际运行源码，6项单元测试全部通过。
 
 上一节课，我们学习了如何封装 LLM SDK，让 Agent 不再直接依赖某个模型供应商。
@@ -684,7 +682,7 @@ class Tests(unittest.TestCase):
         )
 ```
 
-下载完整源码后，在终端运行：
+按上文步骤创建代码文件后，在终端运行：
 
 ```bash
 python3 tool_layer.py -v
@@ -830,5 +828,3 @@ Tool Execution Layer
 | 3 | A | 工具允许列表 |
 | 4 | B | 超时与业务副作用 |
 | 5 | C | 工程测试的能力边界 |
-
-**课程推送进度：24/84。下一课为第25课《文件与网页检索工具》。**
