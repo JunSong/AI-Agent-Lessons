@@ -1,0 +1,938 @@
+---
+lesson: 26
+week: 4
+day: 5
+title: "Agent 日志与 Trace"
+duration: "65分钟"
+---
+# 第 26 课：Agent 日志与 Trace
+包含 YAML 元数据、Mermaid 图示、理论、源码、作业及答案
+[下载 Day26-Agent日志与Trace.md](sandbox:/mnt/data/Day26-Agent日志与Trace.md)
+
+上一节课，我们学习了文件与网页检索工具，让 Agent 具备了获取外部知识的能力。
+
+但随着 Agent 能够调用的工具越来越多，系统也会变得越来越复杂。
+
+假设企业员工向 Agent 提出一个问题，30秒后，Agent 返回了一个错误答案。作为开发者，你怎么判断究竟是模型理解错误、工具调用失败、检索结果不准确，还是上下文处理出了问题？
+
+今天，我们要学习企业级 Agent 的一项基础工程能力：**可观测性（Observability）。**
+
+---
+
+## 一、学习目标
+
+- 理解 Log、Metrics、Trace、Span 的概念、区别与联系。
+- 掌握 Agent 调用链追踪、异常定位以及日志安全设计。
+- 使用 Python 实现一个可运行、可测试的 Agent 结构化追踪模块。
+
+| 学习环节 | 时间 |
+|---|---|
+| 基础理论 | 20分钟 |
+| 企业案例与工程设计 | 20分钟 |
+| 编码实践 | 15分钟 |
+| 测试与作业 | 10分钟 |
+
+## 二、为什么 Agent 比传统应用更需要可观测性？
+
+### 2.1 传统应用与 Agent 的执行路径
+
+传统软件的业务流程通常由开发者提前编写。
+
+例如，一个查询订单详情的接口，通常有相对明确的执行路径。
+
+Agent 则可能根据用户问题、模型判断以及工具返回结果，动态选择下一步操作。
+
+传统应用
+用户请求
+
+Controller
+
+Service
+
+Database
+
+返回结果
+相对明确的执行路径
+
+Agent 应用
+用户请求
+
+LLM 判断
+
+检索
+
+API
+
+计算
+
+LLM 再次判断
+
+继续调用或结束
+动态执行路径与循环
+
+同样一个用户问题，Agent 可能只调用一次模型，也可能调用多次模型和多个工具。
+
+因此，只记录请求参数和最终返回结果是不够的。
+
+我们需要知道整个执行过程中发生了什么。
+
+### 2.2 什么是可观测性？
+
+可观测性是指通过系统产生的外部信号，理解系统内部运行状态的能力。
+
+它不仅仅是打印日志，而是帮助开发人员回答：
+
+| 问题 | 需要观察的信息 |
+|---|---|
+| Agent 为什么执行失败？ | 异常类型、执行链路 |
+| 为什么响应这么慢？ | 各阶段耗时 |
+| 为什么成本突然增加？ | 模型调用次数、Token 用量 |
+| 为什么调用了这个工具？ | 工具选择结果、执行记录 |
+| 为什么答案不正确？ | 检索证据、生成结果及评测 |
+| 是否发生了越权访问？ | 权限检查与审计记录 |
+
+对于企业 Agent，可观测性不是锦上添花的功能，而是故障排查、质量评估、安全治理和成本管理的基础。
+
+---
+
+## 三、可观测性的三类核心信号
+
+Observability
+
+**Logs**
+日志
+
+---
+
+发生了什么？
+
+**Metrics**
+指标
+
+---
+
+整体运行得怎样？
+
+**Traces**
+链路追踪
+
+---
+
+请求经历了什么？
+
+### 3.1 Logs：日志
+
+日志用于记录某个时间点发生的事件。
+
+例如：
+
+```text
+13:00:01 Agent received request
+13:00:02 Model selected file_tool
+13:00:03 File not found
+13:00:04 Agent returned fallback
+```
+
+这些日志可以帮助我们理解发生了什么。
+
+但如果系统同时处理1000个用户请求，不同请求产生的日志就可能交错在一起。没有关联标识时，很难确定哪些日志属于同一次请求。
+
+### 3.2 Metrics：指标
+
+指标用于观察系统的整体运行情况，例如请求量、成功率、平均耗时、P95 延迟和 Token 消耗。
+
+下面是一组模拟的企业 Agent 运行数据。
+
+企业 Agent 监控面板 · 模拟数据
+
+今日请求量
+12,580
+
+请求成功率
+98.6%
+
+P95 响应延迟
+4.8s
+
+Token 总消耗
+8.42M
+
+---
+
+**请求延迟变化**
+
+P95 延迟表示约95%的请求耗时不超过该数值。
+
+指标适合发现系统整体是否出现异常，但通常无法单独解释某一次具体请求为什么失败。
+
+### 3.3 Trace：链路追踪
+
+Trace 用于记录一次逻辑请求的完整执行过程。
+
+它可以将模型调用、工具调用、数据库查询、文件读取等操作关联起来。
+
+这是本节课的重点。
+
+---
+
+## 四、理解 Trace 与 Span
+
+### 4.1 什么是 Trace？
+
+假设员工向 Agent 提问：
+
+> 公司出差住宿报销标准是多少？
+
+Agent 依次执行模型判断、文件检索和答案生成。
+
+整个请求的执行过程可以构成一条 Trace。
+
+### 4.2 什么是 Span？
+
+Span 表示 Trace 中一个具有开始时间和结束时间的操作。
+
+一次模型调用可以是一个 Span，一次工具调用也可以是一个 Span。
+
+**Trace：一次 Agent 请求**
+trace_id = T001
+
+模型判断
+S002
+
+检索工具
+S003
+
+模型生成
+S004
+
+文件读取
+S005
+
+一条 Trace 可以包含多个 Span，Span 之间可以存在父子关系。
+
+### 4.3 三种重要的标识符
+
+| 字段 | 用途 |
+|---|---|
+| trace_id | 标识整条执行链路 |
+| span_id | 标识某个具体操作 |
+| parent_span_id | 标识该操作的父操作 |
+
+例如：
+
+```json
+{
+  "trace_id": "T001",
+  "span_id": "S003",
+  "parent_span_id": "S001",
+  "operation": "tool.read_policy",
+  "duration_ms": 120,
+  "status": "ok"
+}
+```
+
+通过这些字段，即使不同用户的日志交错出现，我们也可以重新构建每次请求的执行链路。
+
+### 4.4 Session ID、Trace ID、Span ID 的区别
+
+这是开发 Agent 系统时容易混淆的地方。
+
+**Session：会话 S001**
+用户与 Agent 的多轮交互
+
+**Trace T001**
+
+查询报销标准
+
+模型判断
+
+文件检索
+
+生成答案
+
+**Trace T002**
+
+查询年假制度
+
+模型判断
+
+制度检索
+
+生成答案
+
+**Trace T003**
+
+总结两项制度
+
+模型生成
+
+一个会话可以包含多次请求，每次请求可以包含多个操作。
+
+因此，不应该直接使用 Session ID 替代 Trace ID，否则无法清晰地区分同一个会话中的不同执行任务。
+
+同样，工具重试时也应该创建独立的 Span，以便观察每一次尝试。
+
+---
+
+## 五、交互实验：观察 Agent 调用链
+
+下面模拟一个企业财务助手的运行过程。
+
+你可以调整模型和工具的耗时，也可以模拟不同类型的异常，观察 Trace 如何变化。
+
+Agent Trace Playground
+
+---
+
+请求总耗时
+s
+
+Trace 状态
+
+**执行诊断**
+
+是当前耗时最大的子操作，占请求耗时约%。
+
+教学模拟：采用串行执行，不包含网络开销、并发和其他运行时耗时。
+
+### 一个非常重要的耗时计算问题
+
+如果根 Span 耗时2100ms，三个子 Span 分别耗时600ms、300ms和1200ms，那么整个请求耗时是多少？
+
+答案是2100ms，而不是4200ms。
+
+因为根 Span 的耗时已经包含了子操作的耗时。
+
+如果多个子操作并行执行，它们的耗时之和甚至可能大于整个请求的耗时。
+
+因此，不能简单地将所有 Span 的耗时累加作为请求延迟。
+
+---
+
+## 六、结构化日志
+
+### 6.1 普通文本日志的问题
+
+传统的日志可能这样编写：
+
+```python
+print("模型调用失败")
+```
+
+这条日志对于开发阶段的简单调试可能有帮助，但对于企业系统，它缺少大量重要信息。
+
+例如：
+
+- 哪个请求失败了？
+- 哪个操作失败了？
+- 执行了多久？
+- 异常类型是什么？
+- 是否属于某次重试？
+
+### 6.2 使用 JSON 结构化日志
+
+推荐使用具有稳定字段定义的结构化日志。
+
+```json
+{
+  "timestamp": "2026-12-13T05:55:00Z",
+  "trace_id": "T001",
+  "span_id": "S003",
+  "parent_span_id": "S001",
+  "operation": "tool.read_policy",
+  "duration_ms": 120,
+  "status": "error",
+  "error_type": "FileNotFoundError"
+}
+```
+
+以上是示例数据。
+
+结构化日志可以被程序直接解析、过滤、聚合，并进一步接入日志平台。
+
+| 字段 | 工程价值 |
+|---|---|
+| timestamp | 确定事件发生时间 |
+| trace_id | 关联整个请求 |
+| span_id | 定位具体操作 |
+| operation | 区分操作类型 |
+| duration_ms | 性能分析 |
+| status | 成功或失败判断 |
+| error_type | 异常分类 |
+| attempt | 重试次数 |
+| model | 模型使用统计 |
+| input_tokens | 输入 Token 消耗 |
+| output_tokens | 输出 Token 消耗 |
+
+不是每种操作都需要全部字段。例如文件读取工具不一定存在 Token 用量。
+
+实际记录模型 Token 时，应优先使用模型服务返回的用量信息，并区分真实用量与估算值。
+
+### 6.3 为什么需要两种时钟？
+
+记录日志时间时，我们希望知道事件发生在什么时候。
+
+计算执行耗时时，我们希望准确知道操作经过了多长时间。
+
+Python 可以分别使用：
+
+```python
+datetime.now(timezone.utc)
+```
+
+以及：
+
+```python
+time.perf_counter()
+```
+
+前者用于记录 UTC 时间，后者用于计算耗时。
+
+`perf_counter()` 使用适合测量时间间隔的单调时钟，不容易受到系统时间调整的影响。
+
+---
+
+## 七、企业案例：财务知识库 Agent
+
+假设企业内部财务助手收到如下请求：
+
+> 上海出差，每晚住宿550元，可以全额报销吗？
+
+系统运行过程中发生了文件读取失败。
+
+失败请求的执行链路
+
+**Agent 接收请求**
+创建 Trace ID
+
+**模型判断**
+决定查询差旅制度
+
+**文件读取工具**
+FileNotFoundError
+
+**模型生成答案**
+未执行
+
+**返回降级结果**
+当前证据不足，无法确认报销标准
+
+通过 Trace，开发者可以快速判断：
+
+这次问题并不是模型不会理解报销制度，而是系统没有成功获取制度文件。
+
+如果没有 Trace，开发人员可能错误地尝试更换模型、修改提示词，甚至增加模型参数规模，结果依然无法解决问题。
+
+### Agent 的业务边界
+
+| Agent 可以做什么 | Agent 不应该做什么 |
+|---|---|
+| 查询授权范围内的制度 | 擅自访问其他部门文件 |
+| 根据证据解释报销标准 | 编造缺失的制度 |
+| 记录工具执行状态 | 将敏感数据写入普通日志 |
+| 在失败时返回降级结果 | 自动批准报销申请 |
+
+**Trace 能帮助定位问题，但不能证明模型答案一定正确。**
+
+即使所有工具都执行成功，模型仍然可能错误理解制度内容。因此，后续还需要独立的质量评测体系。
+
+---
+
+## 八、Agent 日志的安全设计
+
+Agent 的日志与传统应用日志相比，可能包含更多敏感信息。
+
+例如完整 Prompt、客户合同、企业制度、API Key、数据库查询结果以及用户身份信息。
+
+**建议记录**
+
+Trace ID
+
+Span ID
+
+操作名称
+
+执行耗时
+
+状态与错误类型
+
+Token 用量
+
+**不应默认记录**
+
+API Key
+
+访问令牌
+
+完整用户 Prompt
+
+客户隐私信息
+
+企业文件正文
+
+未脱敏的异常原文
+
+更安全的做法是采用字段允许列表，只记录明确允许的字段，而不是将所有数据记录下来之后再尝试删除敏感内容。
+
+生产环境还需要考虑日志访问权限、数据保留期限、租户隔离、日志采样以及独立的日志存储。
+
+另外，普通 Trace 不等同于审计日志。审计日志通常还需要记录业务主体、授权依据、业务变更及结果，并具有更严格的完整性保护。
+
+---
+
+## 九、动手实践：实现最小 Agent Trace 模块
+
+### 9.1 项目结构
+
+```text
+day26-trace/
+├── trace_demo.py
+├── test_trace.py
+├── success.jsonl
+└── failure.jsonl
+```
+
+运行环境为 Python 3.11+，仅使用标准库。
+
+本课不需要安装第三方依赖，不需要 API Key，也不需要连接真实模型。模型与检索操作均使用 Mock 实现。
+
+这样可以让你先掌握 Trace 的底层原理，再学习 OpenTelemetry 等成熟工具。
+
+### 9.2 实现 Span 上下文管理器
+
+创建 `trace_demo.py`。
+
+```python
+import json
+import time
+import uuid
+
+from datetime import datetime, timezone
+from contextlib import contextmanager
+
+@contextmanager
+def span(name, trace_id, parent=None):
+
+    sid = uuid.uuid4().hex
+    start = time.perf_counter()
+
+    status, error = "ok", None
+
+    try:
+        yield sid
+
+    except Exception as exc:
+        status = "error"
+        error = type(exc).__name__
+        raise
+
+    finally:
+        print(json.dumps(dict(
+            timestamp=datetime.now(
+                timezone.utc
+            ).isoformat(),
+
+            trace_id=trace_id,
+            span_id=sid,
+            parent_span_id=parent,
+            operation=name,
+
+            duration_ms=round(
+                (time.perf_counter() - start)
+                * 1000, 3
+            ),
+
+            status=status,
+            error_type=error
+
+        ), ensure_ascii=False))
+```
+
+这里使用了 Python 的上下文管理器。
+
+使用时只需要：
+
+```python
+with span("model.call", trace_id):
+    # 执行模型调用
+    pass
+```
+
+进入 `with` 代码块时开始计时，退出时自动记录日志。
+
+即使代码执行过程中出现异常，`finally` 仍然会执行，从而记录失败操作的状态和耗时。
+
+注意，代码只记录异常类型，不记录可能包含敏感信息的异常原文。
+
+### 9.3 实现 Agent 执行链路
+
+继续在 `trace_demo.py` 中添加：
+
+```python
+def run(fail=False):
+
+    tid = uuid.uuid4().hex
+
+    try:
+        with span("agent", tid) as root:
+
+            with span("model.plan", tid, root):
+                action = "read_policy"
+
+            with span("tool." + action, tid, root):
+
+                if fail:
+                    raise FileNotFoundError(
+                        "private/path"
+                    )
+
+                evidence = "住宿上限500元"
+
+            with span("model.answer", tid, root):
+                answer = evidence
+
+        return answer
+
+    except FileNotFoundError:
+        return "证据不足"
+
+if __name__ == "__main__":
+
+    import sys
+
+    print(
+        run("--fail" in sys.argv),
+        file=sys.stderr
+    )
+```
+
+这个最小 Agent 包含三个子操作：模型判断、工具执行、模型生成。
+
+它还包含一个根 Span，用于记录整个 Agent 请求。
+
+### 9.4 理解父子 Span 的生命周期
+
+简化时序图：根 Span 包含子 Span 的执行过程。
+
+在本课的实现中，Span 在操作结束时输出日志，所以子 Span 的日志通常先于根 Span 出现。
+
+这不是错误。只要保留正确的父子标识，就能够重新构建执行链路。
+
+### 9.5 启动与测试
+
+你也可以直接下载本课源码。
+
+**[trace_demo.py](sandbox:/mnt/data/trace_demo.py)**
+Agent 与 Span 追踪模块
+
+**[test_trace.py](sandbox:/mnt/data/test_trace.py)**
+自动化测试源码
+
+将两个文件放在同一个目录下，执行：
+
+```bash
+python3 --version
+
+python3 trace_demo.py > success.jsonl
+
+python3 trace_demo.py --fail > failure.jsonl
+```
+
+查看日志：
+
+```bash
+cat success.jsonl
+
+cat failure.jsonl
+```
+
+正常执行时，预期产生4条 Span 完成记录。
+
+| 操作 | 状态 |
+|---|---|
+| model.plan | ok |
+| tool.read_policy | ok |
+| model.answer | ok |
+| agent | ok |
+
+模拟失败时，产生3条记录。
+
+| 操作 | 状态 |
+|---|---|
+| model.plan | ok |
+| tool.read_policy | error |
+| agent | error |
+
+由于工具执行失败，`model.answer` 不会被执行。
+
+这里特意将最终答案写入标准错误输出 `stderr`，将 JSON 日志写入标准输出 `stdout`，避免普通文本污染 JSONL 文件。
+
+---
+
+## 十、编写自动化测试
+
+创建 `test_trace.py`。
+
+```python
+import unittest
+import io
+import json
+
+from contextlib import redirect_stdout
+from trace_demo import run
+
+class Tests(unittest.TestCase):
+
+    def capture(self, fail):
+
+        buf = io.StringIO()
+
+        with redirect_stdout(buf):
+            answer = run(fail)
+
+        rows = [
+            json.loads(x)
+            for x in buf.getvalue().splitlines()
+        ]
+
+        return answer, rows
+
+    def test_success(self):
+
+        answer, rows = self.capture(False)
+
+        self.assertEqual(
+            answer, "住宿上限500元"
+        )
+
+        self.assertEqual(len(rows), 4)
+
+        self.assertEqual(
+            len({r["trace_id"] for r in rows}),
+            1
+        )
+
+        root = rows[-1]
+
+        self.assertIsNone(
+            root["parent_span_id"]
+        )
+
+        self.assertTrue(all(
+            r["parent_span_id"] == root["span_id"]
+            for r in rows[:-1]
+        ))
+
+        self.assertTrue(all(
+            r["status"] == "ok"
+            for r in rows
+        ))
+
+    def test_failure(self):
+
+        answer, rows = self.capture(True)
+
+        self.assertEqual(answer, "证据不足")
+        self.assertEqual(len(rows), 3)
+
+        self.assertEqual(
+            rows[-2]["error_type"],
+            "FileNotFoundError"
+        )
+
+        self.assertEqual(
+            rows[-1]["status"], "error"
+        )
+
+        self.assertNotIn(
+            "private/path", json.dumps(rows)
+        )
+
+        self.assertNotIn(
+            "model.answer",
+            [r["operation"] for r in rows]
+        )
+```
+
+运行测试：
+
+```bash
+python3 -m unittest -v
+```
+
+源码实际测试通过
+本次课程生成环境中已执行测试
+
+2/2
+
+---
+
+正常执行链路测试
+
+PASS
+
+异常执行链路测试
+
+PASS
+
+Trace ID 一致性检查
+
+PASS
+
+Span 父子关系检查
+
+PASS
+
+敏感异常内容检查
+
+PASS
+
+失败后停止生成检查
+
+PASS
+
+2个测试方法包含上述多项断言。测试耗时约0.002秒。
+
+本次已经实际执行了提供的 Python 源码测试，而不是仅给出预期结果。
+
+不过，这些测试只能证明当前教学模块满足已编写的断言，不能证明它已经达到生产环境的可靠性要求。
+
+---
+
+## 十一、从教学实现演进到企业级可观测架构
+
+我们的代码目前只实现了最基础的 Span 生命周期、标识关联和 JSON 日志输出。
+
+生产环境通常会采用更加成熟的可观测性基础设施。
+
+**Agent 应用层**
+
+LLM调用
+
+工具执行
+
+业务API
+
+**Instrumentation · 埋点层**
+生成 Logs、Metrics、Traces
+
+**OpenTelemetry Collector**
+接收、处理、导出遥测数据
+
+日志存储
+Loki / ELK
+
+指标存储
+Prometheus
+
+链路存储
+Tempo / Jaeger
+
+**可视化、故障排查与告警**
+例如 Grafana
+
+### 常见工具及其职责
+
+| 工具 | 主要用途 |
+|---|---|
+| <Entity value="OpenTelemetry" category="software"/> | 标准化遥测数据采集与传输 |
+| <Entity value="Jaeger" category="software"/> | 分布式链路追踪 |
+| <Entity value="Prometheus" category="software"/> | 指标采集与查询 |
+| <Entity value="Grafana" category="software"/> | 数据可视化与监控 |
+| <Entity value="Langfuse" category="software"/> | 面向 LLM 应用的可观测性与评测 |
+| <Entity value="Arize Phoenix" category="software"/> | AI 应用追踪与评测 |
+
+目前不需要急着安装这些工具。
+
+如果你还没有理解 Trace ID、Span、父子关系和执行生命周期，直接接入成熟框架，很容易停留在会使用工具却不理解底层原理的阶段。
+
+第10周学习可观测性时，我们会进一步研究这些工具与企业 Agent 的集成。
+
+---
+
+## 十二、每日作业与验收标准
+
+第26课作业清单
+
+/7
+
+复制作业记录
+
+提交作业时，建议附上 Python 源码、JSONL 日志、测试结果以及自己的理解。
+
+当前尚未收到本课作业，因此课程状态为待完成作业，而不是已掌握。
+
+---
+
+## 十三、课后自测
+
+提交自测
+
+## 十四、本课知识结构图
+
+Agent 可观测性
+Observability
+
+**日志**
+
+结构化JSON
+
+事件时间
+
+异常类型
+
+敏感数据保护
+
+**链路追踪**
+
+Trace ID
+
+Span ID
+
+父子关系
+
+执行耗时
+
+**运行指标**
+
+请求成功率
+
+P95延迟
+
+Token消耗
+
+工具失败率
+
+**可定位、可度量、可治理的 Agent**
+企业级 Agent 工程基础
+
+本课需要建立的核心认知是：一个 Agent 能够完成任务，只能说明它具备一定的功能；一个 Agent 能够解释其执行过程、定位故障并衡量运行质量，才具备进一步走向企业生产环境的基础。
+
+## 十五、参考资料
+
+**[OpenTelemetry — Traces](https://opentelemetry.io/docs/concepts/signals/traces/)**
+Trace、Span 与分布式链路追踪的基础概念。
+
+---
+
+**[Python 3.11 — contextlib](https://docs.python.org/3.11/library/contextlib.html)**
+上下文管理器与 contextmanager 装饰器。
+
+---
+
+**[Python 3.11 — time.perf_counter](https://docs.python.org/3.11/library/time.html#time.perf_counter)**
+高精度时间间隔测量。
+
+本课采用稳定的 Python 标准库，没有引入变化频繁的第三方 SDK。以上官方资料为理论参考与延伸阅读，本次未实时打开网页逐项核验，不将其描述为最新版本调研结果。
+
+## 参考答案
+
+| 题号 | 答案 | 核心知识 |
+|---|---|---|
+| 1 | B | Trace 与 Span 的关系 |
+| 2 | C | 会话与请求标识隔离 |
+| 3 | A | 父子 Span 耗时关系 |
+| 4 | D | 结构化日志与安全 |
+| 5 | B | 执行成功不等于答案正确 |
+
+**当前课程推送进度：26/84。下一课为第27课《Agent 单元测试与 Mock》。**

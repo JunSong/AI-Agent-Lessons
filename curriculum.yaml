@@ -1,0 +1,371 @@
+# 课程配置：改这里就能生成自己的学习路径
+
+# 本文件描述 84 课的全部元数据，供脚本/阅读器/进度表消费。
+# 字段：id 课号 / title 标题 / file 路径 / duration 预计时长 /
+#       environment 实践环境 / api_cost 必需 API 费用 / level 难度
+
+name: "AI Agent 从零到企业实战"
+total_lessons: 84
+weeks: 12
+lessons_per_week: 7
+language: zh-CN
+
+weeks:
+  - id: 1
+    topic: "大模型基础"
+    lessons:
+      - id: 1
+        title: "认识 AI、机器学习、深度学习与生成式 AI"
+        file: lessons/week-01/day-01.md
+        api_cost: "0 元"
+        level: "入门"
+      - id: 2
+        title: "大语言模型究竟是如何生成文字的？"
+        file: lessons/week-01/day-02.md
+        duration: "75 分钟"
+        api_cost: "0 元"
+      - id: 3
+        title: "Token、Tokenizer 与上下文窗口"
+        file: lessons/week-01/day-03.md
+        duration: "75 分钟"
+        api_cost: "0 元"
+      - id: 4
+        title: "提示词与角色消息——大模型如何理解指令？"
+        file: lessons/week-01/day-04.md
+        duration: "70 分钟"
+        environment: "Python 3.11+"
+        api_cost: "0 元"
+      - id: 5
+        title: "结构化输出 JSON——让大模型真正接入业务程序"
+        file: lessons/week-01/day-05.md
+        duration: "75 分钟"
+        api_cost: "0 元"
+      - id: 6
+        title: "模型 API 与成本管理"
+        file: lessons/week-01/day-06.md
+      - id: 7
+        title: "从零实现 LLM 问答 CLI"
+        file: lessons/week-01/day-07.md
+        duration: "75 分钟"
+  - id: 2
+    topic: "Prompt 与工具调用"
+    lessons:
+      - id: 8
+        title: "Prompt Engineering——提示词设计的基本原则"
+        file: lessons/week-02/day-08.md
+        duration: "65 分钟"
+      - id: 9
+        title: "Few-shot Prompting——大模型如何通过示例学习任务"
+        file: lessons/week-02/day-09.md
+      - id: 10
+        title: "复杂任务的分步执行与边界控制"
+        file: lessons/week-02/day-10.md
+        duration: "70 分钟"
+      - id: 11
+        title: "Tool Calling——大模型如何调用外部工具？"
+        file: lessons/week-02/day-11.md
+      - id: 12
+        title: "流式响应与错误处理"
+        file: lessons/week-02/day-12.md
+      - id: 13
+        title: "模型评测：如何判断 AI 应用到底好不好用？"
+        file: lessons/week-02/day-13.md
+        duration: "70 分钟"
+      - id: 14
+        title: "实战：从零开发一个能够调用天气和计算器的 AI 助理"
+        file: lessons/week-02/day-14.md
+        duration: "65分钟"
+  - id: 3
+    topic: "Agent 基础与控制循环"
+    lessons:
+      - id: 15
+        title: "什么才是真正的 AI Agent？"
+        file: lessons/week-03/day-15.md
+        duration: "65分钟"
+      - id: 16
+        title: "工作流与 Agent 的本质区别"
+        file: lessons/week-03/day-16.md
+        duration: "70分钟"
+      - id: 17
+        title: "深入理解 Agent Loop：智能体控制循环"
+        file: lessons/week-03/day-17.md
+        duration: "70分钟"
+      - id: 18
+        title: "状态机：让 Agent 的执行过程可控"
+        file: lessons/week-03/day-18.md
+        duration: "65分钟"
+      - id: 19
+        title: "工具注册与 Schema：构建 Agent 的能力体系"
+        file: lessons/week-03/day-19.md
+        duration: "65 分钟"
+      - id: 20
+        title: "失败重试与终止条件：防止 Agent 失控"
+        file: lessons/week-03/day-20.md
+        duration: "70 分钟"
+      - id: 21
+        title: "周综合项目：从零实现任务分解 Agent"
+        file: lessons/week-03/day-21.md
+        duration: "75 分钟"
+  - id: 4
+    topic: "工程化 Agent 服务"
+    lessons:
+      - id: 22
+        title: "Python 工程环境与 FastAPI：让 Agent 成为一个服务"
+        file: lessons/week-04/day-22.md
+        duration: "65分钟"
+      - id: 23
+        title: "LLM SDK 封装与模型适配器"
+        file: lessons/week-04/day-23.md
+        duration: "70分钟"
+      - id: 24
+        title: "Agent 工具执行层（Tool Execution Layer）"
+        file: lessons/week-04/day-24.md
+        duration: "65分钟"
+      - id: 25
+        title: "文件与网页检索工具"
+        file: lessons/week-04/day-25.md
+        duration: "70分钟"
+      - id: 26
+        title: "Agent 日志与 Trace"
+        file: lessons/week-04/day-26.md
+        duration: "65分钟"
+      - id: 27
+        title: "Agent 单元测试与 Mock"
+        file: lessons/week-04/day-27.md
+        duration: "70分钟"
+      - id: 28
+        title: "构建个人 Agent API 服务"
+        file: lessons/week-04/day-28.md
+        duration: "75分钟"
+  - id: 5
+    topic: "RAG 与知识库"
+    lessons:
+      - id: 29
+        title: "Embedding：计算机如何理解文本的语义？"
+        file: lessons/week-05/day-29.md
+        duration: "65分钟"
+      - id: 30
+        title: "向量相似度：计算机如何衡量语义距离？"
+        file: lessons/week-05/day-30.md
+        duration: "60分钟"
+      - id: 31
+        title: "文档分块 Chunking：为什么不能直接把整篇文档向量化？"
+        file: lessons/week-05/day-31.md
+        duration: "65分钟"
+      - id: 32
+        title: "向量数据库：百万级向量如何实现快速检索？"
+        file: lessons/week-05/day-32.md
+        duration: "65分钟"
+      - id: 33
+        title: "RAG 检索增强生成：让大模型真正使用企业私有知识"
+        file: lessons/week-05/day-33.md
+        duration: "70分钟"
+      - id: 34
+        title: "引用溯源与幻觉：如何让企业 AI 的答案可信？"
+        file: lessons/week-05/day-34.md
+        duration: "65分钟"
+      - id: 35
+        title: "周实践：构建企业知识库问答系统"
+        file: lessons/week-05/day-35.md
+        duration: "75分钟"
+  - id: 6
+    topic: "记忆、规划与人在环路"
+    lessons:
+      - id: 36
+        title: "Agent 短期记忆：为什么 AI 会忘记刚才发生的事情？"
+        file: lessons/week-06/day-36.md
+        duration: "65分钟"
+      - id: 37
+        title: "Agent 持久化记忆：如何让 AI 在重启后依然记得过去？"
+        file: lessons/week-06/day-37.md
+        duration: "70分钟"
+      - id: 38
+        title: "上下文压缩：如何让 Agent 用更少的 Token 完成复杂任务？"
+        file: lessons/week-06/day-38.md
+        duration: "70分钟"
+      - id: 39
+        title: "会话状态：Agent 如何知道自己执行到了哪一步？"
+        file: lessons/week-06/day-39.md
+        duration: "70分钟"
+      - id: 40
+        title: "任务规划：Agent 如何将复杂目标拆解成可执行步骤？"
+        file: lessons/week-06/day-40.md
+        duration: "70分钟"
+      - id: 41
+        title: "Human-in-the-loop：如何让人类参与 Agent 的决策与执行？"
+        file: lessons/week-06/day-41.md
+        duration: "65分钟"
+      - id: 42
+        title: "周实战：构建一个支持多轮交互的企业任务助手"
+        file: lessons/week-06/day-42.md
+        duration: "75分钟"
+  - id: 7
+    topic: "编排、多 Agent 与 MCP"
+    lessons:
+      - id: 43
+        title: "工作流编排：Workflow Orchestration 的原理与实现"
+        file: lessons/week-07/day-43.md
+        duration: "70分钟"
+      - id: 44
+        title: "并发与异步：让 Agent 工作流高效执行"
+        file: lessons/week-07/day-44.md
+      - id: 45
+        title: "LangGraph 与无框架开发对比"
+        file: lessons/week-07/day-45.md
+        duration: "65分钟"
+      - id: 46
+        title: "Agent 状态持久化与断点恢复"
+        file: lessons/week-07/day-46.md
+        duration: "65分钟"
+      - id: 47
+        title: "多 Agent 协作的原理与适用场景"
+        file: lessons/week-07/day-47.md
+        duration: "60分钟"
+      - id: 48
+        title: "MCP 工具协议：让 Agent 标准化接入外部世界"
+        file: lessons/week-07/day-48.md
+        duration: "70分钟"
+      - id: 49
+        title: "周实战：构建研究与总结 Agent 工作流"
+        file: lessons/week-07/day-49.md
+        duration: "75分钟"
+  - id: 8
+    topic: "企业系统集成"
+    lessons:
+      - id: 50
+        title: "SQL 与数据访问：让 Agent 安全地查询企业数据库"
+        file: lessons/week-08/day-50.md
+        duration: "65分钟"
+      - id: 51
+        title: "企业业务 API：如何让 Agent 调用真实业务系统"
+        file: lessons/week-08/day-51.md
+        duration: "70分钟"
+      - id: 52
+        title: "身份认证与 RBAC：如何控制企业 Agent 的访问权限"
+        file: lessons/week-08/day-52.md
+        duration: "65 分钟"
+      - id: 53
+        title: "租户隔离：如何防止企业 Agent 跨租户数据泄露"
+        file: lessons/week-08/day-53.md
+        duration: "70 分钟"
+      - id: 54
+        title: "审批链：让 Agent 安全执行高风险操作"
+        file: lessons/week-08/day-54.md
+        duration: "65 分钟"
+      - id: 55
+        title: "审计日志：让企业 Agent 的每一次操作都有迹可循"
+        file: lessons/week-08/day-55.md
+        duration: "60分钟"
+      - id: 56
+        title: "周项目：实现只读企业运营 Agent"
+        file: lessons/week-08/day-56.md
+        duration: "75分钟"
+  - id: 9
+    topic: "Agent 安全"
+    lessons:
+      - id: 57
+        title: "Prompt Injection：为什么 Agent 会被恶意指令欺骗？"
+        file: lessons/week-09/day-57.md
+        duration: "60分钟"
+      - id: 58
+        title: "工具与权限隔离：如何给 Agent 建立真正的权限边界？"
+        file: lessons/week-09/day-58.md
+      - id: 59
+        title: "敏感数据与 PII：如何防止企业 Agent 泄露敏感信息？"
+        file: lessons/week-09/day-59.md
+      - id: 60
+        title: "沙箱与最小权限：如何限制 Agent 的实际执行能力？"
+        file: lessons/week-09/day-60.md
+      - id: 61
+        title: "输出校验：为什么不能直接信任大模型生成的结果？"
+        file: lessons/week-09/day-61.md
+      - id: 62
+        title: "红队测试：如何主动发现企业 Agent 的安全漏洞？"
+        file: lessons/week-09/day-62.md
+      - id: 63
+        title: "实战项目：企业 Agent 安全加固"
+        file: lessons/week-09/day-63.md
+  - id: 10
+    topic: "评测、可观测与成本"
+    lessons:
+      - id: 64
+        title: "评测数据集：如何科学衡量 Agent 的能力？"
+        file: lessons/week-10/day-64.md
+      - id: 65
+        title: "任务成功率：Agent 到底有没有完成任务？"
+        file: lessons/week-10/day-65.md
+      - id: 66
+        title: "回归评测：如何防止 Agent 越改越差？"
+        file: lessons/week-10/day-66.md
+      - id: 67
+        title: "可观测性：如何看清 Agent 的内部运行过程？"
+        file: lessons/week-10/day-67.md
+      - id: 68
+        title: "成本与延迟指标：如何衡量 Agent 的运行效率？"
+        file: lessons/week-10/day-68.md
+      - id: 69
+        title: "缓存降本：Prompt Cache、语义缓存与工具结果缓存"
+        file: lessons/week-10/day-69.md
+      - id: 70
+        title: "实战：建立企业 Agent 自动化评测流水线"
+        file: lessons/week-10/day-70.md
+  - id: 11
+    topic: "架构、部署与运维"
+    lessons:
+      - id: 71
+        title: "企业 Agent 系统的架构分层设计"
+        file: lessons/week-11/day-71.md
+      - id: 72
+        title: "任务队列与 Agent 异步执行机制"
+        file: lessons/week-11/day-72.md
+      - id: 73
+        title: "企业 Agent 的数据库与消息系统设计"
+        file: lessons/week-11/day-73.md
+        duration: "70分钟"
+      - id: 74
+        title: "使用 Docker 部署企业 Agent 系统"
+        file: lessons/week-11/day-74.md
+        duration: "70分钟"
+      - id: 75
+        title: "企业 Agent 的 CI/CD 持续集成与持续交付"
+        file: lessons/week-11/day-75.md
+        duration: "70分钟"
+      - id: 76
+        title: "企业 Agent 的监控与告警体系"
+        file: lessons/week-11/day-76.md
+        duration: "70分钟"
+      - id: 77
+        title: "实战：部署企业级 Agent 服务"
+        file: lessons/week-11/day-77.md
+        duration: "75分钟"
+  - id: 12
+    topic: "Capstone 企业实战"
+    lessons:
+      - id: 78
+        title: "企业 AI Agent 的业务场景选择与 ROI"
+        file: lessons/week-12/day-78.md
+        duration: "65分钟"
+      - id: 79
+        title: "企业 Agent 的需求分析与验收标准"
+        file: lessons/week-12/day-79.md
+        duration: "70分钟"
+      - id: 80
+        title: "企业知识库与业务系统集成"
+        file: lessons/week-12/day-80.md
+        duration: "70分钟"
+      - id: 81
+        title: "端到端 Capstone 企业 Agent 开发"
+        file: lessons/week-12/day-81.md
+        duration: "75分钟"
+      - id: 82
+        title: "企业 Agent 安全与评测验收"
+        file: lessons/week-12/day-82.md
+        duration: "70分钟"
+      - id: 83
+        title: "企业 Agent 灰度上线与回滚"
+        file: lessons/week-12/day-83.md
+        duration: "65分钟"
+      - id: 84
+        title: "最终答辩与后续学习路线图"
+        file: lessons/week-12/day-84.md
+        duration: "70分钟"

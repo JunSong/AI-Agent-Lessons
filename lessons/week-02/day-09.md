@@ -1,0 +1,894 @@
+---
+lesson: 9
+week: 2
+day: 2
+title: "Few-shot Prompting——大模型如何通过示例学习任务"
+---
+# 第 09 课：Few-shot Prompting——大模型如何通过示例学习任务
+学习时间
+**65 分钟**
+
+学习难度
+**基础进阶**
+
+实践项目
+**工单分类评测**
+
+上一课，我们通过角色、任务、上下文、约束、输入和输出六个组成部分，将一个模糊的业务需求转换成了结构化 Prompt。
+
+但在实际开发中，你很快就会发现，有些业务规则很难通过自然语言描述清楚，却很容易通过几个例子表达出来。
+
+今天我们就来研究这种能力，以及如何将它应用于企业 Agent 系统。
+
+## 一、学习目标
+
+- 理解 Zero-shot、One-shot、Few-shot 与 In-context Learning 的关系及底层原理。
+- 掌握示例选择、示例顺序、边界样本设计和测试数据隔离的方法。
+- 在 Day 08 工单助手的基础上，实现支持不同示例数量的 Prompt Builder，并建立对照评测程序。
+
+---
+
+## 二、从一个编程问题开始
+
+假设公司有一套历史遗留的工单分类编码：
+
+| 编码 | 业务含义 |
+|---|---|
+| A17 | 网络连接故障 |
+| B29 | 账号权限故障 |
+| C43 | 硬件设备故障 |
+| D56 | 信息不足或其他问题 |
+
+这些编码是公司内部定义的，并不属于大模型必然知道的通用知识。
+
+现在，我们要求模型处理以下工单：
+
+> 出差期间，员工无法通过 VPN 访问公司内网。
+
+如果不给模型提供编码规则，它就没有可靠依据判断应该输出 A17。
+
+但是，我们可以在 Prompt 中提供几个示例：
+
+```text
+输入：办公室无法连接无线网络
+输出：A17
+
+输入：员工忘记登录密码
+输出：B29
+
+输入：显示器无法正常开机
+输出：C43
+
+输入：电脑好像有点问题
+输出：D56
+
+输入：出差期间无法通过VPN访问公司内网
+输出：
+```
+
+模型就可能根据前面的示例，推断出当前输入对应的编码。
+
+这个过程中，我们没有重新训练模型，也没有修改模型参数。
+
+这种通过在提示词中提供少量示例来引导模型完成任务的方法，就是 **Few-shot Prompting（少样本提示）**。
+
+## 三、Zero-shot、One-shot 和 Few-shot
+
+**Zero-shot · 零样本**
+
+任务：判断工单故障类别。
+
+输入：VPN 无法连接。
+
+输出：network
+
+只有任务指令，没有参考示例。
+
+---
+
+**One-shot · 单样本**
+
+任务：判断工单故障类别。
+
+示例：Wi-Fi 断开 → network
+
+输入：VPN 无法连接。
+
+输出：network
+提供一个参考示例。
+
+---
+
+**Few-shot · 少样本**
+
+任务：判断工单故障类别。
+
+示例 1：Wi-Fi 断开 → network
+
+示例 2：忘记密码 → account
+
+示例 3：显示器黑屏 → hardware
+
+输入：VPN 无法连接。
+
+输出：network
+提供多个参考示例，引导模型识别任务模式。
+
+| 对比维度 | Zero-shot | One-shot | Few-shot |
+|---|---|---|---|
+| 示例数量 | 0 | 1 | 少量多个 |
+| 输入成本 | 较低 | 略高 | 通常较高 |
+| 格式引导 | 依赖指令 | 有参考 | 多个参考 |
+| 复杂业务边界 | 较难表达 | 部分表达 | 可覆盖多个边界 |
+| 是否更新权重 | 否 | 否 | 否 |
+
+这里讨论的是推理阶段的 Few-shot Prompting，不要将其与传统机器学习中可能涉及参数训练的 Few-shot Learning 完全等同。
+
+---
+
+## 四、底层原理：In-context Learning
+
+### 4.1 什么是上下文学习？
+
+In-context Learning，简称 ICL，即上下文学习，是指模型通过当前输入上下文中的信息和示例，表现出完成特定任务的能力，而不需要在本次推理中更新模型权重。
+
+假设模型参数为 $\theta$，任务指令为 $I$，示例集合为 $D$，当前输入为 $x$。
+
+Zero-shot 的生成过程可以简化表示为：
+
+$$
+P_\theta(y\mid I,x)
+$$
+
+Few-shot 的生成过程则为：
+
+$$
+P_\theta(y\mid I,D,x)
+$$
+
+两者的模型参数 $\theta$没有改变。
+
+改变的是条件信息，从而影响模型计算出的输出概率分布。
+
+### 4.2 示例是如何参与计算的？
+
+回顾第二课的 Transformer 生成过程。
+
+当示例进入模型后，大致经历以下步骤：
+
+1. 示例文本被转换为 Token。
+2. Token 被映射为向量表示。
+3. Transformer 各层通过注意力机制和其他网络组件处理上下文。
+4. 当前待生成位置的隐藏状态受到前面任务指令和示例的影响。
+5. 模型根据隐藏状态计算后续 Token 的概率。
+
+因此，示例并不是一个独立运行的训练程序，而是参与了模型的前向推理计算。
+
+需要注意，目前不能将所有模型的 ICL 能力归结为某一种已经完全证实的内部学习机制。注意力机制提供了利用上下文的计算基础，但这不意味着我们已经完全解释了模型如何从示例中归纳任务。
+
+### 4.3 示例到底提供了什么信息？
+
+2022 年，Min 等人在论文《Rethinking the Role of Demonstrations》中研究了示例对于上下文学习的作用。
+
+研究发现，在其测试的部分分类与多选任务中，示例提供的标签空间、输入分布和输出格式具有重要作用。某些实验中，随机替换示例标签并没有造成预期中的大幅性能下降。
+
+这说明示例的价值并不只是提供正确答案，还包括告诉模型：
+
+- 这是什么类型的任务。
+- 输入通常是什么样的。
+- 输出允许使用哪些类别。
+- 结果应该采用什么格式。
+- 输入与输出之间可能存在怎样的关系。
+
+但不能据此得出“错误示例也没有关系”的结论。企业内部编码、复杂业务规则和特定映射任务仍然需要准确标注。
+
+---
+
+## 五、Few-shot 与微调有什么区别？
+
+| 维度 | Few-shot Prompting | Fine-tuning |
+|---|---|---|
+| 生效阶段 | 推理阶段 | 训练后 |
+| 参数更新 | 不需要 | 需要 |
+| 数据需求 | 少量示例 | 视任务而定，通常更多 |
+| 修改业务规则 | 修改示例或指令 | 可能需要重新训练 |
+| 持续生效 | 依赖上下文 | 保存在训练后的参数中 |
+| 主要成本 | 推理输入成本 | 训练及推理成本 |
+
+可以将 Few-shot 类比为调用函数时传入不同的配置和参考数据，而微调更像是改变函数内部的实现。
+
+这个类比不是严格的数学等价关系，但对于有软件开发经验的学习者而言，有助于理解两者的工程区别。
+
+---
+
+## 六、企业案例：为什么有规则还需要示例？
+
+继续使用上一课的 IT 工单助手。
+
+公司规定：
+
+| 优先级 | 定义 |
+|---|---|
+| high | 多人或整个部门业务中断 |
+| medium | 单个员工正常工作受到影响 |
+| low | 非紧急咨询或轻微影响 |
+
+现在有四条工单：
+
+我的VPN无法连接，暂时无法办公。
+
+medium
+单个员工工作受到影响。
+
+整个财务部门无法连接VPN。
+
+high
+部门级业务中断。
+
+想咨询一下VPN客户端怎么下载。
+
+low
+普通咨询，没有发生业务中断。
+
+VPN偶尔断开，但目前可以正常办公。
+
+low
+影响轻微，当前工作未中断。
+
+如果只给模型一个抽象的优先级定义，它可能将所有包含“VPN 故障”的工单都判断为 medium。
+
+提供上述示例后，模型就有机会识别：
+
+**故障类别和业务影响程度是两个独立的判断维度。**
+
+这正是企业 Few-shot 设计的价值：不仅提供常见答案，更要展示业务决策边界。
+
+当前组件只负责生成分类建议，不执行故障修复、不修改工单状态，也不直接触发企业审批。
+
+---
+
+## 七、如何设计高质量示例？
+
+### 7.1 示例需要覆盖业务边界
+
+如果你提供五条示例，而五条都是网络故障，那么即使示例数量增加，也不代表任务覆盖范围得到改善。
+
+**覆盖不足**
+
+网络故障
+
+网络故障
+
+网络故障
+
+网络故障
+
+网络故障
+
+数量多，但缺乏多样性。
+
+**覆盖多种边界**
+
+网络故障
+
+账号故障
+
+硬件故障
+
+信息不足
+
+规则冲突
+
+覆盖类别与异常场景。
+
+### 7.2 示例顺序也可能影响结果
+
+Lu 等人在 2022 年 ACL 论文中发现，即使示例内容完全相同，仅改变排列顺序，也可能使模型在某些分类任务中的表现产生明显差异。而某个模型表现较好的排列顺序，未必适用于另一个模型。
+
+因此，不存在适用于所有模型的最佳示例顺序。
+
+企业应用应当通过开发集选择示例及顺序，再使用独立测试集评估最终效果。
+
+### 7.3 示例不能和测试数据混用
+
+如果测试题已经出现在 Prompt 的示例中，那么模型答对测试题，并不能充分证明它具备处理新工单的能力。
+
+这属于一种评测数据泄漏。
+
+真实项目还需要防止语义近似的重复样本跨集合出现，而不只是检查字符串是否完全相同。
+
+---
+
+## 八、交互实验：构建 Few-shot Prompt
+
+下面可以直观观察示例数量和排列顺序如何改变模型的输入。
+
+示例数量
+
+示例顺序
+
+- 正序
+
+- 逆序
+
+待处理工单
+
+---
+
+**生成的 Prompt**
+
+复制
+
+示例数量
+
+覆盖的故障类别
+/ 4
+
+覆盖的优先级
+/ 3
+
+文本字符数（非 Token）
+
+本实验实际构建 Prompt 并计算覆盖范围，不调用真实模型，也不模拟或虚构模型准确率。
+
+观察 3-shot 和 6-shot 的区别：增加的三个示例不仅增加了文本长度，也覆盖了信息不足、高优先级和低优先级场景。
+
+---
+
+## 九、动手实践：实现 Few-shot Prompt Builder
+
+### 9.1 项目结构
+
+今天继续复用 Day 08 的 `prompts.py`、`ticket.py` 和 Day 07 的模型 Provider 接口。
+
+```text
+ai-agent-course/
+├── day07/
+│   └── cli.py
+├── day08/
+│   ├── prompts.py
+│   ├── ticket.py
+│   └── test_ticket.py
+└── day09/
+    ├── examples.py
+    ├── fewshot.py
+    ├── evaluate.py
+    └── test_fewshot.py
+```
+
+Python 3.11+，无需安装额外依赖。Mock 实验不需要 API Key。
+
+### 9.2 创建示例数据
+
+新建 `day09/examples.py`：
+
+```python
+def example(text, category, priority):
+    return {
+        "input": text,
+        "output": {
+            "category": category,
+            "priority": priority,
+            "summary": text,
+            "requires_human": True,
+        },
+    }
+
+EXAMPLES = [
+    example(
+        "办公室Wi-Fi无法连接",
+        "network", "medium"
+    ),
+    example(
+        "忘记登录密码",
+        "account", "medium"
+    ),
+    example(
+        "显示器无法开机",
+        "hardware", "medium"
+    ),
+    example(
+        "电脑有点问题",
+        "other", "medium"
+    ),
+    example(
+        "整个部门VPN中断",
+        "network", "high"
+    ),
+    example(
+        "咨询VPN安装方法",
+        "network", "low"
+    ),
+]
+
+# 独立评测数据，不参与 Prompt 构建
+TEST_CASES = [
+    ("VPN无法连接", "network", "medium"),
+    ("登录密码失效", "account", "medium"),
+    ("显示器黑屏", "hardware", "medium"),
+    ("系统好像有问题", "other", "medium"),
+    ("整个部门VPN故障", "network", "high"),
+    ("请问VPN怎么安装", "network", "low"),
+]
+```
+
+示例数据与评测数据分别维护。正式项目中还应该为每条数据增加唯一 ID、标注人、业务规则版本及审核状态。
+
+### 9.3 实现 Prompt Builder
+
+新建 `day09/fewshot.py`：
+
+```python
+import json
+
+from examples import EXAMPLES
+from prompts import build_messages
+from ticket import validate
+
+PROMPT_VERSION = "ticket-fewshot-v1.0.0"
+
+def build_fewshot_messages(
+    ticket: str,
+    shots: int = 3,
+    reverse: bool = False,
+):
+    if type(shots) is not int:
+        raise TypeError("shots必须是整数")
+
+    if not 0 <= shots <= len(EXAMPLES):
+        raise ValueError("示例数量超出范围")
+
+    base = build_messages(ticket)
+    selected = EXAMPLES[:shots]
+
+    if reverse:
+        selected = selected[::-1]
+
+    messages = [base[0]]
+
+    for example in selected:
+        output = json.dumps(
+            example["output"],
+            ensure_ascii=False,
+        )
+
+        # 复用上一课的输出校验器
+        validate(output)
+
+        messages.extend([
+            {
+                "role": "user",
+                "content": example["input"],
+            },
+            {
+                "role": "assistant",
+                "content": output,
+            },
+        ])
+
+    messages.append(base[-1])
+
+    return messages
+
+def classify(
+    ticket,
+    provider,
+    shots=3,
+    reverse=False,
+):
+    messages = build_fewshot_messages(
+        ticket, shots, reverse
+    )
+
+    raw, input_units, output_units = provider(
+        messages, 256
+    )
+
+    return {
+        "prompt_version": PROMPT_VERSION,
+        "shots": shots,
+        "reverse": reverse,
+        "result": validate(raw),
+        "input_units": input_units,
+        "output_units": output_units,
+    }
+```
+
+这里使用交替的 user 和 assistant 消息表达示例，最终一条 user 消息才是本次真正需要处理的工单。
+
+以 3-shot 为例，消息结构如下：
+
+developer
+
+固定业务规则
+
+user
+
+示例输入 1
+
+assistant
+
+示例答案 1
+
+user
+
+示例输入 2
+
+assistant
+
+示例答案 2
+
+user
+
+示例输入 3
+
+assistant
+
+示例答案 3
+
+user
+
+本次真实工单
+
+示例由应用程序维护，不应直接信任未经审核的用户历史消息。
+
+消息角色是否被支持，需要由实际模型 Provider 负责适配。本课沿用上一课的接口，不新增或假定任何最新 SDK 方法。
+
+---
+
+## 十、实现对照评测程序
+
+新建 `day09/evaluate.py`：
+
+```python
+import json
+
+from examples import TEST_CASES
+from fewshot import classify
+from ticket import mock_provider
+
+def evaluate(provider, shots, reverse=False):
+    total = len(TEST_CASES)
+    valid = 0
+    category_correct = 0
+    priority_correct = 0
+    joint_correct = 0
+    input_units = 0
+    failures = []
+
+    for text, category, priority in TEST_CASES:
+        try:
+            response = classify(
+                text,
+                provider,
+                shots=shots,
+                reverse=reverse,
+            )
+
+            result = response["result"]
+
+            valid += 1
+            input_units += response["input_units"]
+
+            c_ok = result["category"] == category
+            p_ok = result["priority"] == priority
+
+            category_correct += int(c_ok)
+            priority_correct += int(p_ok)
+            joint_correct += int(c_ok and p_ok)
+
+            if not (c_ok and p_ok):
+                failures.append({
+                    "input": text,
+                    "expected": [category, priority],
+                    "actual": result,
+                })
+
+        except Exception as exc:
+            failures.append({
+                "input": text,
+                "error": str(exc),
+            })
+
+    return {
+        "shots": shots,
+        "reverse": reverse,
+        "valid_rate": valid / total,
+        "category_accuracy": category_correct / total,
+        "priority_accuracy": priority_correct / total,
+        "joint_accuracy": joint_correct / total,
+        "avg_input_units_valid": (
+            input_units / valid if valid else None
+        ),
+        "failures": failures,
+    }
+
+if __name__ == "__main__":
+    for shots, reverse in [
+        (0, False),
+        (1, False),
+        (3, False),
+        (6, False),
+        (6, True),
+    ]:
+        report = evaluate(
+            mock_provider,
+            shots,
+            reverse,
+        )
+
+        print(json.dumps(
+            report,
+            ensure_ascii=False,
+            indent=2,
+        ))
+```
+
+### 10.1 为什么需要联合准确率？
+
+假设某个模型将故障类别判断正确，但将高优先级工单错误标记为低优先级。
+
+从分类准确率看，它答对了；从业务角度看，它仍然可能造成严重问题。
+
+因此，我们增加联合准确率：
+
+$$
+Accuracy_{joint}=\frac{类别与优先级均正确的样本数}{全部样本数}
+$$
+
+这就是企业 AI 评测与单纯观察模型回答之间的区别。
+
+### 10.2 运行程序
+
+在项目根目录执行：
+
+```bash
+PYTHONPATH=day08:day09 \
+python3 day09/evaluate.py
+```
+
+如果使用 Day 08 原版 Mock Provider，预计得到以下结果：
+
+| 实验 | 分类准确率 | 优先级准确率 | 联合准确率 |
+|---|---|---|---|
+| 0-shot | 100% | 83.3% | 83.3% |
+| 1-shot | 100% | 83.3% | 83.3% |
+| 3-shot | 100% | 83.3% | 83.3% |
+| 6-shot | 100% | 83.3% | 83.3% |
+| 6-shot 逆序 | 100% | 83.3% | 83.3% |
+
+以上是根据上一课 Mock 的关键词逻辑推导出的预期结果，不是实际运行测量结果。
+
+你可能会问：为什么增加示例后准确率没有提升？
+
+因为上一课的 Mock Provider 根本没有学习示例的能力。它只读取最后一条消息，并执行固定的关键词判断。
+
+这个实验恰好说明：
+
+**Mock 可以验证工程流程，却不能验证 Few-shot 对真实大模型的影响。**
+
+---
+
+## 十一、实现自动化测试
+
+新建 `day09/test_fewshot.py`：
+
+```python
+import unittest
+
+from examples import EXAMPLES, TEST_CASES
+from fewshot import build_fewshot_messages
+from evaluate import evaluate
+from ticket import mock_provider
+
+class FewShotTests(unittest.TestCase):
+
+    def test_zero_shot(self):
+        messages = build_fewshot_messages(
+            "VPN故障", 0
+        )
+        self.assertEqual(len(messages), 2)
+
+    def test_three_shot(self):
+        messages = build_fewshot_messages(
+            "VPN故障", 3
+        )
+        self.assertEqual(len(messages), 8)
+
+    def test_current_input_is_last(self):
+        messages = build_fewshot_messages(
+            "当前工单", 6
+        )
+        self.assertEqual(
+            messages[-1]["content"],
+            "当前工单",
+        )
+
+    def test_reverse_order(self):
+        messages = build_fewshot_messages(
+            "VPN故障", 3, True
+        )
+        self.assertEqual(
+            messages[1]["content"],
+            EXAMPLES[2]["input"],
+        )
+
+    def test_invalid_shots(self):
+        with self.assertRaises(ValueError):
+            build_fewshot_messages("VPN故障", 99)
+
+    def test_no_exact_data_leakage(self):
+        example_inputs = {
+            item["input"] for item in EXAMPLES
+        }
+        test_inputs = {
+            item[0] for item in TEST_CASES
+        }
+        self.assertFalse(
+            example_inputs & test_inputs
+        )
+
+    def test_mock_evaluation(self):
+        report = evaluate(mock_provider, 3)
+
+        self.assertEqual(
+            report["valid_rate"], 1.0
+        )
+        self.assertAlmostEqual(
+            report["joint_accuracy"], 5 / 6
+        )
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+执行：
+
+```bash
+PYTHONPATH=day08:day09 \
+python3 -m unittest discover \
+-s day09 -v
+```
+
+预期输出：
+
+```text
+Ran 7 tests
+
+OK
+```
+
+本次未实际执行上述测试，因此不能将预期输出视为测试通过报告。
+
+---
+
+## 十二、接入真实大模型
+
+如果 Day 07 的真实模型适配器已经准备好，可以复用上一课的 Provider 调用约定。
+
+```bash
+PYTHONPATH=day07:day08:day09 \
+python3 - <<'PY'
+import json
+
+from cli import real
+from evaluate import evaluate
+
+for shots in [0, 1, 3, 6]:
+    result = evaluate(real, shots)
+
+    print(json.dumps(
+        result,
+        ensure_ascii=False,
+        indent=2,
+    ))
+PY
+```
+
+此步骤需要上一课配置的 API Key 和模型 ID，可能产生调用费用。跨课程适配器尚未进行实际联调。
+
+进行真实评测时，应尽量固定模型版本、生成参数、业务规则、测试样本和输出校验器，只改变示例数量或排列顺序。
+
+### Few-shot 成本计算实验
+
+原始输入 Token
+
+****
+
+单个示例平均 Token
+
+****
+
+示例数量
+
+****
+
+每日请求量
+
+****
+
+每百万输入 Token 单价（元）
+
+---
+
+每日新增输入 Token
+
+每月新增输入成本
+¥
+
+按30天计算。价格为自定义教学参数，不代表任何厂商实际报价；未考虑缓存、输出Token和其他计费项目。
+
+在企业 Agent 中，每一次模型调用都可能携带示例。如果 Agent 需要多轮调用模型，额外成本还会进一步累积。
+
+因此，示例数量应该通过效果和成本评测来决定，而不是盲目增加。
+
+---
+
+## 十三、什么时候适合使用 Few-shot？
+
+| 业务场景 | 适用程度 | 原因 |
+|---|---|---|
+| 企业工单分类 | 高 | 类别和边界可通过示例表达 |
+| 内部编码转换 | 高 | 可展示特定映射关系 |
+| 文本信息提取 | 高 | 可以明确输出格式 |
+| 客服回复风格 | 高 | 可展示语言风格和措辞 |
+| 最新企业制度查询 | 有限 | 需要真实知识来源 |
+| 实时库存查询 | 不适用作数据来源 | 需要调用业务系统 |
+| 权限控制 | 不适用作安全机制 | 必须由程序强制执行 |
+| 大规模精确计算 | 不宜单独依赖 | 应使用确定性计算工具 |
+
+Few-shot 的主要价值是帮助模型理解任务模式，而不是替代数据库、计算器、权限系统或者企业业务 API。
+
+---
+
+## 十四、常见失败模式
+
+| 失败模式 | 表现 | 改进方法 |
+|---|---|---|
+| 示例过于单一 | 模型偏向某个类别 | 增加类别覆盖 |
+| 示例标注错误 | 模型模仿错误规则 | 人工审核示例 |
+| 示例互相矛盾 | 同类输入产生不同判断 | 统一业务规则 |
+| 示例顺序敏感 | 调整顺序后效果变化 | 对照评测 |
+| 示例过多 | 成本增加、上下文拥挤 | 精简或动态选择 |
+| 测试数据泄漏 | 离线成绩虚高 | 隔离数据集 |
+| 业务规则已更新 | 模型仍参考旧示例 | 版本管理与回归测试 |
+| 示例含敏感信息 | 企业数据泄露风险 | 脱敏和访问控制 |
+
+特别是在企业场景中，不要直接将包含客户手机号、员工密码、访问令牌等敏感数据的历史工单作为 Few-shot 示例。
+
+---
+
+## 十五、今日知识结构图
+
+## 十六、课后作业
+
+**必做作业**
+
+/ 5
+
+### 选做作业
+
+使用真实模型完成 0-shot、1-shot、3-shot、6-shot 及 6-shot 逆序五组对照实验。
+
+分析增加示例后是否真的提升了业务准确率，以及每提升一个百分点需要增加多少输入 Token。
+
+如果没有 API Key，可以暂时跳过真实模型实验，但不要用 Mock 结果代替真实模型评测结论。
+
+---
+
+## 十七、知识自测
+
+提交并查看答案
+
+## 十八、参考资料
+
+本课资料检索日期：2026 年 12 月 12 日。
+
+| 论文及资料 | 阅读重点 |
+|---|---|
+| [Rethinking the Role of Demonstrations（2022）](https://aclanthology.org/2022.emnlp-main.759/) | 示例为什么有效、标签空间、输入分布与格式 |
+| [Fantastically Ordered Prompts（2022）](https://aclanthology.org/2022.acl-long.556/) | 示例顺序敏感性 |
+| [Language Models are Few-Shot Learners（2020）](https://arxiv.org/abs/2005.14165) | GPT-3 与上下文学习的经典研究 |
+| [OpenAI Prompt Engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) | 工程化提示词设计 |
+
+前两篇论文为本次实际检索的研究资料，后两项为延伸阅读，未在本次重新核查全文。

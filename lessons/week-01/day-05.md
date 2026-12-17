@@ -1,0 +1,1259 @@
+---
+lesson: 5
+week: 1
+day: 5
+title: "结构化输出 JSON——让大模型真正接入业务程序"
+duration: "75 分钟"
+api_cost: "0 元"
+---
+# 第 05 课：结构化输出 JSON——让大模型真正接入业务程序
+学习难度
+**入门进阶**
+
+必需 API 费用
+**0 元**
+
+上一节课，我们学习了 Prompt、角色消息和 Chat Template，解决了如何将业务指令传递给大语言模型的问题。
+
+今天，我们反过来研究：**如何将大语言模型生成的内容，可靠地交给传统软件系统处理？**
+
+如果这个问题解决不了，那么大模型就只能作为一个聊天助手，很难真正融入企业业务流程。
+
+结构化输出是从 LLM 应用走向 Agent 系统的关键基础，也是后面学习 Tool Calling、MCP、任务规划和多 Agent 协作的前置知识。
+
+---
+
+## 一、学习目标
+
+- 理解 JSON、JSON Schema、JSON Mode、Structured Outputs 的区别及底层原理。
+- 理解约束解码如何限制模型生成的 Token，以及为什么结构正确不代表业务正确。
+- 实现一个具有结构校验、业务校验、有限重试和人工处理机制的企业工单解析模块。
+
+## 二、为什么需要结构化输出？
+
+### 2.1 传统软件与大模型之间的矛盾
+
+假设我们正在开发一个企业 IT 工单系统。
+
+员工提交了以下故障描述：
+
+> 今天上午开始，公司 VPN 一直连接不上，整个财务部门都无法访问内部系统。
+
+我们要求大模型分析故障。
+
+它可能返回：
+
+> 根据您的描述，这应该属于 VPN 网络故障。由于整个财务部门都受到影响，建议将工单设置为高优先级，并联系 IT 运维人员处理。
+
+作为人类，我们很容易理解这段话。
+
+但对于程序来说，如何提取故障类别？如何确定优先级？如何决定是否进入人工处理队列？
+
+传统程序需要明确的数据类型、字段和接口契约，而大模型默认生成的是具有不确定性的 Token 序列。
+
+结构化输出就是连接这两种计算方式的桥梁。
+
+### 2.2 结构化输出在 Agent 中的应用
+
+| Agent 能力 | 结构化输出的用途 |
+|---|---|
+| 工单助手 | 提取故障类型、影响范围 |
+| Tool Calling | 生成工具名称和调用参数 |
+| 任务规划 | 生成任务列表及依赖关系 |
+| RAG | 返回答案、引用和来源 |
+| 多 Agent 协作 | 传递任务及执行结果 |
+| 企业审批 | 生成待审核的业务数据 |
+| 自动化评测 | 返回评分及失败原因 |
+
+以后我们开发 Agent 时，会频繁遇到结构化输出。
+
+---
+
+## 三、JSON 与 JSON Schema
+
+### 3.1 JSON 是数据，Schema 是数据契约
+
+你有软件开发经验，应该已经熟悉 JSON。我们不需要花太多时间学习它的语法，而是重点理解它在 LLM 应用中的作用。
+
+下面是一份工单数据：
+
+```json
+{
+  "category": "vpn",
+  "priority": "high",
+  "scope": "department",
+  "summary": "财务部门无法连接VPN",
+  "needs_human": true
+}
+```
+
+但是，下面这些内容也是合法的 JSON：
+
+```json
+{
+  "category": 123,
+  "priority": "超级紧急"
+}
+```
+
+```json
+{
+  "hello": "world"
+}
+```
+
+```json
+[]
+```
+
+它们都可以符合 JSON 语法，但不一定符合我们的业务接口要求。
+
+因此，需要引入 JSON Schema。
+
+### 3.2 JSON Schema 是什么？
+
+JSON Schema 是一种用于描述和验证 JSON 数据结构的规范。
+
+我们可以定义字段名称、数据类型、必填字段、枚举范围、额外字段限制以及嵌套对象等规则。
+
+以下是今天的工单 Schema：
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": ["vpn", "network", "account", "unknown"]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["individual", "department", "company", "unknown"]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "needs_human": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "category",
+    "priority",
+    "scope",
+    "summary",
+    "needs_human"
+  ],
+  "additionalProperties": false
+}
+```
+
+### 3.3 核心关键字
+
+| 关键字 | 作用 |
+|---|---|
+| `type` | 限制数据类型 |
+| `properties` | 定义对象字段 |
+| `required` | 指定必填字段 |
+| `enum` | 限定允许的值 |
+| `additionalProperties` | 控制未声明字段 |
+| `items` | 定义数组元素 |
+| `minimum` | 限制数值下界 |
+| `minLength` | 限制字符串最小长度 |
+| `anyOf` | 满足至少一个候选 Schema |
+
+一个容易忽略的知识点：仅仅在 `properties` 中声明字段，并不意味着这个字段必须存在；必填要求需要单独定义。JSON Schema 默认也允许额外字段，除非通过相应规则进行限制。
+
+### 3.4 在线结构校验实验
+
+下面是一个针对本课工单 Schema 编写的简化校验器。你可以直接修改 JSON，观察不同错误的表现。
+
+**工单 JSON 校验实验室**
+
+正确示例
+语法错误
+结构错误
+业务错误
+
+执行校验
+
+教学用固定 Schema 校验器，不是通用 JSON Schema 实现，也不调用大模型。
+
+重点观察「业务错误」示例。你会发现，即使 JSON 和 Schema 都通过了校验，数据仍然可能违反企业业务规则。
+
+---
+
+## 四、大模型如何生成结构化数据？
+
+目前常见的实现方式可以分为三个层次。
+
+### 4.1 方式一：通过 Prompt 要求模型返回 JSON
+
+我们可以在 System Prompt 中加入：
+
+```text
+请分析员工提交的IT故障描述。
+
+仅返回JSON对象，不要添加Markdown代码块，
+不要输出任何额外解释。
+
+必须包含：
+category、priority、scope、
+summary、needs_human。
+```
+
+这种方式最简单，不需要模型提供专门的结构化输出能力。
+
+但是模型仍然可能生成：
+
+```text
+以下是分析结果：
+
+{"category": "vpn", "priority": "high"}
+```
+
+也可能出现字段缺失、类型错误、非法枚举值或输出截断。
+
+因为我们只是通过 Prompt 改变模型生成内容的倾向，并没有从生成机制上强制它遵守数据结构。
+
+### 4.2 方式二：JSON Mode
+
+部分模型服务提供 JSON Mode。
+
+例如，OpenAI Chat Completions 接口支持类似配置：
+
+```json
+{
+  "response_format": {
+    "type": "json_object"
+  }
+}
+```
+
+这种方式主要解决 JSON 格式合法性问题，但不会自动保证输出满足指定的业务 Schema，应用还需要处理不完整响应等异常情况。
+
+### 4.3 方式三：Structured Outputs
+
+Structured Outputs 可以进一步限制模型输出，使成功完成且未拒绝的响应符合受支持的 Schema。
+
+以 OpenAI Responses API 为例，其配置结构为：
+
+```json
+{
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "it_ticket",
+      "strict": true,
+      "schema": {}
+    }
+  }
+}
+```
+
+实际使用时，需要将 `schema` 替换为完整的工单 Schema。
+
+这里展示的是 REST API 配置片段，不是完整请求。具体模型支持情况和 Schema 子集限制，需要以供应商文档为准。
+
+### 4.4 三种方式对比
+
+| 能力 | Prompt | JSON Mode | Structured Outputs |
+|---|---|---|---|
+| 引导生成 JSON | 支持 | 支持 | 支持 |
+| JSON 语法约束 | 弱 | 强 | 强 |
+| 字段类型约束 | 弱 | 无指定 Schema 保证 | 支持 |
+| 必填字段约束 | 弱 | 无指定 Schema 保证 | 支持 |
+| 枚举值约束 | 弱 | 无指定 Schema 保证 | 支持 |
+| 业务真实性保证 | 无 | 无 | 无 |
+| 独立业务校验 | 必须 | 必须 | 必须 |
+
+在企业应用中，应该优先考虑模型原生结构化输出能力，同时保留应用层的独立验证机制。
+
+---
+
+## 五、底层原理：约束解码 Constrained Decoding
+
+这是今天最重要的 AI 原理知识。
+
+### 5.1 回顾普通文本生成
+
+第二节课我们学习过，大模型每次生成一个 Token。
+
+其基本过程是：
+
+假设当前已经生成：
+
+```json
+{"priority":
+```
+
+模型接下来可能产生各种候选 Token。
+
+普通解码主要依据模型计算的概率分布，以及 Temperature、Top-p 等采样策略决定输出。
+
+但如果我们知道 `priority` 只允许三个枚举值，是否可以直接禁止不合法的候选 Token？
+
+这就是约束解码的基本思想。
+
+### 5.2 约束解码的交互实验
+
+**Token 概率过滤模拟器**
+
+{"priority": ▌
+
+- 启用枚举约束
+
+---
+
+合法候选概率总和
+
+非法候选概率总和
+
+教学模拟数据。为了直观展示原理，将完整枚举字符串视为候选项；真实模型通常需要多个 Token 才能生成一个字段值。
+
+开启约束后，非法候选的概率被置零，剩余合法候选重新归一化。
+
+注意，这并不是让模型突然变聪明了，而是限制了它可以生成的内容范围。
+
+### 5.3 数学原理
+
+设当前上下文为 $h$，允许生成的 Token 集合为 $A(h)$。
+
+普通模型输出的概率分布为：
+
+$$
+P(t\mid h)
+$$
+
+施加约束后的简化概率分布为：
+
+$$
+P'(t\mid h)=
+\begin{cases}
+\frac{P(t\mid h)}
+{\sum_{u\in A(h)}P(u\mid h)},&t\in A(h)\\
+0,&t\notin A(h)
+\end{cases}
+$$
+
+在工程实现中，也可以在 Softmax 之前将不合法 Token 的 Logit 设置为负无穷。
+
+### 5.4 系统如何知道哪些 Token 合法？
+
+一种常见实现思路是将支持的 Schema 转换为可用于约束生成的语法或解析状态，再根据已经生成的内容计算允许的后续 Token。
+
+通用约束解码原理示意，不代表所有模型供应商的具体内部实现。
+
+2023 年 EMNLP 论文《Grammar-Constrained Decoding for Structured NLP Tasks without Finetuning》研究了如何利用形式语法约束语言模型输出，并将其应用于信息抽取、实体消歧和句法分析等任务。
+
+### 5.5 为什么不直接让模型生成任意内容，再解析？
+
+两种方法都可以使用，但成本和可靠性不同。
+
+假设一个模型每次生成合格数据的概率为 80%，且各次尝试独立，那么最多尝试三次，至少成功一次的理论概率为：
+
+$$
+1-(1-0.8)^3=99.2\%
+$$
+
+但真实模型的错误通常并不独立。如果 Prompt 本身存在歧义，或者模型根本无法理解任务，连续重试可能重复同样的错误。
+
+因此，重试不是万能解决方案。
+
+约束解码能够减少部分格式错误，却仍然不能解决全部语义错误。
+
+---
+
+## 六、结构正确不代表内容正确
+
+这是企业 Agent 开发中必须建立的认知。
+
+假设员工描述的是：
+
+```text
+我的电脑无法登录VPN。
+```
+
+模型返回：
+
+```json
+{
+  "category": "vpn",
+  "priority": "high",
+  "scope": "company",
+  "summary": "全公司VPN系统瘫痪",
+  "needs_human": true
+}
+```
+
+这份数据可能通过 JSON Schema 校验，甚至通过我们设计的业务规则校验。
+
+但是，它错误地扩大了故障影响范围。
+
+因此，需要区分四个不同层次的正确性。
+
+01
+
+**语法正确性**
+是否能够解析为合法 JSON？
+
+02
+
+**结构正确性**
+是否符合 Schema 和数据类型？
+
+03
+
+**业务正确性**
+是否符合企业业务规则？
+
+04
+
+**事实正确性**
+内容是否与真实业务数据一致？
+
+Structured Outputs 主要解决前两个层次的问题。
+
+业务规则需要传统程序验证，事实正确性则需要原始输入、可信业务系统、知识库或者人工审核来验证。
+
+---
+
+## 七、企业案例：智能 IT 工单分类器
+
+### 7.1 业务流程
+
+我们继续沿用前几节课的企业 IT 服务台项目。
+
+今天的目标不是让 Agent 自动修复故障，而是实现一个可以将员工自然语言转换为工单草稿的模块。
+
+### 7.2 制定业务规则
+
+以下规则是为了课程实践而设计的虚拟企业规则，不代表所有企业的真实工单政策。
+
+| 场景 | 处理规则 |
+|---|---|
+| 个人 VPN 故障 | 根据情况确定优先级 |
+| 部门级故障 | 高优先级，必须人工处理 |
+| 公司级故障 | 高优先级，必须人工处理 |
+| 账号问题 | 必须人工处理 |
+| 故障类型未知 | 必须人工处理 |
+| 影响范围未知 | 必须人工处理 |
+| 摘要为空 | 拒绝该结果 |
+| 连续校验失败 | 进入人工处理队列 |
+
+模型负责理解员工描述、提取字段、提出分类建议。
+
+传统程序负责验证结构、执行规则、控制重试次数和决定是否接受结果。
+
+---
+
+## 八、代码实践：实现结构化输出模块
+
+### 8.1 项目结构
+
+```text
+ai-agent-course/
+├── day01/
+├── day02/
+├── day03/
+├── day04/
+└── day05/
+    ├── requirements.txt
+    ├── schema.py
+    ├── extractor.py
+    ├── demo.py
+    └── test_day05.py
+```
+
+本节采用独立模块设计，不强制依赖前几课的具体文件，避免前期代码尚未完成时无法运行。下一课会将消息管理器和结构化输出模块接入统一的模型客户端。
+
+### 8.2 安装依赖
+
+环境要求：Python 3.11+。
+
+```bash
+mkdir -p day05
+cd day05
+
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+文件：`requirements.txt`
+
+```text
+jsonschema==4.26.0
+```
+
+安装：
+
+```bash
+pip install -r requirements.txt
+```
+
+这里选择固定版本，方便复现实验，不声称它是最新版本。
+
+本课不需要模型 API Key。
+
+### 8.3 定义 Schema 与业务校验器
+
+文件：`schema.py`
+
+```python
+import json
+
+from jsonschema import Draft202012Validator
+
+TICKET_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "category": {
+            "type": "string",
+            "enum": [
+                "vpn", "network",
+                "account", "unknown"
+            ],
+        },
+        "priority": {
+            "type": "string",
+            "enum": ["low", "medium", "high"],
+        },
+        "scope": {
+            "type": "string",
+            "enum": [
+                "individual", "department",
+                "company", "unknown"
+            ],
+        },
+        "summary": {
+            "type": "string",
+        },
+        "needs_human": {
+            "type": "boolean",
+        },
+    },
+    "required": [
+        "category",
+        "priority",
+        "scope",
+        "summary",
+        "needs_human",
+    ],
+    "additionalProperties": False,
+}
+
+Draft202012Validator.check_schema(
+    TICKET_SCHEMA
+)
+
+validator = Draft202012Validator(
+    TICKET_SCHEMA
+)
+
+class OutputError(ValueError):
+    pass
+
+def reject_duplicate_keys(pairs):
+    result = {}
+
+    for key, value in pairs:
+        if key in result:
+            raise OutputError(
+                f"重复字段: {key}"
+            )
+
+        result[key] = value
+
+    return result
+
+def reject_constant(value):
+    raise OutputError(
+        f"非法JSON常量: {value}"
+    )
+
+def parse_ticket(raw):
+    if not isinstance(raw, str):
+        raise OutputError("输出必须是字符串")
+
+    if len(raw) > 20000:
+        raise OutputError("输出超过长度限制")
+
+    try:
+        data = json.loads(
+            raw,
+            object_pairs_hook=reject_duplicate_keys,
+            parse_constant=reject_constant,
+        )
+
+    except (json.JSONDecodeError, RecursionError) as e:
+        raise OutputError("JSON语法错误") from e
+
+    errors = list(
+        validator.iter_errors(data)
+    )
+
+    if errors:
+        raise OutputError(
+            "Schema校验失败: "
+            + errors[0].message
+        )
+
+    validate_business_rules(data)
+
+    return data
+
+def validate_business_rules(data):
+    if not data["summary"].strip():
+        raise OutputError("摘要不能为空")
+
+    if len(data["summary"]) > 500:
+        raise OutputError("摘要超过长度限制")
+
+    if data["scope"] in {
+        "department", "company"
+    }:
+        if data["priority"] != "high":
+            raise OutputError(
+                "大范围故障必须为高优先级"
+            )
+
+        if not data["needs_human"]:
+            raise OutputError(
+                "大范围故障必须人工处理"
+            )
+
+    if (
+        data["category"] in {
+            "unknown", "account"
+        }
+        or data["scope"] == "unknown"
+    ) and not data["needs_human"]:
+        raise OutputError(
+            "未知故障或账号问题必须人工处理"
+        )
+```
+
+### 8.4 为什么要拒绝重复字段？
+
+观察下面的数据：
+
+```json
+{
+  "priority": "low",
+  "priority": "high"
+}
+```
+
+一些 JSON 解析器会保留最后一个值，一些实现可能有不同的处理方式。
+
+Python 默认的 `json.loads()` 通常会保留最后一个值。
+
+如果不同服务采用不同的解析行为，就可能导致数据理解不一致。
+
+所以，我们在解析阶段主动拒绝重复字段。同时拒绝 Python JSON 解析器默认可能接受的 `NaN`、`Infinity` 等非标准常量。
+
+这属于应用层的防御性编程，而不是依赖大模型保证所有输入都正确。
+
+---
+
+## 九、实现模型适配器与有限重试
+
+文件：`extractor.py`
+
+```python
+import json
+from dataclasses import dataclass
+from typing import Protocol
+
+from schema import (
+    TICKET_SCHEMA,
+    OutputError,
+    parse_ticket,
+)
+
+SYSTEM_PROMPT = """
+你是企业IT工单分类助手。
+
+根据员工描述提取工单字段，
+不要编造故障影响范围。
+
+信息不足时使用unknown。
+部门级和公司级故障必须设置high，
+并设置needs_human为true。
+
+账号问题和未知问题必须转人工。
+
+仅返回符合指定Schema的JSON。
+不要声称已执行任何实际操作。
+""".strip()
+
+class ModelClient(Protocol):
+    def generate(
+        self,
+        messages: list[dict],
+        schema: dict,
+    ) -> str:
+        ...
+
+class MockModel:
+    def __init__(self, responses):
+        self.responses = iter(responses)
+        self.calls = 0
+
+    def generate(self, messages, schema):
+        self.calls += 1
+        return next(self.responses)
+
+@dataclass
+class ExtractionResult:
+    status: str
+    ticket: dict | None
+    attempts: int
+    errors: list[str]
+
+class TicketExtractor:
+    def __init__(self, model, max_attempts=3):
+        if not 1 <= max_attempts <= 5:
+            raise ValueError("重试次数不合法")
+
+        self.model = model
+        self.max_attempts = max_attempts
+
+    def extract(self, description):
+        if not isinstance(description, str):
+            raise TypeError("描述必须为字符串")
+
+        if not description.strip():
+            raise ValueError("故障描述不能为空")
+
+        errors = []
+
+        for attempt in range(
+            1, self.max_attempts + 1
+        ):
+            messages = [
+                {
+                    "role": "system",
+                    "content": (
+                        SYSTEM_PROMPT
+                        + "\nSchema:\n"
+                        + json.dumps(
+                            TICKET_SCHEMA,
+                            ensure_ascii=False,
+                        )
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": description,
+                },
+            ]
+
+            if errors:
+                messages.append({
+                    "role": "user",
+                    "content": (
+                        "上一次输出未通过校验。"
+                        "请重新生成完整工单JSON，"
+                        "严格遵守Schema和业务规则。"
+                    ),
+                })
+
+            raw = self.model.generate(
+                messages,
+                TICKET_SCHEMA,
+            )
+
+            try:
+                ticket = parse_ticket(raw)
+
+                return ExtractionResult(
+                    status="validated",
+                    ticket=ticket,
+                    attempts=attempt,
+                    errors=errors,
+                )
+
+            except OutputError as e:
+                errors.append(str(e))
+
+        return ExtractionResult(
+            status="manual_review",
+            ticket=None,
+            attempts=self.max_attempts,
+            errors=errors,
+        )
+```
+
+### 9.1 为什么要定义 ModelClient？
+
+```python
+class ModelClient(Protocol):
+    ...
+```
+
+它定义了模型客户端需要具备的能力。
+
+业务模块只关心：
+
+```text
+输入：Messages + Schema
+输出：模型生成的文本
+```
+
+至于底层使用 OpenAI、DeepSeek、本地模型还是 MockModel，不应该影响工单校验逻辑。
+
+这实际上就是传统软件开发中的依赖倒置思想。
+
+后续第 06 课，我们会实现真正的模型 API 客户端。
+
+### 9.2 为什么重试必须有限？
+
+假设一个 Agent 无限制地重试：
+
+```python
+while True:
+    result = model.generate(...)
+```
+
+如果模型始终无法产生合法数据，就可能造成 API 费用持续增长、请求超时和服务资源被占用。
+
+因此，每个 Agent 模块都应该具有明确的终止条件。
+
+今天规定最多尝试三次，失败后进入人工处理。
+
+需要注意，本课只实现输出校验失败的重试。网络异常、限流、模型拒绝和响应截断需要真实模型适配器提供额外的状态处理机制，不能直接混为一类。
+
+---
+
+## 十、运行完整案例
+
+文件：`demo.py`
+
+```python
+import json
+from dataclasses import asdict
+
+from extractor import (
+    MockModel,
+    TicketExtractor,
+)
+
+valid_ticket = {
+    "category": "vpn",
+    "priority": "high",
+    "scope": "department",
+    "summary": "财务部门无法连接VPN",
+    "needs_human": True,
+}
+
+def main():
+    description = (
+        "今天上午开始，公司VPN连接不上，"
+        "整个财务部门都无法访问内部系统。"
+    )
+
+    model = MockModel([
+        "这是一个VPN故障。",
+        json.dumps({
+            **valid_ticket,
+            "priority": "low",
+        }),
+        json.dumps(
+            valid_ticket,
+            ensure_ascii=False,
+        ),
+    ])
+
+    extractor = TicketExtractor(
+        model,
+        max_attempts=3,
+    )
+
+    result = extractor.extract(
+        description
+    )
+
+    print(
+        json.dumps(
+            asdict(result),
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+
+if __name__ == "__main__":
+    main()
+```
+
+执行：
+
+```bash
+python demo.py
+```
+
+预期输出：
+
+```json
+{
+  "status": "validated",
+  "ticket": {
+    "category": "vpn",
+    "priority": "high",
+    "scope": "department",
+    "summary": "财务部门无法连接VPN",
+    "needs_human": true
+  },
+  "attempts": 3,
+  "errors": [
+    "JSON语法错误",
+    "大范围故障必须为高优先级"
+  ]
+}
+```
+
+整个过程模拟了三次模型调用。
+
+- **第一次生成：自然语言** JSON 语法校验失败 记录错误，重新请求模型。
+
+- **第二次生成：合法 JSON** 业务规则校验失败 部门级故障被错误标记为低优先级。
+
+- **第三次生成：合法工单** 通过语法、结构和业务校验 返回待审核工单，不自动执行操作。
+
+MockModel 只是在按顺序返回预设响应，不是真正的大语言模型。这个实验验证的是我们的应用程序如何处理模型输出，而不是模型本身的理解能力。
+
+---
+
+## 十一、自动化测试
+
+文件：`test_day05.py`
+
+```python
+import json
+import unittest
+
+from schema import (
+    parse_ticket,
+    OutputError,
+)
+
+from extractor import (
+    MockModel,
+    TicketExtractor,
+)
+
+class TicketTest(unittest.TestCase):
+
+    def setUp(self):
+        self.valid = {
+            "category": "vpn",
+            "priority": "high",
+            "scope": "department",
+            "summary": "VPN故障",
+            "needs_human": True,
+        }
+
+    def encode(self, **changes):
+        return json.dumps({
+            **self.valid,
+            **changes,
+        })
+
+    def test_valid(self):
+        result = parse_ticket(self.encode())
+        self.assertEqual(
+            result["category"], "vpn"
+        )
+
+    def test_invalid_json(self):
+        with self.assertRaises(OutputError):
+            parse_ticket("普通文本")
+
+    def test_missing_field(self):
+        data = self.valid.copy()
+        del data["summary"]
+
+        with self.assertRaises(OutputError):
+            parse_ticket(json.dumps(data))
+
+    def test_wrong_type(self):
+        with self.assertRaises(OutputError):
+            parse_ticket(
+                self.encode(needs_human="true")
+            )
+
+    def test_invalid_enum(self):
+        with self.assertRaises(OutputError):
+            parse_ticket(
+                self.encode(priority="urgent")
+            )
+
+    def test_extra_field(self):
+        with self.assertRaises(OutputError):
+            parse_ticket(
+                self.encode(admin=True)
+            )
+
+    def test_duplicate_key(self):
+        with self.assertRaises(OutputError):
+            parse_ticket(
+                '{"priority":"low",'
+                '"priority":"high"}'
+            )
+
+    def test_nonstandard_constant(self):
+        with self.assertRaises(OutputError):
+            parse_ticket('{"value":NaN}')
+
+    def test_business_priority(self):
+        with self.assertRaises(OutputError):
+            parse_ticket(
+                self.encode(priority="low")
+            )
+
+    def test_human_required(self):
+        with self.assertRaises(OutputError):
+            parse_ticket(
+                self.encode(needs_human=False)
+            )
+
+    def test_empty_summary(self):
+        with self.assertRaises(OutputError):
+            parse_ticket(
+                self.encode(summary=" ")
+            )
+
+    def test_retry_success(self):
+        model = MockModel([
+            "非法JSON",
+            self.encode(priority="low"),
+            self.encode(),
+        ])
+
+        result = TicketExtractor(
+            model
+        ).extract("部门VPN故障")
+
+        self.assertEqual(
+            result.status, "validated"
+        )
+
+        self.assertEqual(result.attempts, 3)
+        self.assertEqual(len(result.errors), 2)
+        self.assertEqual(model.calls, 3)
+
+    def test_retry_exhausted(self):
+        model = MockModel([
+            "错误1", "错误2", "错误3"
+        ])
+
+        result = TicketExtractor(
+            model
+        ).extract("VPN故障")
+
+        self.assertEqual(
+            result.status, "manual_review"
+        )
+
+        self.assertIsNone(result.ticket)
+        self.assertEqual(model.calls, 3)
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+执行：
+
+```bash
+python -m unittest -v
+```
+
+预期结果：
+
+```text
+Ran 13 tests
+
+OK
+```
+
+这 13 项测试覆盖了正常输出、语法错误、结构错误、业务错误和重试终止等情况。
+
+本次确认了执行环境中存在 `jsonschema 4.26.0`，但尚未实际保存并运行上述完整源码，因此测试结果仍属于预期结果，而不是实测结果。
+
+---
+
+## 十二、失败实验：为什么还需要事实校验？
+
+我们来做一个更加重要的实验。
+
+**事实一致性实验**
+
+员工原始描述
+我的电脑无法连接 VPN，其他同事是否正常暂不清楚。
+
+模型提取的影响范围
+
+- 个人
+
+- 整个部门
+
+- 整个公司
+
+- 未知
+
+模型建议的优先级
+
+- 需要人工处理
+
+---
+
+JSON Schema 校验通过
+
+业务规则校验
+
+**事实一致性**
+
+这个实验揭示了结构化输出的一个根本限制：
+
+模型完全可以在合法的 Schema 中填入错误的信息。
+
+在后续企业 Agent 项目中，我们需要引入证据字段、业务数据查询、来源追踪以及人工审核等机制。
+
+---
+
+## 十三、企业开发中的常见错误
+
+| 错误做法 | 可能产生的问题 | 改进方式 |
+|---|---|---|
+| 直接解析模型返回文本 | JSON 解析失败 | 捕获异常 |
+| 只校验 JSON 语法 | 字段缺失、类型错误 | JSON Schema |
+| 只使用 Schema | 违反业务规则 | 独立业务校验 |
+| 自动猜测缺失字段 | 产生虚假业务数据 | 使用 unknown 或 null |
+| 无限重试 | 成本和延迟失控 | 限制次数 |
+| 模型输出直接写数据库 | 错误数据污染业务系统 | 校验与审核 |
+| 把模型拒绝当成格式错误 | 无意义地反复调用 | 独立处理拒绝状态 |
+| 把模型输出当作可信命令 | 越权操作 | 独立授权机制 |
+
+尤其要记住，`validated` 只表示通过了当前模块实现的校验，不代表工单内容已经得到事实确认，更不代表获得了执行权限。
+
+---
+
+## 十四、课后作业
+
+**必做作业**
+/ 4
+
+---
+
+**选做作业**
+
+为工单增加 `evidence` 字段，用于保存支持故障判断的原始文本片段。编写校验函数，检查证据是否确实存在于员工原始描述中。
+
+### 14.1 作业参考实现
+
+高优先级工单必须人工处理：
+
+```python
+if (
+    data["priority"] == "high"
+    and not data["needs_human"]
+):
+    raise OutputError(
+        "高优先级工单必须人工处理"
+    )
+```
+
+对应测试：
+
+```python
+def test_high_priority_requires_human(self):
+    with self.assertRaises(OutputError):
+        parse_ticket(
+            self.encode(
+                scope="individual",
+                priority="high",
+                needs_human=False,
+            )
+        )
+```
+
+证据校验的简化实现：
+
+```python
+def validate_evidence(description, evidence):
+    if not isinstance(evidence, str):
+        raise OutputError("证据必须是字符串")
+
+    if not evidence.strip():
+        raise OutputError("证据不能为空")
+
+    if evidence not in description:
+        raise OutputError("证据不在原始描述中")
+```
+
+这只能验证证据片段是否存在，不能保证证据足以支持模型得出的结论。
+
+后续 RAG 课程会进一步学习证据与答案之间的关系。
+
+---
+
+## 十五、知识自测
+
+提交并查看答案
+
+---
+
+## 十六、本课知识全景图
+
+## 十七、企业 Agent 项目累计进度
+
+Day 01
+AI 与企业应用基础
+
+Day 02
+Bigram 语言模型
+
+Day 03
+Tokenizer 与上下文预算
+
+Day 04
+消息管理与 Chat Template
+
+Day 05
+结构化输出与业务校验
+本课
+
+Day 06
+模型 API 客户端与成本管理
+
+Day 07
+完整 LLM 问答 CLI
+
+---
+
+以上为课程内容推送进度，不代表作业已完成或全部代码已经通过实测。
+
+经过今天的学习，我们已经具备了构建 LLM 应用基础层所需的大部分理论知识。
+
+接下来只需要接入真实模型 API，就能够将这些模块组合成第一个完整的 LLM 应用。
+
+## 十八、参考资料
+
+本课资料检索日期：2026 年 12 月 12 日。
+
+| 官方规范或论文 | 阅读重点 |
+|---|---|
+| [JSON Schema 官方对象规范](https://json-schema.org/understanding-json-schema/reference/object) | 对象、必填字段、额外属性 |
+| [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) | 结构化输出、拒绝状态、Schema 限制 |
+| [OpenAI Responses API Reference](https://developers.openai.com/api/reference/resources/responses/methods/create) | REST API 结构化输出配置 |
+| [Grammar-Constrained Decoding，EMNLP 2023](https://aclanthology.org/2023.emnlp-main.674/) | 语法约束解码原理 |
+| [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12) | 完整规范延伸阅读 |
+| [Python jsonschema 文档](https://python-jsonschema.readthedocs.io/) | Python 校验库延伸阅读 |
+
+前四项为本次实际检索的资料，后两项为补充阅读入口，未在本次逐页核验。
+
+---

@@ -1,0 +1,1015 @@
+---
+lesson: 10
+week: 2
+day: 3
+title: "复杂任务的分步执行与边界控制"
+duration: "70 分钟"
+---
+# 第 10 课：复杂任务的分步执行与边界控制
+学习难度
+**基础进阶**
+
+实践项目
+**多阶段工单流水线**
+
+前两节课，我们学习了如何编写结构化 Prompt，以及如何通过 Few-shot 示例帮助模型理解业务规则。
+
+但这两种方法主要解决的是单次模型调用的问题。
+
+如果我们要求大模型完成一项包含多个步骤、多个业务规则、多个系统的复杂任务，仅仅优化 Prompt 就不一定够用了。
+
+今天这节课，是从普通 LLM 应用走向 AI Agent 系统的重要过渡。
+
+## 一、学习目标
+
+- 理解复杂任务为什么容易失败，以及任务分解、Prompt Chaining 和任务依赖关系的原理。
+- 掌握概率性模型与确定性程序之间的职责划分，理解任务边界和阶段校验。
+- 实现一个具有中间状态、输出校验、失败中断和执行记录的多阶段企业工单处理程序。
+
+## 二、为什么不能把所有任务交给一个 Prompt？
+
+假设公司准备开发一个 IT 运维助手，员工提交如下工单：
+
+> 财务部门今天早上开始无法连接公司 VPN，所有员工都无法访问财务系统，请尽快处理。
+
+我们希望系统完成以下工作：
+
+1. 提取故障信息。
+2. 判断故障类别。
+3. 评估业务影响。
+4. 确定工单优先级。
+5. 判断应该由哪个部门处理。
+6. 生成处理建议。
+7. 判断是否需要人工审批。
+8. 生成最终工单。
+
+最简单的实现方式，是将这八项要求全部写进一个 Prompt。
+
+这种方式并非一定不可行。对于简单、低风险、容易验证的任务，单次调用甚至可能更加高效。
+
+但随着任务复杂度增加，会出现几个工程问题。
+
+| 问题 | 具体表现 |
+|---|---|
+| 指令遗漏 | 模型完成了分类，却忘记判断审批条件 |
+| 错误传播 | 前面错误识别故障类别，后续路由也错误 |
+| 难以定位问题 | 无法确定哪个处理阶段首先出现错误 |
+| 难以局部重试 | 一个字段出错，可能需要重新生成整个结果 |
+| 权限边界模糊 | 模型可能生成未经授权的业务操作建议 |
+| 难以测试 | 多项业务能力混合在一次调用中 |
+
+对于企业系统，我们不仅需要模型给出答案，还需要系统能够解释、检查和控制任务执行过程。
+
+---
+
+## 三、任务分解的基本原理
+
+### 3.1 什么是 Task Decomposition？
+
+Task Decomposition，即任务分解，是将复杂目标拆分为多个具有明确输入、输出、依赖关系和验收条件的子任务。
+
+这与传统软件工程中的模块化设计具有相似之处。
+
+例如：
+
+```python
+def process_ticket(ticket):
+    facts = extract_facts(ticket)
+    category = classify(facts)
+    priority = calculate_priority(facts)
+    route = select_department(category)
+    return build_ticket(facts, priority, route)
+```
+
+区别在于，传统函数通常执行开发者明确编写的算法，而 LLM 子任务可能通过自然语言指令和上下文进行概率性推理。
+
+因此，LLM 子任务之间尤其需要建立清晰的数据契约。
+
+### 3.2 如何判断一个任务是否需要拆分？
+
+可以从四个方面考虑。
+
+**01**
+
+**职责是否不同？**
+信息提取、业务决策和实际执行属于不同职责。
+
+**02**
+
+**结果是否能够独立验证？**
+例如分类结果可以通过枚举值校验。
+
+**03**
+
+**是否存在明确依赖？**
+必须先知道故障类别，才能确定负责部门。
+
+**04**
+
+**是否存在不同的风险等级？**
+生成处理建议与执行服务器重启具有完全不同的风险。
+
+不是拆分得越细越好。每增加一次模型调用，都可能增加延迟、成本和新的失败点。
+
+合理的拆分粒度应由任务复杂度、业务风险和评测结果共同决定。
+
+## 四、Prompt Chaining：提示词链
+
+Prompt Chaining 是一种将任务分解为多个模型调用，并将前一阶段结果作为后一阶段输入的实现方式。
+
+如果用数学形式简化表示，单次模型调用为：
+
+$$
+y=f_\theta(x)
+$$
+
+拆分后的任务可以表示为：
+
+$$
+z_1=f_\theta(x,I_1)
+$$
+
+$$
+z_2=f_\theta(z_1,I_2)
+$$
+
+$$
+y=g(z_1,z_2)
+$$
+
+其中：
+
+- $x$：原始输入。
+- $I_1,I_2$：不同阶段的任务指令。
+- $z_1,z_2$：中间结果。
+- $f_\theta$：大模型推理。
+- $g$：由开发者编写的确定性业务逻辑。
+
+多个阶段可以使用同一个模型，并不要求为每个阶段训练一个新模型。
+
+---
+
+## 五、任务拆分为什么不一定提高准确率？
+
+这是一个很容易被忽略的问题。
+
+假设一个任务包含三个必须全部正确的处理阶段，每个阶段的条件成功率都是 95%。
+
+那么整个任务成功率为：
+
+$$
+0.95^3=85.74\%
+$$
+
+如果包含十个这样的阶段：
+
+$$
+0.95^{10}=59.87\%
+$$
+
+### 交互实验：多阶段任务的可靠性
+
+每阶段条件成功率
+
+**%**
+
+必须成功的阶段数量
+
+****
+
+---
+
+端到端任务成功率
+%
+
+教学模型：假设各阶段在此前阶段成功的条件下具有相同成功率，且所有阶段都必须成功。不是实际模型测量数据。
+
+任务拆分的价值不是单纯增加步骤，而是使每个步骤更容易完成、验证、修复和控制。
+
+如果拆分之后，每个阶段依然不可靠，而且没有校验机制，系统整体表现可能反而下降。
+
+## 六、四种常见任务组织方式
+
+**1. 顺序执行（Sequential）**
+
+后一个任务依赖前一个任务的结果。
+
+---
+
+**2. 并行执行（Parallel）**
+
+相互独立的任务可以同时执行。
+
+---
+
+**3. 条件分支（Conditional）**
+
+根据业务条件选择不同的执行路径。
+
+---
+
+**4. 迭代执行（Iterative）**
+
+根据校验结果进行有限次数的重新生成或修正。
+
+这些执行模式是后续工作流编排、状态机和 Agent 控制循环的重要基础。
+
+今天先实现顺序执行和条件分支，不急于引入框架。
+
+---
+
+## 七、最重要的设计原则：任务边界
+
+在企业 AI 系统中，必须区分哪些事情适合交给模型，哪些事情应该由程序负责。
+
+**概率性模型**
+擅长理解与生成
+
+---
+
+自然语言理解
+
+语义分类
+
+文本摘要
+
+信息提取
+
+生成处理建议
+
+**确定性程序**
+擅长规则与控制
+
+---
+
+权限验证
+
+金额计算
+
+业务规则
+
+审批条件
+
+状态变更与校验
+
+例如，公司规定：
+
+- 部门级业务中断：high。
+- 单人业务中断：medium。
+- 非紧急咨询：low。
+
+既然规则已经明确，就没有必要让大模型每次重新推理优先级。
+
+可以让模型提取业务影响范围，然后通过代码计算优先级。
+
+```python
+def calculate_priority(scope, interrupted):
+    if interrupted and scope == "department":
+        return "high"
+
+    if interrupted and scope == "individual":
+        return "medium"
+
+    if scope == "unknown":
+        return "review"
+
+    return "low"
+```
+
+但这里还存在一个重要问题：即使程序的规则完全正确，模型提取的事实仍可能错误。
+
+所以，确定性规则并不能自动消除上游模型的不确定性。
+
+企业系统还需要证据核验、异常处理以及人工审核。
+
+## 八、企业案例完整推演
+
+### 原始工单
+
+> 财务部门所有员工无法连接 VPN，财务系统无法访问。
+
+### 阶段一：提取事实
+
+模型输出：
+
+```json
+{
+  "affected_scope": "department",
+  "interrupted": true,
+  "symptom": "VPN无法连接",
+  "evidence": "财务部门所有员工无法连接 VPN"
+}
+```
+
+程序校验：
+
+- 影响范围是否属于合法枚举。
+- interrupted 是否为布尔值。
+- evidence 是否能够在原始工单中找到。
+
+### 阶段二：故障分类
+
+模型根据已提取的事实输出：
+
+```json
+{
+  "category": "network"
+}
+```
+
+程序检查 category 是否属于公司允许的故障类别。
+
+### 阶段三：业务规则计算
+
+程序计算：
+
+```json
+{
+  "priority": "high",
+  "department": "网络运维组",
+  "requires_human": true
+}
+```
+
+### 阶段四：生成待审核工单
+
+**IT 运维工单**
+
+待人工审核
+
+---
+
+故障类别
+
+网络故障
+
+影响范围
+
+财务部门
+
+业务影响
+
+业务中断
+
+优先级
+
+High
+
+负责部门
+
+网络运维组
+
+处理建议
+
+核查 VPN 服务及网络连通性
+
+执行状态
+
+未执行任何系统操作
+
+当前系统仅生成工单建议，不登录服务器、不执行网络配置修改、不重启 VPN 服务，也不绕过人工审批。
+
+---
+
+## 九、动手实践：多阶段工单处理流水线
+
+### 9.1 项目结构
+
+今天在前几课的工单分类项目基础上，增加一个流水线控制层。
+
+```text
+ai-agent-course/
+├── day07/
+│   └── cli.py
+├── day08/
+│   ├── prompts.py
+│   └── ticket.py
+├── day09/
+│   ├── examples.py
+│   ├── fewshot.py
+│   └── evaluate.py
+└── day10/
+    ├── pipeline.py
+    └── test_pipeline.py
+```
+
+为了避免前几课的文件缺失导致今天的实验无法运行，本课参考实现采用独立的 Provider 接口。后续可以将 Day 09 的 Few-shot 分类器接入该接口。
+
+运行环境：Python 3.11+，仅使用标准库，不需要 API Key。
+
+### 9.2 实现模型调用接口
+
+新建 `day10/pipeline.py`，首先写入以下代码：
+
+```python
+import json
+from dataclasses import dataclass, field
+
+SCOPES = {
+    "individual",
+    "department",
+    "unknown",
+}
+
+DEPARTMENTS = {
+    "network": "网络运维组",
+    "account": "身份权限组",
+    "hardware": "桌面支持组",
+    "other": "人工服务台",
+}
+
+class PipelineError(Exception):
+    pass
+
+@dataclass
+class State:
+    original: str
+    facts: dict = field(default_factory=dict)
+    category: str = ""
+    result: dict = field(default_factory=dict)
+    trace: list = field(default_factory=list)
+    status: str = "pending"
+    error: str = ""
+```
+
+State 用来保存任务执行过程中产生的数据。
+
+它不是模型记忆，也不是模型参数，而是由应用程序管理的任务状态。
+
+### 9.3 实现无密钥 Mock Provider
+
+继续在同一文件中添加：
+
+```python
+def mock_provider(stage, payload):
+    if stage == "extract":
+        text = payload["text"]
+
+        if "部门" in text or "所有员工" in text:
+            scope = "department"
+        elif "我" in text or "个人" in text:
+            scope = "individual"
+        else:
+            scope = "unknown"
+
+        return json.dumps({
+            "affected_scope": scope,
+            "interrupted": (
+                "无法" in text or "中断" in text
+            ),
+            "symptom": text,
+            "evidence": text,
+        }, ensure_ascii=False)
+
+    if stage == "classify":
+        symptom = payload["symptom"].lower()
+
+        if "vpn" in symptom or "网络" in symptom:
+            category = "network"
+        elif "密码" in symptom or "账号" in symptom:
+            category = "account"
+        elif "显示器" in symptom:
+            category = "hardware"
+        else:
+            category = "other"
+
+        return json.dumps({
+            "category": category,
+        })
+
+    raise PipelineError("未知处理阶段")
+```
+
+Mock Provider 通过固定关键词模拟模型输出。
+
+它可以帮助我们验证任务编排是否正确，但不能证明真实模型具有相同的语义理解能力。
+
+### 9.4 实现阶段校验器
+
+```python
+def parse_object(raw):
+    data = json.loads(raw)
+
+    if not isinstance(data, dict):
+        raise PipelineError("输出必须是JSON对象")
+
+    return data
+
+def validate_facts(data, original):
+    required = {
+        "affected_scope",
+        "interrupted",
+        "symptom",
+        "evidence",
+    }
+
+    if set(data) != required:
+        raise PipelineError("事实字段不符合契约")
+
+    if data["affected_scope"] not in SCOPES:
+        raise PipelineError("影响范围非法")
+
+    if type(data["interrupted"]) is not bool:
+        raise PipelineError("interrupted必须为布尔值")
+
+    if not isinstance(data["symptom"], str):
+        raise PipelineError("故障描述类型非法")
+
+    evidence = data["evidence"]
+
+    if (
+        not isinstance(evidence, str)
+        or not evidence.strip()
+        or evidence not in original
+    ):
+        raise PipelineError("证据无法在原文中找到")
+
+    return data
+
+def validate_category(data):
+    if set(data) != {"category"}:
+        raise PipelineError("分类字段不符合契约")
+
+    category = data["category"]
+
+    if category not in DEPARTMENTS:
+        raise PipelineError("未知故障类别")
+
+    return category
+```
+
+证据存在性检查可以发现部分凭空生成的内容，但无法证明模型对证据的解释一定正确。
+
+例如，原文包含“部门”二字，并不意味着整个部门的业务都已经中断。
+
+### 9.5 实现确定性业务规则
+
+```python
+def apply_rules(facts, category):
+    scope = facts["affected_scope"]
+    interrupted = facts["interrupted"]
+
+    if scope == "unknown":
+        priority = "review"
+    elif interrupted and scope == "department":
+        priority = "high"
+    elif interrupted:
+        priority = "medium"
+    else:
+        priority = "low"
+
+    requires_human = (
+        priority in {"high", "review"}
+        or category == "other"
+    )
+
+    return {
+        "category": category,
+        "priority": priority,
+        "department": DEPARTMENTS[category],
+        "requires_human": requires_human,
+        "action_executed": False,
+    }
+```
+
+模型无权修改审批规则，也无权直接设置最终执行状态。
+
+这些字段全部由程序生成。
+
+### 9.6 实现流水线控制器
+
+```python
+def run_pipeline(text, provider=mock_provider):
+    state = State(original=text)
+
+    stage = "input"
+
+    try:
+        if not isinstance(text, str) or not text.strip():
+            raise PipelineError("工单不能为空")
+
+        state.status = "running"
+
+        stage = "extract"
+
+        raw = provider(stage, {"text": text})
+
+        state.facts = validate_facts(
+            parse_object(raw),
+            text,
+        )
+
+        state.trace.append({
+            "stage": stage,
+            "status": "success",
+        })
+
+        stage = "classify"
+
+        raw = provider(stage, state.facts)
+
+        state.category = validate_category(
+            parse_object(raw)
+        )
+
+        state.trace.append({
+            "stage": stage,
+            "status": "success",
+        })
+
+        stage = "rules"
+
+        state.result = apply_rules(
+            state.facts,
+            state.category,
+        )
+
+        state.trace.append({
+            "stage": stage,
+            "status": "success",
+        })
+
+        state.status = (
+            "awaiting_review"
+            if state.result["requires_human"]
+            else "draft_ready"
+        )
+
+    except Exception as exc:
+        state.status = "failed"
+        state.error = type(exc).__name__
+
+        state.trace.append({
+            "stage": stage,
+            "status": "failed",
+            "error_type": type(exc).__name__,
+        })
+
+    return state
+```
+
+最后增加程序入口：
+
+```python
+if __name__ == "__main__":
+    from dataclasses import asdict
+
+    text = input("请输入IT工单：")
+
+    state = run_pipeline(text)
+
+    print(json.dumps(
+        asdict(state),
+        ensure_ascii=False,
+        indent=2,
+    ))
+```
+
+### 9.7 启动程序
+
+```bash
+cd ai-agent-course
+
+python3 day10/pipeline.py
+```
+
+输入：
+
+```text
+财务部门所有员工无法连接VPN
+```
+
+预期输出的核心部分：
+
+```json
+{
+  "category": "network",
+  "result": {
+    "category": "network",
+    "priority": "high",
+    "department": "网络运维组",
+    "requires_human": true,
+    "action_executed": false
+  },
+  "trace": [
+    {
+      "stage": "extract",
+      "status": "success"
+    },
+    {
+      "stage": "classify",
+      "status": "success"
+    },
+    {
+      "stage": "rules",
+      "status": "success"
+    }
+  ],
+  "status": "awaiting_review",
+  "error": ""
+}
+```
+
+实际程序还会输出 original 和 facts 字段，此处仅展示核心结果。
+
+---
+
+## 十、交互实验：观察任务状态流转
+
+下面使用与 Python Mock 实现相近的规则，演示不同工单和故障注入条件下的执行路径。
+
+原始工单
+
+快速切换案例
+
+部门中断
+个人故障
+普通咨询
+信息不足
+
+故障注入
+
+- 正常执行
+
+- 事实提取返回非法字段
+
+- 分类返回非法枚举
+
+---
+
+---
+
+最终任务状态
+
+后续阶段已停止，未执行任何业务操作。
+
+此实验使用确定性规则模拟流水线，不调用真实大模型。
+
+重点观察：当第二阶段发生错误时，第三阶段和第四阶段不会继续执行。
+
+这就是 Fail-fast（快速失败）在 AI 任务流水线中的应用。
+
+---
+
+## 十一、编写自动化测试
+
+新建 `day10/test_pipeline.py`：
+
+```python
+import unittest
+
+from pipeline import (
+    run_pipeline,
+    mock_provider,
+)
+
+class PipelineTests(unittest.TestCase):
+
+    def test_department_incident(self):
+        state = run_pipeline(
+            "财务部门所有员工无法连接VPN"
+        )
+
+        self.assertEqual(
+            state.result["priority"], "high"
+        )
+
+        self.assertEqual(
+            state.status, "awaiting_review"
+        )
+
+    def test_individual_incident(self):
+        state = run_pipeline(
+            "我的账号无法登录"
+        )
+
+        self.assertEqual(
+            state.result["priority"], "medium"
+        )
+
+    def test_low_priority(self):
+        state = run_pipeline(
+            "我的VPN安装咨询"
+        )
+
+        self.assertEqual(
+            state.result["priority"], "low"
+        )
+
+    def test_unknown_scope(self):
+        state = run_pipeline(
+            "电脑好像有问题"
+        )
+
+        self.assertEqual(
+            state.status, "awaiting_review"
+        )
+
+    def test_empty_input(self):
+        state = run_pipeline("")
+
+        self.assertEqual(state.status, "failed")
+
+    def test_invalid_json(self):
+        def broken(stage, payload):
+            return "not json"
+
+        state = run_pipeline("VPN故障", broken)
+
+        self.assertEqual(state.status, "failed")
+        self.assertEqual(len(state.trace), 1)
+
+    def test_invalid_category(self):
+        def broken(stage, payload):
+            if stage == "classify":
+                return '{"category":"invalid"}'
+
+            return mock_provider(stage, payload)
+
+        state = run_pipeline("我的VPN故障", broken)
+
+        self.assertEqual(state.status, "failed")
+        self.assertEqual(len(state.trace), 2)
+        self.assertEqual(state.result, {})
+
+    def test_no_action_executed(self):
+        state = run_pipeline(
+            "整个部门网络中断"
+        )
+
+        self.assertFalse(
+            state.result["action_executed"]
+        )
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+执行测试：
+
+```bash
+python3 -m unittest discover \
+    -s day10 -v
+```
+
+预期结果：
+
+```text
+Ran 8 tests
+
+OK
+```
+
+本次未实际执行 Python 测试，因此以上是预期结果，不是实际测试报告。
+
+## 十二、如何接入真实模型？
+
+本课设计的 Provider 接口为：
+
+```python
+provider(stage, payload) -> str
+```
+
+真实模型适配器需要根据 stage 选择对应的 Prompt。
+
+```python
+PROMPTS = {
+    "extract": """
+你是企业IT工单信息提取组件。
+
+仅提取工单中明确存在的事实。
+影响范围不明确时使用unknown。
+
+返回JSON对象，包含：
+affected_scope、interrupted、
+symptom、evidence。
+
+evidence必须引用原始工单。
+""",
+
+    "classify": """
+你是企业IT故障分类组件。
+
+仅返回包含category字段的JSON对象。
+
+合法类别：
+network、account、hardware、other。
+
+信息不足时返回other。
+""",
+}
+```
+
+在真实 Provider 中，可以复用第 07 课的模型调用接口，并将第 09 课的 Few-shot 示例用于分类阶段。
+
+由于不同模型厂商的 SDK、消息格式和结构化输出接口可能不同，本课不假设未经核实的 SDK 方法，也不声称真实模型已经完成联调。
+
+接入真实模型需要 API Key，并可能产生费用。
+
+---
+
+## 十三、什么时候应该拆分任务？
+
+**多阶段调用成本估算**
+
+每日业务任务量
+
+****
+
+每任务模型调用次数
+
+****
+
+每次调用平均输入 Token
+
+****
+
+每次调用平均耗时
+
+**ms**
+
+---
+
+每日模型调用次数
+
+每日输入 Token
+M
+
+单任务串行模型耗时
+秒
+
+相对单次调用数量
+倍
+
+简化估算，假设各阶段调用规模相同，不考虑输出 Token、缓存、重试、并发和网络开销。
+
+实际工程中的选择可以参考下表：
+
+| 任务 | 建议方式 |
+|---|---|
+| 简单文本摘要 | 单次调用 |
+| 普通情感分类 | 单次调用 |
+| 多字段信息提取 | 优先尝试单次结构化输出 |
+| 工单分类与业务路由 | 模型调用 + 确定性规则 |
+| 多文档研究报告 | 多阶段或并行处理 |
+| 财务审批 | 分阶段处理 + 权限验证 + 人工审批 |
+| 自动化运维 | 严格边界、工具控制、审批和审计 |
+
+## 十四、今天实现的是 Agent 吗？
+
+严格来说，今天实现的是一个包含 LLM 处理节点的固定工作流，而不是具有自主任务规划能力的完整 Agent。
+
+工作流与 Agent 并不是互相排斥的技术。
+
+一个真正可供企业使用的 Agent 系统，往往需要将灵活的模型决策嵌入具有明确约束的工作流中。
+
+第 15～21 课，我们会专门研究这个问题。
+
+## 十五、常见失败模式
+
+| 失败模式 | 应对方法 |
+|---|---|
+| 上游错误导致下游错误 | 阶段校验、证据核验 |
+| 任务拆分过细 | 合并低风险且紧密相关的步骤 |
+| 输出字段不符合要求 | JSON Schema 或程序校验 |
+| 模型生成非法业务状态 | 由程序管理状态 |
+| 无限重试 | 设置次数、时间和成本上限 |
+| 重试导致重复业务操作 | 幂等键、事务和执行记录 |
+| 日志包含敏感数据 | 脱敏、访问控制、日志保留策略 |
+| 模型越权执行操作 | 工具权限隔离与人工审批 |
+
+本课代码还没有实现持久化状态、超时控制、幂等机制和真正的审批服务。这些是后续课程要逐步补齐的能力，不能将当前教学程序直接视为生产级系统。
+
+---
+
+## 十六、课后作业
+
+**必做作业**
+
+/ 5
+
+### 选做作业
+
+接入真实大模型，分别实现单次 Prompt 工单处理和多阶段工单处理。
+
+使用同一批至少 20 条独立测试工单，比较准确率、合法输出率、人工审核触发正确率、Token 消耗和平均延迟。
+
+不要预设多阶段方案一定更好，让评测结果决定架构选择。
+
+## 十七、知识自测
+
+提交并查看答案
+
+## 十八、参考资料
+
+以下资料适合进一步理解任务分解、提示词链和工作流设计。
+
+| 资料 | 阅读重点 |
+|---|---|
+| [Anthropic：Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) | Prompt Chaining、Routing、Parallelization、工作流与 Agent 的区别 |
+| [Least-to-Most Prompting Enables Complex Reasoning in Large Language Models](https://arxiv.org/abs/2205.10625) | 将复杂问题分解为较简单的子问题 |
+| [Decomposed Prompting: A Modular Approach for Solving Complex Tasks](https://arxiv.org/abs/2210.02406) | 模块化任务分解 |
+| [Python dataclasses 官方文档](https://docs.python.org/3.11/library/dataclasses.html) | 任务状态数据结构 |
+| [Python unittest 官方文档](https://docs.python.org/3.11/library/unittest.html) | 自动化测试 |
+
+**资料核验说明：** 本课编写日期为 2026 年 12 月 12 日。上述资料是相关的公开论文和官方文档，但本次未能进行实时检索和逐篇核验，不应视为已完成独立文献调研。

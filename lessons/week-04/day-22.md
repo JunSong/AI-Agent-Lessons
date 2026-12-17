@@ -1,0 +1,1055 @@
+---
+lesson: 22
+week: 4
+day: 1
+title: "Python 工程环境与 FastAPI：让 Agent 成为一个服务"
+duration: "65分钟"
+---
+# 第 22 课：Python 工程环境与 FastAPI：让 Agent 成为一个服务
+前三周，我们主要学习了大模型与 Agent 的工作原理，并在第21课设计了一个具有任务规划、工具调用、依赖调度和状态记录能力的工单分析 Agent。
+
+但目前这个 Agent 只能通过命令行运行。
+
+如果公司希望在客服系统、企业微信、内部管理平台或者其他业务系统中使用它，应该怎么办？
+
+今天我们就来解决这个问题：**如何将一个 Agent 程序变成一个可以被其他系统调用的服务。**
+
+## 一、学习目标
+
+- 理解 Python 虚拟环境、依赖管理和工程目录划分的作用。
+- 理解 FastAPI、Uvicorn、ASGI、Pydantic 之间的关系，以及一次 HTTP 请求的完整生命周期。
+- 实现一个具有请求校验、响应约束、自动接口文档和基础测试能力的 Agent API 服务。
+
+| 学习环节 | 建议时间 |
+|---|---|
+| Python 工程环境 | 10分钟 |
+| FastAPI 核心原理 | 20分钟 |
+| 企业案例与架构 | 10分钟 |
+| 编码实践 | 20分钟 |
+| 自测与总结 | 5分钟 |
+
+## 二、第四周知识地图
+
+Agent 工程开发
+从原理验证走向可调用的服务
+
+**服务基础**
+
+Python 工程环境
+
+FastAPI
+
+LLM SDK 封装
+
+**执行能力**
+
+工具执行层
+
+文件检索
+
+网页检索
+
+**工程质量**
+
+日志 Trace
+
+单元测试
+
+Mock 测试
+
+**第28课综合项目**
+个人 Agent API 服务
+
+蓝色区域为本节课学习内容
+
+第四周的重点不再是单独学习某个 AI 概念，而是学习如何将这些概念组织成一个真正的软件工程。
+
+## 三、为什么 Agent 需要服务化？
+
+### 3.1 CLI 与 API 的区别
+
+假设我们已经开发了一个工单分析程序。
+
+最简单的使用方式是在终端执行：
+
+```bash
+python main.py
+```
+
+这种方式适合开发者调试，但不适合多个业务系统集成。
+
+传统 CLI 使用方式
+
+**开发人员**
+
+**命令行**
+
+**Agent**
+
+---
+
+Agent 服务化之后
+
+客服系统
+
+企业应用
+
+管理平台
+
+**Agent HTTP API**
+统一调用入口
+
+**Agent Runtime**
+模型 · 规划 · 工具 · 状态 · 执行控制
+
+服务化之后，其他业务系统不需要知道 Agent 内部如何调用大模型、如何规划任务、如何执行工具。
+
+它们只需要遵守约定好的接口协议。
+
+例如：
+
+```http
+POST /runs
+Content-Type: application/json
+```
+
+请求体：
+
+```json
+{
+  "goal": "分析工单"
+}
+```
+
+Agent 返回结构化结果，调用方再根据结果完成自己的业务逻辑。
+
+### 3.2 服务化解决了什么问题？
+
+| 能力 | CLI 程序 | HTTP API 服务 |
+|---|---|---|
+| 本地开发调试 | 方便 | 方便 |
+| 跨语言调用 | 需要额外适配 | 通过 HTTP |
+| 多系统集成 | 不方便 | 统一接口 |
+| 接口契约 | 需要自行定义 | 可使用 OpenAPI |
+| 身份认证 | 需要自行实现 | 可在服务层统一实现 |
+| 并发请求 | 需要自行处理 | 有成熟的服务框架支持 |
+| 监控与审计 | 需要自行实现 | 可统一接入 |
+| 独立部署 | 可以 | 更适合服务化架构 |
+
+注意，使用 FastAPI 并不意味着系统自动拥有身份认证、租户隔离、审计或安全保障。这些仍然需要我们在后续课程中逐步实现。
+
+## 四、Python 工程环境
+
+### 4.1 为什么需要虚拟环境？
+
+如果你有 Java、Node.js 等开发经验，可以通过以下对照理解 Python 的工程体系。
+
+| 工程概念 | Node.js | Java | Python |
+|---|---|---|---|
+| 语言运行环境 | Node.js | JDK | Python |
+| 依赖管理 | npm / pnpm | Maven / Gradle | pip / uv |
+| 项目配置 | package.json | pom.xml | pyproject.toml |
+| 依赖版本记录 | package-lock.json | 依赖管理配置 | uv.lock 等 |
+| 环境隔离 | node_modules 等 | 构建及运行配置 | venv |
+| Web 框架 | Express / NestJS | Spring Boot | FastAPI |
+
+假设你同时开发两个 Agent 项目：
+
+项目 A 依赖某个旧版本 SDK，而项目 B 依赖该 SDK 的新版本。
+
+如果所有依赖都安装到同一个 Python 环境中，两个项目就可能发生版本冲突。
+
+没有虚拟环境
+
+项目 ASDK 1.x
+项目 BSDK 2.x
+
+**共享 Python 依赖环境**
+可能发生依赖版本冲突
+
+---
+
+使用虚拟环境
+
+**项目 A**
+
+**.venv**
+SDK 1.x
+独立依赖目录
+
+**项目 B**
+
+**.venv**
+SDK 2.x
+独立依赖目录
+
+项目之间的 Python 包依赖相互隔离
+
+虚拟环境主要解决 Python 包的隔离问题。
+
+但它不是安全沙箱，不能阻止程序访问操作系统文件、网络或其他敏感资源。这一点在开发具有工具调用能力的 Agent 时尤其重要。
+
+### 4.2 创建虚拟环境
+
+在 Mac 的终端执行：
+
+```bash
+mkdir day22-agent-api
+cd day22-agent-api
+
+python3 --version
+
+python3 -m venv .venv
+
+source .venv/bin/activate
+```
+
+检查当前使用的 Python：
+
+```bash
+which python
+python -m pip --version
+```
+
+正常情况下，Python 路径应该指向项目中的 `.venv/bin/python`。
+
+退出虚拟环境：
+
+```bash
+deactivate
+```
+
+本课程建议使用 Python 3.11 或以上版本。
+
+### 4.3 为什么要固定依赖版本？
+
+Agent 项目通常依赖模型 SDK、Web 框架、数据库驱动和各种工具库。
+
+这些库都可能升级。如果每次安装都使用不受约束的新版本，就可能出现：
+
+昨天可以运行，今天却因为依赖升级而报错。
+
+因此，企业项目不仅需要记录直接依赖版本，还应该记录完整的传递依赖，并建立升级与回归测试机制。
+
+本课先使用 `requirements.txt` 固定直接依赖，暂不引入复杂的包管理工具。
+
+## 五、认识 FastAPI 技术栈
+
+### 5.1 FastAPI 并不是整个 Web 服务
+
+初学者容易把 FastAPI、Uvicorn、Pydantic 理解成同一个东西。
+
+实际上，它们承担不同的职责。
+
+**HTTP Client**
+浏览器 / curl / 企业业务系统
+
+**Uvicorn**
+ASGI Server · 接收网络请求与发送响应
+
+ASGI 接口
+
+FastAPI
+
+**Starlette**
+Web 基础能力
+路由 / 中间件
+
+**Pydantic**
+数据模型
+类型与数据校验
+
+API 路由与业务入口
+
+**Agent Service**
+Planner / Executor / Model / Tools
+
+FastAPI 技术栈分层关系示意图
+
+FastAPI 基于 Starlette 提供 Web 能力，并利用 Pydantic 实现数据模型和校验；Uvicorn 则可以作为运行 FastAPI 应用的 ASGI 服务器。
+
+### 5.2 什么是 ASGI？
+
+ASGI 全称 Asynchronous Server Gateway Interface。
+
+它是一套 Python Web 服务器与应用程序之间的接口规范。
+
+可以把它理解成一种约定：
+
+- 服务器如何将请求交给应用程序。
+- 应用程序如何接收请求数据。
+- 应用程序如何将响应交还给服务器。
+- 如何处理异步通信等场景。
+
+ASGI 不是大模型框架，也不是 Agent 框架。
+
+它解决的是 Python Web 应用与服务器之间的通信问题。
+
+### 5.3 什么是 Pydantic？
+
+假设客户端发送了以下请求：
+
+```json
+{
+  "goal": 123,
+  "max_steps": -100
+}
+```
+
+如果没有输入校验，这些非法数据可能进入 Agent 执行层。
+
+我们可以定义数据模型：
+
+```python
+from pydantic import BaseModel, Field
+
+class AgentRequest(BaseModel):
+    goal: str
+    max_steps: int = Field(ge=1, le=20)
+```
+
+这段代码声明了输入字段的类型以及允许的数值范围。
+
+当请求数据不满足约束时，FastAPI 可以在进入业务函数之前拒绝请求。
+
+这与我们之前学习的工具 Schema、结构化输出校验有相同的工程思想：**不应该直接信任外部输入。**
+
+## 六、一次 Agent API 请求是如何运行的？
+
+Agent API 请求生命周期（简化时序图）
+
+整个过程可以划分为六个阶段：
+
+1. 客户端发送 HTTP 请求。
+2. Web 服务接收请求并匹配路由。
+3. 校验请求数据是否合法。
+4. 调用 Agent 业务服务。
+5. 执行业务逻辑并生成结果。
+6. 按约定的响应结构返回数据。
+
+对于 Agent 系统，第三步和第五步尤其重要。
+
+请求校验负责阻止非法输入，业务执行层则需要负责权限、工具调用、预算和执行边界。
+
+## 七、企业案例：客服工单分析 API
+
+继续沿用第21课的企业工单案例。
+
+假设客服主管希望在管理后台增加一个“AI 工单分析”按钮。
+
+点击按钮之后，后台系统调用 Agent API，获取工单统计与风险识别结果。
+
+**客服管理后台（模拟）**
+
+工单分析
+
+---
+
+工单总数
+6
+
+高风险工单
+2
+
+风险占比
+33.3%
+
+**处理建议**
+
+优先安排人工客服处理高风险物流与退款工单。
+
+教学模拟界面，使用6条虚构工单数据。
+
+这个 Agent 服务只负责分析，不负责退款审批、删除工单或修改客户信息。
+
+| 允许的能力 | 禁止的能力 |
+|---|---|
+| 读取模拟工单 | 修改工单 |
+| 统计投诉分类 | 自动批准退款 |
+| 识别高风险数量 | 擅自联系客户 |
+| 返回结构化结果 | 执行任意用户指令 |
+
+今天我们先将业务分析逻辑封装成 HTTP 服务。后续课程再接入真正的模型适配器与 Agent 执行器。
+
+## 八、动手实践：开发 Agent API
+
+本次源码测试通过
+
+无需 API Key
+
+### 8.1 安装依赖
+
+本次实践使用以下版本。这些版本是本次实际测试环境中安装的版本，并非宣称它们都是最新版本。
+
+| 依赖 | 版本 | 用途 |
+|---|---|---|
+| Python | 3.13.5 | 本次测试运行环境 |
+| FastAPI | 0.128.2 | API 框架 |
+| Pydantic | 2.13.5 | 数据校验 |
+| Uvicorn | 0.48.0 | ASGI 服务器 |
+| HTTPX | 0.28.1 | HTTP 测试支持 |
+| pytest | 9.0.2 | 自动化测试 |
+
+创建 `requirements.txt`：
+
+```text
+fastapi==0.128.2
+pydantic==2.13.5
+uvicorn==0.48.0
+httpx==0.28.1
+pytest==9.0.2
+```
+
+激活虚拟环境之后安装：
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 8.2 项目目录结构
+
+**day22-agent-api/**
+
+**.venv/**
+Python 虚拟环境
+
+**requirements.txt**
+依赖版本声明
+
+**main.py**
+API 路由与请求响应模型
+
+**service.py**
+独立的业务分析服务
+
+**test_api.py**
+API 自动化测试
+
+为什么要将 `main.py` 和 `service.py` 分开？
+
+因为 HTTP 接口属于接入层，工单分析属于业务层。
+
+如果未来将 FastAPI 换成其他 Web 框架，业务逻辑不应该因此被迫重写。
+
+### 8.3 编写业务服务
+
+文件：`service.py`
+
+```python
+from collections import Counter
+from uuid import uuid4
+
+def analyze_tickets(goal: str) -> dict:
+    tickets = [
+        ("物流", False),
+        ("退款", True),
+        ("物流", True),
+        ("商品质量", False),
+        ("退款", False),
+        ("物流", False),
+    ]
+
+    return dict(
+        run_id=str(uuid4()),
+        status="SUCCESS",
+        total=len(tickets),
+        categories=dict(
+            Counter(c for c, _ in tickets)
+        ),
+        high_risk=sum(r for _, r in tickets)
+    )
+```
+
+这里使用的是固定模拟数据。
+
+`goal` 参数预留给后续 Agent Runtime 集成，目前不参与自然语言理解。这是一个 Mock 业务服务，不是真正具有自主规划能力的 Agent。
+
+其中 `run_id` 是每次执行的唯一标识，后续可以用于关联日志、工具调用记录和执行状态。
+
+### 8.4 编写 API 接入层
+
+文件：`main.py`
+
+```python
+from fastapi import FastAPI
+from pydantic import BaseModel, Field, ConfigDict
+from typing import Literal
+
+from service import analyze_tickets
+
+app = FastAPI(
+    title="Ticket Agent API",
+    version="0.1.0"
+)
+
+class RunRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    goal: Literal["分析工单"]
+
+class RunResponse(BaseModel):
+    run_id: str
+    status: Literal["SUCCESS"]
+
+    total: int = Field(ge=0)
+    categories: dict[str, int]
+    high_risk: int = Field(ge=0)
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+@app.post("/runs", response_model=RunResponse)
+def run(request: RunRequest):
+    return analyze_tickets(request.goal)
+```
+
+### 8.5 逐段理解源码
+
+| 代码 | 作用 |
+|---|---|
+| `FastAPI()` | 创建 Web 应用实例 |
+| `BaseModel` | 定义数据模型 |
+| `Literal` | 限制字段可接受的具体值 |
+| `extra="forbid"` | 拒绝未声明的请求字段 |
+| `Field(ge=0)` | 限制数值不能小于零 |
+| `@app.get()` | 注册 GET 路由 |
+| `@app.post()` | 注册 POST 路由 |
+| `response_model` | 声明响应数据模型 |
+
+这里特别将 `goal` 限制为“分析工单”。
+
+因为当前业务服务只能处理这一项任务。如果允许任意目标，却总是返回工单统计结果，就会让调用方误以为系统具备实际不存在的能力。
+
+后续接入真实 Planner 之后，再逐步开放自然语言任务输入。
+
+## 九、启动与调用服务
+
+### 9.1 启动 Uvicorn
+
+```bash
+python -m uvicorn main:app \
+  --host 127.0.0.1 \
+  --port 8000 \
+  --reload
+```
+
+理解几个参数：
+
+- `main:app`：从 `main.py` 加载名为 `app` 的对象。
+- `--host 127.0.0.1`：仅绑定本机回环地址。
+- `--port 8000`：监听8000端口。
+- `--reload`：开发期间代码修改后自动重新加载。
+
+当前服务没有身份认证，因此不应直接暴露到公网。
+
+### 9.2 健康检查
+
+打开另一个终端：
+
+```bash
+curl http://127.0.0.1:8000/health
+```
+
+预期结果：
+
+```json
+{
+  "status": "ok"
+}
+```
+
+这个接口只能证明应用能够响应请求，不代表数据库、模型服务或所有依赖都处于正常状态。
+
+生产环境需要进一步区分存活检查与就绪检查。
+
+### 9.3 执行工单分析
+
+```bash
+curl -X POST \
+  http://127.0.0.1:8000/runs \
+  -H "Content-Type: application/json" \
+  -d '{"goal":"分析工单"}'
+```
+
+预期响应：
+
+```json
+{
+  "run_id": "每次生成的UUID",
+  "status": "SUCCESS",
+  "total": 6,
+  "categories": {
+    "物流": 3,
+    "退款": 2,
+    "商品质量": 1
+  },
+  "high_risk": 2
+}
+```
+
+### 9.4 测试非法请求
+
+```bash
+curl -i -X POST \
+  http://127.0.0.1:8000/runs \
+  -H "Content-Type: application/json" \
+  -d '{"goal":"批准退款"}'
+```
+
+预期 HTTP 状态码为 `422`。
+
+这个请求不会进入正常的工单分析业务函数。
+
+## 十、交互实验：体验 API 请求校验
+
+下面模拟本课 API 的请求处理过程。你可以修改 JSON，观察合法与非法请求的区别。
+
+POST
+**/runs**
+
+教学模拟器
+
+Request Body
+
+合法请求
+非法目标
+额外字段
+缺少字段
+
+发送请求
+
+前端教学模拟，不会向你的 Mac 或真实 API 服务发送网络请求。错误结构经过简化。
+
+请记住：输入校验只能约束数据结构和部分取值范围，并不能替代真正的身份认证、授权和业务规则校验。
+
+## 十一、FastAPI 自动生成接口文档
+
+服务启动后，在本地浏览器打开：
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+FastAPI 会根据路由定义和数据模型生成交互式 API 文档，同时提供 OpenAPI 描述。
+
+127.0.0.1:8000/docs
+
+Ticket Agent API
+v0.1.0 · OpenAPI
+
+GET
+**/health**
+
+Health
+
+POST
+**/runs**
+
+Run
+
+---
+
+**Request body**
+
+{
+  "goal": "分析工单"
+}
+
+**Responses**
+
+200
+Successful Response
+
+422
+Validation Error
+
+Swagger UI 教学示意，并非实际浏览器截图。
+
+还有两个常用入口：
+
+| 地址 | 用途 |
+|---|---|
+| `/docs` | Swagger UI 交互文档 |
+| `/redoc` | 另一种接口文档展示 |
+| `/openapi.json` | 机器可读的接口描述 |
+
+### OpenAPI 与 Agent 有什么关系？
+
+未来，当我们需要让 Agent 调用企业业务系统时，可以利用 OpenAPI 描述帮助构建工具定义。
+
+例如，企业已经存在一个库存查询 API。我们可以根据它的接口描述提取：
+
+- 接口名称和用途。
+- 输入参数及类型。
+- 必填字段。
+- 返回值结构。
+- 可能出现的错误。
+
+然后由开发者配置权限和执行规则，将其封装为 Agent 工具。
+
+但 OpenAPI 本身不会自动解决授权问题，也不意味着任何 API 都应该开放给大模型。
+
+## 十二、理解同步与异步
+
+在 FastAPI 中，你可能看到两种接口写法：
+
+```python
+@app.get("/example")
+def example():
+    return {"ok": True}
+```
+
+以及：
+
+```python
+@app.get("/example")
+async def example():
+    return {"ok": True}
+```
+
+它们都可以定义 HTTP 接口。
+
+但在 Agent 系统中，选择哪一种非常重要，因为模型请求、数据库查询和工具调用都可能涉及等待。
+
+阻塞式串行执行示意
+
+异步 I/O 交错执行示意
+
+发起操作
+等待 I/O
+处理结果
+
+概念示意，不代表实际性能测试结果。同步接口也可以通过线程等方式并发处理。
+
+异步编程的优势在于：当一个任务等待网络响应时，可以让出执行机会给其他任务。
+
+但仅仅在函数前面加上 `async`，不会让所有内部操作自动变成非阻塞操作。
+
+例如：
+
+```python
+import time
+
+async def bad_example():
+    time.sleep(5)
+```
+
+`time.sleep()` 仍然是阻塞调用。
+
+正确的异步等待示例：
+
+```python
+import asyncio
+
+async def good_example():
+    await asyncio.sleep(5)
+```
+
+本课业务逻辑简单，使用同步 `def` 即可。后续接入模型 SDK 时，我们再讨论同步客户端和异步客户端的选择。
+
+## 十三、为什么不能让 HTTP 请求无限等待？
+
+假设一个企业研究 Agent 需要执行以下任务：
+
+| 子任务 | 假设耗时 |
+|---|---|
+| 查询企业数据库 | 3秒 |
+| 搜索相关资料 | 15秒 |
+| 调用模型分析 | 20秒 |
+| 生成报告 | 10秒 |
+| 合计 | 48秒 |
+
+如果直接使用一个 HTTP 请求等待所有任务完成，可能遇到客户端超时、网关超时、用户关闭页面、重复提交等问题。
+
+因此，复杂 Agent 通常需要考虑异步任务架构。
+
+短任务：同步请求响应
+
+客户端
+
+Agent API
+
+执行结果
+
+客户端等待任务完成后获得最终结果。
+
+---
+
+长任务：异步任务模式
+
+客户端
+
+Agent API
+
+任务队列
+
+状态查询
+
+状态存储
+
+Worker
+
+客户端先获得任务ID，再查询状态或订阅执行结果。
+
+典型的异步任务接口可能是：
+
+```http
+POST /runs
+```
+
+返回：
+
+```json
+{
+  "run_id": "run-001",
+  "status": "PENDING"
+}
+```
+
+然后查询：
+
+```http
+GET /runs/run-001
+```
+
+这种模式将在后续任务队列、状态持久化和异步执行课程中真正实现。
+
+今天的 `/runs` 仍然是同步完成后返回结果的接口。
+
+## 十四、自动化测试
+
+文件：`test_api.py`
+
+```python
+from fastapi.testclient import TestClient
+from main import app
+
+client = TestClient(app)
+
+def test_health():
+    assert client.get("/health").json() == {
+        "status": "ok"
+    }
+
+def test_run():
+    r = client.post(
+        "/runs",
+        json={"goal": "分析工单"}
+    )
+
+    assert r.status_code == 200
+
+    d = r.json()
+
+    assert d["total"] == 6
+    assert d["high_risk"] == 2
+
+    assert sum(
+        d["categories"].values()
+    ) == d["total"]
+
+    assert d["run_id"]
+
+def test_invalid():
+    for body in (
+        {},
+        {"goal": "退款"},
+        {"goal": "分析工单", "admin": True}
+    ):
+        assert client.post(
+            "/runs",
+            json=body
+        ).status_code == 422
+
+def test_openapi():
+    schema = client.get(
+        "/openapi.json"
+    ).json()
+
+    assert "/runs" in schema["paths"]
+```
+
+FastAPI 提供的 `TestClient` 可以在测试过程中直接调用应用，而不需要提前启动一个独立的 HTTP 服务。
+
+执行：
+
+```bash
+python -m pytest -q
+```
+
+### 本次实际测试结果
+
+4 / 4 测试通过
+实际执行结果 · 2026-12-13
+
+....                         [100%]
+4 passed in 0.36s
+
+健康检查接口
+
+PASS
+
+工单分析与统计结果
+
+PASS
+
+三种非法请求校验
+
+PASS
+
+OpenAPI 接口描述
+
+PASS
+
+本次确实执行了上述源码和测试，而不是仅给出预期结果。
+
+不过，这些测试属于进程内 API 测试，尚未进行真实网络压力测试、并发测试或生产环境部署验证。
+
+## 十五、企业级 Agent API 应该具备哪些能力？
+
+**企业业务系统**
+
+**接入层**
+
+本课初步实现
+
+HTTP API / 请求校验 / 身份认证
+
+**业务服务层**
+
+后续逐步完善
+
+任务管理 / 业务权限 / 执行预算
+
+**Agent Runtime**
+
+后续逐步完善
+
+Planner / Executor / 状态机
+
+**能力适配层**
+
+后续逐步完善
+
+Model Gateway / Tools / MCP
+
+**基础设施层**
+
+后续逐步完善
+
+数据库 / 队列 / 缓存 / 日志
+
+企业 Agent 服务参考分层架构
+
+当前项目与生产环境的差距：
+
+| 能力 | 当前状态 |
+|---|---|
+| HTTP API | 已实现并测试 |
+| 请求模型校验 | 已实现并测试 |
+| 响应数据模型 | 已实现 |
+| OpenAPI | 已实现并测试 |
+| 模拟业务服务 | 已实现并测试 |
+| 真实模型接入 | 未实现 |
+| 第21课执行器集成 | 未实现 |
+| SQLite 执行记录 | 未接入本课服务 |
+| 身份认证 | 未实现 |
+| 租户隔离 | 未实现 |
+| 异步任务队列 | 未实现 |
+| 日志与 Trace | 未实现 |
+| 限流与成本控制 | 未实现 |
+| 灰度发布与回滚 | 未实现 |
+
+今天的实践只建立了服务接入层与独立业务服务之间的边界。
+
+不要因为能够访问 Swagger UI，就认为已经完成了一个生产级 Agent 系统。
+
+## 十六、每日作业与验收标准
+
+第22课作业验收清单
+
+/8
+
+复制验收记录
+
+本次课程代码测试通过，不代表你的课后作业已经完成。实际学习状态仍然需要根据你提交的运行结果确认。
+
+## 十七、课后自测
+
+提交自测
+
+## 十八、本课核心知识总结
+
+Agent API 服务化
+
+**工程环境**
+
+Python
+
+venv
+
+依赖管理
+
+**Web 接入**
+
+Uvicorn
+
+ASGI
+
+FastAPI
+
+Pydantic
+
+**工程原则**
+
+分层解耦
+
+输入校验
+
+接口契约
+
+自动化测试
+
+如果今天只记住一个知识点，那就是：
+
+**Agent 是业务能力，FastAPI 是接入方式。两者应该解耦，而不是把所有 Agent 逻辑都写在 HTTP 路由函数里面。**
+
+## 十九、参考资料与版本核验
+
+本次于2026年12月13日检索了 FastAPI 官方教程，并在实际安装的依赖环境中执行了课程源码测试。
+
+**[FastAPI — First Steps](https://fastapi.tiangolo.com/tutorial/first-steps/)**
+应用实例、路由、启动服务、OpenAPI 文档。
+
+---
+
+**[FastAPI — Request Body](https://fastapi.tiangolo.com/tutorial/body/)**
+Pydantic 请求模型、数据解析与校验。
+
+---
+
+**[FastAPI — Testing](https://fastapi.tiangolo.com/tutorial/testing/)**
+TestClient、HTTPX 与自动化测试。
+
+---
+
+**[Python — venv](https://docs.python.org/3/library/venv.html)**
+Python 虚拟环境延伸阅读。
+
+---
+
+**[ASGI Specification](https://asgi.readthedocs.io/en/latest/specs/main.html)**
+ASGI 接口规范延伸阅读。
+
+## 参考答案
+
+| 题号 | 答案 | 核心知识点 |
+|---|---|---|
+| 1 | B | Python 依赖环境隔离 |
+| 2 | C | ASGI Server 职责 |
+| 3 | C | 请求数据校验 |
+| 4 | B | 异步与阻塞操作 |
+| 5 | A | 软件工程分层与解耦 |
+
+**课程推送进度：22/84。下一课从 W4 Day2、第23课《LLM SDK 封装与模型适配器》继续。**

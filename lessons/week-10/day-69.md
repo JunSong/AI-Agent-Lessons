@@ -1,0 +1,936 @@
+---
+lesson: 69
+week: 10
+day: 6
+title: "缓存降本：Prompt Cache、语义缓存与工具结果缓存"
+---
+# 第 69 课：缓存降本：Prompt Cache、语义缓存与工具结果缓存
+上一课，我们学习了如何计算 Agent 的 Token 成本、成功任务成本，以及如何衡量系统的响应延迟。
+
+今天，我们来解决一个直接影响企业 Agent 运营成本的问题：**如何避免重复计算？**
+
+假设一家企业部署了一个内部知识库 Agent，每天处理10000次员工咨询。每次调用模型，都需要携带大量系统提示词、工具定义和业务知识。
+
+这些内容可能几乎没有变化，但系统却在不断重复处理它们。
+
+传统软件工程可以通过 Redis、数据库缓存、CDN 等技术解决重复计算问题。那么，大模型和 Agent 系统能否采用类似的思想？答案是可以，但需要理解不同层次的缓存机制，以及它们各自的安全边界。
+
+---
+
+## 一、学习目标
+
+| 学习目标 | 时间 |
+|---|---|
+| 理解 KV Cache、Prompt Cache、响应缓存与语义缓存的底层区别 | 30分钟 |
+| 掌握企业 Agent 缓存策略、成本计算及安全边界 | 20分钟 |
+| 使用 Python 和 SQLite 实现具有租户隔离和过期机制的缓存 | 20分钟 |
+
+## 二、Agent 系统中有哪些缓存？
+
+Agent 多层缓存概念架构。实际运行中，模型与工具调用可能交替发生，并非固定的单向流水线。
+
+首先建立一个重要的认知：**缓存不是一种技术，而是一类避免重复工作的设计思想。**
+
+| 缓存类型 | 缓存对象 | 命中后是否仍需模型生成 |
+|---|---|---|
+| KV Cache | 注意力机制的中间状态 | 是 |
+| Prompt Cache | 可复用的输入前缀计算状态 | 是 |
+| 精确响应缓存 | 完整模型或业务响应 | 通常不需要 |
+| 语义缓存 | 相似问题对应的历史答案 | 通常不需要 |
+| 工具结果缓存 | 数据库、搜索、业务接口结果 | 视业务而定 |
+| Embedding 缓存 | 文本对应的向量 | 视业务而定 |
+
+这些缓存可以组合使用，但不能简单地相互替代。
+
+## 三、KV Cache：为什么大模型需要缓存？
+
+### 3.1 从 Transformer 的注意力机制说起
+
+回顾之前学习的 Transformer 架构。
+
+在 Self-Attention（自注意力机制）中，每个位置的隐藏状态经过线性变换，产生三个向量：
+
+- **Query（Q）：** 当前 Token 需要关注什么信息。
+- **Key（K）：** 用于判断其他位置与当前查询的相关程度。
+- **Value（V）：** 根据注意力权重参与信息聚合的内容表示。
+
+注意力计算公式为：
+
+$$
+Attention(Q,K,V)=softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+$$
+
+假设模型正在生成一句话：
+
+> 企业 Agent 可以帮助员工查询知识库。
+
+当模型生成新的 Token 时，需要利用此前 Token 的信息。
+
+对于典型的因果自回归 Transformer，历史位置的 Key 和 Value 不会因为后面追加了新 Token 而改变。因此，没有必要在每次生成时都重新计算历史位置的 K、V。
+
+这就是 KV Cache 存在的原因。
+
+### 3.2 有无 KV Cache 的区别
+
+KV Cache 工作原理演示
+拖动滑块，观察生成过程中需要计算和复用的位置。
+当前生成步骤**第 步**
+
+**没有 KV Cache**
+
+---
+
+**使用 KV Cache**
+
+复用历史状态
+新计算
+
+此处仅统计简化的 K、V 位置计算次数，不代表完整 Transformer 的计算复杂度或实际加速倍数。
+
+需要注意：KV Cache 并不意味着历史 Token 不再参与注意力计算。新生成的 Query 仍然需要与相关的历史 Key 进行计算，并聚合对应的 Value。
+
+它主要避免了重复生成历史 K、V 等相关计算。
+
+### 3.3 KV Cache 的代价是什么？
+
+缓存需要占用显存。
+
+对于常见 Transformer 架构，可以粗略估算 KV Cache 的大小：
+
+$$
+M=2\times L\times H_{kv}\times D\times S\times B\times P
+$$
+
+| 参数 | 含义 |
+|---|---|
+| 2 | 分别存储 Key 和 Value |
+| L | Transformer 层数 |
+| Hkv | KV 注意力头数量 |
+| D | 每个注意力头的维度 |
+| S | 序列长度 |
+| B | Batch Size |
+| P | 每个数值占用的字节数 |
+
+KV Cache 显存估算器
+Transformer 层数****
+
+KV Head 数量
+
+上下文长度**Token**
+
+Batch Size****
+
+缓存数值精度
+
+- FP16 / BF16
+
+- 8-bit
+
+- FP32
+
+---
+
+理论 KV Cache 占用
+GiB
+固定 Head Dimension = 128，不含模型权重、临时张量、内存碎片及量化元数据。
+
+这也解释了为什么长上下文、高并发的大模型推理服务会面临显存压力。
+
+GQA（Grouped Query Attention）、KV Cache 量化、PagedAttention 等技术，都是从不同角度改善这一问题的方案。
+
+---
+
+## 四、Prompt Cache：跨请求复用计算
+
+### 4.1 为什么仅有 KV Cache 还不够？
+
+假设我们开发了一个企业 IT 工单助手，每次请求包含：
+
+| 输入内容 | Token 数量 |
+|---|---|
+| Agent 系统规则 | 2000 |
+| 工具定义 | 3000 |
+| 企业业务规范 | 4000 |
+| 用户问题 | 1000 |
+| 合计 | 10000 |
+
+不同员工提出的问题不同，但是前9000 Token 可能完全一致。
+
+如果每次都重新处理这9000 Token，就会产生大量重复计算。
+
+Prompt Cache 将可复用的前缀计算状态保留下来，使后续请求可以跳过已经完成的部分输入处理。
+
+### 4.2 为什么强调前缀匹配？
+
+**正确设计：稳定内容在前，动态内容在后**
+
+---
+
+**低效设计：动态内容放在前缀中**
+
+根据 OpenAI 当前官方文档，Prompt Cache 复用的是匹配前缀对应的 KV 状态，而不是之前生成的完整答案。模型、工具定义、工具顺序及上下文变化等因素，都可能影响缓存命中。
+
+因此，开发 Agent 时需要注意：
+
+| 推荐设计 | 应避免的设计 |
+|---|---|
+| 固定工具定义及顺序 | 每次随机排列工具 |
+| 稳定的系统规则 | 每次重新改写系统规则 |
+| 动态问题放在稳定前缀之后 | 在稳定前缀中插入随机 ID |
+| 使用独立请求元数据记录时间 | 在提示词开头插入时间戳 |
+| 在适当时机压缩上下文 | 每轮随意修改历史消息 |
+
+但不能为了提高缓存命中率而保留已经失效的权限规则或业务数据。安全和正确性始终优先。
+
+### 4.3 Prompt Cache 与普通响应缓存的区别
+
+这是今天最容易混淆的知识点。
+
+| 对比项 | Prompt Cache | Response Cache |
+|---|---|---|
+| 缓存内容 | 输入计算状态 | 完整响应 |
+| 是否重新调用模型 | 是 | 命中时通常否 |
+| 是否重新生成答案 | 是 | 否 |
+| 是否适合不同问题 | 可以共享相同前缀 | 需要满足复用条件 |
+| 是否产生输出 Token 费用 | 通常产生 | 未调用模型则不产生 |
+| 主要优化目标 | 输入处理成本 | 整体请求成本 |
+
+Cloudflare AI Gateway 的官方文档也明确区分了供应商的 Prompt Cache 与网关层的响应缓存。
+
+---
+
+## 五、Prompt Cache 到底能节省多少钱？
+
+假设采用以下教学价格：
+
+- 普通输入：2元/百万 Token。
+- 缓存写入：2.5元/百万 Token。
+- 缓存读取：0.2元/百万 Token。
+- 输出：8元/百万 Token。
+
+这些是假设价格，不代表某个真实模型的当前报价。
+
+Prompt Cache 降本模拟器
+稳定前缀 Token****
+
+动态输入 Token****
+
+输出 Token****
+
+每日请求量****
+
+前缀缓存命中率**%**
+
+写入价格（元/百万）
+读取价格（元/百万）
+
+---
+
+每日净节省¥
+成本降幅%
+无缓存月度成本¥
+使用缓存月度成本¥
+
+简化假设：每次命中均完整复用稳定前缀，每次未命中均产生一次前缀写入。未计入缓存基础设施成本。
+
+### 5.1 缓存也可能增加成本
+
+如果缓存写入价格高于普通输入价格，而业务请求很少重复，那么启用缓存可能得不偿失。
+
+设普通输入价格为 $P$，缓存写入价格为 $W$，缓存读取价格为 $R$。
+
+一个前缀被使用 $n$次，其中首次写入，其余全部命中，则：
+
+$$
+C_{normal}=nP
+$$
+
+$$
+C_{cache}=W+(n-1)R
+$$
+
+缓存有经济价值的条件是：
+
+$$
+nP>W+(n-1)R
+$$
+
+这意味着缓存策略不仅与 Token 长度有关，也与请求频率、生命周期、缓存命中率及供应商价格有关。
+
+## 六、语义缓存：不同的问题也能复用答案吗？
+
+### 6.1 传统缓存的局限
+
+考虑员工提出的三个问题：
+
+| 用户问题 | 业务意图 |
+|---|---|
+| 公司年假怎么申请？ | 查询年假申请流程 |
+| 如何提交年假申请？ | 查询年假申请流程 |
+| 年假审批需要找谁？ | 查询年假审批规则 |
+
+前两个问题的文字不同，但可能具有相同的业务意图。
+
+普通的精确匹配缓存无法识别这种关系。
+
+语义缓存则利用之前第5周学习的 Embedding 和向量相似度技术，寻找含义相近的历史问题。
+
+### 6.2 相似度越高，就一定可以复用吗？
+
+不一定。
+
+来看以下教学示例。
+
+语义缓存误命中实验
+原始问题：公司年假怎么申请？
+相似度阈值****
+
+---
+
+相似度命中数
+潜在误命中数
+
+相似度为人工构造的教学数据，不是实际 Embedding 模型计算结果。
+
+尤其需要注意这些情况：
+
+“申请年假”和“取消年假”在语义空间中可能非常接近，但对应的业务动作完全相反。
+
+“正式员工的年假政策”和“试用期员工的年假政策”可能只差几个字，答案却不一定相同。
+
+因此，语义缓存的设计不能只依赖向量相似度。
+
+生产系统还需要结合意图分类、实体匹配、用户权限、知识版本、时间有效性和业务风险等级等条件。
+
+### 6.3 哪些业务适合语义缓存？
+
+| 场景 | 适用程度 | 原因 |
+|---|---|---|
+| 公共产品 FAQ | 高 | 答案相对稳定 |
+| 通用软件使用说明 | 高 | 重复意图较多 |
+| 企业制度问答 | 有条件适用 | 需要版本和权限控制 |
+| 实时库存查询 | 低 | 数据变化频繁 |
+| 个人工资查询 | 不建议直接复用 | 涉及个人敏感数据 |
+| 付款、审批、退款操作 | 不应缓存执行结果来替代操作 | 涉及真实业务副作用 |
+
+---
+
+## 七、工具结果缓存
+
+Agent 与普通聊天机器人的区别之一，是它能够调用外部工具。
+
+例如，一个企业运营 Agent 可能依次调用：
+
+```text
+get_department_info()
+get_sales_report()
+get_product_catalog()
+get_inventory()
+```
+
+这些工具的结果具有不同的变化频率。
+
+部门信息可能数天不变，商品库存却可能每秒发生变化。因此，不应该为所有工具设置相同的缓存有效期。
+
+### 7.1 TTL：缓存的有效生命周期
+
+TTL（Time To Live）用于限制缓存数据能够被复用的时间。
+
+| 工具 | 示例 TTL | 额外要求 |
+|---|---|---|
+| 查询公开产品分类 | 1小时 | 产品更新时主动失效 |
+| 查询部门基础信息 | 10分钟 | 组织架构版本控制 |
+| 查询历史报表 | 5分钟 | 报表修订时失效 |
+| 查询实时库存 | 0～5秒 | 交易前重新确认 |
+| 查询当前用户权限 | 不建议长期缓存 | 权限撤销及时生效 |
+| 执行付款或审批 | 不使用普通结果缓存 | 使用幂等机制 |
+
+以上 TTL 是教学示例，需要根据实际业务一致性要求确定。
+
+### 7.2 Cache-Aside 模式
+
+这是传统后端开发中非常常见的缓存设计，也适用于 Agent 工具层。
+
+缓存未命中时的读取流程。命中且满足复用条件时，可直接返回缓存结果。
+
+当真实数据更新时，可以通过主动删除缓存、更新版本号、发布失效事件等方式减少旧数据被继续使用的风险。
+
+### 7.3 缓存与幂等性不是同一个概念
+
+例如，Agent 调用退款接口：
+
+```python
+refund_order(order_id="A001")
+```
+
+如果第一次调用成功，但网络超时导致 Agent 没有收到结果，Agent 可能再次尝试退款。
+
+此时需要的是幂等键（Idempotency Key），由业务系统保证同一个业务操作不会被重复执行。
+
+而不是简单地在 Redis 中缓存第一次退款结果。
+
+因为缓存可能过期、丢失，或者第一次业务操作已经成功，但缓存尚未来得及写入。
+
+**缓存解决重复计算问题，幂等性解决重复执行的业务正确性问题。**
+
+---
+
+## 八、企业案例：大模型网关如何设计缓存模块？
+
+我们继续使用大模型网关作为工程案例。
+
+结合之前 SuperAgent 的统一 Token 额度设计，这里需要区分三个概念：
+
+| 统计项目 | 作用 |
+|---|---|
+| Logical Tokens | 业务请求逻辑上的 Token 数量 |
+| Provider Usage | 模型供应商实际报告的 Token 使用量 |
+| Billable Cost | 根据供应商计费规则计算的货币成本 |
+
+假设一次模型调用输入10000 Token，其中9000 Token 命中 Prompt Cache，输出500 Token。
+
+如果产品规则按照供应商报告的全部输入、输出 Token 扣减额度，那么用户额度可以扣减10500 Token；但企业的货币成本需要按照普通输入、缓存读取、输出的不同价格分别计算。
+
+如果请求直接命中网关的完整响应缓存，没有调用生成模型，那么本次生成模型的实际新增 Usage 为零。是否另外扣减业务额度，需要由产品规则明确规定，而不能伪造供应商 Usage。
+
+这是基于此前网关设计的扩展教学建议，并非对当前仓库代码实现的核验。
+
+## 九、企业缓存的安全设计
+
+### 9.1 为什么不能只使用用户问题作为 Cache Key？
+
+错误示例：
+
+```python
+cache_key = sha256(question.encode()).hexdigest()
+```
+
+假设两个不同公司的员工都提出：
+
+> 查询本月销售额。
+
+如果网关只使用问题作为缓存键，就可能把 A 公司的销售数据返回给 B 公司。
+
+这是严重的租户隔离问题。
+
+一个更合理的缓存键应考虑：
+
+```json
+{
+  "tenant_id": "tenant_A",
+  "principal_id": "user_001",
+  "permission_version": "acl_v3",
+  "knowledge_version": "kb_v12",
+  "prompt_version": "prompt_v5",
+  "model": "example-model",
+  "question": "查询本月销售额"
+}
+```
+
+但即使包含这些字段，也不能代替真正的权限检查。缓存命中前仍应验证当前用户是否有权访问对应数据。
+
+### 9.2 常见缓存风险
+
+| 风险 | 产生原因 | 防护措施 |
+|---|---|---|
+| 跨租户泄露 | 缓存键缺少租户信息 | 租户隔离 |
+| 权限撤销后仍可读取 | 权限状态过期 | 实时授权、权限版本 |
+| 旧知识继续被使用 | 知识库更新 | 版本控制、主动失效 |
+| 语义误命中 | 相似度不等于业务一致 | 意图与实体校验 |
+| 缓存污染 | 错误或恶意结果被保存 | 写入前校验 |
+| 缓存击穿 | 热点缓存过期 | Singleflight、合理加锁 |
+| 缓存雪崩 | 大量缓存同时失效 | TTL 抖动、限流 |
+| 敏感数据泄露 | 缓存明文保存私密信息 | 最小化存储、加密与访问控制 |
+
+---
+
+## 十、代码实践：实现安全的 Agent 响应缓存
+
+Python 3.11+
+SQLite
+无第三方依赖
+无需 API Key
+
+本课先实现精确响应缓存，而不是直接引入 Redis 或向量数据库。
+
+重点是理解缓存键、权限校验、TTL、知识版本及缓存命中统计。
+
+### 10.1 创建项目
+
+```text
+day69/
+├── cache_demo.py
+└── test_cache.py
+```
+
+### 10.2 实现 SQLite 缓存
+
+创建 `cache_demo.py`：
+
+```python
+import hashlib
+import json
+import sqlite3
+import time
+
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Scope:
+    tenant_id: str
+    user_id: str
+    permission_version: str
+    knowledge_version: str
+    prompt_version: str
+    model: str
+
+class ResponseCache:
+
+    def __init__(self, path=":memory:", clock=time.time):
+        self.db = sqlite3.connect(path)
+        self.clock = clock
+
+        self.db.execute("""
+            CREATE TABLE IF NOT EXISTS cache (
+                cache_key TEXT PRIMARY KEY,
+                response TEXT NOT NULL,
+                expires_at REAL NOT NULL
+            )
+        """)
+
+    def key(self, scope, question):
+        payload = {
+            "scope": vars(scope),
+            "question": question,
+        }
+
+        raw = json.dumps(
+            payload,
+            sort_keys=True,
+            ensure_ascii=False,
+        )
+
+        return hashlib.sha256(
+            raw.encode("utf-8")
+        ).hexdigest()
+
+    def get(self, scope, question):
+        key = self.key(scope, question)
+
+        row = self.db.execute(
+            """
+            SELECT response, expires_at
+            FROM cache
+            WHERE cache_key = ?
+            """,
+            (key,),
+        ).fetchone()
+
+        if row is None:
+            return None
+
+        response, expires_at = row
+
+        if self.clock() >= expires_at:
+            self.db.execute(
+                "DELETE FROM cache WHERE cache_key = ?",
+                (key,),
+            )
+            self.db.commit()
+            return None
+
+        return response
+
+    def put(self, scope, question, response, ttl=60):
+        if ttl <= 0:
+            return
+
+        key = self.key(scope, question)
+
+        self.db.execute(
+            """
+            INSERT OR REPLACE INTO cache
+            VALUES (?, ?, ?)
+            """,
+            (key, response, self.clock() + ttl),
+        )
+
+        self.db.commit()
+
+    def close(self):
+        self.db.close()
+```
+
+注意，我们没有对问题进行随意的小写转换、标点删除或者语义归一化。
+
+因为在某些业务中，字符差异可能具有实际意义。例如，订单编号、产品型号及代码片段。
+
+### 10.3 实现 Agent 服务
+
+继续添加：
+
+```python
+class AgentService:
+
+    def __init__(self, cache, authorize, model):
+        self.cache = cache
+        self.authorize = authorize
+        self.model = model
+
+        self.hits = 0
+        self.misses = 0
+        self.model_calls = 0
+
+    def ask(self, scope, question, ttl=60):
+
+        # 每次请求都检查权限，包括缓存命中
+        if not self.authorize(scope, question):
+            raise PermissionError("Access denied")
+
+        if ttl > 0:
+            cached = self.cache.get(scope, question)
+
+            if cached is not None:
+                self.hits += 1
+                return cached
+
+        self.misses += 1
+        self.model_calls += 1
+
+        answer = self.model(scope, question)
+
+        # 教学示例：仅缓存非空文本
+        if isinstance(answer, str) and answer.strip():
+            self.cache.put(
+                scope, question, answer, ttl
+            )
+
+        return answer
+
+    def metrics(self):
+        total = self.hits + self.misses
+
+        return {
+            "cache_hits": self.hits,
+            "cache_misses": self.misses,
+            "model_calls": self.model_calls,
+            "hit_rate": (
+                self.hits / total if total else 0
+            ),
+        }
+```
+
+这里通过依赖注入的方式传入权限校验函数和模型调用函数。
+
+未来可以将 Mock 模型替换成真实模型 API，而不用重写缓存模块。
+
+### 10.4 构造无密钥 Mock 实验
+
+继续添加：
+
+```python
+def mock_model(scope, question):
+    return f"{scope.tenant_id}: 请在 HR 系统申请年假"
+
+if __name__ == "__main__":
+    cache = ResponseCache()
+
+    service = AgentService(
+        cache=cache,
+        authorize=lambda scope, q: True,
+        model=mock_model,
+    )
+
+    scope = Scope(
+        tenant_id="company_A",
+        user_id="employee_001",
+        permission_version="acl_v1",
+        knowledge_version="kb_v1",
+        prompt_version="prompt_v1",
+        model="mock",
+    )
+
+    for _ in range(5):
+        print(service.ask(scope, "如何申请年假？"))
+
+    print(service.metrics())
+
+    cache.close()
+```
+
+运行：
+
+```bash
+python3 cache_demo.py
+```
+
+预期统计结果：
+
+```text
+{
+    'cache_hits': 4,
+    'cache_misses': 1,
+    'model_calls': 1,
+    'hit_rate': 0.8
+}
+```
+
+五次请求的模拟结果
+
+请求 1
+
+调用模型
+
+请求 2
+
+缓存命中
+
+请求 3
+
+缓存命中
+
+请求 4
+
+缓存命中
+
+请求 5
+
+缓存命中
+
+---
+
+模型调用次数5 → 1
+调用次数降幅80%
+
+基于固定 Mock 请求推导的结果，条形长度仅表示示意耗时，不是实测延迟。
+
+注意：这里的 `authorize=lambda scope, q: True` 仅用于本地教学。它不是企业权限认证的实现。
+
+### 10.5 编写单元测试
+
+创建 `test_cache.py`：
+
+```python
+import unittest
+
+from dataclasses import replace
+
+from cache_demo import (
+    Scope,
+    ResponseCache,
+    AgentService,
+    mock_model,
+)
+
+class CacheTests(unittest.TestCase):
+
+    def setUp(self):
+        self.now = 1000
+        self.allowed = True
+
+        self.cache = ResponseCache(
+            clock=lambda: self.now
+        )
+
+        self.scope = Scope(
+            "tenant_A",
+            "user_1",
+            "acl_v1",
+            "kb_v1",
+            "prompt_v1",
+            "mock",
+        )
+
+        self.agent = AgentService(
+            self.cache,
+            lambda s, q: self.allowed,
+            mock_model,
+        )
+
+    def tearDown(self):
+        self.cache.close()
+
+    def test_cache_hit(self):
+        self.agent.ask(self.scope, "Q")
+        self.agent.ask(self.scope, "Q")
+
+        self.assertEqual(self.agent.hits, 1)
+        self.assertEqual(self.agent.model_calls, 1)
+
+    def test_tenant_isolation(self):
+        self.agent.ask(self.scope, "Q")
+
+        other = replace(
+            self.scope, tenant_id="tenant_B"
+        )
+
+        answer = self.agent.ask(other, "Q")
+
+        self.assertTrue(answer.startswith("tenant_B"))
+        self.assertEqual(self.agent.model_calls, 2)
+
+    def test_user_isolation(self):
+        self.agent.ask(self.scope, "Q")
+
+        other = replace(
+            self.scope, user_id="user_2"
+        )
+
+        self.agent.ask(other, "Q")
+
+        self.assertEqual(self.agent.model_calls, 2)
+
+    def test_expiration(self):
+        self.agent.ask(self.scope, "Q", ttl=10)
+
+        self.now += 11
+
+        self.agent.ask(self.scope, "Q", ttl=10)
+
+        self.assertEqual(self.agent.model_calls, 2)
+
+    def test_knowledge_version(self):
+        self.agent.ask(self.scope, "Q")
+
+        updated = replace(
+            self.scope, knowledge_version="kb_v2"
+        )
+
+        self.agent.ask(updated, "Q")
+
+        self.assertEqual(self.agent.model_calls, 2)
+
+    def test_permission_revoked(self):
+        self.agent.ask(self.scope, "Q")
+
+        self.allowed = False
+
+        with self.assertRaises(PermissionError):
+            self.agent.ask(self.scope, "Q")
+
+        self.assertEqual(self.agent.hits, 0)
+
+    def test_cache_disabled(self):
+        self.agent.ask(self.scope, "Q", ttl=0)
+        self.agent.ask(self.scope, "Q", ttl=0)
+
+        self.assertEqual(self.agent.model_calls, 2)
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+执行：
+
+```bash
+python3 -m unittest -v
+```
+
+预期7项测试全部通过。
+
+### 10.6 这段代码距离生产环境还有多远？
+
+这只是用于学习缓存核心原理的最小实现。
+
+生产环境仍需补齐：
+
+| 能力 | 当前实现 |
+|---|---|
+| 精确缓存 | 已设计 |
+| TTL | 已设计 |
+| 租户和用户隔离 | 缓存键层面已设计 |
+| 权限实时校验 | 提供接口，未实现真实 RBAC |
+| 知识版本隔离 | 已设计 |
+| 多进程并发 | 未实现 |
+| 缓存容量限制 | 未实现 |
+| 主动失效机制 | 未实现 |
+| 敏感数据加密 | 未实现 |
+| 语义缓存 | 未实现 |
+| 真实模型 API | 未接入 |
+
+本课代码使用 Python 标准库，不依赖易变的第三方 SDK。真实模型接入需要 API Key，并根据所选供应商的实际接口处理 Usage 和缓存计费字段。
+
+---
+
+## 十一、如何评估缓存优化是否有效？
+
+不能仅仅看缓存命中率。
+
+如果一个 Agent 的语义缓存命中率达到95%，但经常返回错误答案，那么它的缓存设计实际上是失败的。
+
+### 11.1 核心评测指标
+
+| 指标 | 计算方式或含义 |
+|---|---|
+| Request Cache Hit Rate | 命中请求数 ÷ 可统计请求数 |
+| Cached Token Ratio | 缓存读取 Token ÷ 总输入 Token |
+| False Hit Rate | 错误复用次数 ÷ 缓存命中次数 |
+| Net Cost Savings | 无缓存基准成本 − 启用缓存后的综合成本 |
+| Latency Reduction | 启用缓存前后的延迟差异 |
+| Stale Response Rate | 过期或失效答案占比 |
+| Unauthorized Cache Hits | 未授权缓存命中次数 |
+
+### 11.2 不同缓存命中率的性能表现
+
+完整响应缓存的理想化成本模型：每日10000个请求，单次模型费用0.05元，不计缓存基础设施、检索及校验费用。
+
+在真实企业系统中，建议使用相同评测数据集分别运行无缓存和有缓存两个方案，对比成功率、准确率、成本、延迟及安全指标。
+
+这也正是下一课建立评测流水线的基础。
+
+## 十二、课后作业
+
+今日作业清单/6
+
+### 作业验收标准
+
+| 验收项目 | 通过条件 |
+|---|---|
+| 重复请求 | 5次请求仅产生1次 Mock 模型调用 |
+| 租户隔离 | 不同租户无法复用对方的响应 |
+| 用户隔离 | 不同用户不会直接共享个人缓存 |
+| TTL | 缓存过期后重新调用模型 |
+| 权限撤销 | 已有缓存不能绕过权限检查 |
+| 版本变更 | 旧版本缓存不再被新版本命中 |
+| 禁用缓存 | 每次请求正常执行模型调用 |
+| 业务正确性 | 写操作不依赖普通响应缓存保证幂等 |
+
+当前作业状态：待提交，尚未批改。
+
+## 十三、课后自测
+
+提交自测
+
+## 十四、参考资料
+
+本次于北京时间2026年12月16日检索了相关官方技术资料。
+
+[OpenAI — Prompt Caching](https://developers.openai.com/api/docs/guides/prompt-caching)
+
+重点阅读前缀匹配、缓存断点、写入与读取计费规则。
+
+---
+
+[OpenAI — Keep the prefix unchanged](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged)
+
+了解多轮 Agent 如何保持上下文前缀稳定。
+
+---
+
+[Anthropic — Prompt Caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+
+了解缓存断点、生命周期及供应商之间的实现差异。
+
+---
+
+[Cloudflare AI Gateway — Prompt Caching](https://developers.cloudflare.com/ai-gateway/features/prompt-caching/)
+
+了解模型供应商缓存与网关响应缓存的区别。
+
+---
+
+[Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+
+2017年 Transformer 原始论文，用于复习注意力机制。
+
+前四项官方文档已在本次检索中获得相关内容；Transformer 原始论文作为基础延伸阅读，本次未单独重新核验全文。供应商的缓存价格、最小长度、TTL 和 API 参数具有时效性，实际接入时应按具体模型重新确认。

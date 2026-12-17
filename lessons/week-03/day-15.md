@@ -1,0 +1,700 @@
+---
+lesson: 15
+week: 3
+day: 1
+title: "什么才是真正的 AI Agent？"
+duration: "65分钟"
+---
+# 第 15 课：什么才是真正的 AI Agent？
+从今天开始，我们正式进入 AI Agent 的核心知识体系。
+
+前两周学习的大语言模型、Prompt、结构化输出、工具调用，其实都是构建 Agent 的基础组件。
+
+但是，**一个接入了大语言模型、能够调用工具的程序，并不一定就是一个具有自主决策能力的 Agent。**
+
+今天我们要从软件工程的角度，彻底理解 Agent 是什么、为什么需要 Agent，以及什么情况下根本不应该使用 Agent。
+
+## 一、学习目标
+
+- 能够解释 AI Agent 的定义、核心组成和运行机制。
+- 能够区分大语言模型、聊天机器人、工具调用助理、固定工作流与自主 Agent。
+- 能够使用 Python 实现一个最小的、具备状态感知和动态决策能力的 Agent 原型。
+
+| 学习环节 | 建议时间 |
+|---|---|
+| 核心理论 | 25分钟 |
+| 企业案例 | 10分钟 |
+| 编程实践 | 20分钟 |
+| 作业与自测 | 10分钟 |
+
+## 二、什么是 AI Agent？
+
+### 2.1 从一个真实需求开始
+
+假设你是公司的技术负责人，现在需要处理一个生产环境故障。
+
+你向 AI 提出以下需求：
+
+> 帮我排查订单服务响应缓慢的原因，收集相关证据，生成故障分析报告。
+
+不同类型的 AI 系统会如何处理这个需求？
+
+**普通大模型**
+根据已有知识告诉你应该检查 CPU、内存、数据库连接池和慢查询。
+提供排查建议，但没有实际排查。
+
+---
+
+**工具调用助理**
+调用监控 API，获取订单服务的 CPU 使用率。
+执行具体操作，但不一定会主动继续排查。
+
+---
+
+**固定工作流**
+按照预先编写的流程，依次查询 CPU、内存、数据库和日志，再生成报告。
+执行路径主要由开发人员预先定义。
+
+---
+
+**自主 Agent**
+先检查监控，根据异常指标决定下一步排查方向；发现数据库异常后继续查询慢 SQL，收集证据，最后生成报告。
+根据目标、环境和执行结果动态决定后续行动。
+
+这四类系统之间的主要区别，不是使用的大模型有多强，而是**系统如何控制任务的执行过程**。
+
+### 2.2 Agent 的定义
+
+在人工智能领域，Agent 是一个能够感知环境，并通过行动影响环境，以实现特定目标的实体。
+
+Agent 并不是大语言模型出现之后才有的概念。传统人工智能中的游戏机器人、自动驾驶决策系统、智能控制系统，都可以具有 Agent 的特征。
+
+在本课程中，我们主要讨论 LLM-based Agent，即基于大语言模型的智能体。
+
+可以将其理解为：
+
+**一个以目标为驱动，利用模型进行决策，通过工具与环境交互，并根据反馈调整行动的计算机系统。**
+
+典型 Agent 概念架构：观察环境、选择行动、执行工具、获取反馈，再决定是否继续。
+
+需要注意的是，业界并没有完全统一的 Agent 定义。有些产品将单次工具调用也称为 Agent，有些则强调多步骤自主决策。本课程采用后一种工程视角，便于理解系统架构。
+
+### 2.3 Agent 与大语言模型是什么关系？
+
+这是本节课最重要的知识点之一。
+
+LLM 是模型，Agent 是系统。
+
+LLM 只是 Agent 系统中的一个组件。图中展示的是典型企业级架构，并非所有组件都是最小 Agent 的必要条件。
+
+从传统软件开发的角度，可以这样类比：
+
+| Agent 组件 | 传统软件工程类比 |
+|---|---|
+| LLM | 具有不确定性的决策引擎 |
+| Agent Harness | 应用运行时与控制器 |
+| Tools | Service、RPC、API |
+| State | 任务运行状态 |
+| Memory | 可供后续任务使用的历史信息 |
+| Policy | 权限及业务规则 |
+| Observation | 外部调用返回结果 |
+| Evaluation | 自动化测试与质量评估 |
+| Trace | 分布式调用链 |
+
+LLM 可以生成行动建议，但真正执行工具、控制权限、维护状态和终止任务的，通常是宿主应用程序。
+
+因此，**开发 Agent 不等于开发大模型，也不等于简单地调用模型 API。**
+
+## 三、Agent 的核心组成
+
+### 3.1 Goal：目标
+
+目标描述的是系统最终应该达到的结果，而不一定指定每一步如何执行。
+
+例如：
+
+- 指令：查询订单服务的 CPU 使用率。
+- 目标：排查订单服务响应缓慢的原因，并提供证据。
+
+前者已经明确指定了行动，后者则给系统留下了选择行动路径的空间。
+
+不过，企业 Agent 的目标必须具有明确边界和验收标准，否则系统可能不断执行无关操作，甚至无法判断任务是否完成。
+
+### 3.2 Observation：观察
+
+观察是 Agent 从环境中获取的信息。
+
+假设 Agent 调用了监控系统，得到以下结果：
+
+```json
+{
+  "service": "order-service",
+  "cpu_percent": 25,
+  "p95_latency_ms": 3200,
+  "database_wait_ms": 2400
+}
+```
+
+这些数据就是一次观察结果。
+
+Agent 可以利用这些信息判断，下一步更值得检查数据库，而不是继续检查 CPU。
+
+观察不一定来自工具，也可能来自用户反馈、传感器、文件或其他系统。
+
+### 3.3 Decision：决策
+
+决策负责根据目标和当前状态选择下一步行动。
+
+在基于大语言模型的 Agent 中，LLM 经常参与这一步。但并不是所有决策都应该交给模型。
+
+| 决策事项 | 更适合的实现 |
+|---|---|
+| 理解用户意图 | LLM |
+| 判断应该调查哪个方向 | LLM 或规则 |
+| 检查用户是否拥有权限 | 确定性程序 |
+| 判断是否超过 Token 预算 | 确定性程序 |
+| 判断是否允许付款 | 业务规则与人工审批 |
+| 整理故障报告 | LLM |
+
+企业级 Agent 应当充分利用传统软件的确定性，而不是把所有问题都变成 Prompt。
+
+### 3.4 Action：行动
+
+行动是 Agent 对环境执行的操作。
+
+行动可以是只读操作，例如查询日志；也可以是改变环境的操作，例如创建工单。
+
+不同的行动具有不同的风险等级。
+
+**只读查询**
+
+较低风险
+
+查询天气、知识库、监控数据
+
+**创建业务记录**
+
+需要权限校验
+
+创建工单、保存报告
+
+**修改业务状态**
+
+通常需要审批
+
+修改订单、调整生产配置
+
+**高影响操作**
+
+严格控制
+
+付款、删除数据、生产环境变更
+
+示意性风险分级，并非量化安全评分。实际风险还取决于数据敏感度和业务场景。
+
+Agent 的自主性越高，并不意味着它应该拥有越大的权限。
+
+### 3.5 State：状态
+
+状态用于记录任务当前执行到哪里。
+
+例如：
+
+```json
+{
+  "goal": "排查订单服务故障",
+  "completed_actions": [
+    "check_metrics"
+  ],
+  "observations": {
+    "database_wait_ms": 2400
+  },
+  "steps": 1,
+  "status": "running"
+}
+```
+
+如果没有状态，系统可能无法知道自己已经执行过哪些操作，也无法判断哪些信息还没有获取。
+
+状态和记忆不是完全相同的概念。状态主要描述当前任务的运行情况；持久化记忆可以跨任务、跨会话保存有价值的信息。第六周会详细讲解。
+
+### 3.6 Termination：终止条件
+
+一个 Agent 必须知道什么时候停止。
+
+常见终止条件包括目标完成、达到最大执行步数、超过时间限制、超过成本预算、遇到无法恢复的错误，以及需要人工介入。
+
+没有终止条件的 Agent，类似于没有退出条件的循环程序，可能持续消耗资源。
+
+## 四、Agent 如何运行？
+
+Agent 的典型运行机制可以抽象为一个反馈控制循环。
+
+简化的 Agent 控制循环。实际系统还应在行动前检查预算、终止条件和审批状态。
+
+用伪代码表示：
+
+```python
+state = initialize(goal)
+
+while not should_stop(state):
+
+    action = decide(goal, state)
+
+    validate_permissions(action)
+
+    observation = execute(action)
+
+    state = update(state, observation)
+
+return finalize(state)
+```
+
+这段代码虽然很短，却体现了大量 Agent 框架背后的核心思想。
+
+后续我们学习 LangGraph 等框架时，你会发现它们提供的许多能力，本质上都是围绕状态、节点、行动、反馈和执行控制展开的。
+
+## 五、交互实验：观察 Agent 如何自主选择行动
+
+下面模拟一个企业故障排查 Agent。
+
+你可以改变故障场景，然后逐步运行 Agent，观察不同环境信息如何影响执行路径。
+
+Agent 动态决策实验台
+使用预设数据和确定性规则模拟决策，不连接真实生产系统或 LLM。
+选择环境场景
+
+任务目标
+排查订单服务响应缓慢的原因
+
+实验中最值得注意的是：用户的任务目标没有变化，但 Agent 根据不同的观察结果选择了不同的工具。
+
+不过，动态分支本身也可以通过传统工作流实现。这个实验用于解释 Agent 的决策机制，而不是证明任何带有条件分支的程序都是自主 Agent。
+
+## 六、企业案例：智能 IT 运维助理
+
+假设公司希望将日常故障排查工作部分自动化。
+
+### 6.1 系统架构
+
+### 6.2 Agent 应该做什么？
+
+| 操作 | 本期设计 |
+|---|---|
+| 查询监控指标 | 允许 |
+| 查询相关错误日志 | 允许 |
+| 分析数据库慢查询 | 允许，只读 |
+| 生成故障分析报告 | 允许 |
+| 建议修复方案 | 允许 |
+| 自动重启生产服务 | 禁止 |
+| 修改数据库数据 | 禁止 |
+| 调整生产配置 | 禁止 |
+
+为什么不直接让 Agent 自动修复故障？
+
+因为故障诊断本身可能存在误判。自动修复还涉及生产环境权限、业务影响、回滚机制和责任归属。
+
+在企业中，更合理的初始方案通常是先建立只读诊断能力，再根据评测结果逐步开放受控的执行权限。
+
+## 七、什么时候应该使用 Agent？
+
+并不是所有业务需求都适合 Agent。
+
+| 业务需求 | 优先考虑 |
+|---|---|
+| 计算订单金额 | 普通程序 |
+| 每天定时生成固定报表 | 定时任务 |
+| 按固定规则完成报销审批 | 传统工作流 |
+| 根据知识库回答员工问题 | RAG 问答系统 |
+| 根据不同证据动态调查故障 | Agent |
+| 在多个业务系统中完成复杂调查 | 受控 Agent |
+
+可以通过下面的决策图进行初步判断。
+
+选型启发式：优先选择能够满足业务需求的最简单架构。
+
+Agent 的价值主要体现在任务执行路径难以提前完全确定的场景。它的代价则是更高的不确定性、调用成本、延迟和测试难度。
+
+## 八、编程实践：实现一个最小 Agent
+
+本课暂时不使用任何 Agent 框架，也不需要真实大模型。
+
+我们将使用规则模拟决策模块，重点理解 Agent 的系统结构。它是一个教学用的规则型智能体原型，而不是具备通用语言理解能力的 LLM Agent。
+
+Python 3.11+ · 标准库 · 无需 API Key
+
+### 8.1 创建项目
+
+```bash
+mkdir day15-agent
+cd day15-agent
+touch agent.py
+```
+
+项目不需要安装第三方依赖。
+
+### 8.2 定义模拟环境
+
+将以下代码写入 `agent.py`：
+
+```python
+ENVIRONMENTS = {
+    "database": {
+        "cpu": 25,
+        "db_wait": 2400
+    },
+    "cpu": {
+        "cpu": 96,
+        "db_wait": 80
+    },
+    "normal": {
+        "cpu": 22,
+        "db_wait": 35
+    }
+}
+
+def check_metrics(env):
+    return dict(env)
+
+def check_database(env):
+    return {
+        "finding": "数据库存在慢查询"
+    }
+
+def check_processes(env):
+    return {
+        "finding": "应用进程CPU占用过高"
+    }
+
+def check_logs(env):
+    return {
+        "finding": "暂未发现明显异常"
+    }
+```
+
+这里使用字典模拟外部环境。
+
+真实企业系统中，这些函数可以被替换成监控 API、日志平台 API 和数据库诊断接口。
+
+### 8.3 注册工具
+
+```python
+TOOLS = {
+    "check_metrics": check_metrics,
+    "check_database": check_database,
+    "check_processes": check_processes,
+    "check_logs": check_logs
+}
+```
+
+通过字典维护工具注册表，可以避免随着工具数量增加，不断编写大量 `if` 分支。
+
+这也对应上一课留下的架构思考题。
+
+### 8.4 实现决策模块
+
+```python
+def decide(state):
+    observations = state["observations"]
+
+    if "check_metrics" not in observations:
+        return "check_metrics"
+
+    if len(observations) >= 2:
+        return "finish"
+
+    metrics = observations["check_metrics"]
+
+    if metrics["db_wait"] > 1000:
+        return "check_database"
+
+    if metrics["cpu"] > 85:
+        return "check_processes"
+
+    return "check_logs"
+```
+
+这个函数是当前 Agent 的决策模块。
+
+第一次运行时，它会选择查询监控指标。第二次运行时，它会根据已经获取的监控数据选择不同的诊断工具。
+
+这里的阈值是教学假设，并非适用于所有生产系统的故障判定标准。
+
+未来我们可以将 `decide()` 替换为真实 LLM 适配器，但执行层仍然需要保留权限控制。
+
+### 8.5 实现 Agent 控制器
+
+```python
+def run_agent(env, policy=decide, max_steps=5):
+    state = {
+        "goal": "排查订单服务故障",
+        "observations": {},
+        "trace": [],
+        "status": "running"
+    }
+
+    for step in range(max_steps):
+        action = policy(state)
+
+        if action == "finish":
+            state["status"] = "completed"
+            return state
+
+        if action not in TOOLS:
+            state["status"] = "blocked"
+            return state
+
+        if action in state["observations"]:
+            state["status"] = "repeated_action"
+            return state
+
+        try:
+            observation = TOOLS[action](env)
+        except Exception:
+            state["status"] = "tool_error"
+            return state
+
+        state["observations"][action] = observation
+
+        state["trace"].append({
+            "step": step + 1,
+            "action": action,
+            "observation": observation
+        })
+
+    state["status"] = "step_limit"
+    return state
+```
+
+这就是今天最重要的一段代码。
+
+它实现了 Agent 的几个关键机制：
+
+- 使用 `policy(state)` 根据当前状态选择行动。
+- 使用 `TOOLS` 注册表限制工具执行范围。
+- 使用 `observations` 保存执行反馈。
+- 使用 `trace` 记录执行过程。
+- 使用 `max_steps` 和状态检查限制循环。
+
+注意，当前实现只支持字符串形式的工具名称，没有复杂参数校验，也没有用户级权限认证。这些将在后续课程逐步补充。
+
+### 8.6 添加程序入口
+
+```python
+import json
+
+if __name__ == "__main__":
+    for name, env in ENVIRONMENTS.items():
+        print(f"\n场景：{name}")
+
+        result = run_agent(env)
+
+        print(json.dumps(
+            result,
+            ensure_ascii=False,
+            indent=2
+        ))
+```
+
+执行：
+
+```bash
+python3 agent.py
+```
+
+数据库异常场景的预期结果：
+
+```json
+{
+  "goal": "排查订单服务故障",
+  "observations": {
+    "check_metrics": {
+      "cpu": 25,
+      "db_wait": 2400
+    },
+    "check_database": {
+      "finding": "数据库存在慢查询"
+    }
+  },
+  "trace": [
+    {
+      "step": 1,
+      "action": "check_metrics",
+      "observation": {
+        "cpu": 25,
+        "db_wait": 2400
+      }
+    },
+    {
+      "step": 2,
+      "action": "check_database",
+      "observation": {
+        "finding": "数据库存在慢查询"
+      }
+    }
+  ],
+  "status": "completed"
+}
+```
+
+这里的 `completed` 表示教学程序完成了预设的调查流程，不代表已经证明真实故障根因。
+
+## 九、自动化测试
+
+创建 `test_agent.py`：
+
+```python
+import unittest
+
+from agent import ENVIRONMENTS, run_agent
+
+class AgentTests(unittest.TestCase):
+
+    def test_database(self):
+        result = run_agent(
+            ENVIRONMENTS["database"]
+        )
+        self.assertEqual(
+            result["status"], "completed"
+        )
+        self.assertIn(
+            "check_database",
+            result["observations"]
+        )
+
+    def test_cpu(self):
+        result = run_agent(
+            ENVIRONMENTS["cpu"]
+        )
+        self.assertIn(
+            "check_processes",
+            result["observations"]
+        )
+
+    def test_normal(self):
+        result = run_agent(
+            ENVIRONMENTS["normal"]
+        )
+        self.assertIn(
+            "check_logs",
+            result["observations"]
+        )
+
+    def test_permission(self):
+        result = run_agent(
+            ENVIRONMENTS["normal"],
+            policy=lambda state: "restart_service"
+        )
+        self.assertEqual(
+            result["status"], "blocked"
+        )
+
+    def test_step_limit(self):
+        result = run_agent(
+            ENVIRONMENTS["database"],
+            max_steps=1
+        )
+        self.assertEqual(
+            result["status"], "step_limit"
+        )
+
+    def test_repeated_action(self):
+        result = run_agent(
+            ENVIRONMENTS["normal"],
+            policy=lambda state: "check_metrics"
+        )
+        self.assertEqual(
+            result["status"], "repeated_action"
+        )
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+运行测试：
+
+```bash
+python3 -m unittest -v test_agent.py
+```
+
+| 测试项 | 预期结果 |
+|---|---|
+| 数据库异常 | 选择数据库诊断工具 |
+| CPU 异常 | 选择进程诊断工具 |
+| 正常指标 | 选择日志查询工具 |
+| 未授权工具 | 拒绝执行 |
+| 最大步数限制 | 停止执行 |
+| 重复行动 | 停止执行 |
+
+本次没有实际执行上述六项测试，因此这里展示的是预期结果，不是实测通过报告。
+
+## 十、距离企业级 Agent 还有多远？
+
+任务目标
+原型已包含
+
+状态感知
+原型已包含
+
+动态行动选择
+原型已包含
+
+工具注册表
+原型已包含
+
+执行步数限制
+原型已包含
+
+基础执行记录
+原型已包含
+
+真实 LLM 决策
+后续学习
+
+持久化状态与记忆
+后续学习
+
+用户身份认证与 RBAC
+后续学习
+
+人工审批与恢复执行
+后续学习
+
+生产级评测与监控
+后续学习
+
+成本预算与部署
+后续学习
+
+不必急着一次性实现所有功能。后续十周的课程，就是将这个最小原型逐步演进成可供企业使用的 Agent 系统。
+
+## 十一、每日作业
+
+第15课作业验收清单
+
+/4 必做
+
+这是自我验收清单，尚未收到或批改你的本课作业。
+
+另外，请思考一个架构问题：如果某个任务的执行路径已经完全确定，使用 Agent 替代传统工作流，究竟会带来什么额外收益？又会增加哪些风险？
+
+## 十二、参考资料
+
+| 资料 | 推荐阅读内容 |
+|---|---|
+| [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) | 工作流与 Agent 的区别 |
+| [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) | 推理、行动与环境反馈 |
+| [OpenAI — A Practical Guide to Building Agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-agents/) | Agent 组件、编排与安全边界 |
+| [Python 3.11 unittest](https://docs.python.org/3.11/library/unittest.html) | 自动化单元测试 |
+
+其中 Anthropic 的文章发表于2024年12月19日，ReAct 论文最初发布于2022年。本课主要讲解相对稳定的架构原理，没有引入易变化的模型 SDK。上述资料为参考阅读入口，本次未实时核验网页内容。
+
+## 十四、课后自测
+
+第15课知识测试
+
+/5
+
+提交并查看答案解析
+
+---

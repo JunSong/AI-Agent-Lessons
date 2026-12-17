@@ -1,0 +1,911 @@
+---
+lesson: 48
+week: 7
+day: 6
+title: "MCP 工具协议：让 Agent 标准化接入外部世界"
+duration: "70分钟"
+---
+# 第 48 课：MCP 工具协议：让 Agent 标准化接入外部世界
+已推送57.14%，实际学习进度以作业和学习记录为准。
+
+上一节课，我们学习了多 Agent 协作，理解了不同 Agent 如何拆分任务、分配权限以及交换执行结果。
+
+今天，我们来学习 AI Agent 基础设施中非常重要的一项技术：**MCP（Model Context Protocol，模型上下文协议）。**
+
+作为一名有软件开发经验的学习者，你可能已经接触过 REST API、RPC、OpenAPI、SDK 等技术。
+
+既然已经有了这么多成熟的接口技术，为什么 AI Agent 还需要 MCP？MCP 到底解决了什么问题？它与 Function Calling 又是什么关系？
+
+本节课，我们从底层通信原理开始，亲手实现一个简化的 MCP Client 和 MCP Server，而不是仅仅学习如何安装和配置别人的 MCP 服务。
+
+## 一、学习目标
+
+- 理解 MCP 出现的原因，以及它与传统 API、Function Calling、Agent 的关系。
+- 掌握 MCP Host、Client、Server、传输层、能力协商及工具调用的运行机制。
+- 使用 Python 实现一个最小的 MCP 通信实验，理解企业工具接入和权限控制的边界。
+
+## 二、MCP 为什么会出现？
+
+### 2.1 从传统软件的接口集成说起
+
+假设一家企业拥有以下业务系统：CRM 客户管理系统、ERP 企业资源管理系统、OA 审批系统、工单系统和企业知识库。
+
+现在企业准备开发三个 AI 应用：客服 Agent、经营分析 Agent 和行政助理 Agent。
+
+如果没有统一的工具接入规范，每个 AI 应用可能都需要针对不同业务系统编写适配器。
+
+图1：没有共享适配层时，AI 应用与业务系统之间可能形成复杂的集成关系。
+
+每个应用都可能需要重复解决接口参数转换、工具描述、工具发现、错误处理、连接管理等问题。
+
+当然，传统软件也可以通过共享 SDK、API 网关和公共适配层减少重复开发。MCP 并不是第一个解决接口标准化问题的技术。
+
+它的特点是：**针对 AI 应用获取上下文和使用外部能力的需求，定义一套通用通信规范。**
+
+### 2.2 引入 MCP 之后
+
+图2：不同 AI 应用通过统一协议接入不同业务能力。绿色区域代表共同遵守的协议，并不是一个实际部署的中心节点。
+
+业务系统可以继续使用原来的 REST API、数据库或者 RPC 服务，只需要在外面增加 MCP Server 适配层，就能够将相应能力提供给支持 MCP 的应用。
+
+这也是为什么 MCP 经常被比喻为 AI 应用的 USB-C 接口。
+
+不过，这个比喻只能帮助理解标准化思想。MCP 不保证所有客户端都支持所有能力，也不意味着接入后自动拥有所有权限。
+
+### 2.3 MCP 的正式定义
+
+MCP 是一种开放协议，用于规范 AI 应用与外部工具、数据和上下文之间的集成方式。
+
+它使用 JSON-RPC 2.0 消息格式，并定义了客户端与服务端的初始化、能力协商和功能交互机制。
+
+本节课以 **2025-11-25 版 MCP 官方协议规范**为教学基准，该版本官方页面已于2026年12月14日核对。不将其未经验证地称为当前最新版本。
+
+## 三、MCP、API、Function Calling 有什么区别？
+
+这是今天最重要的知识点之一。
+
+### 3.1 三者解决的是不同层面的问题
+
+| 技术 | 解决的问题 |
+|---|---|
+| REST API | 软件系统如何暴露业务接口 |
+| OpenAPI | 如何描述 HTTP API 的结构 |
+| Function Calling | 模型如何表达调用某个函数的意图 |
+| MCP | AI 应用如何发现、连接和使用外部能力 |
+| Agent | 如何根据任务目标决定下一步行动 |
+
+假设用户对企业客服 Agent 说：“帮我查询工单 T1 的处理状态。”
+
+整个过程可能涉及这些技术。
+
+图3：模型提出调用意图，Host 决定是否执行，MCP 负责标准化通信，业务 API 完成实际操作。
+
+这里有一个关键区别：模型生成 Function Calling 请求，不等于模型已经执行了函数。
+
+例如模型输出：
+
+```json
+{
+  "name": "get_ticket",
+  "arguments": {
+    "ticket_id": "T1"
+  }
+}
+```
+
+这只是模型表达的调用意图。
+
+接下来由 Host 判断是否允许调用，再通过 MCP Client 或普通函数执行器完成操作。
+
+### 3.2 MCP 能不能替代 Function Calling？
+
+不能简单地认为两者存在替代关系。
+
+MCP Server 可以提供工具名称、描述和参数 Schema。Host 可以将这些工具转换成模型 API 支持的 Function Calling 格式。
+
+模型选择工具后，Host 再将模型的调用意图转换为 MCP 请求。
+
+也就是说，两者经常是配合使用的。
+
+### 3.3 MCP 能不能替代 REST API？
+
+同样不能简单替代。
+
+例如已有业务接口：
+
+```http
+GET /api/tickets/T1
+```
+
+可以将其封装成 MCP 工具：
+
+```text
+get_ticket(ticket_id="T1")
+```
+
+MCP Server 内部仍然可以调用原来的 HTTP API。
+
+企业不需要为了支持 MCP，就把所有已有业务系统重新开发一遍。
+
+## 四、MCP 的技术架构
+
+### 4.1 Host、Client、Server 分别是什么？
+
+**Host（宿主应用）**是用户实际使用的 AI 应用，负责组织模型调用、管理上下文、协调连接和控制安全策略。
+
+**Client（客户端）**是 Host 内部负责 MCP 通信的组件。通常每个 Client 对应一个 Server 连接，负责初始化、能力协商、工具发现及请求处理。
+
+**Server（服务端）**负责提供外部能力，例如读取文件、查询数据库、检索知识库或访问企业业务接口。
+
+一个 MCP Server 不一定包含大模型，也不一定是 Agent。它完全可以是一个普通 Python 程序。
+
+### 4.2 MCP 是不是一个 Agent 框架？
+
+不是。
+
+MCP 不负责决定任务如何拆分、Agent 如何规划、什么时候重试、如何保存业务状态或者什么时候终止任务。
+
+这些仍然属于 Agent Runtime 或工作流引擎的职责。
+
+结合前面课程学习的内容，可以将企业 Agent 系统划分为以下层次。
+
+**应用层**
+客服助手、经营分析助手、办公助手
+
+**Agent Runtime**
+规划、控制循环、状态、预算、人工审批
+
+**模型接入层**
+LLM API、模型适配器、Function Calling
+
+**工具接入层**
+MCP Client、普通工具执行器
+
+**业务适配层**
+MCP Server、API Adapter
+
+**基础业务系统**
+CRM、ERP、数据库、知识库
+
+企业 Agent 的一种教学分层方式。实际系统中，模型调用与工具执行通常是 Runtime 管理的两个并列能力。
+
+## 五、MCP 提供哪些核心能力？
+
+MCP Server 主要可以提供 Tools、Resources 和 Prompts 三类能力。客户端也可以支持 Sampling、Roots、Elicitation 等扩展交互能力。
+
+### 5.1 Tools：工具
+
+Tools 表示可以被调用的功能。
+
+例如：
+
+```json
+{
+  "name": "get_ticket",
+  "description": "查询指定工单的处理状态",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "ticket_id": {
+        "type": "string"
+      }
+    },
+    "required": ["ticket_id"]
+  }
+}
+```
+
+它包含工具名称、功能描述和输入参数约束。
+
+客户端可以通过 `tools/list` 发现工具，再通过 `tools/call` 请求执行。
+
+### 5.2 Resources：资源
+
+Resources 用于向应用提供可读取的上下文数据。
+
+例如：
+
+```text
+policy://company/expense
+ticket://T1
+file:///documents/manual.md
+```
+
+这些 URI 是资源标识符的示例，具体支持哪些 URI 由 Server 决定。
+
+客户端可以通过 `resources/list` 发现可列出的资源，并使用 `resources/read` 读取指定资源。
+
+资源适合表达文档、配置、知识库内容和其他上下文信息。
+
+### 5.3 Prompts：提示词模板
+
+Prompts 用于提供可复用的提示词或交互模板。
+
+例如企业可以提供：
+
+```text
+weekly_sales_report
+customer_complaint_analysis
+contract_review
+```
+
+客户端可以通过 `prompts/list` 发现模板，并通过 `prompts/get` 获取指定模板。
+
+### 5.4 三种能力如何选择？
+
+**Tools：执行能力**
+
+查询工单、计算金额、创建任务等操作。
+解决“可以做什么”的问题。
+
+---
+
+**Resources：上下文数据**
+
+企业制度、技术文档、业务记录等信息。
+解决“可以读取什么”的问题。
+
+---
+
+**Prompts：可复用模板**
+
+报告生成、分析任务、业务审查等模板。
+解决“如何组织交互”的问题。
+
+需要注意，读取数据也可以通过 Tools 实现，并不是所有只读操作都必须定义成 Resources。
+
+例如带有复杂查询参数的工单搜索功能，就很适合设计成 Tool。
+
+## 六、深入理解 MCP 底层通信
+
+### 6.1 JSON-RPC 2.0 是什么？
+
+MCP 的基础消息格式使用 JSON-RPC 2.0。
+
+JSON-RPC 是一种远程过程调用规范，它定义了请求、响应、通知和错误的基本表达方式。
+
+一次典型请求如下：
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/list",
+  "params": {}
+}
+```
+
+各字段含义如下。
+
+| 字段 | 含义 |
+|---|---|
+| jsonrpc | JSON-RPC 协议版本 |
+| id | 请求与响应的关联标识 |
+| method | 请求执行的方法 |
+| params | 方法所需参数 |
+
+服务端返回：
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": []
+  }
+}
+```
+
+客户端通过 `id` 将响应与原请求关联起来。
+
+这里的 `id` 是 RPC 请求关联标识，不应该直接拿来充当企业业务任务 ID 或跨系统 Trace ID。
+
+### 6.2 请求与通知的区别
+
+请求包含 `id`，通常需要对应响应。
+
+通知不包含 `id`，接收方不应为该通知发送 JSON-RPC 响应。
+
+例如初始化完成通知：
+
+```json
+{
+  "jsonrpc": "2.0",
+  "method": "notifications/initialized"
+}
+```
+
+### 6.3 MCP 的传输层
+
+JSON-RPC 定义的是消息结构，但消息如何在进程或者网络之间传输，还需要传输层。
+
+MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
+
+**stdio**
+
+适合本地工具、IDE、CLI 和进程间通信。
+
+**Streamable HTTP**
+
+适合远程部署、企业共享服务和网络访问。
+
+stdio 模式下，客户端通常启动一个 Server 子进程，通过标准输入输出交换消息。
+
+特别需要注意：**Server 不能随意向 stdout 打印调试日志。** 因为 stdout 承载协议消息，普通日志可能破坏消息解析。日志可以输出到 stderr。
+
+Streamable HTTP 则通过 HTTP 进行通信，并可根据协议要求使用 SSE 流式传输。它不等同于早期独立的 HTTP+SSE 传输设计。
+
+## 七、一次完整的 MCP 工具调用如何发生？
+
+图4：初始化、能力协商、工具发现、工具执行的简化时序图。
+
+### 7.1 初始化
+
+客户端首先发送 `initialize` 请求，告知服务端自己使用的协议版本、客户端信息和支持的能力。
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {},
+    "clientInfo": {
+      "name": "enterprise-agent",
+      "version": "1.0"
+    }
+  }
+}
+```
+
+服务端返回协议版本、服务端信息及支持的能力。
+
+如果版本不兼容，客户端不能直接假设双方能够正常通信。
+
+### 7.2 能力协商
+
+服务端可能返回：
+
+```json
+{
+  "protocolVersion": "2025-11-25",
+  "capabilities": {
+    "tools": {}
+  },
+  "serverInfo": {
+    "name": "ticket-server",
+    "version": "1.0"
+  }
+}
+```
+
+这里声明了 Server 支持 Tools。
+
+客户端完成初始化后，发送 `notifications/initialized` 通知。
+
+### 7.3 工具发现
+
+客户端发送：
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/list",
+  "params": {}
+}
+```
+
+Server 返回工具定义。
+
+Host 可以根据当前任务、用户权限和上下文预算筛选工具，再将适当的工具提供给模型。
+
+### 7.4 工具调用
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "get_ticket",
+    "arguments": {
+      "ticket_id": "T1"
+    }
+  }
+}
+```
+
+Server 完成业务查询后返回结果：
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "T1: open"
+      }
+    ],
+    "isError": false
+  }
+}
+```
+
+Host 可以将结果交给模型，模型再组织成自然语言回答。
+
+### 7.5 交互实验：亲自体验 MCP 生命周期
+
+MCP 协议通信模拟器
+
+**Client 请求**
+
+**Server 响应**
+
+上一步
+
+/4
+
+下一步
+
+教学模拟器，不连接真实 MCP 服务。可在第四步修改工单编号，观察工具执行错误。
+
+## 八、企业案例：统一企业 Agent 工具接入层
+
+假设一家企业已经开发了多个 AI 助手，但不同助手重复对接业务系统，导致开发成本和维护成本越来越高。
+
+我们可以设计一个统一的 MCP 工具服务体系。
+
+### 8.1 企业工具设计示例
+
+| 工具 | 功能 | 权限策略 |
+|---|---|---|
+| get_ticket | 查询工单 | 只读、租户隔离 |
+| search_knowledge | 检索知识库 | 文档访问权限 |
+| get_sales_report | 查询销售报表 | 部门级授权 |
+| create_ticket | 创建工单 | 写入授权、幂等控制 |
+| approve_expense | 审批报销 | 审批人授权、人工确认 |
+
+MCP 负责提供标准化的能力接口，但业务权限必须由可信程序和业务系统执行。
+
+Agent 不能因为发现了 `approve_expense` 工具，就认为自己有权批准报销。
+
+### 8.2 MCP 是否适合接入大模型网关？
+
+结合你此前研究的大模型网关，可以进一步理解两者的关系。
+
+Model Gateway 主要解决模型接入、路由、Token 额度、计费等问题。
+
+MCP 工具接入层主要解决外部能力的发现和调用问题。
+
+两者可以共享任务追踪、租户身份、预算和审计基础设施，但不应该因为都属于 AI 基础设施，就将两者的职责混在一起。
+
+尤其在多 Agent 系统中，模型调用和工具调用可能分别产生费用，因此需要在任务层面进行统一成本归集。
+
+## 九、MCP 的安全边界
+
+MCP 的标准化能力越强，企业就越需要重视安全问题。
+
+| 风险 | 产生原因 | 防护措施 |
+|---|---|---|
+| 工具越权 | 模型选择未授权工具 | 服务端权限校验 |
+| Prompt Injection | 外部资源包含恶意指令 | 数据与指令隔离 |
+| 数据泄露 | 将敏感信息传给外部 Server | 数据分类、最小化传输 |
+| 工具描述欺骗 | 不可信 Server 提供误导描述 | Server 信任管理 |
+| 重复业务操作 | 网络异常后重复调用 | 幂等键、业务状态检查 |
+| 无限调用 | Agent 控制循环缺少限制 | 次数、时间和费用预算 |
+
+官方规范也明确强调用户控制、数据隐私、工具安全及授权的重要性。协议本身不能自动落实所有这些安全原则。
+
+### 9.1 交互实验：模拟企业工具权限检查
+
+企业 MCP 权限模拟器
+当前用户身份
+
+- 普通员工
+
+- 审批主管
+
+模型请求调用的工具
+
+- 目标数据属于当前租户
+
+- 已完成人工确认
+
+---
+
+---
+
+****
+
+这是简化的教学权限策略，并非生产环境完整 RBAC 实现。
+
+---
+
+## 十、代码实践：从零实现最小 MCP 通信
+
+今天不使用 MCP SDK，而是直接通过 Python 标准库实现 JSON-RPC 消息交换。
+
+这样做的目的，是让你看清 SDK 背后究竟做了什么。
+
+### 10.1 实验环境
+
+| 项目 | 要求 |
+|---|---|
+| Python | 3.11+ |
+| 第三方依赖 | 无 |
+| API Key | 不需要 |
+| 网络连接 | 不需要 |
+| 传输方式 | stdio |
+| 业务数据 | Mock 工单 |
+| 协议基准 | MCP 2025-11-25 |
+
+**[下载完整实践源码 day48.py](sandbox:/mnt/data/day48.py)**
+包含 Client、Server、初始化、工具发现、工具调用及测试。
+
+### 10.2 实验架构
+
+### 10.3 完整源码
+
+```python
+import json
+import subprocess
+import sys
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "ticket_id": {"type": "string"}
+    },
+    "required": ["ticket_id"],
+    "additionalProperties": False
+}
+
+def serve():
+    ready = False
+
+    for line in sys.stdin:
+        req = json.loads(line)
+        method = req["method"]
+
+        if method == "notifications/initialized":
+            ready = True
+            continue
+
+        result = None
+        error = None
+
+        if method == "initialize":
+            result = {
+                "protocolVersion": "2025-11-25",
+                "capabilities": {"tools": {}},
+                "serverInfo": {
+                    "name": "tickets-demo",
+                    "version": "1.0"
+                }
+            }
+
+        elif not ready:
+            error = {
+                "code": -32000,
+                "message": "Not initialized"
+            }
+
+        elif method == "tools/list":
+            result = {
+                "tools": [{
+                    "name": "get_ticket",
+                    "description": "Read a demo ticket",
+                    "inputSchema": SCHEMA
+                }]
+            }
+
+        elif method == "tools/call":
+            p = req.get("params", {})
+            a = p.get("arguments", {})
+
+            if (
+                p.get("name") != "get_ticket"
+                or not isinstance(a, dict)
+                or set(a) != {"ticket_id"}
+                or not isinstance(a["ticket_id"], str)
+            ):
+                error = {
+                    "code": -32602,
+                    "message": "Invalid tool or arguments"
+                }
+            else:
+                ok = a["ticket_id"] == "T1"
+                result = {
+                    "content": [{
+                        "type": "text",
+                        "text": (
+                            "T1: open" if ok
+                            else "Ticket unavailable"
+                        )
+                    }],
+                    "isError": not ok
+                }
+
+        else:
+            error = {
+                "code": -32601,
+                "message": "Method not found"
+            }
+
+        response = {
+            "jsonrpc": "2.0",
+            "id": req["id"]
+        }
+
+        response.update(
+            {"error": error} if error
+            else {"result": result}
+        )
+
+        print(json.dumps(response), flush=True)
+
+def demo():
+    with subprocess.Popen(
+        [sys.executable, __file__, "server"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        text=True
+    ) as p:
+
+        def send(method, params=None, ident=None):
+            msg = {
+                "jsonrpc": "2.0",
+                "method": method
+            }
+
+            if params is not None:
+                msg["params"] = params
+
+            if ident is not None:
+                msg["id"] = ident
+
+            p.stdin.write(json.dumps(msg) + "\n")
+            p.stdin.flush()
+
+            if ident is not None:
+                response = json.loads(
+                    p.stdout.readline()
+                )
+                assert response["id"] == ident
+                return response
+
+        init = send("initialize", {
+            "protocolVersion": "2025-11-25",
+            "capabilities": {},
+            "clientInfo": {
+                "name": "demo",
+                "version": "1.0"
+            }
+        }, 1)
+
+        assert (
+            init["result"]["protocolVersion"]
+            == "2025-11-25"
+        )
+
+        send("notifications/initialized")
+
+        tools = send(
+            "tools/list", {}, 2
+        )["result"]["tools"]
+
+        assert tools[0]["name"] == "get_ticket"
+
+        for i, ticket in enumerate(["T1", "T2"], 3):
+            r = send("tools/call", {
+                "name": "get_ticket",
+                "arguments": {
+                    "ticket_id": ticket
+                }
+            }, i)["result"]
+
+            assert r["isError"] == (ticket != "T1")
+            print(r)
+
+        assert send("tools/call", {
+            "name": "delete_ticket",
+            "arguments": {}
+        }, 5)["error"]["code"] == -32602
+
+        p.stdin.close()
+
+    print("5 checks passed")
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["server"]:
+        serve()
+    else:
+        demo()
+```
+
+### 10.4 关键源码解析
+
+**第一处：启动独立 Server 进程。**
+
+```python
+subprocess.Popen(
+    [sys.executable, __file__, "server"],
+    stdin=subprocess.PIPE,
+    stdout=subprocess.PIPE,
+    text=True
+)
+```
+
+这段代码启动一个独立 Python 进程作为 Server。
+
+Client 与 Server 不是直接调用同一个进程中的函数，而是通过管道交换 JSON 消息。
+
+这就是本地 stdio 通信的核心思想。
+
+**第二处：方法路由。**
+
+```python
+method = req["method"]
+
+if method == "initialize":
+    ...
+elif method == "tools/list":
+    ...
+elif method == "tools/call":
+    ...
+```
+
+Server 根据 JSON-RPC 的 `method` 字段选择对应处理逻辑。
+
+你可以将它类比为传统 Web 服务中的路由分发器。
+
+**第三处：工具参数校验。**
+
+```python
+if (
+    p.get("name") != "get_ticket"
+    or not isinstance(a, dict)
+    or set(a) != {"ticket_id"}
+    or not isinstance(a["ticket_id"], str)
+):
+    ...
+```
+
+即使工具参数是模型生成的，也必须经过程序校验。
+
+本实验手动校验了工具名称、参数类型和参数字段。生产环境应使用完善的 Schema 校验机制。
+
+**第四处：区分协议错误与工具执行错误。**
+
+当请求指定不存在的工具或者参数非法时，本实验返回 JSON-RPC 错误。
+
+当工具请求合法，但工单不存在时，则返回：
+
+```json
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Ticket unavailable"
+    }
+  ],
+  "isError": true
+}
+```
+
+这使上层 Agent 能够区分调用本身的问题和实际业务执行的问题，并采取不同的处理策略。
+
+### 10.5 启动与测试
+
+下载源码后，在终端执行：
+
+```bash
+python3 day48.py
+```
+
+本次实际运行输出如下：
+
+```text
+{'content': [{'type': 'text', 'text': 'T1: open'}], 'isError': False}
+{'content': [{'type': 'text', 'text': 'Ticket unavailable'}], 'isError': True}
+5 checks passed
+```
+
+**本次实际运行测试**
+
+5/5 通过
+
+初始化协议版本检查
+
+工具发现检查
+
+正常工单查询
+
+不存在的工单处理
+
+未定义工具拒绝调用
+
+### 10.6 本实验与生产级 MCP 的差距
+
+本实验已经真实运行了两个独立进程之间的通信，但它不是一个完整、经过协议一致性认证的 MCP Server。
+
+它尚未实现完整的版本协商、消息异常处理、分页、取消、超时、并发请求、远程授权和全部协议能力。
+
+因此，本实验适合用于学习底层原理，不建议直接作为生产环境的 MCP 实现。
+
+真实项目中应优先使用经过维护的 MCP SDK。
+
+## 十一、MCP 什么时候值得使用？
+
+工具集成复杂度模拟器
+
+AI 应用数量
+
+****
+
+业务系统数量
+
+****
+
+---
+
+独立点对点适配
+
+****
+
+标准化共享适配
+
+****
+
+假设每个应用需要接入所有系统，并且每端只需实现一次通用适配。该模型不代表实际连接数、开发工时或 MCP 独有的收益。
+
+如果你只有一个 Agent，且只有两三个简单的本地函数，那么直接使用 Function Calling 和普通工具注册机制可能就足够了。
+
+当你拥有多个 AI 应用、大量业务系统、需要复用工具能力或者希望支持第三方 AI 客户端时，MCP 的标准化价值会更加明显。
+
+| 使用场景 | 建议 |
+|---|---|
+| 单个简单 Agent | 普通工具函数 |
+| 固定业务工作流 | 普通 API 或 SDK |
+| 多个 Agent 共享工具 | 考虑 MCP |
+| IDE 接入外部工具 | MCP |
+| 企业统一 AI 工具生态 | MCP + 企业安全控制 |
+| 高频、低延迟内部计算 | 评估直接函数调用 |
+
+## 十二、每日作业
+
+第48课作业清单
+
+/5
+
+提交作业自查记录
+
+## 十三、课后自测
+
+MCP 基础知识测试
+
+/5 已答
+
+提交并查看答案
+
+## 十四、本节知识总结
+
+学完本节课，希望你建立起一个完整的认知：
+
+**LLM 提供智能推理能力，Agent Runtime 负责决策和执行控制，MCP 提供标准化的外部能力接入方式，业务系统负责真实操作和数据管理。**
+
+它们不是相互替代的关系，而是共同构成企业 AI 系统的不同技术层次。
+
+## 十五、参考资料
+
+| 资料 | 阅读重点 |
+|---|---|
+| [MCP 官方协议规范 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25) | 协议架构、核心能力、安全原则 |
+| [JSON-RPC 2.0 Specification](https://www.jsonrpc.org/specification) | 请求、响应、通知和错误 |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | 后续标准化工程实现 |
+
+本次已实际访问 MCP 官方协议规范。其余两项作为延伸阅读资料，未逐页实时核验。本实验未依赖第三方 SDK，因此不存在未经确认的 SDK 接口版本问题。
