@@ -529,12 +529,12 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
       <strong>stdio</strong>
       <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <span style="">Client 进程</span>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client 进程</text>
         <path d="M45 41 V96 l-4 -5 m4 5 l4 -5 M105 96 V41 l-4 5 m4 -5 l4 5" stroke="#64748b" fill="none"></path>
-        <span style="">stdin</span>
-        <span style="">stdout</span>
+        <text x="30" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdin</text>
+        <text x="122" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdout</text>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <span style="">Server 子进程</span>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">Server 子进程</text>
       </svg>
       <div class="d-caption">适合本地工具、IDE、CLI 和进程间通信。</div>
     </div>
@@ -543,12 +543,12 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
       <strong>Streamable HTTP</strong>
       <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <span style="">Client</span>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client</text>
         <path d="M75 41 V96" stroke="#64748b" stroke-dasharray="4 3"></path>
         <rect x="32" y="55" width="86" height="25" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
-        <span style="">HTTP / SSE</span>
+        <text x="75" y="71" font-size="10" text-anchor="middle" fill="currentColor">HTTP / SSE</text>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <span style="">远程 Server</span>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">远程 Server</text>
       </svg>
       <div class="d-caption">适合远程部署、企业共享服务和网络访问。</div>
     </div>
@@ -1452,12 +1452,12 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
       <strong>stdio</strong>
       <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <span style="">Client 进程</span>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client 进程</text>
         <path d="M45 41 V96 l-4 -5 m4 5 l4 -5 M105 96 V41 l-4 5 m4 -5 l4 5" stroke="#64748b" fill="none"></path>
-        <span style="">stdin</span>
-        <span style="">stdout</span>
+        <text x="30" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdin</text>
+        <text x="122" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdout</text>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <span style="">Server 子进程</span>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">Server 子进程</text>
       </svg>
       <div class="d-caption">适合本地工具、IDE、CLI 和进程间通信。</div>
     </div>
@@ -1466,12 +1466,12 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
       <strong>Streamable HTTP</strong>
       <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <span style="">Client</span>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client</text>
         <path d="M75 41 V96" stroke="#64748b" stroke-dasharray="4 3"></path>
         <rect x="32" y="55" width="86" height="25" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
-        <span style="">HTTP / SSE</span>
+        <text x="75" y="71" font-size="10" text-anchor="middle" fill="currentColor">HTTP / SSE</text>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <span style="">远程 Server</span>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">远程 Server</text>
       </svg>
       <div class="d-caption">适合远程部署、企业共享服务和网络访问。</div>
     </div>
@@ -2375,12 +2375,12 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
       <strong>stdio</strong>
       <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <span style="">Client 进程</span>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client 进程</text>
         <path d="M45 41 V96 l-4 -5 m4 5 l4 -5 M105 96 V41 l-4 5 m4 -5 l4 5" stroke="#64748b" fill="none"></path>
-        <span style="">stdin</span>
-        <span style="">stdout</span>
+        <text x="30" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdin</text>
+        <text x="122" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdout</text>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <span style="">Server 子进程</span>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">Server 子进程</text>
       </svg>
       <div class="d-caption">适合本地工具、IDE、CLI 和进程间通信。</div>
     </div>
@@ -2389,12 +2389,12 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
       <strong>Streamable HTTP</strong>
       <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <span style="">Client</span>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client</text>
         <path d="M75 41 V96" stroke="#64748b" stroke-dasharray="4 3"></path>
         <rect x="32" y="55" width="86" height="25" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
-        <span style="">HTTP / SSE</span>
+        <text x="75" y="71" font-size="10" text-anchor="middle" fill="currentColor">HTTP / SSE</text>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <span style="">远程 Server</span>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">远程 Server</text>
       </svg>
       <div class="d-caption">适合远程部署、企业共享服务和网络访问。</div>
     </div>
@@ -3298,12 +3298,12 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
       <strong>stdio</strong>
       <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <span style="">Client 进程</span>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client 进程</text>
         <path d="M45 41 V96 l-4 -5 m4 5 l4 -5 M105 96 V41 l-4 5 m4 -5 l4 5" stroke="#64748b" fill="none"></path>
-        <span style="">stdin</span>
-        <span style="">stdout</span>
+        <text x="30" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdin</text>
+        <text x="122" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdout</text>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <span style="">Server 子进程</span>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">Server 子进程</text>
       </svg>
       <div class="d-caption">适合本地工具、IDE、CLI 和进程间通信。</div>
     </div>
@@ -3312,12 +3312,12 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
       <strong>Streamable HTTP</strong>
       <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <span style="">Client</span>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client</text>
         <path d="M75 41 V96" stroke="#64748b" stroke-dasharray="4 3"></path>
         <rect x="32" y="55" width="86" height="25" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
-        <span style="">HTTP / SSE</span>
+        <text x="75" y="71" font-size="10" text-anchor="middle" fill="currentColor">HTTP / SSE</text>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <span style="">远程 Server</span>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">远程 Server</text>
       </svg>
       <div class="d-caption">适合远程部署、企业共享服务和网络访问。</div>
     </div>
@@ -4221,12 +4221,12 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
       <strong>stdio</strong>
       <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <span style="">Client 进程</span>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client 进程</text>
         <path d="M45 41 V96 l-4 -5 m4 5 l4 -5 M105 96 V41 l-4 5 m4 -5 l4 5" stroke="#64748b" fill="none"></path>
-        <span style="">stdin</span>
-        <span style="">stdout</span>
+        <text x="30" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdin</text>
+        <text x="122" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdout</text>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <span style="">Server 子进程</span>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">Server 子进程</text>
       </svg>
       <div class="d-caption">适合本地工具、IDE、CLI 和进程间通信。</div>
     </div>
@@ -4235,12 +4235,12 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
       <strong>Streamable HTTP</strong>
       <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <span style="">Client</span>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client</text>
         <path d="M75 41 V96" stroke="#64748b" stroke-dasharray="4 3"></path>
         <rect x="32" y="55" width="86" height="25" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
-        <span style="">HTTP / SSE</span>
+        <text x="75" y="71" font-size="10" text-anchor="middle" fill="currentColor">HTTP / SSE</text>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <span style="">远程 Server</span>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">远程 Server</text>
       </svg>
       <div class="d-caption">适合远程部署、企业共享服务和网络访问。</div>
     </div>
@@ -5144,12 +5144,12 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
       <strong>stdio</strong>
       <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <span style="">Client 进程</span>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client 进程</text>
         <path d="M45 41 V96 l-4 -5 m4 5 l4 -5 M105 96 V41 l-4 5 m4 -5 l4 5" stroke="#64748b" fill="none"></path>
-        <span style="">stdin</span>
-        <span style="">stdout</span>
+        <text x="30" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdin</text>
+        <text x="122" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdout</text>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <span style="">Server 子进程</span>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">Server 子进程</text>
       </svg>
       <div class="d-caption">适合本地工具、IDE、CLI 和进程间通信。</div>
     </div>
@@ -5158,12 +5158,12 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
       <strong>Streamable HTTP</strong>
       <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <span style="">Client</span>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client</text>
         <path d="M75 41 V96" stroke="#64748b" stroke-dasharray="4 3"></path>
         <rect x="32" y="55" width="86" height="25" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
-        <span style="">HTTP / SSE</span>
+        <text x="75" y="71" font-size="10" text-anchor="middle" fill="currentColor">HTTP / SSE</text>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <span style="">远程 Server</span>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">远程 Server</text>
       </svg>
       <div class="d-caption">适合远程部署、企业共享服务和网络访问。</div>
     </div>

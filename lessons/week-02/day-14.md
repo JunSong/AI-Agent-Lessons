@@ -700,26 +700,26 @@ assert not assist(
         <svg viewBox="0 0 155 240" width="100%">
 
             <rect x="5" y="3" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">接收目标</span>
+            <text x="62" y="23" text-anchor="middle" fill="currentColor" font-size="11">接收目标</text>
             <path d="M62 35 V48" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="48" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">分析与规划</span>
+            <text x="62" y="68" text-anchor="middle" fill="currentColor" font-size="11">分析与规划</text>
             <path d="M62 80 V93" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="93" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">执行工具</span>
+            <text x="62" y="113" text-anchor="middle" fill="currentColor" font-size="11">执行工具</text>
             <path d="M62 125 V138" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="138" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">观察执行结果</span>
+            <text x="62" y="158" text-anchor="middle" fill="currentColor" font-size="11">观察执行结果</text>
 
           <path d="M119 154 H144 V64 H119" stroke="#0d9488" stroke-width="1.8" fill="none"></path>
           <path d="M125 60 L119 64 L125 68" stroke="#0d9488" fill="none"></path>
-          <span style="">继续迭代</span>
+          <text x="137" y="110" text-anchor="middle" fill="#0d9488" font-size="10" transform="rotate(-90 137 110)">继续迭代</text>
           <path d="M62 170 V195" stroke="currentColor" stroke-opacity=".5"></path>
           <rect x="5" y="195" width="114" height="32" rx="6" fill="#0d9488"></rect>
-          <span style="">完成或终止任务</span>
+          <text x="62" y="215" text-anchor="middle" fill="#fff" font-size="11">完成或终止任务</text>
         </svg>
         <div class="d-caption">多步骤观察与执行</div>
       </div>
@@ -1001,26 +1001,26 @@ assert not assist(
         <svg viewBox="0 0 155 240" width="100%">
 
             <rect x="5" y="3" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">接收目标</span>
+            <text x="62" y="23" text-anchor="middle" fill="currentColor" font-size="11">接收目标</text>
             <path d="M62 35 V48" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="48" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">分析与规划</span>
+            <text x="62" y="68" text-anchor="middle" fill="currentColor" font-size="11">分析与规划</text>
             <path d="M62 80 V93" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="93" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">执行工具</span>
+            <text x="62" y="113" text-anchor="middle" fill="currentColor" font-size="11">执行工具</text>
             <path d="M62 125 V138" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="138" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">观察执行结果</span>
+            <text x="62" y="158" text-anchor="middle" fill="currentColor" font-size="11">观察执行结果</text>
 
           <path d="M119 154 H144 V64 H119" stroke="#0d9488" stroke-width="1.8" fill="none"></path>
           <path d="M125 60 L119 64 L125 68" stroke="#0d9488" fill="none"></path>
-          <span style="">继续迭代</span>
+          <text x="137" y="110" text-anchor="middle" fill="#0d9488" font-size="10" transform="rotate(-90 137 110)">继续迭代</text>
           <path d="M62 170 V195" stroke="currentColor" stroke-opacity=".5"></path>
           <rect x="5" y="195" width="114" height="32" rx="6" fill="#0d9488"></rect>
-          <span style="">完成或终止任务</span>
+          <text x="62" y="215" text-anchor="middle" fill="#fff" font-size="11">完成或终止任务</text>
         </svg>
         <div class="d-caption">多步骤观察与执行</div>
       </div>
@@ -1302,26 +1302,26 @@ assert not assist(
         <svg viewBox="0 0 155 240" width="100%">
 
             <rect x="5" y="3" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">接收目标</span>
+            <text x="62" y="23" text-anchor="middle" fill="currentColor" font-size="11">接收目标</text>
             <path d="M62 35 V48" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="48" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">分析与规划</span>
+            <text x="62" y="68" text-anchor="middle" fill="currentColor" font-size="11">分析与规划</text>
             <path d="M62 80 V93" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="93" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">执行工具</span>
+            <text x="62" y="113" text-anchor="middle" fill="currentColor" font-size="11">执行工具</text>
             <path d="M62 125 V138" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="138" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">观察执行结果</span>
+            <text x="62" y="158" text-anchor="middle" fill="currentColor" font-size="11">观察执行结果</text>
 
           <path d="M119 154 H144 V64 H119" stroke="#0d9488" stroke-width="1.8" fill="none"></path>
           <path d="M125 60 L119 64 L125 68" stroke="#0d9488" fill="none"></path>
-          <span style="">继续迭代</span>
+          <text x="137" y="110" text-anchor="middle" fill="#0d9488" font-size="10" transform="rotate(-90 137 110)">继续迭代</text>
           <path d="M62 170 V195" stroke="currentColor" stroke-opacity=".5"></path>
           <rect x="5" y="195" width="114" height="32" rx="6" fill="#0d9488"></rect>
-          <span style="">完成或终止任务</span>
+          <text x="62" y="215" text-anchor="middle" fill="#fff" font-size="11">完成或终止任务</text>
         </svg>
         <div class="d-caption">多步骤观察与执行</div>
       </div>
@@ -1603,26 +1603,26 @@ assert not assist(
         <svg viewBox="0 0 155 240" width="100%">
 
             <rect x="5" y="3" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">接收目标</span>
+            <text x="62" y="23" text-anchor="middle" fill="currentColor" font-size="11">接收目标</text>
             <path d="M62 35 V48" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="48" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">分析与规划</span>
+            <text x="62" y="68" text-anchor="middle" fill="currentColor" font-size="11">分析与规划</text>
             <path d="M62 80 V93" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="93" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">执行工具</span>
+            <text x="62" y="113" text-anchor="middle" fill="currentColor" font-size="11">执行工具</text>
             <path d="M62 125 V138" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="138" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">观察执行结果</span>
+            <text x="62" y="158" text-anchor="middle" fill="currentColor" font-size="11">观察执行结果</text>
 
           <path d="M119 154 H144 V64 H119" stroke="#0d9488" stroke-width="1.8" fill="none"></path>
           <path d="M125 60 L119 64 L125 68" stroke="#0d9488" fill="none"></path>
-          <span style="">继续迭代</span>
+          <text x="137" y="110" text-anchor="middle" fill="#0d9488" font-size="10" transform="rotate(-90 137 110)">继续迭代</text>
           <path d="M62 170 V195" stroke="currentColor" stroke-opacity=".5"></path>
           <rect x="5" y="195" width="114" height="32" rx="6" fill="#0d9488"></rect>
-          <span style="">完成或终止任务</span>
+          <text x="62" y="215" text-anchor="middle" fill="#fff" font-size="11">完成或终止任务</text>
         </svg>
         <div class="d-caption">多步骤观察与执行</div>
       </div>

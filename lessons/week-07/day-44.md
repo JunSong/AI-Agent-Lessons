@@ -170,28 +170,28 @@ Agent 系统尤其如此。
     <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);">
       <strong>并发：单线程交替推进</strong>
       <svg viewBox="0 0 160 125" width="100%">
-        <span style="">线程 1</span>
+        <text x="5" y="15" font-size="10" fill="currentColor">线程 1</text>
 
           <rect x="5" y="28" width="23" height="35" rx="3" fill="#3b82f6" fill-opacity=".8"></rect>
-          <span style="">A</span>
+          <text x="16" y="50" text-anchor="middle" font-size="12" fill="white">A</text>
 
           <rect x="30" y="28" width="23" height="35" rx="3" fill="#16a34a" fill-opacity=".8"></rect>
-          <span style="">B</span>
+          <text x="41" y="50" text-anchor="middle" font-size="12" fill="white">B</text>
 
           <rect x="55" y="28" width="23" height="35" rx="3" fill="#3b82f6" fill-opacity=".8"></rect>
-          <span style="">A</span>
+          <text x="66" y="50" text-anchor="middle" font-size="12" fill="white">A</text>
 
           <rect x="80" y="28" width="23" height="35" rx="3" fill="#16a34a" fill-opacity=".8"></rect>
-          <span style="">B</span>
+          <text x="91" y="50" text-anchor="middle" font-size="12" fill="white">B</text>
 
           <rect x="105" y="28" width="23" height="35" rx="3" fill="#3b82f6" fill-opacity=".8"></rect>
-          <span style="">A</span>
+          <text x="116" y="50" text-anchor="middle" font-size="12" fill="white">A</text>
 
           <rect x="130" y="28" width="23" height="35" rx="3" fill="#16a34a" fill-opacity=".8"></rect>
-          <span style="">B</span>
+          <text x="141" y="50" text-anchor="middle" font-size="12" fill="white">B</text>
 
         <path d="M5 80 H151 L145 76 M151 80 L145 84" stroke="currentColor" opacity=".5" fill="none"></path>
-        <span style="">时间</span>
+        <text x="80" y="100" font-size="10" text-anchor="middle" fill="currentColor">时间</text>
       </svg>
       <div class="d-caption">多个任务交替获得执行机会。</div>
     </div>
@@ -199,14 +199,14 @@ Agent 系统尤其如此。
     <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);">
       <strong>并行：多个执行单元</strong>
       <svg viewBox="0 0 160 125" width="100%">
-        <span style="">核心 1</span>
+        <text x="5" y="13" font-size="10" fill="currentColor">核心 1</text>
         <rect x="5" y="20" width="145" height="23" rx="3" fill="#3b82f6" fill-opacity=".8"></rect>
-        <span style="">任务 A</span>
-        <span style="">核心 2</span>
+        <text x="78" y="36" text-anchor="middle" font-size="11" fill="white">任务 A</text>
+        <text x="5" y="58" font-size="10" fill="currentColor">核心 2</text>
         <rect x="5" y="65" width="145" height="23" rx="3" fill="#16a34a" fill-opacity=".8"></rect>
-        <span style="">任务 B</span>
+        <text x="78" y="81" text-anchor="middle" font-size="11" fill="white">任务 B</text>
         <path d="M5 99 H151 L145 95 M151 99 L145 103" stroke="currentColor" opacity=".5" fill="none"></path>
-        <span style="">时间</span>
+        <text x="80" y="118" font-size="10" text-anchor="middle" fill="currentColor">时间</text>
       </svg>
       <div class="d-caption">多个任务真正同时执行。</div>
     </div>

@@ -136,24 +136,24 @@ AI Workflow：紫色节点使用大模型，但整体执行顺序仍由程序控
         <strong>Workflow</strong>
         <svg viewBox="0 0 160 250" width="100%">
           <rect x="8" y="5" width="144" height="42" rx="7" fill="#2563eb"></rect>
-          <span style="">开发人员</span>
-          <span style="">预定义流程</span>
+          <text x="80" y="22" text-anchor="middle" fill="white" font-size="12">开发人员</text>
+          <text x="80" y="36" text-anchor="middle" fill="white" font-size="10">预定义流程</text>
           <path d="M80 47 V65" stroke="#94a3b8"></path>
 
             <rect x="24" y="65" width="112" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">步骤 A</span>
+            <text x="80" y="85" text-anchor="middle" fill="currentColor" font-size="12">步骤 A</text>
             <path d="M80 97 V111" stroke="#94a3b8"></path>
 
             <rect x="24" y="111" width="112" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">步骤 B</span>
+            <text x="80" y="131" text-anchor="middle" fill="currentColor" font-size="12">步骤 B</text>
             <path d="M80 143 V157" stroke="#94a3b8"></path>
 
             <rect x="24" y="157" width="112" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">步骤 C</span>
+            <text x="80" y="177" text-anchor="middle" fill="currentColor" font-size="12">步骤 C</text>
             <path d="M80 189 V203" stroke="#94a3b8"></path>
 
             <rect x="24" y="203" width="112" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <span style="">结束</span>
+            <text x="80" y="223" text-anchor="middle" fill="currentColor" font-size="12">结束</text>
 
         </svg>
         <div class="d-caption">程序决定下一步执行什么。</div>
@@ -163,30 +163,30 @@ AI Workflow：紫色节点使用大模型，但整体执行顺序仍由程序控
         <strong>Agent</strong>
         <svg viewBox="0 0 160 250" width="100%">
           <rect x="8" y="5" width="144" height="42" rx="7" fill="#64748b"></rect>
-          <span style="">用户目标</span>
-          <span style="">权限与约束</span>
+          <text x="80" y="22" text-anchor="middle" fill="white" font-size="12">用户目标</text>
+          <text x="80" y="36" text-anchor="middle" fill="white" font-size="10">权限与约束</text>
           <path d="M80 47 V65" stroke="#94a3b8"></path>
           <rect x="15" y="65" width="130" height="36" rx="6" fill="#7c3aed"></rect>
-          <span style="">模型动态决策</span>
+          <text x="80" y="87" text-anchor="middle" fill="white" font-size="12">模型动态决策</text>
           <path d="M80 101 V117 H27 V130 M80 117 V130 M80 117 H133 V130" stroke="#94a3b8" fill="none"></path>
 
             <rect x="4" y="130" width="46" height="32" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
-            <span style="">工具A</span>
+            <text x="27" y="150" text-anchor="middle" fill="currentColor" font-size="10">工具A</text>
             <path d="M27 162 V178 H80" stroke="#94a3b8" fill="none"></path>
 
             <rect x="57" y="130" width="46" height="32" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
-            <span style="">工具B</span>
+            <text x="80" y="150" text-anchor="middle" fill="currentColor" font-size="10">工具B</text>
             <path d="M80 162 V178 H80" stroke="#94a3b8" fill="none"></path>
 
             <rect x="110" y="130" width="46" height="32" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
-            <span style="">工具C</span>
+            <text x="133" y="150" text-anchor="middle" fill="currentColor" font-size="10">工具C</text>
             <path d="M133 162 V178 H80" stroke="#94a3b8" fill="none"></path>
 
           <rect x="25" y="178" width="110" height="32" rx="6" fill="#64748b" fill-opacity=".13"></rect>
-          <span style="">观察反馈</span>
+          <text x="80" y="198" text-anchor="middle" fill="currentColor" font-size="12">观察反馈</text>
           <path d="M135 194 H155 V83 H145" stroke="#7c3aed" stroke-width="1.5" fill="none"></path>
           <path d="M80 210 V224" stroke="#94a3b8"></path>
-          <span style="">满足终止条件后结束</span>
+          <text x="80" y="240" text-anchor="middle" fill="currentColor" font-size="11">满足终止条件后结束</text>
         </svg>
         <div class="d-caption">模型参与决定下一步执行什么。</div>
       </div>

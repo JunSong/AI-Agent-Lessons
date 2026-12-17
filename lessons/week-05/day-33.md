@@ -612,27 +612,27 @@ Reranker 不是每套 RAG 系统都必须具备的组件。是否引入，应由
       <strong>RAG：补充外部知识</strong>
       <svg viewBox="0 0 150 180" width="100%">
         <rect x="12" y="8" width="126" height="34" rx="6" fill="#16a34a15" stroke="#16a34a"></rect>
-        <span style="">企业知识库</span>
+        <text x="75" y="29" font-size="11" text-anchor="middle" fill="#16a34a">企业知识库</text>
         <path d="M75 42 V64" stroke="currentColor" stroke-dasharray="4 3"></path>
         <rect x="12" y="66" width="126" height="35" rx="5" fill="#d9770615" stroke="#d97706"></rect>
-        <span style="">检索知识上下文</span>
+        <text x="75" y="87" font-size="11" text-anchor="middle" fill="currentColor">检索知识上下文</text>
         <path d="M75 101 V120" stroke="currentColor"></path>
         <rect x="12" y="122" width="126" height="47" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
-        <span style="">LLM</span>
-        <span style="">参数保持不变</span>
+        <text x="75" y="141" font-size="11" text-anchor="middle" fill="#2563eb">LLM</text>
+        <text x="75" y="157" font-size="10" text-anchor="middle" fill="currentColor">参数保持不变</text>
       </svg>
     </div><div class="d-grid-item">
       <strong>微调：调整模型行为</strong>
       <svg viewBox="0 0 150 180" width="100%">
         <rect x="12" y="8" width="126" height="34" rx="6" fill="#9333ea15" stroke="#9333ea"></rect>
-        <span style="">训练样本</span>
+        <text x="75" y="29" font-size="11" text-anchor="middle" fill="#9333ea">训练样本</text>
         <path d="M75 42 V64" stroke="currentColor"></path>
         <rect x="12" y="66" width="126" height="35" rx="5" fill="#d9770615" stroke="#d97706"></rect>
-        <span style="">训练与参数更新</span>
+        <text x="75" y="87" font-size="11" text-anchor="middle" fill="currentColor">训练与参数更新</text>
         <path d="M75 101 V120" stroke="currentColor"></path>
         <rect x="12" y="122" width="126" height="47" rx="6" fill="#9333ea15" stroke="#9333ea"></rect>
-        <span style="">适配后的模型</span>
-        <span style="">参数或适配器变化</span>
+        <text x="75" y="141" font-size="11" text-anchor="middle" fill="#9333ea">适配后的模型</text>
+        <text x="75" y="157" font-size="10" text-anchor="middle" fill="currentColor">参数或适配器变化</text>
       </svg>
     </div></div>
 ```

@@ -73,23 +73,23 @@ if result.valid:
         <svg viewBox="0 0 155 230" width="100%">
 
             <rect x="10" y="5" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
-            <span style="">提取报销信息</span>
+            <text x="77.5" y="24" text-anchor="middle" font-size="11" fill="currentColor">提取报销信息</text>
             <path d="M77.5 35 v15 m-4 -5 l4 5 4 -5" stroke="#94a3b8" fill="none"></path>
 
             <rect x="10" y="50" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
-            <span style="">查询报销政策</span>
+            <text x="77.5" y="69" text-anchor="middle" font-size="11" fill="currentColor">查询报销政策</text>
             <path d="M77.5 80 v15 m-4 -5 l4 5 4 -5" stroke="#94a3b8" fill="none"></path>
 
             <rect x="10" y="95" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
-            <span style="">校验报销金额</span>
+            <text x="77.5" y="114" text-anchor="middle" font-size="11" fill="currentColor">校验报销金额</text>
             <path d="M77.5 125 v15 m-4 -5 l4 5 4 -5" stroke="#94a3b8" fill="none"></path>
 
             <rect x="10" y="140" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
-            <span style="">等待审批</span>
+            <text x="77.5" y="159" text-anchor="middle" font-size="11" fill="currentColor">等待审批</text>
             <path d="M77.5 170 v15 m-4 -5 l4 5 4 -5" stroke="#94a3b8" fill="none"></path>
 
             <rect x="10" y="185" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
-            <span style="">创建报销单</span>
+            <text x="77.5" y="204" text-anchor="middle" font-size="11" fill="currentColor">创建报销单</text>
 
         </svg>
         <div class="d-caption">控制逻辑分散在业务代码中。</div>
@@ -99,23 +99,23 @@ if result.valid:
         <strong>工作流编排</strong>
         <svg viewBox="0 0 155 230" width="100%">
           <rect x="5" y="5" width="145" height="40" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
-          <span style="">Orchestrator</span>
-          <span style="">统一调度与状态管理</span>
+          <text x="77.5" y="21" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Orchestrator</text>
+          <text x="77.5" y="35" font-size="10" text-anchor="middle" fill="currentColor">统一调度与状态管理</text>
 
             <rect x="20" y="65" width="115" height="28" rx="5" fill="#16a34a12" stroke="#16a34a"></rect>
-            <span style="">任务依赖</span>
+            <text x="77.5" y="83" font-size="11" text-anchor="middle" fill="currentColor">任务依赖</text>
             <path d="M12 45 V79 H20" fill="none" stroke="#94a3b8"></path>
 
             <rect x="20" y="105" width="115" height="28" rx="5" fill="#16a34a12" stroke="#16a34a"></rect>
-            <span style="">失败重试</span>
+            <text x="77.5" y="123" font-size="11" text-anchor="middle" fill="currentColor">失败重试</text>
             <path d="M12 45 V119 H20" fill="none" stroke="#94a3b8"></path>
 
             <rect x="20" y="145" width="115" height="28" rx="5" fill="#16a34a12" stroke="#16a34a"></rect>
-            <span style="">人工审批</span>
+            <text x="77.5" y="163" font-size="11" text-anchor="middle" fill="currentColor">人工审批</text>
             <path d="M12 45 V159 H20" fill="none" stroke="#94a3b8"></path>
 
             <rect x="20" y="185" width="115" height="28" rx="5" fill="#16a34a12" stroke="#16a34a"></rect>
-            <span style="">断点恢复</span>
+            <text x="77.5" y="203" font-size="11" text-anchor="middle" fill="currentColor">断点恢复</text>
             <path d="M12 45 V199 H20" fill="none" stroke="#94a3b8"></path>
 
         </svg>

@@ -303,7 +303,7 @@ $$
             <path d="M82 51 L89 55 L82 59" fill="#16a34a"></path>
           </g>
           <circle cx="55" cy="55" r="3" fill="currentColor"></circle>
-          <span style="">0°</span>
+          <text x="55" y="97" font-size="12" text-anchor="middle" fill="currentColor">0°</text>
         </svg>
         <div class="d-title" style="font-size:1.28em">1</div>
         <div class="d-caption">方向相同</div>
@@ -318,7 +318,7 @@ $$
             <path d="M82 51 L89 55 L82 59" fill="#16a34a"></path>
           </g>
           <circle cx="55" cy="55" r="3" fill="currentColor"></circle>
-          <span style="">90°</span>
+          <text x="55" y="97" font-size="12" text-anchor="middle" fill="currentColor">90°</text>
         </svg>
         <div class="d-title" style="font-size:1.28em">0</div>
         <div class="d-caption">相互正交</div>
@@ -333,7 +333,7 @@ $$
             <path d="M82 51 L89 55 L82 59" fill="#16a34a"></path>
           </g>
           <circle cx="55" cy="55" r="3" fill="currentColor"></circle>
-          <span style="">180°</span>
+          <text x="55" y="97" font-size="12" text-anchor="middle" fill="currentColor">180°</text>
         </svg>
         <div class="d-title" style="font-size:1.28em">-1</div>
         <div class="d-caption">方向相反</div>
@@ -439,8 +439,8 @@ $$
           <path d="M20 150 L110 30" stroke="#2563eb" stroke-width="3"></path>
           <path d="M100 35 L110 30 L108 42" fill="#2563eb"></path>
           <path d="M20 150 L110 150 L110 30" stroke="currentColor" opacity=".2" stroke-dasharray="4 4" fill="none"></path>
-          <span style="">(3, 4)</span>
-          <span style="">长度 5</span>
+          <text x="80" y="18" font-size="12" fill="#2563eb">(3, 4)</text>
+          <text x="38" y="85" font-size="12" fill="#2563eb">长度 5</text>
         </svg>
       </div>
     </div><div class="d-grid-item">
@@ -451,8 +451,8 @@ $$
           <path d="M20 150 L110 30" stroke="currentColor" opacity=".15" stroke-dasharray="4 4"></path>
           <path d="M20 150 L38 126" stroke="#16a34a" stroke-width="3"></path>
           <circle cx="20" cy="150" r="30" stroke="#16a34a" stroke-dasharray="3 3" fill="none" opacity=".5"></circle>
-          <span style="">(0.6, 0.8)</span>
-          <span style="">长度 1</span>
+          <text x="45" y="117" font-size="12" fill="#16a34a">(0.6, 0.8)</text>
+          <text x="45" y="135" font-size="11" fill="#16a34a">长度 1</text>
         </svg>
       </div>
     </div></div><div class="d-caption">使用相同坐标比例绘制。归一化改变向量长度，不改变方向。</div></div>

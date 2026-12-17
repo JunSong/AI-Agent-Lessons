@@ -72,15 +72,15 @@ Agent 系统同样存在回归，但触发回归的因素更多。
       <svg viewBox="0 0 150 165" width="100%">
 
           <rect x="15" y="5" width="120" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
-          <span style="">固定输入</span>
+          <text x="75" y="27" text-anchor="middle" font-size="11" fill="currentColor">固定输入</text>
           <path d="M75 40 V58 l-4 -5 m4 5 l4 -5" fill="none" stroke="#94a3b8"></path>
 
           <rect x="15" y="60" width="120" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
-          <span style="">确定性程序</span>
+          <text x="75" y="82" text-anchor="middle" font-size="11" fill="currentColor">确定性程序</text>
           <path d="M75 95 V113 l-4 -5 m4 5 l4 -5" fill="none" stroke="#94a3b8"></path>
 
           <rect x="15" y="115" width="120" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
-          <span style="">预期输出</span>
+          <text x="75" y="137" text-anchor="middle" font-size="11" fill="currentColor">预期输出</text>
 
       </svg>
       <div class="d-caption">通常可以通过明确的断言验证结果。</div>
@@ -90,21 +90,21 @@ Agent 系统同样存在回归，但触发回归的因素更多。
       <strong>Agent 回归评测</strong>
       <svg viewBox="0 0 150 165" width="100%">
         <rect x="15" y="5" width="120" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
-        <span style="">相同任务</span>
+        <text x="75" y="24" font-size="11" text-anchor="middle" fill="currentColor">相同任务</text>
         <path d="M75 35 V49 H25 V60 M75 49 V60 M75 49 H125 V60" fill="none" stroke="#94a3b8"></path>
 
           <rect x="5" y="60" width="40" height="30" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
-          <span style="">路径1</span>
+          <text x="25" y="79" font-size="9" text-anchor="middle" fill="currentColor">路径1</text>
 
           <rect x="55" y="60" width="40" height="30" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
-          <span style="">路径2</span>
+          <text x="75" y="79" font-size="9" text-anchor="middle" fill="currentColor">路径2</text>
 
           <rect x="105" y="60" width="40" height="30" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
-          <span style="">路径3</span>
+          <text x="125" y="79" font-size="9" text-anchor="middle" fill="currentColor">路径3</text>
 
         <path d="M25 90 V104 H75 V117 M75 90 V117 M125 90 V104 H75" stroke="#94a3b8" fill="none"></path>
         <rect x="15" y="117" width="120" height="35" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
-        <span style="">业务结果评估</span>
+        <text x="75" y="138" font-size="11" text-anchor="middle" fill="currentColor">业务结果评估</text>
       </svg>
       <div class="d-caption">允许不同合法执行路径，但必须满足业务目标。</div>
     </div>

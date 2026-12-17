@@ -234,22 +234,22 @@ DAG 适合执行依赖关系明确、不会反复回到前置节点的任务。�
       <svg viewBox="0 0 160 210" width="100%">
 
           <rect x="35" y="5" width="90" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
-          <span style="">开始</span>
+          <text x="80" y="25" font-size="12" text-anchor="middle" fill="currentColor">开始</text>
 
             <path d="M80 37 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
 
           <rect x="35" y="58" width="90" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
-          <span style="">检索</span>
+          <text x="80" y="78" font-size="12" text-anchor="middle" fill="currentColor">检索</text>
 
             <path d="M80 90 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
 
           <rect x="35" y="111" width="90" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
-          <span style="">生成</span>
+          <text x="80" y="131" font-size="12" text-anchor="middle" fill="currentColor">生成</text>
 
             <path d="M80 143 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
 
           <rect x="35" y="164" width="90" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
-          <span style="">结束</span>
+          <text x="80" y="184" font-size="12" text-anchor="middle" fill="currentColor">结束</text>
 
       </svg>
       <div class="d-caption">不允许形成循环。</div>
@@ -259,17 +259,17 @@ DAG 适合执行依赖关系明确、不会反复回到前置节点的任务。�
       <strong>可循环状态图</strong>
       <svg viewBox="0 0 160 210" width="100%">
         <rect x="30" y="5" width="85" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
-        <span style="">检索</span>
+        <text x="72" y="25" font-size="12" text-anchor="middle" fill="currentColor">检索</text>
         <path d="M72 37 V58" stroke="#64748b"></path>
         <path d="M72 58 L119 91 L72 124 L25 91 Z" fill="#d97706" fill-opacity=".1" stroke="#d97706"></path>
-        <span style="">结果是否</span>
-        <span style="">充分？</span>
+        <text x="72" y="88" font-size="10" text-anchor="middle" fill="currentColor">结果是否</text>
+        <text x="72" y="101" font-size="10" text-anchor="middle" fill="currentColor">充分？</text>
         <path d="M119 91 H147 V21 H115 l5 -4 m-5 4 l5 4" stroke="#d97706" fill="none"></path>
-        <span style="">否</span>
+        <text x="130" y="82" font-size="10" fill="#d97706">否</text>
         <path d="M72 124 V145" stroke="#16a34a"></path>
-        <span style="">是</span>
+        <text x="82" y="138" font-size="10" fill="#16a34a">是</text>
         <rect x="30" y="145" width="85" height="35" rx="5" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
-        <span style="">生成答案</span>
+        <text x="72" y="167" font-size="12" text-anchor="middle" fill="currentColor">生成答案</text>
       </svg>
       <div class="d-caption">允许重新执行检索节点。</div>
     </div>

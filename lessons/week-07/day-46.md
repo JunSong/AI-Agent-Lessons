@@ -881,7 +881,7 @@ python day46.py demo.db ticket1
 
           <circle cx="136" cy="30" r="4" fill="#16a34a"></circle>
 
-        <span style="">每个小步骤保存</span>
+        <text x="72" y="52" font-size="10" text-anchor="middle" fill="currentColor">每个小步骤保存</text>
       </svg>
       <div class="d-caption">恢复时重复执行较少，但存储与写入开销较高。</div>
     </div>
@@ -908,7 +908,7 @@ python day46.py demo.db ticket1
 
           <circle cx="136" cy="30" r="4" fill="#16a34a"></circle>
 
-        <span style="">阶段性保存</span>
+        <text x="72" y="52" font-size="10" text-anchor="middle" fill="currentColor">阶段性保存</text>
       </svg>
       <div class="d-caption">写入开销较低，但故障后可能重复执行更多任务。</div>
     </div>

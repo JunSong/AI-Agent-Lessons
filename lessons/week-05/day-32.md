@@ -140,7 +140,7 @@ Embedding 可以将两段文字转换为向量，再通过向量相似度判断�
           <circle cx="140" cy="116" r="4" fill="#94a3b8"></circle>
 
         <path d="M52 40 L60 48 L52 56 L44 48 Z" fill="#d97706"></path>
-        <span style="">语义近邻</span>
+        <text x="52" y="15" font-size="9" fill="currentColor" text-anchor="middle">语义近邻</text>
       </svg>
       <div class="d-caption">根据相似度排序记录</div>
     </div></div><div class="d-caption">两种查询能力并不互斥，关系型数据库也可以通过扩展支持向量检索。</div></div>

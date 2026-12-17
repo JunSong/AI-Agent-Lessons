@@ -369,13 +369,13 @@ Prometheus 负责采集、存储和计算指标；Grafana 负责可视化；Aler
       <strong>Summary · 摘要</strong>
       <svg viewBox="0 0 150 75" width="100%">
 
-          <span style="">P50</span>
+          <text x="2" y="17" font-size="10" fill="currentColor">P50</text>
           <rect x="27" y="6" width="40" height="14" rx="2" fill="#0891b2" fill-opacity=".75"></rect>
 
-          <span style="">P95</span>
+          <text x="2" y="41" font-size="10" fill="currentColor">P95</text>
           <rect x="27" y="30" width="90" height="14" rx="2" fill="#0891b2" fill-opacity=".75"></rect>
 
-          <span style="">P99</span>
+          <text x="2" y="65" font-size="10" fill="currentColor">P99</text>
           <rect x="27" y="54" width="118" height="14" rx="2" fill="#0891b2" fill-opacity=".75"></rect>
 
       </svg>

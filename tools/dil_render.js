@@ -821,11 +821,16 @@ function renderMarkdownBlocks(text,emit){
 }
 
 /* 内联渲染：用于文本类组件内部，不跑块级 Markdown */
-function renderInlineNodes(list,scope,ctx){
+function renderInlineNodes(list,scope,ctx,opts){
+  opts=opts||{};
+  // INLINE_COMPS（grid-item 等）的内层走本函数而非 renderNodes，早期版本没把
+  // inSvg 传下来，导致 SVG 内的 <text> 被当成布局 text 组件输出成 <span>，
+  // 图形只剩空框、文字掉到 SVG 外。这里与 renderNodes 保持同一套上下文传递。
+  const inSvg=!!opts.inSvg;
   let out='';
   for(const n of list){
-    if(n.t==='text'){out+=inline(n.v);continue;}
-    if(n.t==='expr'){out+=inline(val2str(evalExpr(n.code,scope)));continue;}
+    if(n.t==='text'){out+=inSvg?esc(n.v):inline(n.v);continue;}
+    if(n.t==='expr'){const s=val2str(evalExpr(n.code,scope));out+=inSvg?esc(s):inline(s);continue;}
     if(n.t==='body'){execBody(n.code,scope,ctx);continue;}
     if(n.t==='code'){out+=`<code class="il-code">${esc(n.code)}</code>`;continue;}
     if(n.t==='math'){out+=renderMath(n.tex,n.display);continue;}
@@ -838,8 +843,9 @@ function renderInlineNodes(list,scope,ctx){
     if(n.t==='comp'){
       const rawAttrs=n.raw.slice(n.raw.indexOf(n.name)+n.name.length);
       const attrs=parseAttrs(rawAttrs,scope);
-      const inner=renderInlineNodes(n.ch,scope,ctx);
-      out+=component(n.name,attrs,inner,ctx,{rawAttrs:rawAttrs,scope:scope});continue;
+      const childInSvg=inSvg||n.name==='svg'||(SVG_TAGS.has(n.name)&&n.name!=='text');
+      const inner=renderInlineNodes(n.ch,scope,ctx,{inSvg:childInSvg});
+      out+=component(n.name,attrs,inner,ctx,{inSvg:inSvg,rawAttrs:rawAttrs,scope:scope});continue;
     }
     if(n.t==='each'){
       const mm=/^([\s\S]+?)\s+as\s+(\w+)(?:\s*,\s*(\w+))?$/.exec(n.expr);
@@ -847,7 +853,7 @@ function renderInlineNodes(list,scope,ctx){
       for(let k=0;k<arr.length;k++){
         const child=Object.create(scope);
         if(mm){child[mm[2]]=arr[k];if(mm[3])child[mm[3]]=k;}
-        out+=renderInlineNodes(n.ch,child,ctx);
+        out+=renderInlineNodes(n.ch,child,ctx,{inSvg:inSvg});
       }
       continue;
     }
@@ -856,10 +862,10 @@ function renderInlineNodes(list,scope,ctx){
       if(/^\w+$/.test(expr)&&('state:'+expr) in ctx.state){
         const c=!!evalExpr(expr,scope);
         out+='<span class="d-cond" data-cond="'+escAttr(expr)+'" data-on="'+(c?'1':'0')+'">'+
-          '<span class="d-cond-t" style="display:'+(c?'inline':'none')+'">'+renderInlineNodes(n.ch,scope,ctx)+'</span>'+
-          '<span class="d-cond-f" style="display:'+(c?'none':'inline')+'">'+renderInlineNodes(n.alt,scope,ctx)+'</span></span>';
+          '<span class="d-cond-t" style="display:'+(c?'inline':'none')+'">'+renderInlineNodes(n.ch,scope,ctx,{inSvg:inSvg})+'</span>'+
+          '<span class="d-cond-f" style="display:'+(c?'none':'inline')+'">'+renderInlineNodes(n.alt,scope,ctx,{inSvg:inSvg})+'</span></span>';
       }else{
-        out+=renderInlineNodes(evalExpr(n.expr,scope)?n.ch:n.alt,scope,ctx);
+        out+=renderInlineNodes(evalExpr(n.expr,scope)?n.ch:n.alt,scope,ctx,{inSvg:inSvg});
       }
       continue;
     }

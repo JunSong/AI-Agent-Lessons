@@ -1173,13 +1173,13 @@ python -m unittest -v
         <rect x="10" y="10" width="130" height="100" rx="7" fill="#2563eb" fill-opacity=".09" stroke="#2563eb"></rect>
 
           <rect x="20" y="20" width="110" height="23" rx="4" fill="#2563eb" fill-opacity=".15"></rect>
-          <span style="">Task ID</span>
+          <text x="75" y="35" text-anchor="middle" font-size="11" fill="currentColor">Task ID</text>
 
           <rect x="20" y="49" width="110" height="23" rx="4" fill="#2563eb" fill-opacity=".15"></rect>
-          <span style="">State</span>
+          <text x="75" y="64" text-anchor="middle" font-size="11" fill="currentColor">State</text>
 
           <rect x="20" y="78" width="110" height="23" rx="4" fill="#2563eb" fill-opacity=".15"></rect>
-          <span style="">Version</span>
+          <text x="75" y="93" text-anchor="middle" font-size="11" fill="currentColor">Version</text>
 
       </svg>
       <div class="d-caption">回答：任务目前处于什么状态？</div>
@@ -1191,19 +1191,19 @@ python -m unittest -v
         <rect x="10" y="5" width="130" height="115" rx="7" fill="#0d9488" fill-opacity=".09" stroke="#0d9488"></rect>
 
           <rect x="20" y="12" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
-          <span style="">执行步骤</span>
+          <text x="75" y="24" text-anchor="middle" font-size="10" fill="currentColor">执行步骤</text>
 
           <rect x="20" y="33" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
-          <span style="">消息上下文</span>
+          <text x="75" y="45" text-anchor="middle" font-size="10" fill="currentColor">消息上下文</text>
 
           <rect x="20" y="54" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
-          <span style="">工具调用记录</span>
+          <text x="75" y="66" text-anchor="middle" font-size="10" fill="currentColor">工具调用记录</text>
 
           <rect x="20" y="75" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
-          <span style="">中间结果</span>
+          <text x="75" y="87" text-anchor="middle" font-size="10" fill="currentColor">中间结果</text>
 
           <rect x="20" y="96" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
-          <span style="">待执行操作</span>
+          <text x="75" y="108" text-anchor="middle" font-size="10" fill="currentColor">待执行操作</text>
 
       </svg>
       <div class="d-caption">回答：任务应该从哪里继续执行？</div>

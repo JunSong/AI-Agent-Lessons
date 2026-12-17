@@ -70,25 +70,25 @@ def chat(user_id, question):
         <rect x="5" y="8" width="160" height="214" rx="9" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
 
           <rect x="15" y="25" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
-          <span style="">API 接口</span>
+          <text x="49" y="45" font-size="9" text-anchor="middle" fill="currentColor">API 接口</text>
 
           <rect x="85" y="25" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
-          <span style="">Agent 循环</span>
+          <text x="119" y="45" font-size="9" text-anchor="middle" fill="currentColor">Agent 循环</text>
 
           <rect x="15" y="73" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
-          <span style="">模型调用</span>
+          <text x="49" y="93" font-size="9" text-anchor="middle" fill="currentColor">模型调用</text>
 
           <rect x="85" y="73" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
-          <span style="">权限校验</span>
+          <text x="119" y="93" font-size="9" text-anchor="middle" fill="currentColor">权限校验</text>
 
           <rect x="15" y="121" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
-          <span style="">工具执行</span>
+          <text x="49" y="141" font-size="9" text-anchor="middle" fill="currentColor">工具执行</text>
 
           <rect x="85" y="121" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
-          <span style="">数据库访问</span>
+          <text x="119" y="141" font-size="9" text-anchor="middle" fill="currentColor">数据库访问</text>
 
           <rect x="15" y="169" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
-          <span style="">日志与计费</span>
+          <text x="49" y="189" font-size="9" text-anchor="middle" fill="currentColor">日志与计费</text>
 
           <path d="M49 58 L119 73" stroke="#dc2626" stroke-opacity=".5" fill="none"></path>
 
@@ -111,23 +111,23 @@ def chat(user_id, question):
       <svg viewBox="0 0 170 230" width="100%">
 
           <rect x="10" y="8" width="150" height="32" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
-          <span style="">API 接入层</span>
+          <text x="85" y="28" font-size="11" text-anchor="middle" fill="currentColor">API 接入层</text>
           <path d="M85 40 v13 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
 
           <rect x="10" y="53" width="150" height="32" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
-          <span style="">应用服务层</span>
+          <text x="85" y="73" font-size="11" text-anchor="middle" fill="currentColor">应用服务层</text>
           <path d="M85 85 v13 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
 
           <rect x="10" y="98" width="150" height="32" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
-          <span style="">Agent 核心层</span>
+          <text x="85" y="118" font-size="11" text-anchor="middle" fill="currentColor">Agent 核心层</text>
           <path d="M85 130 v13 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
 
           <rect x="10" y="143" width="150" height="32" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
-          <span style="">能力接口层</span>
+          <text x="85" y="163" font-size="11" text-anchor="middle" fill="currentColor">能力接口层</text>
           <path d="M85 175 v13 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
 
           <rect x="10" y="188" width="150" height="32" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
-          <span style="">基础设施适配层</span>
+          <text x="85" y="208" font-size="11" text-anchor="middle" fill="currentColor">基础设施适配层</text>
 
       </svg>
       <div class="d-caption">职责明确，通过接口协作，局部实现可以独立替换。</div>
@@ -498,11 +498,11 @@ Agent 依赖的是模型能力接口，具体实现由系统启动时注入。
       <strong>直接依赖</strong>
       <svg viewBox="0 0 160 155" width="100%">
         <rect x="15" y="10" width="130" height="36" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
-        <span style="">Agent</span>
+        <text x="80" y="32" text-anchor="middle" font-size="12" fill="currentColor">Agent</text>
         <path d="M80 46 V103 l-4 -6 m4 6 l4 -6" stroke="#dc2626" fill="none"></path>
-        <span style="">依赖</span>
+        <text x="91" y="78" font-size="10" fill="currentColor">依赖</text>
         <rect x="15" y="104" width="130" height="36" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
-        <span style="">OpenAIModel</span>
+        <text x="80" y="126" text-anchor="middle" font-size="11" fill="currentColor">OpenAIModel</text>
       </svg>
       <div class="d-caption">业务代码绑定具体供应商。</div>
     </div>
@@ -511,15 +511,15 @@ Agent 依赖的是模型能力接口，具体实现由系统启动时注入。
       <strong>依赖抽象</strong>
       <svg viewBox="0 0 160 155" width="100%">
         <rect x="15" y="5" width="130" height="29" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
-        <span style="">Agent</span>
+        <text x="80" y="24" font-size="11" text-anchor="middle" fill="currentColor">Agent</text>
         <path d="M80 34 V55 l-4 -5 m4 5 l4 -5" stroke="#0d9488" fill="none"></path>
         <rect x="15" y="55" width="130" height="29" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"></rect>
-        <span style="">ModelPort</span>
+        <text x="80" y="74" font-size="11" text-anchor="middle" fill="currentColor">ModelPort</text>
         <path d="M38 116 V99 H80 V84 M122 116 V99 H80" stroke="#94a3b8" stroke-dasharray="3 2" fill="none"></path>
         <rect x="2" y="116" width="74" height="30" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
         <rect x="84" y="116" width="74" height="30" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
-        <span style="">真实模型</span>
-        <span style="">Mock模型</span>
+        <text x="39" y="135" text-anchor="middle" font-size="10" fill="currentColor">真实模型</text>
+        <text x="121" y="135" text-anchor="middle" font-size="10" fill="currentColor">Mock模型</text>
       </svg>
       <div class="d-caption">具体实现可以独立替换。</div>
     </div>
@@ -552,22 +552,22 @@ Agent 依赖的是模型能力接口，具体实现由系统启动时注入。
       <strong>模块化单体</strong>
       <svg viewBox="0 0 160 185" width="100%">
         <rect x="5" y="5" width="150" height="175" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".04"></rect>
-        <span style="">一个部署进程</span>
+        <text x="80" y="23" font-size="11" text-anchor="middle" fill="currentColor">一个部署进程</text>
 
           <rect x="15" y="33" width="130" height="23" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
-          <span style="">API</span>
+          <text x="80" y="48" font-size="10" text-anchor="middle" fill="currentColor">API</text>
 
           <rect x="15" y="61" width="130" height="23" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
-          <span style="">Agent Core</span>
+          <text x="80" y="76" font-size="10" text-anchor="middle" fill="currentColor">Agent Core</text>
 
           <rect x="15" y="89" width="130" height="23" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
-          <span style="">Model Gateway</span>
+          <text x="80" y="104" font-size="10" text-anchor="middle" fill="currentColor">Model Gateway</text>
 
           <rect x="15" y="117" width="130" height="23" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
-          <span style="">Tool Executor</span>
+          <text x="80" y="132" font-size="10" text-anchor="middle" fill="currentColor">Tool Executor</text>
 
           <rect x="15" y="145" width="130" height="23" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
-          <span style="">Repository</span>
+          <text x="80" y="160" font-size="10" text-anchor="middle" fill="currentColor">Repository</text>
 
       </svg>
       <div class="d-caption">模块独立，统一部署，通过进程内接口协作。</div>
@@ -578,19 +578,19 @@ Agent 依赖的是模型能力接口，具体实现由系统启动时注入。
       <svg viewBox="0 0 160 185" width="100%">
 
           <rect x="35" y="5" width="90" height="29" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
-          <span style="">API</span>
+          <text x="80" y="23" text-anchor="middle" font-size="10" fill="currentColor">API</text>
 
           <rect x="35" y="50" width="90" height="29" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
-          <span style="">Agent Core</span>
+          <text x="80" y="68" text-anchor="middle" font-size="10" fill="currentColor">Agent Core</text>
 
           <rect x="2" y="100" width="74" height="29" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
-          <span style="">Gateway</span>
+          <text x="39" y="118" text-anchor="middle" font-size="10" fill="currentColor">Gateway</text>
 
           <rect x="84" y="100" width="74" height="29" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
-          <span style="">Tools</span>
+          <text x="121" y="118" text-anchor="middle" font-size="10" fill="currentColor">Tools</text>
 
           <rect x="35" y="151" width="90" height="29" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
-          <span style="">Data Service</span>
+          <text x="80" y="169" text-anchor="middle" font-size="10" fill="currentColor">Data Service</text>
 
         <path d="M80 34 V50 M80 79 V90 H39 V100 M80 90 H121 V100 M39 129 V140 H80 V151 M121 129 V140 H80" stroke="#94a3b8" fill="none" stroke-dasharray="3 2"></path>
       </svg>
