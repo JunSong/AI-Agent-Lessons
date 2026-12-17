@@ -425,7 +425,7 @@ def build_summary(md, title):
 # ---------------------------------------------------------------- 页面模板
 
 CSS = """
-:root{--bg:#f7f8fa;--panel:#fff;--t1:#1a1d24;--t2:#414754;--t3:#7c8492;--accent:#2563eb;--border:#e2e5ea;--code:#f4f6f9}
+:root{--bg:#f7f8fa;--panel:#fff;--t1:#1a1d24;--t2:#414754;--t3:#7c8492;--accent:#2563eb;--accent-bg:rgba(37,99,235,.08);--border:#e2e5ea;--code:#f4f6f9;--ok:#16a34a;--no:#dc2626;--cs0:#2563eb;--cs1:#d97706;--cs2:#7c3aed;--cs3:#0a7d33}
 /* DIL widget（滑块 / 分段 / 进度条）的 --d-* 变量，跟随页面明暗主题 */
 :root{--d-bg:var(--bg);--d-panel:var(--panel);--d-panel2:#f1f3f6;--d-border:var(--border);--d-t1:var(--t1);--d-t2:var(--t2);--d-t3:var(--t3);--d-accent:var(--accent);--d-accent-bg:rgba(37,99,235,.08);--d-track:#dfe3ea;--d-code-bg:var(--code);--d-unit:6px}
 *{box-sizing:border-box}
@@ -475,7 +475,7 @@ blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:6px 16px;co
 .chart-label{fill:var(--t2);font-size:11px}
 .chart-value{fill:var(--t1);font-size:10px}
 .chart-legend-text{fill:var(--t2);font-size:11px}
-.chart-s0{fill:#2563eb;stroke:#2563eb}.chart-s1{fill:#d97706;stroke:#d97706}.chart-s2{fill:#7c3aed;stroke:#7c3aed}.chart-s3{fill:#0a7d33;stroke:#0a7d33}
+.chart-s0{fill:var(--cs0);stroke:var(--cs0)}.chart-s1{fill:var(--cs1);stroke:var(--cs1)}.chart-s2{fill:var(--cs2);stroke:var(--cs2)}.chart-s3{fill:var(--cs3);stroke:var(--cs3)}
 .chart-data{margin:8px 0 10px;font-size:12px;color:var(--t3)}
 .chart-data summary{cursor:pointer;color:var(--accent)}
 .chart-data .table-wrap{margin-top:8px}
@@ -495,8 +495,8 @@ blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:6px 16px;co
 .quiz.submitted .quiz-result{display:block}
 .quiz.submitted .quiz-submit{display:none}
 .quiz-verdict{display:block;font-size:12.5px;font-weight:600;margin:4px 0 2px}
-.quiz-verdict.ok{color:#16a34a}
-.quiz-verdict.no{color:#dc2626}
+.quiz-verdict.ok{color:var(--ok)}
+.quiz-verdict.no{color:var(--no)}
 .quiz .d-caption{text-align:left;margin:4px 0 0;font-size:12px;color:var(--d-t2);line-height:1.7}
 .quiz .d-btn{cursor:pointer}
 .quiz .d-btn:disabled{cursor:not-allowed}
@@ -575,7 +575,56 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-
 .widget .d-cond{display:block}
 .widget .d-cond-t,.widget .d-cond-f{display:block}
 .widget .d-box.d-theme-dark{--d-t1:#e6e8ee;--d-t2:#b6bcc9;--d-t3:#8b93a3;--d-accent:#6ea8fe;--d-accent-bg:rgba(110,168,254,.12);--d-panel:#1d2129;--d-panel2:#232833;--d-border:#3b4250;color:var(--d-t1)}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#171a21;--t1:#e6e8ee;--t2:#b6bcc9;--t3:#8b93a3;--accent:#6ea8fe;--border:#2a2f3a;--code:#0b0d12;--d-bg:#0f1115;--d-panel:#171a21;--d-panel2:#1d2129;--d-border:#2a2f3a;--d-t1:#e6e8ee;--d-t2:#b6bcc9;--d-t3:#8b93a3;--d-accent:#6ea8fe;--d-accent-bg:rgba(110,168,254,.12);--d-track:#343a46;--d-code-bg:#0b0d12}.quiz-verdict.ok{color:#4ade80}.quiz-verdict.no{color:#f87171}.chart-s0{fill:#6ea8fe;stroke:#6ea8fe}.chart-s1{fill:#ffb454;stroke:#ffb454}.chart-s2{fill:#c792ea;stroke:#c792ea}.chart-s3{fill:#7ee0a1;stroke:#7ee0a1}}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#171a21;--t1:#e6e8ee;--t2:#b6bcc9;--t3:#8b93a3;--accent:#6ea8fe;--accent-bg:rgba(110,168,254,.12);--border:#2a2f3a;--code:#0b0d12;--ok:#4ade80;--no:#f87171;--cs0:#6ea8fe;--cs1:#ffb454;--cs2:#c792ea;--cs3:#7ee0a1;--d-bg:#0f1115;--d-panel:#171a21;--d-panel2:#1d2129;--d-border:#2a2f3a;--d-t1:#e6e8ee;--d-t2:#b6bcc9;--d-t3:#8b93a3;--d-accent:#6ea8fe;--d-accent-bg:rgba(110,168,254,.12);--d-track:#343a46;--d-code-bg:#0b0d12}}
+/* 主题切换：与首页 / 阅读器共享 localStorage 的 `dil-theme`。
+   body.light / body.dark 特异性高于 :root，能覆盖系统偏好；无 JS 时仍自动跟随系统。 */
+body.light{--bg:#f7f8fa;--panel:#fff;--t1:#1a1d24;--t2:#414754;--t3:#7c8492;--accent:#2563eb;--accent-bg:rgba(37,99,235,.08);--border:#e2e5ea;--code:#f4f6f9;--ok:#16a34a;--no:#dc2626;--cs0:#2563eb;--cs1:#d97706;--cs2:#7c3aed;--cs3:#0a7d33;--d-bg:#f7f8fa;--d-panel:#fff;--d-panel2:#f1f3f6;--d-border:#e2e5ea;--d-t1:#1a1d24;--d-t2:#414754;--d-t3:#7c8492;--d-accent:#2563eb;--d-accent-bg:rgba(37,99,235,.08);--d-track:#dfe3ea;--d-code-bg:#f4f6f9}
+body.dark{--bg:#0f1115;--panel:#171a21;--t1:#e6e8ee;--t2:#b6bcc9;--t3:#8b93a3;--accent:#6ea8fe;--accent-bg:rgba(110,168,254,.12);--border:#2a2f3a;--code:#0b0d12;--ok:#4ade80;--no:#f87171;--cs0:#6ea8fe;--cs1:#ffb454;--cs2:#c792ea;--cs3:#7ee0a1;--d-bg:#0f1115;--d-panel:#171a21;--d-panel2:#1d2129;--d-border:#2a2f3a;--d-t1:#e6e8ee;--d-t2:#b6bcc9;--d-t3:#8b93a3;--d-accent:#6ea8fe;--d-accent-bg:rgba(110,168,254,.12);--d-track:#343a46;--d-code-bg:#0b0d12}
+/* ---- 课程目录侧栏 / 顶栏：与阅读器 #sidebar、#topbar 同一套视觉语言 ---- */
+#app{display:flex;min-height:100vh}
+#sidebar{position:fixed;top:0;bottom:0;left:0;width:270px;z-index:30;display:flex;flex-direction:column;
+  background:var(--panel);border-right:1px solid var(--border);overflow:hidden}
+.sb-head{padding:18px 18px 12px;border-bottom:1px solid var(--border)}
+.sb-head h1{font-size:15px;margin:0 0 4px;font-weight:700;letter-spacing:.2px}
+.sb-head .sub{font-size:11px;color:var(--t3)}
+.sb-head h1 a{color:var(--t1)}
+.search-wrap{margin:12px 14px 6px;position:relative}
+.search-wrap input{width:100%;background:var(--code);border:1px solid var(--border);border-radius:8px;
+  color:var(--t1);padding:8px 10px 8px 30px;font-size:13px;outline:none;font-family:inherit}
+.search-wrap input:focus{border-color:var(--accent)}
+.search-wrap::before{content:"⌕";position:absolute;left:10px;top:6px;color:var(--t3);font-size:16px}
+#nav{position:relative;overflow-y:auto;flex:1;padding:6px 8px 20px}
+.wk-title{font-size:11px;color:var(--t3);letter-spacing:.6px;margin:16px 10px 6px;font-weight:600}
+.nav-item{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:7px;
+  font-size:12.5px;color:var(--t2);text-decoration:none;transition:background .12s}
+.nav-item:hover{background:var(--code);color:var(--t1);text-decoration:none}
+.nav-item.active{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.nav-item .num{font-variant-numeric:tabular-nums;color:var(--t3);min-width:26px;font-size:11px}
+.nav-item.active .num{color:var(--accent)}
+.nav-item[hidden],.wk-title[hidden]{display:none}
+.sb-foot{padding:10px 14px;border-top:1px solid var(--border);font-size:11.5px;color:var(--t3)}
+.sb-foot a{color:var(--t2)}
+#sb-mask{display:none}
+#main{flex:1;min-width:0;margin-left:270px}
+#topbar{height:46px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;
+  padding:0 20px;background:var(--bg);position:sticky;top:0;z-index:20}
+#topbar .crumb{font-size:12px;color:var(--t3);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-btn{background:var(--code);border:1px solid var(--border);color:var(--t2);border-radius:7px;
+  padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit;text-decoration:none;white-space:nowrap}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.icon-btn.disabled{opacity:.35;cursor:default}
+.icon-btn.disabled:hover{border-color:var(--border);color:var(--t2)}
+.sb-toggle{display:none}
+.wrap{max-width:860px;margin:0 auto;padding:28px 40px 80px}
+@media(max-width:960px){
+  #sidebar{transform:translateX(-100%);transition:transform .2s;box-shadow:8px 0 28px rgba(0,0,0,.18)}
+  #app.sb-open #sidebar{transform:none}
+  #main{margin-left:0}
+  .sb-toggle{display:inline-block}
+  #app.sb-open #sb-mask{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25}
+  #topbar{padding:0 12px;gap:8px}
+  .wrap{padding:24px 20px 70px}
+}
 """
 
 PAGE = '''<!DOCTYPE html>
@@ -599,6 +648,18 @@ PAGE = '''<!DOCTYPE html>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
+<div id="app">
+<aside id="sidebar" aria-label="课程目录">
+  <div class="sb-head"><h1><a href="{home}">AI Agent 从零到企业实战</a></h1>
+    <div class="sub">完整 84 课 · 12 周 · 静态课页</div></div>
+  <div class="search-wrap"><input id="search" type="search" placeholder="搜索课程标题 / 编号…" aria-label="搜索课程"></div>
+  <nav id="nav">{sidebar}</nav>
+  <div class="sb-foot"><a href="{home}">课程首页</a> · <a href="{reader}">交互式阅读器</a> · <a href="../../glossary.html">概念索引</a></div>
+</aside>
+<div id="sb-mask"></div>
+<div id="main">
+<div id="topbar">{topbar}</div>
+<div id="content">
 <div class="wrap">
 <nav class="crumb"><a href="{home}">首页</a> / <a href="{home}#week-{w}">第 {w} 周 · {week_name}</a> / 第 {n:02d} 课</nav>
 <h1>{h1}</h1>
@@ -609,6 +670,9 @@ PAGE = '''<!DOCTYPE html>
 <div class="pager">{prev_link}{next_link}</div>
 <p style="margin-top:18px"><a href="{reader}">→ 打开交互式阅读器（滑块、自测、图表完整体验）</a> · <a href="{md_rel}">本课 Markdown 原文</a></p>
 <footer>作者：{author_link} · 内容协议 <a href="{license_url}">CC BY-NC-SA 4.0</a> · <a href="{home}">课程首页</a></footer>
+</div>
+</div>
+</div>
 </div>
 <script defer src="{hljs_js}"></script>
 <script src="{katex_js}"></script>
@@ -750,6 +814,70 @@ if (window.katex) {{
   document.addEventListener('DOMContentLoaded', initQuiz);
   window.addEventListener('load', initQuiz);
 }})();
+
+(function(){{
+  // 侧栏 / 顶栏：只做增强。84 课导航链接、正文、答案全部由服务端直出。
+  var KEY='dil-theme';
+  var app=document.getElementById('app');
+  var body=document.body;
+  var themeBtn=document.getElementById('themeBtn');
+  function savedLight(){{
+    try{{
+      var v=localStorage.getItem(KEY);
+      if(v==='light') return true;
+      if(v==='dark') return false;
+    }}catch(e){{}}
+    // 未设置过主题时与首页 / 阅读器一致，默认深色（CSS 的 prefers-color-scheme
+    // 只作为无 JS 场景的兜底）。
+    return false;
+  }}
+  function applyTheme(light){{
+    body.classList.toggle('light',light);
+    body.classList.toggle('dark',!light);
+    if(themeBtn) themeBtn.textContent=light?'☾ 深色':'☀ 浅色';
+  }}
+  applyTheme(savedLight());
+  if(themeBtn) themeBtn.addEventListener('click',function(){{
+    var light=!body.classList.contains('light');
+    applyTheme(light);
+    try{{ localStorage.setItem(KEY,light?'light':'dark'); }}catch(e){{}}
+  }});
+  window.addEventListener('storage',function(e){{ if(e.key===KEY) applyTheme(savedLight()); }});
+
+  var menuBtn=document.getElementById('menuBtn');
+  var mask=document.getElementById('sb-mask');
+  function setOpen(v){{
+    if(app) app.classList.toggle('sb-open',v);
+    if(menuBtn) menuBtn.setAttribute('aria-expanded',v?'true':'false');
+  }}
+  if(menuBtn) menuBtn.addEventListener('click',function(){{
+    setOpen(!app.classList.contains('sb-open'));
+  }});
+  if(mask) mask.addEventListener('click',function(){{ setOpen(false); }});
+  document.addEventListener('keydown',function(e){{ if(e.key==='Escape') setOpen(false); }});
+
+  var nav=document.getElementById('nav');
+  var search=document.getElementById('search');
+  if(nav && search) search.addEventListener('input',function(){{
+    var q=search.value.trim().toLowerCase();
+    var items=nav.querySelectorAll('.nav-item');
+    for(var i=0;i<items.length;i++) items[i].hidden=!!q && items[i].textContent.toLowerCase().indexOf(q)<0;
+    var titles=nav.querySelectorAll('.wk-title');
+    for(var j=0;j<titles.length;j++){{
+      var t=titles[j], el=t.nextElementSibling, any=false;
+      while(el && el.classList && el.classList.contains('nav-item')){{
+        if(!el.hidden){{ any=true; break; }}
+        el=el.nextElementSibling;
+      }}
+      t.hidden=!any;
+    }}
+  }});
+  // 当前课滚到侧栏视野中间：只滚侧栏，不动页面滚动位置。
+  if(nav){{
+    var active=nav.querySelector('.nav-item.active');
+    if(active) nav.scrollTop=Math.max(0,active.offsetTop-nav.clientHeight/2);
+  }}
+}})();
 </script>
 <script type="module">
 (function(){{
@@ -762,7 +890,8 @@ if (window.katex) {{
   import('{mermaid_js}').then(function(){{
     var mermaid = window.mermaid;
     if (!mermaid) return;
-    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    // 跟随页面当前主题（body 的 light/dark 类由主脚本按共享主题值设置）。
+    var dark = !document.body.classList.contains('light');
     mermaid.initialize({{
       startOnLoad: false,
       securityLevel: 'strict',
@@ -892,6 +1021,43 @@ def inject_quiz(body_html, qs):
              + qa_items(qs) + '\n' + quiz_controls() + '</div></section>\n')
     return body_html[:cut] + block + body_html[m.end():], ''
 
+def lesson_href(target, cur_w):
+    """从 lessons/week-XX/day-NN.html 出发到另一课的相对路径（跨周要带目录）。"""
+    fname = f'day-{target["n"]:02d}.html'
+    return fname if target['w'] == cur_w else f'../week-{target["w"]:02d}/{fname}'
+
+def sidebar_html(cur):
+    """课程目录侧栏：84 课链接全部服务端直出，按周分组，当前课高亮。
+
+    不依赖 JS 生成内容，搜索引擎 / AI 爬虫可直接抓到全站导航；JS 仅负责
+    搜索过滤、当前课滚入视野与窄屏抽屉。
+    """
+    parts, last_w = [], None
+    for x in LESSONS:
+        if x['w'] != last_w:
+            last_w = x['w']
+            parts.append(f'<div class="wk-title">第 {last_w} 周 · '
+                         f'{html.escape(WEEK_NAMES.get(last_w, ""))}</div>')
+        active = x['n'] == cur['n']
+        aria = ' aria-current="page"' if active else ''
+        parts.append(f'<a class="nav-item{" active" if active else ""}" '
+                     f'href="{lesson_href(x, cur["w"])}"{aria}>'
+                     f'<span class="num">{x["n"]:02d}</span>'
+                     f'<span>{html.escape(x["title"])}</span></a>')
+    return '\n'.join(parts)
+
+def topbar_html(cur):
+    """顶栏：目录按钮（窄屏）、课名、主题切换、上/下一课，与阅读器 #topbar 对齐。"""
+    def nav(x, label):
+        if not x: return f'<span class="icon-btn disabled">{label}</span>'
+        return f'<a class="icon-btn" href="{lesson_href(x, cur["w"])}">{label}</a>'
+    return ('<button class="icon-btn sb-toggle" id="menuBtn" type="button" '
+            'aria-label="打开课程目录" aria-expanded="false">☰ 目录</button>'
+            f'<div class="crumb">第 {cur["n"]}/84 课 · {html.escape(cur["title"])}</div>'
+            '<button class="icon-btn" id="themeBtn" type="button">☀ 浅色</button>'
+            + nav(BY_N.get(cur['n'] - 1), '← 上一课')
+            + nav(BY_N.get(cur['n'] + 1), '下一课 →'))
+
 def build_one(l, out_dir):
     n = l['n']; w = l['w']; title = l['title']
     md_path = os.path.join(BASE, l['file'])
@@ -922,9 +1088,7 @@ def build_one(l, out_dir):
     def mk(x, label):
         if not x: return ''
         # 跨周时上/下篇在别的 week 目录，必须用带目录的相对路径
-        fname = f'day-{x["n"]:02d}.html'
-        href = fname if x['w'] == w else f'../week-{x["w"]:02d}/{fname}'
-        return f'<a href="{href}">{label}</a>'
+        return f'<a href="{lesson_href(x, w)}">{label}</a>'
     prev_link = mk(prev_l, '← 上一篇') or '<span></span>'
     next_link = mk(next_l, '下一篇 →') or '<span></span>'
     url = f'{SITE}/lessons/week-{w:02d}/day-{n:02d}.html'
@@ -952,6 +1116,7 @@ def build_one(l, out_dir):
         h1=html.escape(h1), level=html.escape(meta.get('level', l.get('level', '入门'))),
         cost=html.escape(meta.get('api_cost', l.get('api_cost', '0 元'))),
         author=AUTHOR, author_link=AUTHOR_LINK, tldr=tldr, body=body_html,
+        sidebar=sidebar_html(l), topbar=topbar_html(l),
         quiz=quiz_html, prev_link=prev_link, next_link=next_link,
         reader=SITE + '/reader.html#day-' + str(n),
         md_rel=html.escape(os.path.basename(l['file'])),
