@@ -49,8 +49,8 @@ jobs:
           cp LICENSE CONTENT_LICENSE.md COMMERCIAL-LICENSE.md dist/
           cp curriculum.yaml catalog.json dist/
 
-          # 3) 站点首页
-          cp tools/site_index.html dist/index.html
+          # 3) 站点首页（课程目录从 catalog.json 自动生成）
+          python3 tools/build_index.py dist/index.html
 
           # 4) 校验产物
           test -s dist/reader.html

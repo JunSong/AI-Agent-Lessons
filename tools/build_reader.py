@@ -301,7 +301,24 @@ function renderContentOnly(){
   content.innerHTML=`<article class="article">${html}</article>`;
   bindInteractions();
 }
-function go(i){ if(i<0||i>=DATA.length)return; render(i); }
+function go(i){ if(i<0||i>=DATA.length)return; render(i); syncHash(); }
+
+/* 支持从外部用 #day-N 直达某课（如首页课程名点击跳转） */
+function lessonFromHash(){
+  const m=/^#day-(\d+)$/.exec(location.hash||'');
+  if(!m)return -1;
+  const n=parseInt(m[1],10);
+  return DATA.findIndex(c=>c.n===n);
+}
+function syncHash(){
+  const c=DATA[cur]; if(!c)return;
+  const want='#day-'+c.n;
+  if(location.hash!==want) history.replaceState(null,'',want);
+}
+window.addEventListener('hashchange',()=>{
+  const i=lessonFromHash();
+  if(i>=0&&i!==cur) render(i);
+});
 
 /* ===== 交互控件：静默更新 state 后，用新 HTML 对现有 DOM 打补丁（不替换节点，拖动不中断） =====
  * 对齐策略：交互控件用 data-sid/data-cbid 精确定位；普通节点按同层级索引对齐。
@@ -625,7 +642,8 @@ document.onkeydown=e=>{
   if(e.key==='ArrowLeft')go(cur-1);
   if(e.key==='ArrowRight')go(cur+1);
 };
-buildNav(''); render(0);
+buildNav('');
+{const i=lessonFromHash(); render(i>=0?i:0);}
 """
 
 JS = JS.replace('__DATA__', DATA_JSON)
