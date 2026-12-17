@@ -239,6 +239,17 @@ svg{max-width:100%;height:auto;display:block;margin:14px auto}
 .d-math-inline{display:inline}
 .d-math-fallback{color:#e5a3c0;background:rgba(229,163,192,.08);border-radius:4px;padding:1px 4px;font-size:12.5px}
 body.light .d-math-fallback{color:#a31545;background:rgba(163,21,69,.06)}
+/* 固定深色盒子（theme="dark"）：背景写死为深色，浅色主题下必须把盒内的
+   语义色变量也固定在深色配色，否则文字会随页面变成深色而看不清。
+   在盒子级别重定义变量，内联 style="color:var(--d-t2)" 的子元素也会跟着变亮。 */
+.d-box.d-theme-dark{
+  --d-t1:#e6e8ee; --d-t2:#b6bcc9; --d-t3:#8b93a3;
+  --d-accent:#6ea8fe; --d-accent-bg:rgba(110,168,254,.12);
+  --d-panel:#1d2129; --d-panel2:#232833; --d-border:#3b4250; --d-code-bg:#0b0d12;
+  color:var(--d-t1);
+}
+.d-box.d-theme-dark strong,body.light .d-box.d-theme-dark strong{color:#fff}
+.d-box.d-theme-dark .d-code code,body.light .d-box.d-theme-dark .d-code code{color:#c8d3e0}
 /* 主题切换 */
 body.light{
   --d-bg:#f7f8fa; --d-panel:#fff; --d-panel2:#f1f3f6; --d-border:#e2e5ea;

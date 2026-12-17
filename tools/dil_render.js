@@ -553,6 +553,10 @@ function component(name,attrs,inner,ctx,opts){
     case 'box':case 'card':{
       let cls='d-box'+(name==='card'?' d-card':'');
       let st='';
+      // theme="dark" 的盒子背景写死为深色，切到浅色页面主题时盒内文字必须保持亮色。
+      // 用类名让 CSS 在盒子上重定义 --d-t1/--d-t2/--d-t3 等变量，
+      // 这样内联 style="color:var(--d-t2)" 的子元素也会跟着变亮。
+      if(val2str(attrs.theme)==='dark')cls+=' d-theme-dark';
       if(attrs.border)cls+=' d-border';
       // DIL 常用语义背景色：ChatGPT 内置主题中这些名称有预设底色，
       // 离线渲染器也要给出对应颜色，否则流程图节点会退化成裸文本。
