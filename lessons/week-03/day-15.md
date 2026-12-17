@@ -4,6 +4,7 @@ week: 3
 day: 1
 title: "什么才是真正的 AI Agent？"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 15 课：什么才是真正的 AI Agent？
 从今天开始，我们正式进入 AI Agent 的核心知识体系。

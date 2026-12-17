@@ -4,6 +4,7 @@ week: 3
 day: 3
 title: "深入理解 Agent Loop：智能体控制循环"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 17 课：深入理解 Agent Loop：智能体控制循环
 已推送课程占比 20.24%，不代表实际学习完成率。

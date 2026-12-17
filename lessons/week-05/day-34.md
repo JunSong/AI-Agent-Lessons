@@ -4,6 +4,7 @@ week: 5
 day: 6
 title: "引用溯源与幻觉：如何让企业 AI 的答案可信？"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 34 课：引用溯源与幻觉：如何让企业 AI 的答案可信？
 包含 YAML 元数据、Mermaid 图解、完整源码、作业及答案

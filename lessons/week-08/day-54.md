@@ -4,6 +4,7 @@ week: 8
 day: 5
 title: "审批链：让 Agent 安全执行高风险操作"
 duration: "65 分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 54 课：审批链：让 Agent 安全执行高风险操作
 企业业务系统集成

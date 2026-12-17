@@ -3,6 +3,7 @@ lesson: 67
 week: 10
 day: 4
 title: "可观测性：如何看清 Agent 的内部运行过程？"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 67 课：可观测性：如何看清 Agent 的内部运行过程？
 上一课，我们学习了如何通过回归评测判断 Agent 的新版本是否出现能力退化。

@@ -4,6 +4,7 @@ week: 12
 day: 2
 title: "企业 Agent 的需求分析与验收标准"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 79 课：企业 Agent 的需求分析与验收标准
 上一课，我们学习了如何选择企业 Agent 的业务场景，以及如何通过 ROI 判断项目是否值得投入。

@@ -3,6 +3,7 @@ lesson: 12
 week: 2
 day: 5
 title: "流式响应与错误处理"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 12 课：流式响应与错误处理
 学习时间

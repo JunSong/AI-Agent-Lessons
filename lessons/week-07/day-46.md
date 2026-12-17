@@ -4,6 +4,7 @@ week: 7
 day: 4
 title: "Agent 状态持久化与断点恢复"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 46 课：Agent 状态持久化与断点恢复
 已推送54.76%，不代表实际学习完成率。

@@ -3,6 +3,7 @@ lesson: 60
 week: 9
 day: 4
 title: "沙箱与最小权限：如何限制 Agent 的实际执行能力？"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 60 课：沙箱与最小权限：如何限制 Agent 的实际执行能力？
 上一课，我们解决了敏感数据与 PII 的保护问题。今天，我们进一步研究 Agent 的执行安全。

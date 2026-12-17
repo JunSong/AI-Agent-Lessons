@@ -5,6 +5,7 @@ day: 3
 title: "Token、Tokenizer 与上下文窗口"
 duration: "75 分钟"
 api_cost: "0 元"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 03 课：Token、Tokenizer 与上下文窗口
 2026 年 12 月 12 日 · 大模型基础篇

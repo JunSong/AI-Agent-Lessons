@@ -6,6 +6,7 @@ title: "提示词与角色消息——大模型如何理解指令？"
 duration: "70 分钟"
 environment: "Python 3.11+"
 api_cost: "0 元"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 04 课：提示词与角色消息——大模型如何理解指令？
 前三节课，我们已经建立了对人工智能、大语言模型文本生成、Tokenizer 和上下文窗口的基本认知。

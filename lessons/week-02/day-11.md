@@ -3,6 +3,7 @@ lesson: 11
 week: 2
 day: 4
 title: "Tool Calling——大模型如何调用外部工具？"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 11 课：Tool Calling——大模型如何调用外部工具？
 学习时间

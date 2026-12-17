@@ -3,6 +3,7 @@ lesson: 66
 week: 10
 day: 3
 title: "回归评测：如何防止 Agent 越改越差？"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 66 课：回归评测：如何防止 Agent 越改越差？
 上一课，我们学习了如何通过实际业务状态判断 Agent 是否完成任务，并计算任务成功率。

@@ -4,6 +4,7 @@ week: 11
 day: 5
 title: "企业 Agent 的 CI/CD 持续集成与持续交付"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 75 课：企业 Agent 的 CI/CD 持续集成与持续交付
 上一课，我们学习了如何使用 Docker 将 Agent 应用、API 服务、Worker 和运行环境进行标准化封装。

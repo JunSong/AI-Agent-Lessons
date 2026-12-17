@@ -4,6 +4,7 @@ week: 12
 day: 7
 title: "最终答辩与后续学习路线图"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 84 课：最终答辩与后续学习路线图
 W12 Day7 · AI Agent 从零到企业实战 · 2026年12月16日

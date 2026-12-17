@@ -4,6 +4,7 @@ week: 7
 day: 6
 title: "MCP 工具协议：让 Agent 标准化接入外部世界"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 48 课：MCP 工具协议：让 Agent 标准化接入外部世界
 已推送57.14%，实际学习进度以作业和学习记录为准。

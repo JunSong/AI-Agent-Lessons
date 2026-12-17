@@ -4,6 +4,7 @@ week: 8
 day: 1
 title: "SQL 与数据访问：让 Agent 安全地查询企业数据库"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 50 课：SQL 与数据访问：让 Agent 安全地查询企业数据库
 从今天开始，我们正式进入企业 Agent 系统集成阶段。

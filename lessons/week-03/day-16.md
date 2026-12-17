@@ -4,6 +4,7 @@ week: 3
 day: 2
 title: "工作流与 Agent 的本质区别"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 16 课：工作流与 Agent 的本质区别
 已推送课程占比 19.05%，不代表实际学习完成率。

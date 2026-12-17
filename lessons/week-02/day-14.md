@@ -4,6 +4,7 @@ week: 2
 day: 7
 title: "实战：从零开发一个能够调用天气和计算器的 AI 助理"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 14 课：实战：从零开发一个能够调用天气和计算器的 AI 助理
 包含 YAML 元数据、Mermaid 图解、源码及课后作业

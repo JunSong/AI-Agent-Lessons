@@ -4,6 +4,7 @@ week: 12
 day: 4
 title: "端到端 Capstone 企业 Agent 开发"
 duration: "75分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 81 课：端到端 Capstone 企业 Agent 开发
 W12 Day4 · AI Agent 从零到企业实战 · 2026年12月16日

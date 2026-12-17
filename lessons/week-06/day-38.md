@@ -4,6 +4,7 @@ week: 6
 day: 3
 title: "上下文压缩：如何让 Agent 用更少的 Token 完成复杂任务？"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 38 课：上下文压缩：如何让 Agent 用更少的 Token 完成复杂任务？
 上一课，我们解决了 Agent 如何跨会话保存和读取记忆的问题。

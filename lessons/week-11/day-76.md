@@ -4,6 +4,7 @@ week: 11
 day: 6
 title: "企业 Agent 的监控与告警体系"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 76 课：企业 Agent 的监控与告警体系
 上一课，我们学习了如何通过 CI/CD 实现 Agent 的持续集成、行为评测、发布门禁和版本管理。

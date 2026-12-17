@@ -4,6 +4,7 @@ week: 7
 day: 1
 title: "工作流编排：Workflow Orchestration 的原理与实现"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 43 课：工作流编排：Workflow Orchestration 的原理与实现
 课程覆盖进度51.2%，不代表实际学习完成度。

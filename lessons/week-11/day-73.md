@@ -4,6 +4,7 @@ week: 11
 day: 3
 title: "企业 Agent 的数据库与消息系统设计"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 73 课：企业 Agent 的数据库与消息系统设计
 上一课，我们学习了任务队列、Worker、任务状态机、失败重试和幂等性，并使用 SQLite 实现了一个持久化任务队列。

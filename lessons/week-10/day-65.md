@@ -3,6 +3,7 @@ lesson: 65
 week: 10
 day: 2
 title: "任务成功率：Agent 到底有没有完成任务？"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 65 课：任务成功率：Agent 到底有没有完成任务？
 上一课，我们学习了如何构建评测数据集。今天进一步研究评测体系中最重要的业务指标之一：任务成功率（Task Success Rate，简称 TSR）。

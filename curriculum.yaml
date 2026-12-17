@@ -9,6 +9,9 @@ total_lessons: 84
 weeks: 12
 lessons_per_week: 7
 language: zh-CN
+code_license: MIT
+content_license: "CC BY-NC-SA 4.0"
+commercial_license: "Commercial use requires separate authorization (see COMMERCIAL-LICENSE.md)"
 
 weeks:
   - id: 1

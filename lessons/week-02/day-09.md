@@ -3,6 +3,7 @@ lesson: 9
 week: 2
 day: 2
 title: "Few-shot Prompting——大模型如何通过示例学习任务"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 09 课：Few-shot Prompting——大模型如何通过示例学习任务
 学习时间

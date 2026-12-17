@@ -4,6 +4,7 @@ week: 3
 day: 5
 title: "工具注册与 Schema：构建 Agent 的能力体系"
 duration: "65 分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 19 课：工具注册与 Schema：构建 Agent 的能力体系
 第三周：Agent 核心原理

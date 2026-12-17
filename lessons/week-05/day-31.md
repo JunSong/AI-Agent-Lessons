@@ -4,6 +4,7 @@ week: 5
 day: 3
 title: "文档分块 Chunking：为什么不能直接把整篇文档向量化？"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 31 课：文档分块 Chunking：为什么不能直接把整篇文档向量化？
 前两节课，我们学习了 Embedding 和向量相似度，解决了如何将文本转换成向量，以及如何比较向量之间的相关性。

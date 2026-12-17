@@ -3,6 +3,7 @@ lesson: 72
 week: 11
 day: 2
 title: "任务队列与 Agent 异步执行机制"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 72 课：任务队列与 Agent 异步执行机制
 上一课，我们学习了企业 Agent 系统的架构分层。今天，我们进一步解决 Agent 系统从 Demo 走向生产环境时，几乎必然遇到的一个问题：长时间任务的执行与管理。

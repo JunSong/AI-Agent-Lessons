@@ -4,6 +4,7 @@ week: 5
 day: 5
 title: "RAG 检索增强生成：让大模型真正使用企业私有知识"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 33 课：RAG 检索增强生成：让大模型真正使用企业私有知识
 前面四节课，我们分别学习了 Embedding、向量相似度、Chunking 和向量数据库。今天，我们将这些知识串联起来，构建一套完整的 RAG 系统。

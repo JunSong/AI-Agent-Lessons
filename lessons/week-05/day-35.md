@@ -4,6 +4,7 @@ week: 5
 day: 7
 title: "周实践：构建企业知识库问答系统"
 duration: "75分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 35 课：周实践：构建企业知识库问答系统
 过去六节课，我们分别学习了 Embedding、向量相似度、Chunking、向量数据库、RAG 和引用溯源。

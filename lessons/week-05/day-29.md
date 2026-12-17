@@ -4,6 +4,7 @@ week: 5
 day: 1
 title: "Embedding：计算机如何理解文本的语义？"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 29 课：Embedding：计算机如何理解文本的语义？
 从今天开始，我们将进入 AI Agent 开发中非常重要的一个领域：RAG（检索增强生成）。

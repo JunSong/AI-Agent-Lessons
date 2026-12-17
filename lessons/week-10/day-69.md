@@ -3,6 +3,7 @@ lesson: 69
 week: 10
 day: 6
 title: "缓存降本：Prompt Cache、语义缓存与工具结果缓存"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 69 课：缓存降本：Prompt Cache、语义缓存与工具结果缓存
 上一课，我们学习了如何计算 Agent 的 Token 成本、成功任务成本，以及如何衡量系统的响应延迟。

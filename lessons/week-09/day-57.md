@@ -4,6 +4,7 @@ week: 9
 day: 1
 title: "Prompt Injection：为什么 Agent 会被恶意指令欺骗？"
 duration: "60分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 57 课：Prompt Injection：为什么 Agent 会被恶意指令欺骗？
 从今天开始，我们正式进入第九周——企业 Agent 安全体系。

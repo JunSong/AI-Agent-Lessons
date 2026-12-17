@@ -4,6 +4,7 @@ week: 4
 day: 3
 title: "Agent 工具执行层（Tool Execution Layer）"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 24 课：Agent 工具执行层（Tool Execution Layer）
 [完整 Markdown 课程文档](sandbox:/mnt/data/Day24-工具执行层.md)

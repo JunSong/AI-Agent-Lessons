@@ -4,6 +4,7 @@ week: 3
 day: 7
 title: "周综合项目：从零实现任务分解 Agent"
 duration: "75 分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 21 课：周综合项目：从零实现任务分解 Agent
 课程已推进至25% · 第三周收官 · 实际学习进度待确认

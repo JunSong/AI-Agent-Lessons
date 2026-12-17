@@ -4,6 +4,7 @@ week: 2
 day: 3
 title: "复杂任务的分步执行与边界控制"
 duration: "70 分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 10 课：复杂任务的分步执行与边界控制
 学习难度

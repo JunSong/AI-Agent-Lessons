@@ -4,6 +4,7 @@ week: 12
 day: 6
 title: "企业 Agent 灰度上线与回滚"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 83 课：企业 Agent 灰度上线与回滚
 W12 Day6 · AI Agent 从零到企业实战 · 2026年12月16日

@@ -4,6 +4,7 @@ week: 11
 day: 7
 title: "实战：部署企业级 Agent 服务"
 duration: "75分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 77 课：实战：部署企业级 Agent 服务
 今天是第11周的最后一节课。我们将把前面学习的 Agent 架构分层、任务队列、数据库、Docker、CI/CD、监控与告警整合起来。

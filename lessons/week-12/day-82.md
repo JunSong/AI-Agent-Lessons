@@ -4,6 +4,7 @@ week: 12
 day: 5
 title: "企业 Agent 安全与评测验收"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 82 课：企业 Agent 安全与评测验收
 W12 Day5 · AI Agent 从零到企业实战 · 2026年12月16日

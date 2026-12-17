@@ -4,6 +4,7 @@ week: 7
 day: 5
 title: "多 Agent 协作的原理与适用场景"
 duration: "60分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 47 课：多 Agent 协作的原理与适用场景
 已推送55.95%，不代表实际学习完成率。

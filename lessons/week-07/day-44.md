@@ -3,6 +3,7 @@ lesson: 44
 week: 7
 day: 2
 title: "并发与异步：让 Agent 工作流高效执行"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 44 课：并发与异步：让 Agent 工作流高效执行
 已推送52.38%的课程，实际学习及作业完成情况另行统计。

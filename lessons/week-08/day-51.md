@@ -4,6 +4,7 @@ week: 8
 day: 2
 title: "企业业务 API：如何让 Agent 调用真实业务系统"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 51 课：企业业务 API：如何让 Agent 调用真实业务系统
 上一节课，我们解决了 Agent 如何安全访问企业数据库的问题。今天进一步解决如何让 Agent 与企业现有业务系统交互的问题。

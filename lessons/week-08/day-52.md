@@ -4,6 +4,7 @@ week: 8
 day: 3
 title: "身份认证与 RBAC：如何控制企业 Agent 的访问权限"
 duration: "65 分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 52 课：身份认证与 RBAC：如何控制企业 Agent 的访问权限
 企业业务系统集成

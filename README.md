@@ -1,5 +1,9 @@
 # AI Agent 从零到企业实战
 
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
+[![Content: CC BY-NC-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--NC--SA%204.0-blue.svg)](CONTENT_LICENSE.md)
+[![Commercial: by request](https://img.shields.io/badge/Commercial%20license-on%20request-orange.svg)](COMMERCIAL-LICENSE.md)
+
 > 一套 84 课、12 周的中文 AI Agent 系统课程：从大模型基础原理，
 > 一路走到企业级 Agent 的架构、安全、评测、部署与 Capstone 实战。
 
@@ -193,17 +197,21 @@
 ```text
 AI-Agent-Lessons/
 ├── README.md              本文件
+├── LICENSE                代码协议（MIT）
+├── CONTENT_LICENSE.md     内容协议（CC BY-NC-SA 4.0）
+├── COMMERCIAL-LICENSE.md  商业授权说明（双许可中的商业线）
 ├── curriculum.yaml        84 课元数据配置（可改造成自己的学习路径）
 ├── catalog.json           机器可读的课程清单
 ├── lessons/               84 篇课文，按周分目录
 │   ├── week-01/day-01.md … day-07.md
 │   └── …
-├── docs/LICENSE-CHOICES.md 开源协议候选方案与对比
-└── assets/sponsor/         赞赏码图片（待补）
+├── docs/LICENSE-CHOICES.md 协议选型对比（已选定方案 F）
+└── assets/sponsor/         赞赏码图片
 ```
 
 每篇课文的 frontmatter 含 `lesson` / `week` / `day` / `title`，
-以及可用时标注的 `duration` / `environment` / `api_cost` / `level`。
+以及可用时标注的 `duration` / `environment` / `api_cost` / `level`，
+并统一标注 `license: CC-BY-NC-SA-4.0`。
 
 ## 怎么开始
 
@@ -213,26 +221,27 @@ AI-Agent-Lessons/
 
 ## 赞赏
 
-如果这套课程帮你省下了时间，欢迎支持后续更新与维护。
+如果这套课程帮你省下了时间，欢迎请我喝杯咖啡，支持后续更新与维护。
 
-<!-- SPONSOR_PLACEHOLDER_START
-把二维码图片放到 assets/sponsor/ 后，用下面两行替换本注释：
-
-![赞赏码](assets/sponsor/sponsor.png)
-
-SPONSOR_PLACEHOLDER_END -->
+<p align="center">
+  <img src="assets/sponsor/wechat-sponsor.jpg" alt="微信赞赏码" width="300" />
+</p>
 
 ## 开源协议
 
-协议尚在选定中。候选方案、对比矩阵与推荐见
-[docs/LICENSE-CHOICES.md](docs/LICENSE-CHOICES.md)。
-选定后会补齐根目录 `LICENSE` 与对应声明。
+本项目采用**双许可（方案 F）**：
+
+- **代码与配置**（构建脚本、`curriculum.yaml` / `catalog.json` 的数据结构、示例代码）：[MIT](LICENSE)，可自由使用（含商用）。
+- **课程内容**（84 篇课文、大纲、讲解、图表文字、自测题）：[CC BY-NC-SA 4.0](CONTENT_LICENSE.md)，可署名转载、翻译、演绎与非商业教学，**禁止商业使用**，衍生作品须以相同协议开放。
+- **商业授权**：企业内训、付费课程、付费专栏、商业产品集成等商业场景需另行取得授权，见 [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)。
+
+完整选型对比与决策记录见 [docs/LICENSE-CHOICES.md](docs/LICENSE-CHOICES.md)。
 
 ## 贡献
 
 欢迎提 Issue 反馈错字、失效链接、代码问题与内容勘误；
 也欢迎提交 PR 补充示例代码或改进讲解。
-提交前请确认所贡献内容同样遵守最终选定的协议。
+提交 PR 即表示同意贡献内容按上述内容协议（CC BY-NC-SA 4.0）发布。
 
 ## 说明
 

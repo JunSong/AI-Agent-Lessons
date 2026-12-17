@@ -4,6 +4,7 @@ week: 6
 day: 6
 title: "Human-in-the-loop：如何让人类参与 Agent 的决策与执行？"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 41 课：Human-in-the-loop：如何让人类参与 Agent 的决策与执行？
 上一课，我们学习了如何让 Agent 自主制定计划、执行任务，以及根据环境反馈重新规划。

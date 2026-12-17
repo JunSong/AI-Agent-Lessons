@@ -5,6 +5,7 @@ day: 5
 title: "结构化输出 JSON——让大模型真正接入业务程序"
 duration: "75 分钟"
 api_cost: "0 元"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 05 课：结构化输出 JSON——让大模型真正接入业务程序
 学习难度

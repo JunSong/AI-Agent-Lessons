@@ -3,6 +3,7 @@ lesson: 71
 week: 11
 day: 1
 title: "企业 Agent 系统的架构分层设计"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 71 课：企业 Agent 系统的架构分层设计
 上一课，我们完成了自动化评测流水线的设计。今天正式进入第11周：企业 Agent 系统的生产级工程建设。

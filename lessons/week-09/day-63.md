@@ -3,6 +3,7 @@ lesson: 63
 week: 9
 day: 7
 title: "实战项目：企业 Agent 安全加固"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 63 课：实战项目：企业 Agent 安全加固
 今天，我们将结束第9周的安全专题学习，把此前学习的 Prompt Injection、工具权限隔离、敏感数据保护、最小权限、输出校验和红队测试整合到同一个企业 Agent 项目中。

@@ -4,6 +4,7 @@ week: 6
 day: 1
 title: "Agent 短期记忆：为什么 AI 会忘记刚才发生的事情？"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 36 课：Agent 短期记忆：为什么 AI 会忘记刚才发生的事情？
 上一周，我们解决了如何让 Agent 获取企业知识的问题，通过 RAG 让大模型能够利用外部知识回答问题。

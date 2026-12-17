@@ -3,6 +3,7 @@ lesson: 58
 week: 9
 day: 2
 title: "工具与权限隔离：如何给 Agent 建立真正的权限边界？"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 58 课：工具与权限隔离：如何给 Agent 建立真正的权限边界？
 上一课，我们学习了 Prompt Injection（提示词注入），理解了为什么不能完全信任大模型的决策。

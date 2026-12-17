@@ -4,6 +4,7 @@ week: 5
 day: 4
 title: "向量数据库：百万级向量如何实现快速检索？"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 32 课：向量数据库：百万级向量如何实现快速检索？
 **[下载本课完整 Markdown 文档](sandbox:/mnt/data/Day32-向量数据库.md)**

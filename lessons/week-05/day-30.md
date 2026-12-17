@@ -4,6 +4,7 @@ week: 5
 day: 2
 title: "向量相似度：计算机如何衡量语义距离？"
 duration: "60分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 30 课：向量相似度：计算机如何衡量语义距离？
 包含 YAML 元数据、Mermaid 图解、实践源码、作业及答案

@@ -4,6 +4,7 @@ week: 2
 day: 1
 title: "Prompt Engineering——提示词设计的基本原则"
 duration: "65 分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 08 课：Prompt Engineering——提示词设计的基本原则
 学习难度

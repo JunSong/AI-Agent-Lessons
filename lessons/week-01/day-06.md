@@ -3,6 +3,7 @@ lesson: 6
 week: 1
 day: 6
 title: "模型 API 与成本管理"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 06 课：模型 API 与成本管理
 学习时间

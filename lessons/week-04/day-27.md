@@ -4,6 +4,7 @@ week: 4
 day: 6
 title: "Agent 单元测试与 Mock"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 27 课：Agent 单元测试与 Mock
 上一节课，我们学习了日志与 Trace，解决了 Agent 出现问题之后，如何定位故障的问题。

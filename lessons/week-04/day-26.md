@@ -4,6 +4,7 @@ week: 4
 day: 5
 title: "Agent 日志与 Trace"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 26 课：Agent 日志与 Trace
 包含 YAML 元数据、Mermaid 图示、理论、源码、作业及答案

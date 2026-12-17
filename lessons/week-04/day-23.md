@@ -4,6 +4,7 @@ week: 4
 day: 2
 title: "LLM SDK 封装与模型适配器"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 23 课：LLM SDK 封装与模型适配器
 上一节课，我们使用 FastAPI 将工单分析程序封装成了一个 HTTP 服务，建立了 API 接入层与业务服务层之间的边界。

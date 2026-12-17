@@ -5,6 +5,7 @@ day: 1
 title: "认识 AI、机器学习、深度学习与生成式 AI"
 api_cost: "0 元"
 level: "入门"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 01 课：认识 AI、机器学习、深度学习与生成式 AI
 基础理论篇 · 2026.12.10

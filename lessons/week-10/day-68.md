@@ -3,6 +3,7 @@ lesson: 68
 week: 10
 day: 5
 title: "成本与延迟指标：如何衡量 Agent 的运行效率？"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 68 课：成本与延迟指标：如何衡量 Agent 的运行效率？
 上一课，我们学习了如何通过 Logs、Metrics、Traces 观察 Agent 的执行过程和定位故障。

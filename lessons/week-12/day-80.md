@@ -4,6 +4,7 @@ week: 12
 day: 3
 title: "企业知识库与业务系统集成"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 80 课：企业知识库与业务系统集成
 W12 Day3 · AI Agent 从零到企业实战 · 2026年12月16日

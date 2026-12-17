@@ -4,6 +4,7 @@ week: 7
 day: 3
 title: "LangGraph 与无框架开发对比"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 45 课：LangGraph 与无框架开发对比
 已推送53.57%，实际学习完成情况以作业验收为准。

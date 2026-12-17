@@ -4,6 +4,7 @@ week: 1
 day: 7
 title: "从零实现 LLM 问答 CLI"
 duration: "75 分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 07 课：从零实现 LLM 问答 CLI
 开发语言

@@ -4,6 +4,7 @@ week: 3
 day: 4
 title: "状态机：让 Agent 的执行过程可控"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 18 课：状态机：让 Agent 的执行过程可控
 已推送课程占比 21.43%，不代表实际学习完成率。

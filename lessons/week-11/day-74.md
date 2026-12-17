@@ -4,6 +4,7 @@ week: 11
 day: 4
 title: "使用 Docker 部署企业 Agent 系统"
 duration: "70分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 74 课：使用 Docker 部署企业 Agent 系统
 上一课，我们学习了企业 Agent 的数据库与消息系统设计，以及如何通过 Transactional Outbox 和 Inbox 解决消息可靠投递与重复消费问题。

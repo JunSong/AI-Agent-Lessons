@@ -4,6 +4,7 @@ week: 4
 day: 1
 title: "Python 工程环境与 FastAPI：让 Agent 成为一个服务"
 duration: "65分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 22 课：Python 工程环境与 FastAPI：让 Agent 成为一个服务
 前三周，我们主要学习了大模型与 Agent 的工作原理，并在第21课设计了一个具有任务规划、工具调用、依赖调度和状态记录能力的工单分析 Agent。

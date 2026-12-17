@@ -4,6 +4,7 @@ week: 4
 day: 7
 title: "构建个人 Agent API 服务"
 duration: "75分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 28 课：构建个人 Agent API 服务
 经过前面四周的学习，我们已经接触了大语言模型、提示词、工具调用、Agent 控制循环、状态机、模型适配层、工具执行层、日志追踪以及单元测试。

@@ -4,6 +4,7 @@ week: 3
 day: 6
 title: "失败重试与终止条件：防止 Agent 失控"
 duration: "70 分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 20 课：失败重试与终止条件：防止 Agent 失控
 累计推送 23.8% · 剩余64课 · 不代表实际学习完成进度

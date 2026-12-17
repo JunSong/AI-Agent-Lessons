@@ -4,6 +4,7 @@ week: 8
 day: 6
 title: "审计日志：让企业 Agent 的每一次操作都有迹可循"
 duration: "60分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 55 课：审计日志：让企业 Agent 的每一次操作都有迹可循
 包含 YAML 元数据、Mermaid 图示、源码及作业

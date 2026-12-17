@@ -4,6 +4,7 @@ week: 8
 day: 4
 title: "租户隔离：如何防止企业 Agent 跨租户数据泄露"
 duration: "70 分钟"
+license: CC-BY-NC-SA-4.0
 ---
 # 第 53 课：租户隔离：如何防止企业 Agent 跨租户数据泄露
 企业业务系统集成
