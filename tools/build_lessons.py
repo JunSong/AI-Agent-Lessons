@@ -668,7 +668,6 @@ PAGE = '''<!DOCTYPE html>
 <article>{body}</article>
 {quiz}
 <div class="pager">{prev_link}{next_link}</div>
-<p style="margin-top:18px"><a href="{reader}">→ 打开交互式阅读器（滑块、自测、图表完整体验）</a> · <a href="{md_rel}">本课 Markdown 原文</a></p>
 <footer>作者：{author_link} · 内容协议 <a href="{license_url}">CC BY-NC-SA 4.0</a> · <a href="{home}">课程首页</a></footer>
 </div>
 </div>
@@ -1119,7 +1118,6 @@ def build_one(l, out_dir):
         sidebar=sidebar_html(l), topbar=topbar_html(l),
         quiz=quiz_html, prev_link=prev_link, next_link=next_link,
         reader=SITE + '/reader.html#day-' + str(n),
-        md_rel=html.escape(os.path.basename(l['file'])),
         license_url=SITE + '/CONTENT_LICENSE.md',
         katex_css='../../assets/katex_inline.css',
         katex_js='../../assets/katex.min.js',
