@@ -1,0 +1,25 @@
+/* 静态课页 highlight.js 配色：默认浅色，系统深色模式自动切换 */
+.hljs{display:block;color:#1f2937;background:transparent;white-space:pre}
+.hljs-comment,.hljs-quote{color:#6b7280;font-style:italic}
+.hljs-keyword,.hljs-selector-tag,.hljs-literal,.hljs-doctag,.hljs-name,.hljs-type{color:#8250df}
+.hljs-string,.hljs-regexp,.hljs-addition,.hljs-attribute,.hljs-meta .hljs-string{color:#0a7d33}
+.hljs-number,.hljs-variable,.hljs-template-variable,.hljs-selector-attr,.hljs-selector-pseudo{color:#b35900}
+.hljs-title,.hljs-section,.hljs-title.class_,.hljs-title.function_,.hljs-title.class_.inherited__,.hljs-title.function_.inherited__{color:#0550ae}
+.hljs-attr,.hljs-selector-class,.hljs-selector-id{color:#953800}
+.hljs-built_in,.hljs-symbol,.hljs-bullet,.hljs-link{color:#1c7c8c}
+.hljs-meta,.hljs-meta .hljs-keyword,.hljs-subst{color:#116329}
+.hljs-deletion{color:#cf222e}
+.hljs-emphasis{font-style:italic}
+.hljs-strong{font-weight:700}
+@media(prefers-color-scheme:dark){
+  .hljs{color:#c8d3e0}
+  .hljs-comment,.hljs-quote{color:#5f6b7a}
+  .hljs-keyword,.hljs-selector-tag,.hljs-literal,.hljs-doctag,.hljs-name,.hljs-type{color:#c792ea}
+  .hljs-string,.hljs-regexp,.hljs-addition,.hljs-attribute,.hljs-meta .hljs-string{color:#a5d6a7}
+  .hljs-number,.hljs-variable,.hljs-template-variable,.hljs-selector-attr,.hljs-selector-pseudo{color:#f78c6c}
+  .hljs-title,.hljs-section,.hljs-title.class_,.hljs-title.function_,.hljs-title.class_.inherited__,.hljs-title.function_.inherited__{color:#82aaff}
+  .hljs-attr,.hljs-selector-class,.hljs-selector-id{color:#ffcb6b}
+  .hljs-built_in,.hljs-symbol,.hljs-bullet,.hljs-link{color:#89ddff}
+  .hljs-meta,.hljs-meta .hljs-keyword,.hljs-subst{color:#7fdbca}
+  .hljs-deletion{color:#ff5370}
+}

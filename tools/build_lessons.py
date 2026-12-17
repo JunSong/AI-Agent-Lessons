@@ -307,6 +307,7 @@ PAGE = '''<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
 <link rel="stylesheet" href="{katex_css}">
+<link rel="stylesheet" href="{hljs_css}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -329,6 +330,7 @@ PAGE = '''<!DOCTYPE html>
 <p style="margin-top:18px"><a href="{reader}">→ 打开交互式阅读器（滑块、自测、图表完整体验）</a> · <a href="{md_rel}">本课 Markdown 原文</a></p>
 <footer>作者：{author} · 内容协议 <a href="{license_url}">CC BY-NC-SA 4.0</a> · <a href="{home}">课程首页</a></footer>
 </div>
+<script defer src="{hljs_js}"></script>
 <script src="{katex_js}"></script>
 <script>
 if (window.katex) {{
@@ -343,6 +345,23 @@ if (window.katex) {{
     catch (e) {{ el.textContent = tex; }}
   }});
 }}
+
+(function(){{
+  // 只高亮 bundle 已注册的语言；mermaid / promql / csv 等留给原样文本，避免误判。
+  var supported = {{python:1,bash:1,json:1,sql:1,yaml:1,http:1,dockerfile:1,xml:1}};
+  function highlightCode(){{
+    if (!window.hljs || !window.hljs.highlightElement) return;
+    document.querySelectorAll('pre code[class*="language-"]').forEach(function(el){{
+      if (el.dataset.highlighted === 'yes') return;
+      var m = /language-([\\w-]+)/.exec(el.className);
+      var lang = m ? m[1].toLowerCase() : '';
+      if (!supported[lang]) return;
+      try {{ window.hljs.highlightElement(el); }} catch (e) {{}}
+    }});
+  }}
+  document.addEventListener('DOMContentLoaded', highlightCode);
+  window.addEventListener('load', highlightCode);
+}})();
 </script>
 </body>
 </html>
@@ -432,7 +451,9 @@ def build_one(l, out_dir):
         md_rel=html.escape(os.path.basename(l['file'])),
         license_url=SITE + '/CONTENT_LICENSE.md',
         katex_css='../../assets/katex_inline.css',
-        katex_js='../../assets/katex.min.js')
+        katex_js='../../assets/katex.min.js',
+        hljs_css='../../assets/hljs_inline.css',
+        hljs_js='../../assets/hljs_bundle.js')
     week_dir = os.path.join(out_dir, f'week-{w:02d}')
     os.makedirs(week_dir, exist_ok=True)
     out = os.path.join(week_dir, f'day-{n:02d}.html')
@@ -477,12 +498,12 @@ def build_glossary(out_dir):
     open(out, 'w', encoding='utf-8').write(page)
     return out
 
-def copy_katex_assets(dist_dir):
-    """把 KaTeX 静态资源复制到站点 assets/，供静态课页相对引用。"""
+def copy_shared_assets(dist_dir):
+    """把 KaTeX / highlight.js 静态资源复制到站点 assets/，供静态课页相对引用。"""
     import shutil
     assets = os.path.join(dist_dir, 'assets')
     os.makedirs(assets, exist_ok=True)
-    for name in ('katex_inline.css', 'katex.min.js'):
+    for name in ('katex_inline.css', 'katex.min.js', 'hljs_inline.css', 'hljs_bundle.js'):
         src = os.path.join(BASE, 'vendor', name)
         dst = os.path.join(assets, name)
         if os.path.exists(src) and (not os.path.exists(dst) or
@@ -494,7 +515,7 @@ def main():
     out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, 'dist', 'lessons')
     os.makedirs(out_dir, exist_ok=True)
     dist_dir = os.path.dirname(out_dir)
-    copy_katex_assets(dist_dir)
+    copy_shared_assets(dist_dir)
     made = [build_one(l, out_dir) for l in LESSONS]
     total_q = sum(len(extract_questions(l['n'])) for l in LESSONS)
     print(f'生成静态课页: {len(made)} 篇, 自测问答 {total_q} 组 -> {out_dir}')
