@@ -2,6 +2,10 @@
 # -*- coding: utf-8 -*-
 """生成站点首页（dist/index.html）。
 
+首页与阅读器共用同一套视觉语言（CSS 变量、顶栏、按钮样式），并通过
+localStorage 的 `dil-theme` 键共享主题值：在一处切换浅色/深色，另一处
+（以及其它标签页）会同步。
+
 课程名称从 catalog.json 读取，与课文自动保持同步——改课程标题只需
 重跑 build_opensource.py，首页会自动更新，不用手改 HTML。
 """
@@ -29,6 +33,95 @@ WEEK_NAMES = {
     12: 'Capstone 企业实战',
 }
 
+# 与 tools/build_reader.py 的 CSS 变量、顶栏、按钮样式完全一致
+CSS = """
+:root{
+  --d-bg:#0f1115; --d-panel:#171a21; --d-panel2:#1d2129; --d-border:#2a2f3a;
+  --d-t1:#e6e8ee; --d-t2:#b6bcc9; --d-t3:#8b93a3; --d-accent:#6ea8fe;
+  --d-accent-bg:rgba(110,168,254,.12); --d-code-bg:#0b0d12; --d-track:#343a46; --d-quote:#8b93a3;
+  --d-unit:6px; --font: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+body.light{
+  --d-bg:#f7f8fa; --d-panel:#fff; --d-panel2:#f1f3f6; --d-border:#e2e5ea;
+  --d-t1:#1a1d24; --d-t2:#414754; --d-t3:#7c8492; --d-accent:#2563eb;
+  --d-accent-bg:rgba(37,99,235,.08); --d-code-bg:#f4f6f9; --d-track:#dfe3ea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;background:var(--d-bg);color:var(--d-t1);
+          font-family:var(--font);font-size:15px;line-height:1.75;
+          transition:background .18s,color .18s}
+body.light strong{color:#000}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--d-track);border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:var(--d-t3)}
+
+/* 顶栏：与阅读器 #topbar 一致 */
+#topbar{height:46px;border-bottom:1px solid var(--d-border);display:flex;align-items:center;
+        gap:12px;padding:0 20px;background:var(--d-bg);position:sticky;top:0;z-index:10}
+#topbar .crumb{font-size:12px;color:var(--d-t3);flex:1;overflow:hidden;
+               text-overflow:ellipsis;white-space:nowrap}
+.icon-btn{background:var(--d-panel2);border:1px solid var(--d-border);color:var(--d-t2);
+          border-radius:7px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit}
+.icon-btn:hover{border-color:var(--d-accent);color:var(--d-accent)}
+
+/* 正文：与阅读器 .article / .d-h1 / .d-p / .d-h2 一致 */
+.wrap{max-width:860px;margin:0 auto;padding:34px 40px 80px}
+.d-h1{font-size:26px;font-weight:750;margin:8px 0 8px;line-height:1.35}
+.d-p{margin:11px 0;color:var(--d-t1)}
+.d-p.sub{color:var(--d-t3);font-size:13px;margin:0 0 30px}
+.d-h2{font-size:21px;font-weight:700;margin:34px 0 14px;padding-bottom:8px;
+      border-bottom:1px solid var(--d-border)}
+
+/* 阅读器入口卡 */
+.hero{display:block;border:1px solid var(--d-border);background:var(--d-panel);
+      border-radius:12px;padding:18px 20px;margin:0 0 34px;text-decoration:none;
+      color:inherit;transition:.15s}
+.hero:hover{border-color:var(--d-accent);background:var(--d-accent-bg)}
+.hero b{display:block;font-size:1.08rem;color:var(--d-accent);margin-bottom:5px}
+.hero span{color:var(--d-t2);font-size:.9rem}
+
+/* 课程目录：与阅读器侧栏 .wk-title / .nav-item 一致 */
+.wk{margin:0 0 20px}
+.wk-t{font-size:11px;color:var(--d-t3);text-transform:uppercase;letter-spacing:.6px;
+      margin:16px 10px 6px;font-weight:600}
+.wk-t b{color:var(--d-t2)}
+ol{margin:0;padding:0;list-style:none;
+   display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px}
+li a{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border-radius:7px;
+      text-decoration:none;color:var(--d-t2);font-size:12.5px;transition:background .12s}
+li a:hover{background:var(--d-panel2);color:var(--d-t1)}
+li .num{font-variant-numeric:tabular-nums;color:var(--d-t3);min-width:26px;font-size:11px}
+li a:hover .num{color:var(--d-accent)}
+
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--d-border);
+       color:var(--d-t3);font-size:12.5px}
+footer a{color:var(--d-t2)}
+footer a:hover{color:var(--d-accent)}
+"""
+
+# 与 tools/build_reader.py 共用同一个 localStorage key
+JS = """
+/* 主题：与阅读器共享 localStorage 的 `dil-theme` 键 */
+const THEME_KEY='dil-theme';
+function applyTheme(light){
+  document.body.classList.toggle('light',light);
+  const b=document.getElementById('themeBtn');
+  if(b) b.textContent=light?'☾ 深色':'☀ 浅色';
+}
+function readTheme(){
+  try{ return localStorage.getItem(THEME_KEY)==='light'; }catch(e){ return false; }
+}
+function saveTheme(light){
+  try{ localStorage.setItem(THEME_KEY,light?'light':'dark'); }catch(e){}
+}
+applyTheme(readTheme());
+document.getElementById('themeBtn').onclick=()=>{
+  const light=!document.body.classList.contains('light');
+  applyTheme(light); saveTheme(light);
+};
+window.addEventListener('storage',e=>{ if(e.key===THEME_KEY) applyTheme(readTheme()); });
+"""
+
 PAGE = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -36,52 +129,35 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Agent 从零到企业实战</title>
 <meta name="description" content="84 课、12 周的中文 AI Agent 系统课程：从大模型基础到企业级架构、安全、评测与部署实战。">
-<style>
-  *{box-sizing:border-box}
-  body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-       max-width:880px;margin:0 auto;padding:48px 24px 64px;line-height:1.7;color:#1f2937}
-  h1{font-size:2rem;margin:0 0 8px;letter-spacing:-.02em}
-  .sub{color:#6b7280;margin:0 0 32px;font-size:1rem}
-  .hero{display:block;border:1px solid #2563eb;background:#eff6ff;border-radius:14px;
-        padding:20px 22px;margin:0 0 40px;text-decoration:none;color:inherit;transition:.15s}
-  .hero:hover{background:#dbeafe;border-color:#1d4ed8}
-  .hero b{display:block;font-size:1.15rem;color:#1d4ed8;margin-bottom:6px}
-  .hero span{color:#475569;font-size:.93rem}
-  h2{font-size:1.05rem;margin:36px 0 12px;color:#374151;
-     padding-bottom:8px;border-bottom:1px solid #e5e7eb}
-  .wk{margin:0 0 26px}
-  .wk-t{font-size:.82rem;color:#6b7280;font-weight:600;letter-spacing:.04em;margin:0 0 8px}
-  .wk-t b{color:#374151}
-  ol{margin:0;padding:0;list-style:none;
-     display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px}
-  li a{display:flex;gap:9px;align-items:baseline;padding:7px 10px;border-radius:8px;
-        text-decoration:none;color:#374151;font-size:.92rem;transition:.12s}
-  li a:hover{background:#f3f4f6;color:#111827}
-  li .n{color:#9ca3af;font-variant-numeric:tabular-nums;font-size:.82rem;min-width:1.6em}
-  li a:hover .n{color:#2563eb}
-  footer{margin-top:48px;padding-top:20px;border-top:1px solid #e5e7eb;
-         color:#9ca3af;font-size:.85rem}
-  footer a{color:#4b5563}
-</style>
+<style>__CSS__</style>
 </head>
 <body>
-<h1>AI Agent 从零到企业实战</h1>
-<p class="sub">84 课 · 12 周 · 中文 AI Agent 系统课程</p>
+<div id="topbar">
+  <span class="crumb">AI Agent 从零到企业实战 · 84 课 / 12 周</span>
+  <button class="icon-btn" id="themeBtn">☀ 浅色</button>
+</div>
 
-<a class="hero" href="reader.html">
-  <b>打开交互式阅读器 →</b>
-  <span>单文件离线可用：滑块可拖动、自测题可作答、图表与公式完整渲染、代码块带语法高亮、进度自动保存</span>
-</a>
+<div class="wrap">
+  <h1 class="d-h1">AI Agent 从零到企业实战</h1>
+  <p class="d-p sub">84 课 · 12 周 · 中文 AI Agent 系统课程</p>
 
-<h2>课程目录</h2>
+  <a class="hero" href="reader.html">
+    <b>打开交互式阅读器 →</b>
+    <span>单文件离线可用：滑块可拖动、自测题可作答、图表与公式完整渲染、代码块带语法高亮、进度自动保存</span>
+  </a>
+
+  <h2 class="d-h2">课程目录</h2>
 __TOC__
 
-<footer>
-  内容协议 <a href="CONTENT_LICENSE.md">CC BY-NC-SA 4.0</a> ·
-  代码协议 <a href="LICENSE">MIT</a> ·
-  <a href="README.md">项目说明</a> ·
-  <a href="docs/REVIEW.md">内容审核报告</a>
-</footer>
+  <footer>
+    内容协议 <a href="CONTENT_LICENSE.md">CC BY-NC-SA 4.0</a> ·
+    代码协议 <a href="LICENSE">MIT</a> ·
+    <a href="README.md">项目说明</a> ·
+    <a href="docs/REVIEW.md">内容审核报告</a>
+  </footer>
+</div>
+
+<script>__JS__</script>
 </body>
 </html>
 """
@@ -99,7 +175,7 @@ def build_toc(catalog):
         for l in by_week[w]:
             t = html.escape(l['title'])
             out.append(f'<li><a href="reader.html#day-{l["n"]}">'
-                       f'<span class="n">{l["n"]:02d}</span><span>{t}</span></a></li>')
+                       f'<span class="num">{l["n"]:02d}</span><span>{t}</span></a></li>')
         out.append('</ol></div>')
     return '\n'.join(out)
 
@@ -107,7 +183,9 @@ def build_toc(catalog):
 def main():
     catalog = json.load(open(os.path.join(BASE, 'catalog.json'), encoding='utf-8'))
     out_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, 'dist', 'index.html')
-    page = PAGE.replace('__TOC__', build_toc(catalog))
+    page = (PAGE.replace('__CSS__', CSS)
+                .replace('__JS__', JS)
+                .replace('__TOC__', build_toc(catalog)))
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write(page)

@@ -633,10 +633,26 @@ function bindCopy(){
 $('#prevBtn').onclick=()=>go(cur-1);
 $('#nextBtn').onclick=()=>go(cur+1);
 $('#search').oninput=e=>buildNav(e.target.value.trim());
+/* 主题：与首页共享同一个 localStorage key，跨页面、跨标签页保持一致 */
+const THEME_KEY='dil-theme';
+function applyTheme(light){
+  document.body.classList.toggle('light',light);
+  const b=$('#themeBtn');
+  if(b) b.textContent=light?'☾ 深色':'☀ 浅色';
+}
+function readTheme(){
+  try{ const v=localStorage.getItem(THEME_KEY); return v==='light'; }catch(e){ return false; }
+}
+function saveTheme(light){
+  try{ localStorage.setItem(THEME_KEY,light?'light':'dark'); }catch(e){}
+}
+applyTheme(readTheme());
 $('#themeBtn').onclick=()=>{
-  document.body.classList.toggle('light');
-  $('#themeBtn').textContent=document.body.classList.contains('light')?'☾ 深色':'☀ 浅色';
+  const light=!document.body.classList.contains('light');
+  applyTheme(light); saveTheme(light);
 };
+/* 其他标签页/页面改动主题时同步 */
+window.addEventListener('storage',e=>{ if(e.key===THEME_KEY) applyTheme(readTheme()); });
 document.onkeydown=e=>{
   if(e.target.tagName==='INPUT')return;
   if(e.key==='ArrowLeft')go(cur-1);
