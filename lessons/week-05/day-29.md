@@ -589,31 +589,15 @@ $$
 
 训练程序通过反向传播计算梯度，再由优化器更新模型参数。
 
-交互实验：理解对比学习损失
-调整模型为不同样本计算出的相似度，观察损失值变化。
-正样本相似度
-
-普通负样本相似度
-
-困难负样本相似度
-
-温度参数
-
----
-
-正样本%
-
-普通负样本%
-
-困难负样本%
-
-对比学习损失
-
-正样本 Softmax 权重
-%
-
-重置实验
-Softmax 权重是此训练目标中的相对权重，不代表文档实际正确的概率。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">交互实验：理解对比学习损失</div><div class="d-caption">调整模型为不同样本计算出的相似度，观察损失值变化。</div><div class="d-row" style=""><span class="d-label">正样本相似度</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-weight:600;">0.70</span></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">0.7</span></div><input type="range" class="d-slider-input" min="-1" max="1" step="0.05" value="0.7" style="--fill:85.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">普通负样本相似度</span><div style="flex:1;min-width:4px"></div><p class="d-p">0.30</p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">0.3</span></div><input type="range" class="d-slider-input" min="-1" max="1" step="0.05" value="0.3" style="--fill:65.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">困难负样本相似度</span><div style="flex:1;min-width:4px"></div><p class="d-p">0.60</p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">0.6</span></div><input type="range" class="d-slider-input" min="-1" max="1" step="0.05" value="0.6" style="--fill:80.00%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">温度参数</span><div style="flex:1;min-width:4px"></div><p class="d-p">0.20</p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">0.2</span></div><input type="range" class="d-slider-input" min="0.05" max="1" step="0.05" value="0.2" style="--fill:15.79%" data-sid="c4" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">正样本</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">57.4%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:13px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:57.40969929676945%;height:13px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">普通负样本</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">7.8%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:13px;border-radius:4px;"><div class="d-box d-bar" style="background:#dc2626;width:7.76955791485706%;height:13px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">困难负样本</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">34.8%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:13px;border-radius:4px;"><div class="d-box d-bar" style="background:#d97706;width:34.82074278837349%;height:13px;border-radius:4px;"></div></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">对比学习损失</div>
+      <div class="d-title" style="font-size:1.55em">0.5550</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">正样本 Softmax 权重</div>
+      <div class="d-title" style="font-size:1.55em">57.4%</div>
+    </div></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b5">重置实验</button><div class="d-caption">Softmax 权重是此训练目标中的相对权重，不代表文档实际正确的概率。</div></div>
+```
 
 你可以尝试提高正样本相似度，再降低困难负样本相似度，观察损失如何变化。
 
@@ -858,28 +842,39 @@ DOC-005 办公电脑采购申请流程 0.5
 
 下面的实验复现了上面 Python 代码的主要逻辑。
 
-企业知识库语义检索实验室
-输入你的问题
-
-电脑坏了
-
-我想请假
-
-VPN连不上
-
-差旅报销
-
-购买电脑
-
-天气怎么样
-
-查询文本的六维特征向量
-
----
-
-**检索结果**
-
-本实验使用人工定义的六维特征与余弦相似度，不调用真实模型。相似度不是正确率。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业知识库语义检索实验室</div><span class="d-label">输入你的问题</span><input class="d-field d-input" type="text" data-sid="c1" value="我的笔记本电脑坏了怎么办" placeholder="输入员工遇到的问题"/><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><button class="d-btn d-btn-outline" type="button"  data-bsid="b2">电脑坏了</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b3">我想请假</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4">VPN连不上</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b5">差旅报销</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b6">购买电脑</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b7">天气怎么样</button></div><div class="d-box" style=""><div class="d-caption">查询文本的六维特征向量</div><div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+          <div class="d-box d-center" style="background:#2563eb25;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <div class="d-caption">设备</div>
+            <div class="d-title" style="font-size:1.14em">1</div>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:#2563eb25;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <div class="d-caption">维修</div>
+            <div class="d-title" style="font-size:1.14em">1</div>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <div class="d-caption">休假</div>
+            <div class="d-title" style="font-size:1.14em">0</div>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <div class="d-caption">网络</div>
+            <div class="d-title" style="font-size:1.14em">0</div>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <div class="d-caption">报销</div>
+            <div class="d-title" style="font-size:1.14em">0</div>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <div class="d-caption">采购</div>
+            <div class="d-title" style="font-size:1.14em">0</div>
+          </div>
+        </div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><p class="d-p"><strong>检索结果</strong></p><div style="flex:1;min-width:4px"></div><select class="d-select" data-sid="c8" data-size="sm"><option value="1">Top 1</option><option value="3" selected>Top 3</option><option value="5">Top 5</option></select></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">#1 · DOC-001</div><p class="d-p"><strong>办公设备维修申请流程</strong></p></div><div class="d-title" style="font-size:1.14em">1.000</div></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:99.99999999999997%;height:10px;border-radius:4px;"></div></div><div class="d-caption">文档向量：[1, 1, 0, 0, 0, 0]</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">#2 · DOC-005</div><p class="d-p"><strong>办公电脑采购申请流程</strong></p></div><div class="d-title" style="font-size:1.14em">0.500</div></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:49.999999999999986%;height:10px;border-radius:4px;"></div></div><div class="d-caption">文档向量：[1, 0, 0, 0, 0, 1]</div></div><div class="d-caption">本实验使用人工定义的六维特征与余弦相似度，不调用真实模型。相似度不是正确率。</div></div>
+```
 
 建议你输入“我的机器不能开机了”。
 
@@ -1019,50 +1014,9 @@ OK
 
 与此同时，更高维度也意味着更多存储空间和计算开销。
 
-企业向量存储成本计算器
-文档片段数量
-
-向量维度
-
-- 384
-
-- 768
-
-- 1536
-
-- 3072
-
-数值精度
-
-- Float32
-
-- Float16
-
-- Int8
-
----
-
-原始向量数据占用空间
-GiB
-GB · 每条向量 字节
-
-384维
-
-GiB
-
-768维
-
-GiB
-
-1536维
-
-GiB
-
-3072维
-
-GiB
-
-仅计算原始向量大小，不包含索引、元数据、数据库开销、副本和量化辅助数据。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业向量存储成本计算器</div><span class="d-label">文档片段数量</span><input class="d-field d-input" type="number" data-sid="c1" value="1000000" placeholder=""/><span class="d-label">向量维度</span><div class="d-radiogroup" data-rgid="c2" data-value="768" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;"><label class="d-choice d-radio" data-rval="384"><span class="d-radio-dot"></span><span>384</span></label><label class="d-choice d-radio" data-rval="768"><span class="d-radio-dot"></span><span>768</span></label><label class="d-choice d-radio" data-rval="1536"><span class="d-radio-dot"></span><span>1536</span></label><label class="d-choice d-radio" data-rval="3072"><span class="d-radio-dot"></span><span>3072</span></label></div><span class="d-label">数值精度</span><div class="d-radiogroup" data-rgid="c3" data-value="4" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;"><label class="d-choice d-radio" data-rval="4"><span class="d-radio-dot"></span><span>Float32</span></label><label class="d-choice d-radio" data-rval="2"><span class="d-radio-dot"></span><span>Float16</span></label><label class="d-choice d-radio" data-rval="1"><span class="d-radio-dot"></span><span>Int8</span></label></div><hr class="d-divider"/><div class="d-caption">原始向量数据占用空间</div><div class="d-title" style="font-size:1.55em">2.86 GiB</div><span style="font-size:.86em;">3.072 GB · 每条向量 3072 字节</span><div class="d-row" style="align-items:center;"><div class="d-caption">384维</div><div class="d-box d-col d-bar" style="background:var(--d-track);height:13px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:12.5%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">1.43 GiB</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">768维</div><div class="d-box d-col d-bar" style="background:var(--d-track);height:13px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;width:25%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">2.86 GiB</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">1536维</div><div class="d-box d-col d-bar" style="background:var(--d-track);height:13px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:50%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">5.72 GiB</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">3072维</div><div class="d-box d-col d-bar" style="background:var(--d-track);height:13px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:100%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">11.44 GiB</span></div><div class="d-caption">仅计算原始向量大小，不包含索引、元数据、数据库开销、副本和量化辅助数据。</div></div>
+```
 
 这也是为什么企业级 Agent 开发不仅需要了解 AI 原理，还需要掌握传统软件工程、存储系统和性能优化知识。
 
@@ -1141,11 +1095,37 @@ Agent记忆
 
 ## 十二、课后作业
 
-第29课作业验收清单
-
-/7
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第29课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/7</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成基础程序**
+      <div class="d-caption">运行 embedding_demo.py，维修文档排名第一。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行自动化测试**
+      <div class="d-caption">8项测试全部通过，保留测试日志。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：扩充知识库**
+      <div class="d-caption">新增至少5篇企业文档和2组人工语义特征。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：构造检索评测集**
+      <div class="d-caption">至少10条查询，记录期望文档、实际Top1结果及错误原因。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：分析困难负样本**
+      <div class="d-caption">构造至少2组主题相似但不能解决相同问题的文档。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入真实Embedding模型**
+      <div class="d-caption">使用相同评测集比较真实模型与Mock模型，记录Top1命中率。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：计算存储成本**
+      <div class="d-caption">计算100万条384维、768维和1536维Float32向量的存储空间。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第29课作业记录
+- [ ] 完成基础程序：运行 embedding_demo.py，维修文档排名第一。
+- [ ] 运行自动化测试：8项测试全部通过，保留测试日志。
+- [ ] 扩充知识库：新增至少5篇企业文档和2组人工语义特征。
+- [ ] 构造检索评测集：至少10条查询，记录期望文档、实际Top1结果及错误原因。
+- [ ] 分析困难负样本：构造至少2组主题相似但不能解决相同问题的文档。
+- [ ] 接入真实Embedding模型：使用相同评测集比较真实模型与Mock模型，记录Top1命中率。
+- [ ] 计算存储成本：计算100万条384维、768维和1536维Float32向量的存储空间。">复制作业记录</button></div>
+```
 
 其中，构造检索评测集非常重要。
 

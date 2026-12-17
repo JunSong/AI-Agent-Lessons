@@ -315,34 +315,33 @@ Overlap 的作用是降低重要信息恰好被切断在两个 Chunk 边界上�
 
 ### 4.1 交互实验：分块参数如何影响成本？
 
-Chunking 参数实验室
-原始文档 Token 数量****
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Chunking 参数实验室</div><div class="d-row" style=""><span class="d-label">原始文档 Token 数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10,000</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">10000</span></div><input type="range" class="d-slider-input" min="1000" max="50000" step="1000" value="10000" style="--fill:18.37%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">Chunk Size</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>500 Token</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">500</span></div><input type="range" class="d-slider-input" min="200" max="2000" step="100" value="500" style="--fill:16.67%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">Chunk Overlap</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100 Token</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">100</span></div><input type="range" class="d-slider-input" min="0" max="450" step="50" value="100" style="--fill:22.22%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-caption">生成 Chunk 数量</div>
+      <div class="d-title" style="font-size:1.55em">25</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">窗口移动步长</div>
+      <div class="d-title" style="font-size:1.55em">400</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">累计向量化 Token</div>
+      <div class="d-title" style="font-size:1.28em">12,400</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">重叠产生的额外开销</div>
+      <div class="d-title" style="font-size:1.28em">+24.0%</div>
+    </div></div><div class="d-box" style=""><div class="d-caption">前 5 个窗口示意</div><svg viewBox="0 0 340 155" width="100%">
 
-Chunk Size**Token**
+        <rect x="12" y="8" width="75" height="21" rx="3" fill="#2563eb" opacity=".7"></rect>
 
-Chunk Overlap**Token**
+        <rect x="72" y="36" width="75" height="21" rx="3" fill="#16a34a" opacity=".7"></rect>
 
----
+        <rect x="132" y="64" width="75" height="21" rx="3" fill="#9333ea" opacity=".7"></rect>
 
-生成 Chunk 数量
+        <rect x="192" y="92" width="75" height="21" rx="3" fill="#d97706" opacity=".7"></rect>
 
-窗口移动步长
+        <rect x="252" y="120" width="75" height="21" rx="3" fill="#0891b2" opacity=".7"></rect>
 
-累计向量化 Token
-
-重叠产生的额外开销
-+%
-
-前 个窗口示意
-
-```svg
-<svg viewBox="0 0 340 155" width="100%">
-
-    </svg>
+    </svg></div><div class="d-caption">计算假设为连续 Token 序列、固定窗口及末尾停止，不考虑标题补充、特殊 Token 和重新编码的差异。</div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b4">重置参数</button></div>
 ```
-
-计算假设为连续 Token 序列、固定窗口及末尾停止，不考虑标题补充、特殊 Token 和重新编码的差异。
-重置参数
 
 建议你将 Overlap 从0逐步调整到接近 Chunk Size，观察索引数量与向量化开销的变化。
 
@@ -872,23 +871,15 @@ python3 day31.py
 
 下面使用一份虚构的企业财务制度进行实时分块实验。
 
-文档分块模拟器
-
-原始文档 · 字符
-
-分块长度**字符**
-
-重叠长度**字符**
-
----
-
-生成内容块
-个
-
-累计处理字符
-
-高亮部分表示与前一个内容块重复的文本。优先句子边界不等于保证每个块都是完整句子。
-重置实验
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">文档分块模拟器</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">原始文档 · 100 字符</div><span style="font-size:.86em;">员工因公出差需要提前申请。住宿费按照城市等级执行。一线城市每晚最高600元。二线城市每晚最高400元。超过标准的费用须提前获得部门负责人审批。未经审批的超额费用原则上不予报销。交通费用应提供有效凭证。</span></div><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="fixed">固定长度</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="boundary">优先句子边界</button></div><div class="d-row" style=""><span class="d-label">分块长度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>35 字符</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">35</span></div><input type="range" class="d-slider-input" min="15" max="80" step="5" value="35" style="--fill:30.77%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">重叠长度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5 字符</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">5</span></div><input type="range" class="d-slider-input" min="0" max="20" step="1" value="5" style="--fill:25.00%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">生成内容块</div>
+      <div class="d-title" style="font-size:1.28em">0 个</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">累计处理字符</div>
+      <div class="d-title" style="font-size:1.28em"></div>
+    </div></div><div class="d-caption">高亮部分表示与前一个内容块重复的文本。优先句子边界不等于保证每个块都是完整句子。</div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b4">重置实验</button></div>
+```
 
 请重点观察“超额费用须提前审批”这条规则，在不同分块长度下是否能够保持完整。
 
@@ -1055,11 +1046,33 @@ Hit@K
 
 ## 十三、课后作业
 
-第31课作业验收清单
-
-/6
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第31课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行基础分块器**
+      <div class="d-caption">运行 day31.py，确认8项断言全部通过，保存终端结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：对比三组分块参数**
+      <div class="d-caption">选择一份至少1000字符的文档，分别使用100/0、100/20、200/20的 Size/Overlap 配置，记录块数量及累计字符数。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现完整的原文覆盖检查**
+      <div class="d-caption">验证原文覆盖率为100%，所有 Chunk 的位置与原文一致。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加文档元数据**
+      <div class="d-caption">为 Chunk 增加文档版本、章节名称和访问范围字段，确保分块后元数据不丢失。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现 Markdown 标题分块**
+      <div class="d-caption">识别一级、二级和三级标题，保存完整标题路径，并处理超长章节。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：建立检索质量评测集**
+      <div class="d-caption">构造至少10条业务问题和对应证据，结合第30课的检索算法比较不同分块策略。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第31课作业记录
+- [ ] 运行基础分块器：运行 day31.py，确认8项断言全部通过，保存终端结果。
+- [ ] 对比三组分块参数：选择一份至少1000字符的文档，分别使用100/0、100/20、200/20的 Size/Overlap 配置，记录块数量及累计字符数。
+- [ ] 实现完整的原文覆盖检查：验证原文覆盖率为100%，所有 Chunk 的位置与原文一致。
+- [ ] 增加文档元数据：为 Chunk 增加文档版本、章节名称和访问范围字段，确保分块后元数据不丢失。
+- [ ] 实现 Markdown 标题分块：识别一级、二级和三级标题，保存完整标题路径，并处理超长章节。
+- [ ] 建立检索质量评测集：构造至少10条业务问题和对应证据，结合第30课的检索算法比较不同分块策略。">复制作业记录</button></div>
+```
 
 ## 十四、课后自测
 

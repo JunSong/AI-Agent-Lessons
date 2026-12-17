@@ -329,13 +329,8 @@ $$
 
 下面是一个可以直接操作的向量实验。你可以调整向量 B 的方向和长度，观察三种计算结果如何变化。
 
-向量相似度实验室
-
-向量 A = (2, 0)
-向量 B
-
-```svg
-<svg viewBox="0 0 340 250" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">向量相似度实验室</div><div class="d-row" style="flex-wrap:wrap;align-items:center;"><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#2563eb;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">向量 A = (2, 0)</div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#16a34a;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">向量 B</div></div></div><svg viewBox="0 0 340 250" width="100%">
 
       <path d="M62 10 V240 M45 17 H295" stroke="currentColor" opacity=".07"></path>
 
@@ -358,37 +353,30 @@ $$
     <path d="M20 125 H320 M170 10 V240" stroke="currentColor" opacity=".35"></path>
     <path d="M170 125 H224" stroke="#2563eb" stroke-width="4"></path>
     <path d="M216 120 L224 125 L216 130" fill="#2563eb"></path>
-    <path d="" stroke="#16a34a" stroke-width="3.5"></path>
-    <g transform="">
+    <path d="M170 125 L240.14805770653953 84.5" stroke="#16a34a" stroke-width="3.5"></path>
+    <g transform="translate(240.14805770653953 84.5) rotate(-30)">
       <path d="M-8 -5 L0 0 L-8 5" fill="#16a34a"></path>
     </g>
-    <path d="" stroke="#d97706" stroke-dasharray="5 4" stroke-width="1.8"></path>
+    <path d="M224 125 L240.14805770653953 84.5" stroke="#d97706" stroke-dasharray="5 4" stroke-width="1.8"></path>
+
+      <path d="M197 125 A27 27 0 0 0 193.38268590217984 111.5" stroke="#9333ea" stroke-width="1.5" fill="none"></path>
 
     <text x="232" y="140" font-size="12" fill="#2563eb">A</text>
-    <text x="" y="" font-size="12" fill="#16a34a">B</text>
+    <text x="248.14805770653953" y="76.5" font-size="12" fill="#16a34a">B</text>
     <text x="175" y="141" font-size="10" fill="currentColor">O</text>
     <text x="315" y="118" font-size="10" fill="currentColor">x</text>
     <text x="177" y="14" font-size="10" fill="currentColor">y</text>
-  </svg>
+  </svg><div class="d-row" style=""><span class="d-label">向量夹角</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>30°</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">30</span></div><input type="range" class="d-slider-input" min="0" max="180" step="5" value="30" style="--fill:16.67%" data-sid="c1" aria-label="滑块"/><div class="d-slider-marks"><span class="d-slider-mark" style="left:0%">0°</span><span class="d-slider-mark" style="left:50%">90°</span><span class="d-slider-mark" style="left:100%">180°</span></div></div><div class="d-row" style=""><span class="d-label">向量 B 的长度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3.0</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="0.5" max="4" step="0.1" value="3" style="--fill:71.43%" data-sid="c2" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-caption">余弦相似度</div>
+      <div class="d-title" style="font-size:1.28em">0.866</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">点积</div>
+      <div class="d-title" style="font-size:1.28em">5.196</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">欧氏距离</div>
+      <div class="d-title" style="font-size:1.28em">1.615</div>
+    </div></div><div class="d-caption">向量 B = (2.598, 1.500)</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p">保持夹角不变，只调整向量长度，观察哪个指标始终不变。</p></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b3">重置实验</button></div>
 ```
-
-向量夹角**°**
-
-向量 B 的长度****
-
----
-
-余弦相似度
-
-点积
-
-欧氏距离
-
-向量 B = (, )
-
-保持夹角不变，只调整向量长度，观察哪个指标始终不变。
-
-重置实验
 
 建议你重点观察夹角为0°时的情况。
 
@@ -525,13 +513,9 @@ $$
 | B | 0.994 | 18 | 11.402 |
 | C | 0.707 | 1 | 1.000 |
 
-交互式检索排序实验
-
-- 对查询和文档向量进行 L2 归一化
-
----
-
-余弦相似度关注向量方向，排序结果为 A → B → C。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">交互式检索排序实验</div><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="cosine">余弦</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="dot">点积</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="distance">欧氏距离</button></div><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>对查询和文档向量进行 L2 归一化</span></label><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p"><strong>1</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>文档 A</strong></p><div class="d-caption">[1, 1]</div></div><div class="d-title" style="font-size:1.14em">1.0000</div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p"><strong>2</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>文档 B</strong></p><div class="d-caption">[10, 8]</div></div><div class="d-title" style="font-size:1.14em">0.9939</div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p"><strong>3</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>文档 C</strong></p><div class="d-caption">[1, 0]</div></div><div class="d-title" style="font-size:1.14em">0.7071</div></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span class="d-cond" data-cond="normalized" data-on="0"><span class="d-cond-t" style="display:none"><p class="d-p">归一化后，三种算法均得到 A → B → C 的排序结果。</p><p class="d-p">点积受到向量长度影响，因此长度较大的 B 排在第一位。</p><p class="d-p">欧氏距离衡量空间位置差异，排序结果为 A → C → B。</p></span><span class="d-cond-f" style="display:inline"><p class="d-p">余弦相似度关注向量方向，排序结果为 A → B → C。</p></span></span></div></div>
+```
 
 这个实验揭示了一个非常重要的工程问题：
 
@@ -594,20 +578,18 @@ Agent 可以理解员工的问题、选择合适的检索工具、根据检索�
 
 如果简单设置0.8为阈值，就会错误接受第三条结果，同时拒绝第四条正确结果。
 
-企业检索阈值实验
-最低相似度阈值****
-
----
-
-精确率 Precision
-
-召回率 Recall
-%
-
-错误接受
-条
-
-教学模拟数据，仅用于展示阈值与精确率、召回率之间的关系，不代表真实模型性能。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业检索阈值实验</div><div class="d-row" style=""><span class="d-label">最低相似度阈值</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0.80</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">0.8</span></div><input type="range" class="d-slider-input" min="0" max="1" step="0.01" value="0.8" style="--fill:80.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">电脑无法开机</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.94</span><span class="d-icon" style="color:#16a34a;">✅</span></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:94%;height:9px;border-radius:4px;"></div></div><div class="d-caption">接受 · 实际相关</div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">如何申请年假</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.88</span><span class="d-icon" style="color:#16a34a;">✅</span></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:88%;height:9px;border-radius:4px;"></div></div><div class="d-caption">接受 · 实际相关</div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">如何撤销报销</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.86</span><span class="d-icon" style="color:#dc2626;">✅</span></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:4px;"><div class="d-box d-bar" style="background:#dc2626;width:86%;height:9px;border-radius:4px;"></div></div><div class="d-caption">接受 · 实际不相关</div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">VPN 认证失败</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.76</span><span class="d-icon" style="color:#dc2626;">❌</span></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:4px;"><div class="d-box d-bar" style="background:#dc2626;width:76%;height:9px;border-radius:4px;"></div></div><div class="d-caption">拒绝 · 实际相关</div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">今天食堂吃什么</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.42</span><span class="d-icon" style="color:#16a34a;">❌</span></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:42%;height:9px;border-radius:4px;"></div></div><div class="d-caption">拒绝 · 实际不相关</div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">精确率 Precision</div>
+      <div class="d-title" style="font-size:1.28em">67%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">召回率 Recall</div>
+      <div class="d-title" style="font-size:1.28em">67%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">错误接受</div>
+      <div class="d-title" style="font-size:1.28em">1 条</div>
+    </div></div><div class="d-caption">教学模拟数据，仅用于展示阈值与精确率、召回率之间的关系，不代表真实模型性能。</div></div>
+```
 
 企业应该通过真实业务标注数据，选择适合自身场景的阈值。
 
@@ -926,11 +908,33 @@ ANN索引
 
 ## 十三、课后作业
 
-第30课作业验收清单
-
-/6
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第30课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：手工计算三种向量度量**
+      <div class="d-caption">使用本课 Q、A、B、C 四个向量进行计算，与程序结果误差小于0.001。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行 Python 实践程序**
+      <div class="d-caption">7项检查全部通过，保留终端运行结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现 L2 归一化函数**
+      <div class="d-caption">归一化后的非零向量长度约等于1，零向量有明确异常处理。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：扩充检索候选集**
+      <div class="d-caption">新增至少5条向量，对比归一化前后的三种排序结果并解释原因。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：建立业务检索评测集**
+      <div class="d-caption">构造至少10条带正确文档标注的查询，比较不同策略的Top-1命中率。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：研究真实模型的检索配置**
+      <div class="d-caption">选择一个Embedding模型，查阅其官方文档，确认推荐的度量方式和归一化要求。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第30课作业记录
+- [ ] 手工计算三种向量度量：使用本课 Q、A、B、C 四个向量进行计算，与程序结果误差小于0.001。
+- [ ] 运行 Python 实践程序：7项检查全部通过，保留终端运行结果。
+- [ ] 实现 L2 归一化函数：归一化后的非零向量长度约等于1，零向量有明确异常处理。
+- [ ] 扩充检索候选集：新增至少5条向量，对比归一化前后的三种排序结果并解释原因。
+- [ ] 建立业务检索评测集：构造至少10条带正确文档标注的查询，比较不同策略的Top-1命中率。
+- [ ] 研究真实模型的检索配置：选择一个Embedding模型，查阅其官方文档，确认推荐的度量方式和归一化要求。">复制作业记录</button></div>
+```
 
 ## 十四、课后自测
 

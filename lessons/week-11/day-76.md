@@ -436,22 +436,21 @@ $$
 
 如果当月有100000个符合统计条件的任务，那么失败预算就是500个任务。
 
-Agent 错误预算计算器
-统计周期内任务总数
-
-任务成功率 SLO
-
-- 99%
-
-- 99.5%
-
-- 99.9%
-
-- 99.99%
-
-实际失败任务数
-
-请输入有效任务总数和失败任务数。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 错误预算计算器</div><span class="d-label">统计周期内任务总数</span><input class="d-field d-input" type="number" data-sid="c1" value="100000" placeholder=""/><span class="d-label">任务成功率 SLO</span><div class="d-radiogroup" data-rgid="c2" data-value="99.5" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;"><label class="d-choice d-radio" data-rval="99"><span class="d-radio-dot"></span><span>99%</span></label><label class="d-choice d-radio" data-rval="99.5"><span class="d-radio-dot"></span><span>99.5%</span></label><label class="d-choice d-radio" data-rval="99.9"><span class="d-radio-dot"></span><span>99.9%</span></label><label class="d-choice d-radio" data-rval="99.99"><span class="d-radio-dot"></span><span>99.99%</span></label></div><span class="d-label">实际失败任务数</span><input class="d-field d-input" type="number" data-sid="c3" value="320" placeholder=""/><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+        <div class="d-caption">允许失败数</div>
+        <div class="d-title" style="font-size:1.28em">500</div>
+      </div><div class="d-grid-item">
+        <div class="d-caption">剩余错误预算</div>
+        <div class="d-title" style="font-size:1.28em">180</div>
+      </div><div class="d-grid-item">
+        <div class="d-caption">实际成功率</div>
+        <div class="d-title" style="font-size:1.28em">99.680%</div>
+      </div><div class="d-grid-item">
+        <div class="d-caption">预算消耗比例</div>
+        <div class="d-title" style="font-size:1.28em">64.0%</div>
+      </div></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:64%;height:10px;border-radius:999px;"></div></div><span style="color:var(--d-t2);font-size:.86em;">当前尚未超过错误预算，仍需观察消耗速度。</span></div>
+```
 
 错误预算的意义不是允许开发人员随意制造故障，而是在可靠性与功能迭代之间建立可量化的决策依据。
 
@@ -991,18 +990,9 @@ promtool check config prometheus.yml
 
 ### 12.1 模拟告警状态变化
 
-Agent 告警模拟器
-任务技术失败率**%**
-
-异常持续时间**分钟**
-
-最近5分钟任务量****
-
----
-
-当前告警状态
-
-模拟规则判断过程，不代表实际 Prometheus 运行状态。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 告警模拟器</div><div class="d-row" style=""><span class="d-label">任务技术失败率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>8%</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">8</span></div><input type="range" class="d-slider-input" min="0" max="30" step="0.3" value="8" style="--fill:26.67%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">异常持续时间</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3分钟</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="0" max="15" step="0.15" value="3" style="--fill:20.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">最近5分钟任务量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">100</span></div><input type="range" class="d-slider-input" min="0" max="200" step="2" value="100" style="--fill:50.00%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-row" style="align-items:center;justify-content:between;"><span style="">当前告警状态</span><div class="d-title" style="font-size:1.28em">Pending</div></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">失败率超过5%</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">任务量至少20个</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">➖</span><span style="font-size:.86em;">异常持续至少5分钟</span></div></div><div class="d-caption">模拟规则判断过程，不代表实际 Prometheus 运行状态。</div></div>
+```
 
 ## 十三、企业 Agent 监控仪表盘应该怎么设计？
 
@@ -1126,9 +1116,37 @@ Agent 可以辅助执行只读诊断、关联日志和生成故障报告。对�
 
 ## 十五、今日作业
 
-课后实践清单
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">课后实践清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/7</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：启动带监控的 Agent**
 
-/7
+      <div class="d-caption">验证 /health、/agent、/metrics 三个接口。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：模拟三种任务结果**
+
+      <div class="d-caption">分别执行正常、超时和越权请求。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证指标准确性**
+
+      <div class="d-caption">检查任务计数、Token计数、活跃任务数和拦截次数。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：配置 Prometheus**
+
+      <div class="d-caption">完成指标抓取，执行失败率与P95查询。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：配置告警规则**
+
+      <div class="d-caption">通过promtool检查配置，模拟持续故障。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：设计大模型网关监控**
+
+      <div class="d-caption">设计模型、供应商、额度和成本指标。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：编写故障处理手册**
+
+      <div class="d-caption">针对模型供应商大面积超时设计排查与恢复流程。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

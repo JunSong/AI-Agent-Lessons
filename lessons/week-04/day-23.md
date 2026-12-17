@@ -408,29 +408,27 @@ $$
 
 ### 交互实验：模型调用成本计算器
 
-每次输入 Token
-
-每次输出 Token
-
-输入价格（美元/百万 Token）
-
-输出价格（美元/百万 Token）
-
-每月模型调用次数
-
----
-
-单次调用成本
-$
-
-预计每月成本
-$
-
-输入成本
-
-输出成本
-
-使用虚构价格进行教学计算，不代表任何供应商的实际报价。未计入缓存折扣、工具费用和其他计费项目。
+```widget
+<div class="d-box d-card" style=""><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <span class="d-label">每次输入 Token</span>
+      <input class="d-field d-input" type="number" data-sid="c1" value="1200" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">每次输出 Token</span>
+      <input class="d-field d-input" type="number" data-sid="c2" value="300" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">输入价格（美元/百万 Token）</span>
+      <input class="d-field d-input" type="number" data-sid="c3" value="2" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">输出价格（美元/百万 Token）</span>
+      <input class="d-field d-input" type="number" data-sid="c4" value="8" placeholder=""/>
+    </div></div><span class="d-label">每月模型调用次数</span><input class="d-field d-input" type="number" data-sid="c5" value="10000" placeholder=""/><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">单次调用成本</div>
+      <div class="d-title" style="font-size:1.28em">$0.004800</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">预计每月成本</div>
+      <div class="d-title" style="font-size:1.55em">$48</div>
+    </div></div><div class="d-box d-bar" style="background:var(--d-panel2);height:22px;border-radius:6px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#2563eb;width:50%;"></div><div class="d-box d-col" style="background:#0d9488;flex:1 1 0%;"></div></div><div class="d-row" style=""><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#2563eb;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">输入成本</div></div><div style="flex:1;min-width:4px"></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#0d9488;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">输出成本</div></div></div><div class="d-caption">使用虚构价格进行教学计算，不代表任何供应商的实际报价。未计入缓存折扣、工具费用和其他计费项目。</div></div>
+```
 
 对于企业 Agent，Token 统计还需要考虑以下情况：
 
@@ -1212,11 +1210,41 @@ OK
 
 ## 十六、每日作业与验收标准
 
-第23课作业验收清单
-
-/8
-
-复制验收记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第23课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/8</div></div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现统一 Model Client 接口**
+      <div class="d-caption">业务层不直接依赖供应商 SDK。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行 Mock 模式**
+      <div class="d-caption">不配置 API Key 也能返回模拟结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证 Token Usage**
+      <div class="d-caption">已知用量正确求和，未知用量返回 None。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：执行单元测试**
+      <div class="d-caption">4项测试全部通过，并保存实际运行记录。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：新增第二个 Mock Adapter**
+      <div class="d-caption">返回不同文本与模型名称，不修改 TicketAgent 类即可切换。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入真实模型**
+      <div class="d-caption">记录实际 SDK 版本、模型名称、请求ID和Usage，不记录密钥。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入第22课 FastAPI**
+      <div class="d-caption">新增工单分析接口，通过依赖注入使用 Model Client。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c8" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：设计模型调用账本**
+      <div class="d-caption">使用 SQLite 保存调用ID、任务ID、供应商、模型、Token和执行状态。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第23课作业记录
+- [ ] 实现统一 Model Client 接口：业务层不直接依赖供应商 SDK。
+- [ ] 运行 Mock 模式：不配置 API Key 也能返回模拟结果。
+- [ ] 验证 Token Usage：已知用量正确求和，未知用量返回 None。
+- [ ] 执行单元测试：4项测试全部通过，并保存实际运行记录。
+- [ ] 新增第二个 Mock Adapter：返回不同文本与模型名称，不修改 TicketAgent 类即可切换。
+- [ ] 接入真实模型：记录实际 SDK 版本、模型名称、请求ID和Usage，不记录密钥。
+- [ ] 接入第22课 FastAPI：新增工单分析接口，通过依赖注入使用 Model Client。
+- [ ] 设计模型调用账本：使用 SQLite 保存调用ID、任务ID、供应商、模型、Token和执行状态。"><span class="d-icon" style="font-size:0.9em;">⧉</span> 复制验收记录</button></div>
+```
 
 今天最重要的作业不是成功调用某一个真实模型，而是验证更换模型客户端时，业务代码是否可以保持不变。
 

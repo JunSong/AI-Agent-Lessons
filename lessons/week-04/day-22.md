@@ -1083,11 +1083,41 @@ Model Gateway / Tools / MCP
 
 ## 十六、每日作业与验收标准
 
-第22课作业验收清单
-
-/8
-
-复制验收记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第22课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/8</div></div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：创建独立 Python 虚拟环境**
+      <div class="d-caption">which python 指向项目 .venv/bin/python。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：启动 FastAPI 服务**
+      <div class="d-caption">访问 /health 返回 HTTP 200。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成合法工单分析请求**
+      <div class="d-caption">返回6条工单、2条高风险工单，分类数量之和等于总数。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证非法请求**
+      <div class="d-caption">缺少字段、非法目标和额外字段均返回422。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：查看自动接口文档**
+      <div class="d-caption">能够在 /docs 中执行 POST /runs。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行自动化测试**
+      <div class="d-caption">4项基础测试全部通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增加风险比例字段**
+      <div class="d-caption">返回 high_risk_ratio，当前数据约为0.3333，并增加测试。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c8" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：集成第21课 Executor**
+      <div class="d-caption">将 Mock 业务函数替换为上一课执行器适配层，保留请求校验与执行预算。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第22课作业验收记录
+- [ ] 创建独立 Python 虚拟环境：which python 指向项目 .venv/bin/python。
+- [ ] 启动 FastAPI 服务：访问 /health 返回 HTTP 200。
+- [ ] 完成合法工单分析请求：返回6条工单、2条高风险工单，分类数量之和等于总数。
+- [ ] 验证非法请求：缺少字段、非法目标和额外字段均返回422。
+- [ ] 查看自动接口文档：能够在 /docs 中执行 POST /runs。
+- [ ] 运行自动化测试：4项基础测试全部通过。
+- [ ] 增加风险比例字段：返回 high_risk_ratio，当前数据约为0.3333，并增加测试。
+- [ ] 集成第21课 Executor：将 Mock 业务函数替换为上一课执行器适配层，保留请求校验与执行预算。"><span class="d-icon" style="font-size:0.9em;">⧉</span> 复制验收记录</button></div>
+```
 
 本次课程代码测试通过，不代表你的课后作业已经完成。实际学习状态仍然需要根据你提交的运行结果确认。
 

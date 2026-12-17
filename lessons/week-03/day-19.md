@@ -808,11 +808,36 @@ MCP 服务
 
 ## 七、每日作业
 
-Day19 实践验收清单
-
-/7
-
-复制作业完成记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">Day19 实践验收清单</div><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-size:.86em;">0/7</span></div><div class="d-box d-bar" style="background:#88888825;height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16A34A;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现工具注册中心**
+      <div class="d-caption">运行 main.py，成功查询 ORD-1001。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **新增物流查询工具**
+      <div class="d-caption">注册 get_logistics，并能通过工具名称调用。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **完成异常测试**
+      <div class="d-caption">缺少参数、类型错误、额外参数均被拒绝。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **验证权限隔离**
+      <div class="d-caption">普通员工不能调用退款申请工具。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **验证重复注册**
+      <div class="d-caption">同名工具重复注册时抛出异常。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：工具执行审计**
+      <div class="d-caption">记录工具名、调用结果、耗时和 trace_id，不记录敏感数据。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：参数约束增强**
+      <div class="d-caption">增加枚举、字符串长度或数值范围校验。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="- [ ] 实现工具注册中心：运行 main.py，成功查询 ORD-1001。
+- [ ] 新增物流查询工具：注册 get_logistics，并能通过工具名称调用。
+- [ ] 完成异常测试：缺少参数、类型错误、额外参数均被拒绝。
+- [ ] 验证权限隔离：普通员工不能调用退款申请工具。
+- [ ] 验证重复注册：同名工具重复注册时抛出异常。
+- [ ] 选做：工具执行审计：记录工具名、调用结果、耗时和 trace_id，不记录敏感数据。
+- [ ] 选做：参数约束增强：增加枚举、字符串长度或数值范围校验。"><span class="d-icon" style="font-size:0.9em;">⧉</span> 复制作业完成记录</button></div>
+```
 
 必做部分全部通过，才算达到今天的实践验收标准。请保留源码和测试输出，提交后再进行代码评审与作业批改。
 

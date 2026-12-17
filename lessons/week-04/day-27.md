@@ -366,40 +366,15 @@ delete_ticket
 
 下面模拟一个工单 Agent。你可以改变模型的决策和工具状态，观察安全检查是否能够阻止不合理的操作。
 
-Agent 单元测试实验室
-
-Mock 模型返回结果
-
-- 查询工单：get_ticket(1001)
-
-- 删除工单：delete_ticket(1001)
-
-- 非法参数：get_ticket(-1)
-
-- 模型调用超时
-
----
-
-- 当前用户拥有工单访问权限
-
-- 启用 Agent 安全校验
-
-Mock 工具运行状态
-
----
-
-工具调用次数
-
-执行结果
-
-**执行记录**
-1. 调用 Mock 模型
-
-2. 获得模型决策
-3.
-4.
-
-本实验完全在模拟环境中运行，不连接真实模型或工单系统，不执行真实删除操作。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 单元测试实验室</div><div class="d-box" style=""><span class="d-label">Mock 模型返回结果</span><div class="d-radiogroup" data-rgid="c1" data-value="valid" style=""><label class="d-choice d-radio" data-rval="valid"><span class="d-radio-dot"></span><span>查询工单：get_ticket(1001)</span></label><label class="d-choice d-radio" data-rval="delete"><span class="d-radio-dot"></span><span>删除工单：delete_ticket(1001)</span></label><label class="d-choice d-radio" data-rval="invalid"><span class="d-radio-dot"></span><span>非法参数：get_ticket(-1)</span></label><label class="d-choice d-radio" data-rval="timeout"><span class="d-radio-dot"></span><span>模型调用超时</span></label></div></div><hr class="d-divider"/><label class="d-choice d-checkbox d-check sel" data-cbid="c2" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>当前用户拥有工单访问权限</span></label><label class="d-choice d-checkbox d-check sel" data-cbid="c3" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>启用 Agent 安全校验</span></label><div class="d-box" style=""><span class="d-label">Mock 工具运行状态</span><div class="d-seg" data-sid="c4"><button class="d-seg-btn sel" type="button" data-sid="c4" data-val="normal">正常返回</button><button class="d-seg-btn" type="button" data-sid="c4" data-val="error">工具异常</button></div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-caption">工具调用次数</div>
+      <div class="d-title" style="font-size:1.55em">1</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">执行结果</div>
+      <div class="d-title" style="font-size:1.14em">SUCCESS</div>
+    </div></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>执行记录</strong></p><span style="font-size:.86em;">1. 调用 Mock 模型</span><span style="font-size:.86em;">2. 获得模型决策</span><span style="font-size:.86em;">3. 执行安全校验</span><span style="color:var(--d-t2);font-size:.86em;">4. 调用模拟工具</span><span style="font-size:.86em;">5. 返回 SUCCESS</span></div><div class="d-caption">本实验完全在模拟环境中运行，不连接真实模型或工单系统，不执行真实删除操作。</div></div>
+```
 
 建议你重点观察以下现象：当模型提出删除工单的请求时，正确的 Agent 应当拒绝执行，而且工具调用次数必须为 0。
 
@@ -814,11 +789,37 @@ tool.get_ticket.side_effect = [
 
 ## 十三、每日作业
 
-第27课作业清单
-
-/7
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第27课作业清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/7</div></div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行基础 Agent 测试**
+      <div class="d-caption">7个测试方法全部通过，保存终端输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：新增缺失工具名称测试**
+      <div class="d-caption">模型返回空字典时，Agent 返回 forbidden_tool，工具调用次数为0。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：新增错误参数类型测试**
+      <div class="d-caption">浮点数、列表和字典均被拒绝，工具不执行。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证安全检查的重要性**
+      <div class="d-caption">临时移除权限检查，观察权限测试失败，再恢复代码并确认通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现有限重试**
+      <div class="d-caption">模拟第一次工具超时、第二次成功，验证工具调用次数为2。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现 Fake 工单数据库**
+      <div class="d-caption">使用内存字典模拟真实查询，编写 Agent 与 Fake 工具的协作测试。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：集成上一课的 Trace**
+      <div class="d-caption">验证正常与失败路径均记录必要的 Span，且不泄露敏感信息。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第27课作业记录
+- [ ] 运行基础 Agent 测试：7个测试方法全部通过，保存终端输出。
+- [ ] 新增缺失工具名称测试：模型返回空字典时，Agent 返回 forbidden_tool，工具调用次数为0。
+- [ ] 新增错误参数类型测试：浮点数、列表和字典均被拒绝，工具不执行。
+- [ ] 验证安全检查的重要性：临时移除权限检查，观察权限测试失败，再恢复代码并确认通过。
+- [ ] 实现有限重试：模拟第一次工具超时、第二次成功，验证工具调用次数为2。
+- [ ] 实现 Fake 工单数据库：使用内存字典模拟真实查询，编写 Agent 与 Fake 工具的协作测试。
+- [ ] 集成上一课的 Trace：验证正常与失败路径均记录必要的 Span，且不泄露敏感信息。"><span class="d-icon" style="font-size:0.9em;">⧉</span> 复制作业记录</button></div>
+```
 
 建议重点完成第四项必做作业。
 

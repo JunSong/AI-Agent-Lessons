@@ -483,32 +483,9 @@ Agent 应该先获取适用于该员工的制度，再判断相关条款。
 
 你可以输入问题，观察系统选中了哪些文件，以及这些文件如何成为大语言模型的输入。
 
-关键词检索 Playground
-用户问题
-
-住宿报销
-
-年假审批
-
-密钥安全
-
-公司股票价格
-
-最多返回文档数 Top-K
-
-****
-
----
-
-**文档相关性排序**
-
----
-
-**传入模型的证据上下文**
-
-没有找到相关资料，应当说明证据不足。
-
-教学用关键词匹配，不是语义向量检索，也没有实际调用 LLM。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">关键词检索 Playground</div><span class="d-label">用户问题</span><input class="d-field d-input" type="text" data-sid="c1" value="出差住宿报销标准是多少？" placeholder=""/><div class="d-row" style="flex-wrap:wrap;"><button class="d-btn d-btn-outline" type="button"  data-bsid="b2">住宿报销</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b3">年假审批</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4">密钥安全</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b5">公司股票价格</button></div><div class="d-row" style=""><span class="d-label">最多返回文档数 Top-K</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2</strong></p></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">2</span></div><input type="range" class="d-slider-input" min="1" max="4" step="1" value="2" style="--fill:33.33%" data-sid="c6" aria-label="滑块"/></div><hr class="d-divider"/><p class="d-p"><strong>文档相关性排序</strong></p><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">expense.md</span><div style="flex:1;min-width:4px"></div><div class="d-caption">3 个关键词命中</div></div><div class="d-box d-bar" style="background:#88888820;height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:75%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">leave.md</span><div style="flex:1;min-width:4px"></div><div class="d-caption">0 个关键词命中</div></div><div class="d-box d-bar" style="background:#88888820;height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#94a3b8;width:0%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">security.md</span><div style="flex:1;min-width:4px"></div><div class="d-caption">0 个关键词命中</div></div><div class="d-box d-bar" style="background:#88888820;height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#94a3b8;width:0%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">onboarding.md</span><div style="flex:1;min-width:4px"></div><div class="d-caption">0 个关键词命中</div></div><div class="d-box d-bar" style="background:#88888820;height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#94a3b8;width:0%;height:9px;border-radius:999px;"></div></div></div><hr class="d-divider"/><p class="d-p"><strong>传入模型的证据上下文</strong></p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">来源：expense.md</div><span style="font-size:.86em;">出差住宿报销上限为每天500元。餐饮补贴为每天100元。</span></div><div class="d-caption">教学用关键词匹配，不是语义向量检索，也没有实际调用 LLM。</div></div>
+```
 
 你会发现，关键词检索存在明显局限。例如用户询问“酒店费用能报多少”，而文档使用的是“住宿报销”，简单的关键词系统就可能匹配失败。
 
@@ -902,11 +879,41 @@ RAG 的全称是 Retrieval-Augmented Generation，即检索增强生成。
 
 ## 十二、每日作业与验收标准
 
-第25课作业清单
-
-/8
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第25课作业清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/8</div></div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成基础检索工具**
+      <div class="d-caption">创建两个 Python 文件和两个知识文件，运行全部7项测试。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加绝对路径测试**
+      <div class="d-caption">传入绝对路径，确认 FileTool 拒绝访问。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加文件格式测试**
+      <div class="d-caption">创建不允许读取的文件类型，确认工具返回异常。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加无结果搜索测试**
+      <div class="d-caption">搜索不存在的关键词，返回空列表。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：解释检索安全边界**
+      <div class="d-caption">用自己的语言说明路径穿越、SSRF 和间接 Prompt Injection 的区别。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现文件关键词搜索**
+      <div class="d-caption">遍历授权目录内的文档，返回相关文件和匹配摘要。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现证据编号**
+      <div class="d-caption">为每个文档分配引用编号，例如 [1]、[2]，保留编号与来源映射。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c8" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入第24课工具执行器**
+      <div class="d-caption">将文件读取和网页搜索注册为独立的只读工具。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第25课作业记录
+- [ ] 完成基础检索工具：创建两个 Python 文件和两个知识文件，运行全部7项测试。
+- [ ] 增加绝对路径测试：传入绝对路径，确认 FileTool 拒绝访问。
+- [ ] 增加文件格式测试：创建不允许读取的文件类型，确认工具返回异常。
+- [ ] 增加无结果搜索测试：搜索不存在的关键词，返回空列表。
+- [ ] 解释检索安全边界：用自己的语言说明路径穿越、SSRF 和间接 Prompt Injection 的区别。
+- [ ] 实现文件关键词搜索：遍历授权目录内的文档，返回相关文件和匹配摘要。
+- [ ] 实现证据编号：为每个文档分配引用编号，例如 [1]、[2]，保留编号与来源映射。
+- [ ] 接入第24课工具执行器：将文件读取和网页搜索注册为独立的只读工具。"><span class="d-icon" style="font-size:0.9em;">⧉</span> 复制作业记录</button></div>
+```
 
 提交作业时，请附上源码和实际测试结果。当前没有收到本课作业，因此不标记为已掌握。
 

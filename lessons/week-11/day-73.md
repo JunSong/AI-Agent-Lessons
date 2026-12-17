@@ -902,21 +902,15 @@ python3 demo.py
 
 ## 九、交互实验：消息重复与业务幂等
 
-消费幂等模拟器
-
-同一个事件的投递次数
-
-**次**
-
-- 启用 Inbox 幂等检查
-
----
-
-消息投递记录
-
-消息投递次数
-
-业务操作次数
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">消费幂等模拟器</div><div class="d-row" style="align-items:center;"><span class="d-label">同一个事件的投递次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3 次</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">3</span></div><input type="range" class="d-slider-input" min="1" max="10" step="1" value="3" style="--fill:22.22%" data-sid="c1" aria-label="滑块"/></div><label class="d-choice d-checkbox d-check sel" data-cbid="c2" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>启用 Inbox 幂等检查</span></label><hr class="d-divider"/><div class="d-caption">消息投递记录</div><div class="d-box" style="display:flex;flex-direction:row;"><div class="d-box d-border d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:#16a34a;">✉️</span><span style="font-size:.86em;">E001</span><div class="d-caption">执行</div></div><div class="d-box d-border d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">✉️</span><span style="font-size:.86em;">E001</span><div class="d-caption">跳过</div></div><div class="d-box d-border d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">✉️</span><span style="font-size:.86em;">E001</span><div class="d-caption">跳过</div></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">消息投递次数</div>
+      <div class="d-title" style="font-size:1.55em">3</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">业务操作次数</div>
+      <div class="d-title" style="font-size:1.55em">1</div>
+    </div></div><span style="color:var(--d-t2);font-size:.86em;">重复消息仍然存在，但受本地事务保护的业务操作只产生一次效果。</span></div>
+```
 
 ## 十、企业 Agent 的存储选型路线
 
@@ -984,9 +978,33 @@ PostgreSQL + pgvector + 对象存储
 
 ## 十二、今日作业
 
-课后实践清单
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">课后实践清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行完整实验**
 
-/6
+      <div class="d-caption">保存代码并观察四种故障测试结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：解释双写问题**
+
+      <div class="d-caption">分别画出先写数据库和先发消息的失败流程。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证消费幂等**
+
+      <div class="d-caption">制造重复事件，确认业务记录只更新一次。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：设计 Agent 数据存储架构**
+
+      <div class="d-caption">标明每类数据的权威来源、一致性要求和存储位置。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增加 Outbox 重试机制**
+
+      <div class="d-caption">增加 attempts、last_error、next_retry_at 字段。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：设计 Token 消费事件**
+
+      <div class="d-caption">明确 model_call_id、usage_id、turn_id 和 event_id 的职责。</div>
+    </span></label></div>
+```
 
 ### 验收标准
 

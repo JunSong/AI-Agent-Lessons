@@ -397,33 +397,53 @@ Lu 等人在 2022 年 ACL 论文中发现，即使示例内容完全相同，仅
 
 下面可以直观观察示例数量和排列顺序如何改变模型的输入。
 
-示例数量
+```widget
+<div class="d-box d-card" style=""><span class="d-label">示例数量</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="0">0-shot</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="1">1-shot</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="3">3-shot</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="6">6-shot</button></div><span class="d-label">示例顺序</span><div class="d-radiogroup" data-rgid="c2" data-value="normal" style=""><label class="d-choice d-radio" data-rval="normal"><span class="d-radio-dot"></span><span>正序</span></label><label class="d-choice d-radio" data-rval="reverse"><span class="d-radio-dot"></span><span>逆序</span></label></div><span class="d-label">待处理工单</span><textarea class="d-field d-textarea" data-sid="c3" rows="2" placeholder="">财务部门所有员工都无法连接VPN</textarea><hr class="d-divider"/><div class="d-row" style="align-items:center;"><p class="d-p"><strong>生成的 Prompt</strong></p><div style="flex:1;min-width:4px"></div><button class="d-btn d-btn-ghost" type="button"  data-copy-text="任务：分类IT工单，判断业务优先级。
+仅返回category和priority字段。
 
-示例顺序
+示例 1
+输入：办公室Wi-Fi无法连接
+输出：{&quot;category&quot;:&quot;network&quot;,&quot;priority&quot;:&quot;medium&quot;}
 
-- 正序
+示例 2
+输入：忘记登录密码
+输出：{&quot;category&quot;:&quot;account&quot;,&quot;priority&quot;:&quot;medium&quot;}
 
-- 逆序
+示例 3
+输入：显示器无法开机
+输出：{&quot;category&quot;:&quot;hardware&quot;,&quot;priority&quot;:&quot;medium&quot;}
 
-待处理工单
+当前输入：财务部门所有员工都无法连接VPN
+输出："><span class="d-icon" style="font-size:0.9em;">⧉</span> 复制</button></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">任务：分类IT工单，判断业务优先级。
+仅返回category和priority字段。
 
----
+示例 1
+输入：办公室Wi-Fi无法连接
+输出：{"category":"network","priority":"medium"}
 
-**生成的 Prompt**
+示例 2
+输入：忘记登录密码
+输出：{"category":"account","priority":"medium"}
 
-复制
+示例 3
+输入：显示器无法开机
+输出：{"category":"hardware","priority":"medium"}
 
-示例数量
-
-覆盖的故障类别
-/ 4
-
-覆盖的优先级
-/ 3
-
-文本字符数（非 Token）
-
-本实验实际构建 Prompt 并计算覆盖范围，不调用真实模型，也不模拟或虚构模型准确率。
+当前输入：财务部门所有员工都无法连接VPN
+输出：</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">示例数量</div>
+      <div class="d-title" style="font-size:1.28em">3</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">覆盖的故障类别</div>
+      <div class="d-title" style="font-size:1.28em">3 / 4</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">覆盖的优先级</div>
+      <div class="d-title" style="font-size:1.28em">1 / 3</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">文本字符数（非 Token）</div>
+      <div class="d-title" style="font-size:1.28em">263</div>
+    </div></div><div class="d-caption">本实验实际构建 Prompt 并计算覆盖范围，不调用真实模型，也不模拟或虚构模型准确率。</div></div>
+```
 
 观察 3-shot 和 6-shot 的区别：增加的三个示例不仅增加了文本长度，也覆盖了信息不足、高优先级和低优先级场景。
 
@@ -885,32 +905,15 @@ PY
 
 ### Few-shot 成本计算实验
 
-原始输入 Token
-
-****
-
-单个示例平均 Token
-
-****
-
-示例数量
-
-****
-
-每日请求量
-
-****
-
-每百万输入 Token 单价（元）
-
----
-
-每日新增输入 Token
-
-每月新增输入成本
-¥
-
-按30天计算。价格为自定义教学参数，不代表任何厂商实际报价；未考虑缓存、输出Token和其他计费项目。
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><span class="d-label">原始输入 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>350</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">350</span></div><input type="range" class="d-slider-input" min="100" max="2000" step="50" value="350" style="--fill:13.16%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">单个示例平均 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">100</span></div><input type="range" class="d-slider-input" min="20" max="500" step="10" value="100" style="--fill:16.67%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">示例数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>6</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">6</span></div><input type="range" class="d-slider-input" min="0" max="20" step="1" value="6" style="--fill:30.00%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">每日请求量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10,000</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">10000</span></div><input type="range" class="d-slider-input" min="1000" max="100000" step="1000" value="10000" style="--fill:9.09%" data-sid="c4" aria-label="滑块"/></div><span class="d-label">每百万输入 Token 单价（元）</span><input class="d-field d-input" type="number" data-sid="c5" value="2" placeholder=""/><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">Zero-shot</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>350 Token</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:20px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:36.84210526315789%;height:100%;border-radius:4px;"></div></div><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">Few-shot</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>950 Token</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:20px;border-radius:4px;"><div class="d-box d-bar" style="background:#2563eb;width:100%;height:100%;border-radius:4px;"></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">每日新增输入 Token</div>
+      <div class="d-title" style="font-size:1.28em">6,000,000</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">每月新增输入成本</div>
+      <div class="d-title" style="font-size:1.28em">¥360.00</div>
+    </div></div><div class="d-caption">按30天计算。价格为自定义教学参数，不代表任何厂商实际报价；未考虑缓存、输出Token和其他计费项目。</div></div>
+```
 
 在企业 Agent 中，每一次模型调用都可能携带示例。如果 Agent 需要多轮调用模型，额外成本还会进一步累积。
 
@@ -993,9 +996,29 @@ Few-shot 的主要价值是帮助模型理解任务模式，而不是替代数�
 
 ## 十六、课后作业
 
-**必做作业**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><p class="d-p"><strong>必做作业</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0 / 5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现 Few-shot Builder**
 
-/ 5
+      <div class="d-caption">验收标准：支持0、1、3、6个示例，真实工单始终位于最后一条消息。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **完成自动化测试**
+
+      <div class="d-caption">验收标准：7项测试全部通过，并保存实际终端输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **扩充示例池**
+
+      <div class="d-caption">验收标准：至少12条示例，覆盖全部故障类别、优先级和异常场景。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **建立独立测试集**
+
+      <div class="d-caption">验收标准：至少20条工单，不与示例池重复，并人工标注预期结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行对照评测**
+
+      <div class="d-caption">验收标准：输出不同shot数量的合法率、分类准确率、优先级准确率、联合准确率和失败样本。</div>
+    </span></label></div>
+```
 
 ### 选做作业
 

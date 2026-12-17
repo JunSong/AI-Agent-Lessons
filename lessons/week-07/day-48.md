@@ -1222,27 +1222,9 @@ python3 day48.py
 
 ## 十一、MCP 什么时候值得使用？
 
-工具集成复杂度模拟器
-
-AI 应用数量
-
-****
-
-业务系统数量
-
-****
-
----
-
-独立点对点适配
-
-****
-
-标准化共享适配
-
-****
-
-假设每个应用需要接入所有系统，并且每端只需实现一次通用适配。该模型不代表实际连接数、开发工时或 MCP 独有的收益。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">工具集成复杂度模拟器</div><div class="d-row" style=""><span class="d-label">AI 应用数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">3</span></div><input type="range" class="d-slider-input" min="1" max="20" step="1" value="3" style="--fill:10.53%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">业务系统数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">5</span></div><input type="range" class="d-slider-input" min="1" max="20" step="1" value="5" style="--fill:21.05%" data-sid="c2" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">独立点对点适配</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>15</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:22px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:100%;height:100%;border-radius:4px;"></div></div><div class="d-row" style=""><span style="font-size:.86em;">标准化共享适配</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>8</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:22px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:53.333333333333336%;height:100%;border-radius:4px;"></div></div></div><div class="d-caption">假设每个应用需要接入所有系统，并且每端只需实现一次通用适配。该模型不代表实际连接数、开发工时或 MCP 独有的收益。</div></div>
+```
 
 如果你只有一个 Agent，且只有两三个简单的本地函数，那么直接使用 Function Calling 和普通工具注册机制可能就足够了。
 

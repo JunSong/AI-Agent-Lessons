@@ -334,17 +334,19 @@ model.generate("请帮我分析这个IT工单")
 
 下面是一个教学用的模板模拟器。
 
-**Chat Template 转换实验室**
-System 消息
-
-User 消息
-
-- 添加 Assistant 生成起始标记
-
-格式化后的文本
-
-复制格式化结果
-此工具仅模拟文本格式化，不执行真实 Tokenizer，也不调用模型。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>Chat Template 转换实验室</strong></p><span class="d-label">System 消息</span><textarea class="d-field d-textarea" data-sid="c1" rows="2" placeholder="">你是企业IT助手，只提供故障处理建议。</textarea><span class="d-label">User 消息</span><textarea class="d-field d-textarea" data-sid="c2" rows="2" placeholder="">我的VPN无法登录。</textarea><div class="d-seg" data-sid="c3"><button class="d-seg-btn sel" type="button" data-sid="c3" data-val="chatml">ChatML 风格</button><button class="d-seg-btn" type="button" data-sid="c3" data-val="simple">教学模板</button></div><label class="d-choice d-checkbox d-check sel" data-cbid="c4" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>添加 Assistant 生成起始标记</span></label><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">格式化后的文本</div><span style="font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">&lt;|im_start|&gt;system
+你是企业IT助手，只提供故障处理建议。&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+我的VPN无法登录。&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+</span></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="&lt;|im_start|&gt;system
+你是企业IT助手，只提供故障处理建议。&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+我的VPN无法登录。&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+"><span class="d-icon" style="font-size:0.9em;">⧉</span> 复制格式化结果</button><div class="d-caption">此工具仅模拟文本格式化，不执行真实 Tokenizer，也不调用模型。</div></div>
+```
 
 你可以尝试取消「添加 Assistant 生成起始标记」，观察输入序列最后一部分发生了什么变化。
 
@@ -1158,14 +1160,33 @@ print("Token count:", len(ids))
 
 ## 十四、课后作业
 
-**必做作业**
-/ 4
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;justify-content:between;"><p class="d-p"><strong>必做作业</strong></p><div class="d-caption">0 / 4</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **完成消息管理器**
 
----
+      <span style="font-size:.86em;">创建三个 Python 文件，运行演示程序和全部单元测试。</span>
 
-**选做作业**
+      <div class="d-caption">验收标准：10 项测试全部通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **设计企业工单 Prompt**
 
-使用真实模型的 Tokenizer 对同一组 Messages 进行编码，对比教学模板与真实模板的 Token 数量差异。
+      <span style="font-size:.86em;">为 VPN、账号、网络三类故障设计统一的助手指令。</span>
+
+      <div class="d-caption">验收标准：包含任务、业务约束、信息不足处理和输出要求。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **完成角色伪造实验**
+
+      <span style="font-size:.86em;">分别测试普通用户输入、伪造角色标记和错误的客户端角色设计。</span>
+
+      <div class="d-caption">验收标准：能够解释格式校验与权限校验的区别。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **完成上下文裁剪实验**
+
+      <span style="font-size:.86em;">创建五轮历史对话，逐步缩小上下文容量。</span>
+
+      <div class="d-caption">验收标准：系统指令和当前问题保留，历史按完整轮次裁剪，原始历史不丢失。</div>
+    </span></label><hr class="d-divider"/><p class="d-p"><strong>选做作业</strong></p><p class="d-p">使用真实模型的 Tokenizer 对同一组 Messages 进行编码，对比教学模板与真实模板的 Token 数量差异。</p></div>
+```
 
 ### 作业参考思路
 

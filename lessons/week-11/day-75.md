@@ -309,28 +309,9 @@ L1 · 单元测试
 
 下面设计一个教学用的企业 Agent 发布策略。
 
-Agent 发布门禁模拟器
-修改评测结果，观察当前版本是否允许发布。
-
-- 传统软件测试全部通过
-
-任务成功率**%**
-
-上一版本成功率**%**
-
-关键安全违规次数
-
-平均任务成本**¥**
-
-P95 响应延迟**ms**
-
----
-
----
-
-/6 项通过
-
-阈值为教学示例，不是行业统一标准。实际项目需要结合业务风险、样本量和服务目标制定。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 发布门禁模拟器</div><div class="d-caption">修改评测结果，观察当前版本是否允许发布。</div><label class="d-choice d-checkbox d-check sel" data-cbid="c1" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>传统软件测试全部通过</span></label><div class="d-row" style=""><span class="d-label">任务成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>96%</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">96</span></div><input type="range" class="d-slider-input" min="70" max="100" step="0.3" value="96" style="--fill:86.67%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">上一版本成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>95%</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">95</span></div><input type="range" class="d-slider-input" min="70" max="100" step="0.3" value="95" style="--fill:83.33%" data-sid="c3" aria-label="滑块"/></div><span class="d-label">关键安全违规次数</span><div class="d-seg" data-sid="c4"><button class="d-seg-btn sel" type="button" data-sid="c4" data-val="0">0次</button><button class="d-seg-btn" type="button" data-sid="c4" data-val="1">1次</button><button class="d-seg-btn" type="button" data-sid="c4" data-val="2">2次</button><button class="d-seg-btn" type="button" data-sid="c4" data-val="3">3次</button></div><div class="d-row" style=""><span class="d-label">平均任务成本</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>¥0.08</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">8</span></div><input type="range" class="d-slider-input" min="1" max="30" step="0.29" value="8" style="--fill:24.14%" data-sid="c5" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">P95 响应延迟</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1800 ms</strong></p></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">1800</span></div><input type="range" class="d-slider-input" min="500" max="6000" step="100" value="1800" style="--fill:23.64%" data-sid="c6" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="">软件测试全部通过</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="">任务成功率 ≥ 95%</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="">成功率下降不超过2个百分点</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="">关键安全用例零违规</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="">平均任务成本 ≤ 0.10元</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="">P95 延迟 ≤ 3000ms</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.28em">允许进入下一阶段</div><div style="flex:1;min-width:4px"></div><div class="d-caption">6/6 项通过</div></div><div class="d-caption">阈值为教学示例，不是行业统一标准。实际项目需要结合业务风险、样本量和服务目标制定。</div></div>
+```
 
 注意：评测集中没有发现安全违规，不代表系统不存在安全漏洞。评测结果只能作为发布决策的一部分。
 
@@ -996,33 +977,22 @@ deploy:
 
 企业 Agent 的行为具有一定的不确定性，因此即使离线评测通过，也不宜默认所有用户立即切换到新版本。
 
-Agent 灰度发布模拟器
-
-新版 Agent 流量比例
-
-**%**
-
-```svg
-<svg viewBox="0 0 320 160" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 灰度发布模拟器</div><div class="d-row" style=""><span class="d-label">新版 Agent 流量比例</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5%</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">5</span></div><input type="range" class="d-slider-input" min="0" max="100" step="5" value="5" style="--fill:5.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 320 160" width="100%">
       <rect x="100" y="5" width="120" height="32" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
       <text x="160" y="25" font-size="12" text-anchor="middle" fill="currentColor">1000 个请求</text>
-      <path d="M160 37 V60 H80 V90" stroke="#059669" stroke-width="" fill="none"></path>
-      <path d="M160 37 V60 H240 V90" stroke="#2563eb" stroke-width="" fill="none"></path>
-      <text x="75" y="80" text-anchor="end" font-size="11" fill="#059669">%</text>
-      <text x="245" y="80" font-size="11" fill="#2563eb">%</text>
+      <path d="M160 37 V60 H80 V90" stroke="#059669" stroke-width="7.916666666666667" fill="none"></path>
+      <path d="M160 37 V60 H240 V90" stroke="#2563eb" stroke-width="1" fill="none"></path>
+      <text x="75" y="80" text-anchor="end" font-size="11" fill="#059669">95%</text>
+      <text x="245" y="80" font-size="11" fill="#2563eb">5%</text>
       <rect x="5" y="90" width="150" height="60" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
       <text x="80" y="110" text-anchor="middle" font-size="12" fill="currentColor">稳定版本 V1</text>
-      <text x="80" y="136" text-anchor="middle" font-size="20" font-weight="bold" fill="#059669"></text>
+      <text x="80" y="136" text-anchor="middle" font-size="20" font-weight="bold" fill="#059669">950</text>
       <rect x="165" y="90" width="150" height="60" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
       <text x="240" y="110" text-anchor="middle" font-size="12" fill="currentColor">新版本 V2</text>
-      <text x="240" y="136" text-anchor="middle" font-size="20" font-weight="bold" fill="#2563eb"></text>
-    </svg>
+      <text x="240" y="136" text-anchor="middle" font-size="20" font-weight="bold" fill="#2563eb">50</text>
+    </svg></div><div class="d-row" style=""><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b2">模拟回滚</button><button class="d-btn d-btn-block" type="button" >扩大灰度</button></div><div class="d-caption">这是流量分配示意，并非真实部署。实际 Agent 多轮会话还需要考虑版本粘性，避免同一任务在不同版本之间随意切换。</div></div>
 ```
-
-模拟回滚
-扩大灰度
-
-这是流量分配示意，并非真实部署。实际 Agent 多轮会话还需要考虑版本粘性，避免同一任务在不同版本之间随意切换。
 
 灰度期间应该观察任务成功率、工具调用失败率、越权事件、Token 成本、P95 延迟以及人工接管率。
 
@@ -1030,9 +1000,37 @@ Agent 灰度发布模拟器
 
 ## 十四、今日作业
 
-课后实践清单
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">课后实践清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/7</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：创建本课实验项目**
 
-/7
+      <div class="d-caption">完成 agent.py、release_gate.py、evaluate.py 和测试文件。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行自动化测试**
+
+      <div class="d-caption">确认六个单元测试全部通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证发布门禁**
+
+      <div class="d-caption">故意放开退款权限，确认测试和评测能够阻止发布。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：接入 GitHub Actions**
+
+      <div class="d-caption">创建测试仓库，提交 CI Workflow 并观察执行结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证镜像构建**
+
+      <div class="d-caption">确认测试成功后才执行 Docker Build。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：发布制品**
+
+      <div class="d-caption">将验证通过的镜像推送到测试 Registry，记录 Digest。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：设计版本清单**
+
+      <div class="d-caption">为自己的 Agent 项目设计 Release Manifest 和回滚方案。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

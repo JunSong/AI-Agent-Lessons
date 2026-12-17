@@ -375,27 +375,18 @@ Agent 可以收集证据、分析问题并生成调查报告，但不能重启�
 
 点击下面的按钮，逐轮观察 Agent 的运行过程。
 
-Agent Runtime 模拟器
-使用预设决策与模拟数据，不调用真实模型或生产系统。
-故障场景
-
-- 数据库连接异常
-
-- 接口参数异常
-
-最大工具调用次数
-
----
-
-工具调用
-
-剩余预算
-
-运行状态
-
-任务：调查订单系统 HTTP 500
-
-重置
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent Runtime 模拟器</div><div class="d-caption">使用预设决策与模拟数据，不调用真实模型或生产系统。</div><span class="d-label">故障场景</span><div class="d-radiogroup" data-rgid="c1" data-value="db" style=""><label class="d-choice d-radio" data-rval="db"><span class="d-radio-dot"></span><span>数据库连接异常</span></label><label class="d-choice d-radio" data-rval="api"><span class="d-radio-dot"></span><span>接口参数异常</span></label></div><span class="d-label">最大工具调用次数</span><div class="d-seg" data-sid="c2"><button class="d-seg-btn" type="button" data-sid="c2" data-val="1">1次</button><button class="d-seg-btn" type="button" data-sid="c2" data-val="2">2次</button><button class="d-seg-btn sel" type="button" data-sid="c2" data-val="3">3次</button></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">工具调用</div>
+      <div class="d-title" style="font-size:1.28em">0</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">剩余预算</div>
+      <div class="d-title" style="font-size:1.28em">3</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">运行状态</div>
+      <span style="color:default;font-weight:600;">待启动</span>
+    </div></div><div class="d-box" style="background:var(--d-panel2);border-radius:8px;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;">任务：调查订单系统 HTTP 500</span><div class="d-caption">等待第一次模型决策。</div></div><div class="d-row" style=""><button class="d-btn d-btn-block" type="button"  data-bsid="b3">启动 Agent</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4"><span class="d-icon">🔄</span> 重置</button></div></div>
+```
 
 建议你分别选择两种故障场景，再将最大工具调用次数设置为1次。
 
@@ -1064,9 +1055,27 @@ Agent Runtime 能力建设路线
 
 ## 十二、每日作业
 
-第17课作业验收清单/4 必做
-
-尚未收到本课作业，不计入实际学习完成进度。
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第17课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4 必做</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行 Agent Loop 示例（必做）**
+      <div class="d-caption">正常场景输出 completed、4轮决策、3次工具调用。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行全部单元测试（必做）**
+      <div class="d-caption">八项测试全部通过，保存实际测试结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现重复工具调用检测（必做）**
+      <div class="d-caption">同一个工具连续重复调用达到设定阈值后，Runtime 主动停止。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **画出完整控制循环流程图（必做）**
+      <div class="d-caption">包含模型决策、权限检查、预算检查、工具执行、状态更新和终止分支。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加任务执行耗时统计（选做）**
+      <div class="d-caption">记录任务总耗时与每次工具调用耗时。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加 JSON Trace 文件（选做）**
+      <div class="d-caption">每轮行动记录能够导出为 JSON，并支持事后查看。</div>
+    </span></label><div class="d-caption">尚未收到本课作业，不计入实际学习完成进度。</div></div>
+```
 
 第三项作业尤其值得认真思考。
 

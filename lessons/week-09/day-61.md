@@ -329,12 +329,9 @@ if amount > 1000:
 
 例如，当前正在生成一个整数类型的 JSON 字段，那么部分不符合该语法的候选 Token 可以被排除。
 
-约束解码原理模拟
-假设模型正在生成一个非负整数字段的第一个字符。
-
-{"amount": ▍
-
-教学模拟：候选项及概率为虚构数据。实际系统需要处理 Token 与语法状态之间更复杂的关系。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">约束解码原理模拟</div><div class="d-caption">假设模型正在生成一个非负整数字段的第一个字符。</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{"amount": <span style="color:#16a34a;">▍</span></span></div><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="normal">普通生成</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="strict">约束生成</button></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:45px;padding:0;margin:0;"><span style="font-weight:600;">8</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:20px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:35%;height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">35.0%</span><span class="d-icon" style="color:var(--d-t2);">✓</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:45px;padding:0;margin:0;"><span style="font-weight:600;">9</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:20px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:25%;height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">25.0%</span><span class="d-icon" style="color:var(--d-t2);">✓</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:45px;padding:0;margin:0;"><span style="font-weight:600;">"</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:20px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:20%;height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">20.0%</span><span class="d-icon" style="color:var(--d-t2);">✓</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:45px;padding:0;margin:0;"><span style="font-weight:600;">true</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:20px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:12%;height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">12.0%</span><span class="d-icon" style="color:var(--d-t2);">✓</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:45px;padding:0;margin:0;"><span style="font-weight:600;">null</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:20px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:8%;height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">8.0%</span><span class="d-icon" style="color:var(--d-t2);">✓</span></div><div class="d-caption">教学模拟：候选项及概率为虚构数据。实际系统需要处理 Token 与语法状态之间更复杂的关系。</div></div>
+```
 
 约束解码可以显著减少格式错误，但无法知道企业数据库中真实的报销金额究竟是800元还是900元。
 
@@ -428,23 +425,15 @@ if amount > 1000:
 
 无限重试可能带来模型调用成本失控、任务长时间无法结束、重复工具调用以及业务副作用。
 
-输出校验重试成本实验
-
-允许的最大重试次数
-
-**次**
-
-每次调用的假设 Token 消耗
-
-****
-
----
-
-最大模型调用次数
-
-假设累计 Token 消耗
-
-假设每次调用消耗相同。实际 Token 消耗还可能随着错误反馈和上下文增长而增加。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">输出校验重试成本实验</div><div class="d-row" style=""><span class="d-label">允许的最大重试次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2 次</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">2</span></div><input type="range" class="d-slider-input" min="0" max="10" step="1" value="2" style="--fill:20.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">每次调用的假设 Token 消耗</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3,000</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3000</span></div><input type="range" class="d-slider-input" min="1000" max="20000" step="1000" value="3000" style="--fill:10.53%" data-sid="c2" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">最大模型调用次数</div>
+      <div class="d-title" style="font-size:1.55em">3</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">假设累计 Token 消耗</div>
+      <div class="d-title" style="font-size:1.55em">9,000</div>
+    </div></div><div class="d-box" style=""><div class="d-row" style=""><div class="d-caption">首次调用</div><div class="d-box d-col d-bar" style="background:#2563eb;height:12px;border-radius:4px;flex:1 1 0%;"></div><div class="d-caption">3,000</div></div><div class="d-row" style=""><div class="d-caption">重试 1</div><div class="d-box d-col d-bar" style="background:#d97706;height:12px;border-radius:4px;flex:1 1 0%;"></div><div class="d-caption">3,000</div></div><div class="d-row" style=""><div class="d-caption">重试 2</div><div class="d-box d-col d-bar" style="background:#d97706;height:12px;border-radius:4px;flex:1 1 0%;"></div><div class="d-caption">3,000</div></div></div><div class="d-caption">假设每次调用消耗相同。实际 Token 消耗还可能随着错误反馈和上下文增长而增加。</div></div>
+```
 
 对于企业 Agent 和大模型网关，失败的模型调用同样可能产生 Token 消耗。因此，重试必须受到任务预算、最大次数、超时及额度策略的共同约束。
 
@@ -1044,9 +1033,33 @@ LLM-as-a-Judge 指使用另一个模型对原模型的输出进行评价。
 
 ## 十三、每日作业
 
-**本课作业清单**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>本课作业清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0 / 6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行输出校验器**
 
-/ 6
+      <div class="d-caption">验证正常报销申请能够生成通过校验的审批建议。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行10项测试**
+
+      <div class="d-caption">记录实际测试结果，并解释每项测试防御的问题。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加4项边界测试**
+
+      <div class="d-caption">测试负数金额、缺少字段、NaN 和超大输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：设计错误处理策略**
+
+      <div class="d-caption">区分可重试错误、不可重试错误和人工复核错误。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现有界重试机制**
+
+      <div class="d-caption">使用 Mock 模型模拟首次失败、第二次成功及持续失败。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入 SQLite**
+
+      <div class="d-caption">从可信数据库读取报销记录，并增加记录版本校验。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

@@ -273,24 +273,15 @@ $$
 
 ### 3.4 交互实验：计算重试时间
 
-指数退避计算器
-最大重试次数**次**
-
-初始等待时间**秒**
-
-等待时间上限**秒**
-
-单次请求超时**秒**
-
----
-
-最多请求次数
-次
-
-理论最长耗时
-秒
-
-累计等待 秒。不考虑随机抖动、提前成功、任务总超时和额外程序开销。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">指数退避计算器</div><div class="d-row" style=""><span class="d-label">最大重试次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3 次</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">3</span></div><input type="range" class="d-slider-input" min="0" max="8" step="1" value="3" style="--fill:37.50%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">初始等待时间</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1 秒</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">1</span></div><input type="range" class="d-slider-input" min="0.5" max="5" step="0.5" value="1" style="--fill:11.11%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">等待时间上限</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>8 秒</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">8</span></div><input type="range" class="d-slider-input" min="2" max="30" step="1" value="8" style="--fill:21.43%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">单次请求超时</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2 秒</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">2</span></div><input type="range" class="d-slider-input" min="1" max="10" step="1" value="2" style="--fill:11.11%" data-sid="c4" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">最多请求次数</div>
+      <div class="d-title" style="font-size:1.55em">4 次</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">理论最长耗时</div>
+      <div class="d-title" style="font-size:1.55em">15 秒</div>
+    </div></div><div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;">重试 1</span><div class="d-box d-col d-bar" style="height:16px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#648bc8;width:12.5%;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">1 s</span></div><div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;">重试 2</span><div class="d-box d-col d-bar" style="height:16px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#648bc8;width:25%;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">2 s</span></div><div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;">重试 3</span><div class="d-box d-col d-bar" style="height:16px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#648bc8;width:50%;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">4 s</span></div><div class="d-caption">累计等待 7 秒。不考虑随机抖动、提前成功、任务总超时和额外程序开销。</div></div>
+```
 
 请注意，最大重试次数为3，并不意味着最多请求3次，而是首次请求加上3次重试，共4次请求。
 
@@ -993,11 +984,40 @@ Tool Executor
 
 ## 九、每日作业与验收标准
 
-Day20 作业验收清单
-
-/8
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">Day20 作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/8</div></div><div class="d-box d-bar" style="background:#88888825;height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行控制器**
+      <div class="d-caption">模拟前两次失败、第三次成功，确认工具调用总次数为3。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证最大重试**
+      <div class="d-caption">让工具始终抛出临时异常，设置最大重试2次，确认总请求数为3。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证永久故障**
+      <div class="d-caption">抛出 PermanentError，确认不会自动重试。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证写入保护**
+      <div class="d-caption">retry_safe=False 时，即使发生临时异常，也不得重复执行。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证任务预算**
+      <div class="d-caption">分别触发 STEP_LIMIT、TOKEN_LIMIT、TIME_LIMIT。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成单元测试**
+      <div class="d-caption">9项基础测试全部通过，保留终端输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现 SQLite 幂等记录**
+      <div class="d-caption">相同幂等键重复提交10次，只产生一条业务记录；不同参数使用同一键应被拒绝。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c8" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增强循环检测**
+      <div class="d-caption">检测 A→B→A→B 等周期性循环，同时避免将正常分页识别为死循环。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="- [ ] 必做：运行控制器：模拟前两次失败、第三次成功，确认工具调用总次数为3。
+- [ ] 必做：验证最大重试：让工具始终抛出临时异常，设置最大重试2次，确认总请求数为3。
+- [ ] 必做：验证永久故障：抛出 PermanentError，确认不会自动重试。
+- [ ] 必做：验证写入保护：retry_safe=False 时，即使发生临时异常，也不得重复执行。
+- [ ] 必做：验证任务预算：分别触发 STEP_LIMIT、TOKEN_LIMIT、TIME_LIMIT。
+- [ ] 必做：完成单元测试：9项基础测试全部通过，保留终端输出。
+- [ ] 选做：实现 SQLite 幂等记录：相同幂等键重复提交10次，只产生一条业务记录；不同参数使用同一键应被拒绝。
+- [ ] 选做：增强循环检测：检测 A→B→A→B 等周期性循环，同时避免将正常分页识别为死循环。"><span class="d-icon" style="font-size:0.9em;">⧉</span> 复制作业记录</button></div>
+```
 
 今天的作业不仅要验证正常情况，还要验证故障情况下系统能否安全退出。提交源码和测试结果之后，再进行正式批改。
 

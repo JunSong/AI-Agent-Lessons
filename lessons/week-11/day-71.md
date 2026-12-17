@@ -1157,7 +1157,33 @@ python3 -m unittest -v
 
 ## 十二、课后作业
 
-今日作业清单/6
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">今日作业清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现分层项目**
+
+      <div class="d-caption">创建5个Python文件，运行主程序。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成单元测试**
+
+      <div class="d-caption">运行unittest，验证4个测试全部通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：新增工具**
+
+      <div class="d-caption">实现一个订单查询工具，并设置order:read权限。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：测试越权场景**
+
+      <div class="d-caption">验证未授权用户无法执行订单查询。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：替换模型实现**
+
+      <div class="d-caption">新增一个ModelPort实现，不修改core.py。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：绘制架构图**
+
+      <div class="d-caption">画出自己未来企业Agent系统的模块和依赖关系。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

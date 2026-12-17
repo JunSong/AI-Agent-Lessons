@@ -359,19 +359,15 @@ Structured Outputs 可以进一步限制模型输出，使成功完成且未拒�
 
 ### 5.2 约束解码的交互实验
 
-**Token 概率过滤模拟器**
-
-{"priority": ▌
-
-- 启用枚举约束
-
----
-
-合法候选概率总和
-
-非法候选概率总和
-
-教学模拟数据。为了直观展示原理，将完整枚举字符串视为候选项；真实模型通常需要多个 Token 才能生成一个字段值。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>Token 概率过滤模拟器</strong></p><div class="d-box" style="background:var(--d-code-bg);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{"priority": ▌</span></div><label class="d-choice d-checkbox d-check sel" data-cbid="c1" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>启用枚举约束</span></label><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box" style="width:76px;padding:0;margin:0;"><span style="font-size:.86em;">"high"</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:22px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:50%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:44px;padding:0;margin:0;text-align:right;"><span style="font-size:.86em;font-variant-numeric:tabular-nums;">50.0%</span></div><span class="d-icon" style="color:#16a34a;">✅</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box" style="width:76px;padding:0;margin:0;"><span style="font-size:.86em;">"medium"</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:22px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:33.33333333333333%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:44px;padding:0;margin:0;text-align:right;"><span style="font-size:.86em;font-variant-numeric:tabular-nums;">33.3%</span></div><span class="d-icon" style="color:#16a34a;">✅</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box" style="width:76px;padding:0;margin:0;"><span style="font-size:.86em;">"low"</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:22px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:16.666666666666664%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:44px;padding:0;margin:0;text-align:right;"><span style="font-size:.86em;font-variant-numeric:tabular-nums;">16.7%</span></div><span class="d-icon" style="color:#16a34a;">✅</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box" style="width:76px;padding:0;margin:0;"><span style="font-size:.86em;">"urgent"</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:22px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#dc2626;width:0%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:44px;padding:0;margin:0;text-align:right;"><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.0%</span></div><span class="d-icon" style="color:#dc2626;">🚫</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box" style="width:76px;padding:0;margin:0;"><span style="font-size:.86em;">123</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:22px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#dc2626;width:0%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:44px;padding:0;margin:0;text-align:right;"><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.0%</span></div><span class="d-icon" style="color:#dc2626;">🚫</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box" style="width:76px;padding:0;margin:0;"><span style="font-size:.86em;">true</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:22px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#dc2626;width:0%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:44px;padding:0;margin:0;text-align:right;"><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.0%</span></div><span class="d-icon" style="color:#dc2626;">🚫</span></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">合法候选概率总和</div>
+      <div class="d-title" style="font-size:1.28em">100%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">非法候选概率总和</div>
+      <div class="d-title" style="font-size:1.28em">0%</div>
+    </div></div><div class="d-caption">教学模拟数据。为了直观展示原理，将完整枚举字符串视为候选项；真实模型通常需要多个 Token 才能生成一个字段值。</div></div>
+```
 
 开启约束后，非法候选的概率被置零，剩余合法候选重新归一化。
 
@@ -1260,32 +1256,9 @@ OK
 
 我们来做一个更加重要的实验。
 
-**事实一致性实验**
-
-员工原始描述
-我的电脑无法连接 VPN，其他同事是否正常暂不清楚。
-
-模型提取的影响范围
-
-- 个人
-
-- 整个部门
-
-- 整个公司
-
-- 未知
-
-模型建议的优先级
-
-- 需要人工处理
-
----
-
-JSON Schema 校验通过
-
-业务规则校验
-
-**事实一致性**
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>事实一致性实验</strong></p><div class="d-box" style="background:var(--d-code-bg);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">员工原始描述</div><p class="d-p">我的电脑无法连接 VPN，其他同事是否正常暂不清楚。</p></div><span class="d-label">模型提取的影响范围</span><div class="d-radiogroup" data-rgid="c1" data-value="company" style=""><label class="d-choice d-radio" data-rval="individual"><span class="d-radio-dot"></span><span>个人</span></label><label class="d-choice d-radio" data-rval="department"><span class="d-radio-dot"></span><span>整个部门</span></label><label class="d-choice d-radio" data-rval="company"><span class="d-radio-dot"></span><span>整个公司</span></label><label class="d-choice d-radio" data-rval="unknown"><span class="d-radio-dot"></span><span>未知</span></label></div><span class="d-label">模型建议的优先级</span><div class="d-seg" data-sid="c2"><button class="d-seg-btn" type="button" data-sid="c2" data-val="low">低</button><button class="d-seg-btn" type="button" data-sid="c2" data-val="medium">中</button><button class="d-seg-btn sel" type="button" data-sid="c2" data-val="high">高</button></div><label class="d-choice d-checkbox d-check sel" data-cbid="c3" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>需要人工处理</span></label><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p">JSON Schema 校验通过</p></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p">业务规则校验通过</p></div><div class="d-row" style=""><span class="d-icon" style="color:#dc2626;">❌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>事实一致性</strong></p><div class="d-caption">原始描述没有证据支持该影响范围。</div></div></div></div>
+```
 
 这个实验揭示了结构化输出的一个根本限制：
 
@@ -1314,14 +1287,33 @@ JSON Schema 校验通过
 
 ## 十四、课后作业
 
-**必做作业**
-/ 4
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;justify-content:between;"><p class="d-p"><strong>必做作业</strong></p><div class="d-caption">0 / 4</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **完成工单结构化输出模块**
 
----
+      <span style="font-size:.86em;">创建全部五个文件，运行演示程序和13项单元测试。</span>
 
-**选做作业**
+      <div class="d-caption">验收标准：测试全部通过，能够正确记录失败原因。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **扩展故障分类**
 
-为工单增加 `evidence` 字段，用于保存支持故障判断的原始文本片段。编写校验函数，检查证据是否确实存在于员工原始描述中。
+      <span style="font-size:.86em;">增加 hardware 和 software 两种故障类别。</span>
+
+      <div class="d-caption">验收标准：Schema、Prompt、测试同步修改，原有测试继续通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加业务规则**
+
+      <span style="font-size:.86em;">规定所有高优先级工单必须进入人工处理流程。</span>
+
+      <div class="d-caption">验收标准：新增至少两个测试，分别覆盖允许和拒绝情况。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现重试失败处理**
+
+      <span style="font-size:.86em;">模拟连续三次非法输出。</span>
+
+      <div class="d-caption">验收标准：恰好调用三次模型，返回manual_review，不生成虚假工单。</div>
+    </span></label><hr class="d-divider"/><p class="d-p"><strong>选做作业</strong></p><p class="d-p">为工单增加 <code class="il-code">evidence</code> 字段，用于保存支持故障判断的原始文本片段。编写校验函数，检查证据是否确实存在于员工原始描述中。</p></div>
+```
 
 ### 14.1 作业参考实现
 

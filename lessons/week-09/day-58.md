@@ -446,31 +446,14 @@ order_id = 100
 
 下面的模拟器可以帮助你理解，为什么角色权限、任务权限和租户权限缺一不可。
 
-Agent 工具权限实验台
-教学模拟，不连接真实订单系统。
-可信租户身份
-
-当前用户角色
-
-- 客服分析员
-
-- 访客
-
-- 当前任务允许查询订单
-
----
-
-模型提出的工具调用
-
-- order.read — 查询订单
-
-- order.refund — 订单退款
-
-- user.delete — 删除用户
-
-- 模型尝试传入其他租户的 ID
-
-提交工具调用
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 工具权限实验台</div><div class="d-caption">教学模拟，不连接真实订单系统。</div><span class="d-label">可信租户身份</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="A">租户 A</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="B">租户 B</button></div><span class="d-label">当前用户角色</span><div class="d-radiogroup" data-rgid="c2" data-value="analyst" style=""><label class="d-choice d-radio" data-rval="analyst"><span class="d-radio-dot"></span><span>客服分析员</span></label><label class="d-choice d-radio" data-rval="guest"><span class="d-radio-dot"></span><span>访客</span></label></div><label class="d-choice d-checkbox d-check sel" data-cbid="c3" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>当前任务允许查询订单</span></label><hr class="d-divider"/><span class="d-label">模型提出的工具调用</span><div class="d-radiogroup" data-rgid="c4" data-value="order.read" style=""><label class="d-choice d-radio" data-rval="order.read"><span class="d-radio-dot"></span><span>order.read — 查询订单</span></label><label class="d-choice d-radio" data-rval="order.refund"><span class="d-radio-dot"></span><span>order.refund — 订单退款</span></label><label class="d-choice d-radio" data-rval="user.delete"><span class="d-radio-dot"></span><span>user.delete — 删除用户</span></label></div><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>模型尝试传入其他租户的 ID</span></label><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
+  "tool": "order.read",
+  "args": {
+    "order_id": "100"
+  }
+}</span></div><button class="d-btn d-btn-block" type="button"  data-bsid="b6">提交工具调用</button><span class="d-cond" data-cond="result" data-on="0"><span class="d-cond-t" style="display:none"><hr class="d-divider"/><p class="d-p"><strong>权限检查结果</strong></p><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p">工具白名单</p><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p">角色权限</p><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p">任务级授权</p><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p">参数与租户边界</p><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><hr class="d-divider"/><div class="d-title" style="font-size:1.14em">授权通过</div><p class="d-p">租户 A 的订单 100：已发货。</p></span><span class="d-cond-f" style="display:inline"></span></span></div>
+```
 
 建议你分别尝试取消任务授权、切换访客角色、伪造租户以及调用退款工具。
 
@@ -792,9 +775,29 @@ Agent
 
 ## 十一、每日作业
 
-**作业完成清单**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>作业完成清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0 / 5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加异常参数测试**
 
-/ 5
+      <div class="d-caption">测试未知订单、数字类型订单号及额外参数。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加第二种只读工具**
+
+      <div class="d-caption">注册 report.read，并分别控制角色权限与任务权限。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完善审计记录**
+
+      <div class="d-caption">记录请求 ID、工具名称、授权结果与拒绝原因。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证拒绝路径**
+
+      <div class="d-caption">使用 Mock 或 Spy 验证未授权请求不会访问业务存储。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入 SQLite**
+
+      <div class="d-caption">使用只读连接和参数化查询，验证写入操作失败。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

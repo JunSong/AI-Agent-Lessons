@@ -226,32 +226,44 @@ await human_review(report)
 
 三个任务分别需要4秒、3秒和2秒，而且彼此之间没有依赖关系。
 
-串行与并发执行模拟器
-
----
-
-```svg
-<svg viewBox="0 0 340 205" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">串行与并发执行模拟器</div><div class="d-row" style=""><span class="d-label">技术架构研究</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4 秒</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">4</span></div><input type="range" class="d-slider-input" min="1" max="10" step="0.09" value="4" style="--fill:33.33%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">维护情况研究</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3 秒</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="1" max="10" step="0.09" value="3" style="--fill:22.22%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">许可证研究</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2 秒</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">2</span></div><input type="range" class="d-slider-input" min="1" max="10" step="0.09" value="2" style="--fill:11.11%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><svg viewBox="0 0 340 205" width="100%">
     <text x="5" y="16" font-size="12" font-weight="bold" fill="currentColor">串行执行</text>
+
+      <rect x="5" y="27" width="144.66666666666666" height="30" rx="4" fill="#3b82f6"></rect>
+      <text x="78.33333333333333" y="46" font-size="10" text-anchor="middle" fill="white">架构</text>
+
+      <rect x="151.66666666666666" y="27" width="108" height="30" rx="4" fill="#0d9488"></rect>
+      <text x="206.66666666666669" y="46" font-size="10" text-anchor="middle" fill="white">维护</text>
+
+      <rect x="261.6666666666667" y="27" width="71.33333333333333" height="30" rx="4" fill="#d97706"></rect>
+      <text x="298.3333333333333" y="46" font-size="10" text-anchor="middle" fill="white">许可</text>
 
     <text x="5" y="84" font-size="12" font-weight="bold" fill="currentColor">并发执行</text>
 
-    <path d="" stroke="#94a3b8" stroke-dasharray="4 3"></path>
+      <rect x="5" y="96" width="146.66666666666666" height="24" rx="4" fill="#3b82f6"></rect>
+      <text x="12" y="112" font-size="10" fill="white">架构</text>
+
+      <rect x="5" y="126" width="110" height="24" rx="4" fill="#0d9488"></rect>
+      <text x="12" y="142" font-size="10" fill="white">维护</text>
+
+      <rect x="5" y="156" width="73.33333333333333" height="24" rx="4" fill="#d97706"></rect>
+      <text x="12" y="172" font-size="10" fill="white">许可</text>
+
+    <path d="M151.66666666666666 90 V184" stroke="#94a3b8" stroke-dasharray="4 3"></path>
     <text x="5" y="200" font-size="10" fill="currentColor">0 秒</text>
-    <text x="335" y="200" font-size="10" text-anchor="end" fill="currentColor"> 秒</text>
-  </svg>
+    <text x="335" y="200" font-size="10" text-anchor="end" fill="currentColor">9 秒</text>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">串行耗时</div>
+      <div class="d-title" style="font-size:1.55em">9s</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">理想并发耗时</div>
+      <div class="d-title" style="font-size:1.55em">4s</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">理论加速比</div>
+      <div class="d-title" style="font-size:1.55em">2.25×</div>
+    </div></div><div class="d-caption">假设任务相互独立，不考虑网络开销、限流和资源竞争。</div></div>
 ```
-
-串行耗时
-s
-
-理想并发耗时
-s
-
-理论加速比
-×
-
-假设任务相互独立，不考虑网络开销、限流和资源竞争。
 
 Python 中可以使用 `asyncio.gather()` 同时等待多个异步任务。
 

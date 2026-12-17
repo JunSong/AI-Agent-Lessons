@@ -1186,9 +1186,41 @@ eval-v6
 
 ## 十四、今日作业
 
-综合项目实践清单
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">综合项目实践清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/8</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成项目源码**
 
-/8
+      <div class="d-caption">创建 API、Worker、数据库与模型适配器。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证异步任务**
+
+      <div class="d-caption">提交任务后返回202，并能查询最终状态。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证权限边界**
+
+      <div class="d-caption">退款请求必须进入 BLOCKED 状态。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行自动化测试**
+
+      <div class="d-caption">五项 unittest 测试全部通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：Docker Compose 部署**
+
+      <div class="d-caption">API 和 Worker 正常启动，数据卷可持久化。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：故障恢复实验**
+
+      <div class="d-caption">停止 Worker 后提交任务，重启后继续执行。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入标准监控**
+
+      <div class="d-caption">使用上一课的 Prometheus 指标设计。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c8" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：设计生产级任务队列**
+
+      <div class="d-caption">补充租约、心跳、幂等、死信队列和重试策略。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

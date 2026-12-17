@@ -14,6 +14,53 @@ const lessons = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'lessons_raw.
 // 纯视觉/交互组件：GitHub Markdown 无法承载，直接丢弃
 const IGNORE = new Set(['svg', 'Chart', 'Cite', 'icon', 'spacer', 'slider',
   'favicon', 'entity', 'marker', 'threshold', 'space', 'CodeBlock']);
+
+// 带状态的交互组件（滑块 / 分段选择 / 动态进度条）若直接丢弃，
+// "采样参数实验室"这类核心教学内容在静态页里只剩一堆孤立标签文字。
+// 处理办法：把整个 <card> 连同紧邻其前的 {@body} 状态定义一起，
+// 用渲染器以默认状态渲染成静态 HTML 快照，落到 ```widget 代码块。
+// 静态课页据此原样输出；真正的鼠标交互仍由 reader.html 提供。
+const INTERACTIVE = /<slider\b|<segmented-control\b|width=\{`\$\{/;
+function findCardEnd(src, from) {
+  let depth = 0;
+  const re = /<\/?card(?:\s[^>]*)?>/g;
+  re.lastIndex = from;
+  let m;
+  while ((m = re.exec(src))) {
+    depth += m[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) return m.index + m[0].length;
+  }
+  return -1;
+}
+function extractWidgets(src) {
+  const spans = [];
+  const re = /<card(?:\s[^>]*)?>/g;
+  let m;
+  while ((m = re.exec(src))) {
+    const start = m.index;
+    const end = findCardEnd(src, start);
+    if (end < 0) continue;
+    const block = src.slice(start, end);
+    if (!INTERACTIVE.test(block)) { re.lastIndex = end; continue; }
+    // 向前吞并紧邻的 {@body ...} 单行状态定义（中间只允许空白）
+    let s = start;
+    while (true) {
+      let p = s;
+      while (p > 0 && /\s/.test(src[p - 1])) p--;
+      if (p > 0 && src[p - 1] === '}') {
+        const ls = src.lastIndexOf('\n', p - 1) + 1;
+        if (/^\s*\{\@body\b/.test(src.slice(ls, p))) { s = ls; continue; }
+      }
+      break;
+    }
+    spans.push([s, end]);
+    re.lastIndex = end; // 跳过嵌套 card，避免重复提取
+  }
+  return spans;
+}
+function renderWidget(seg) {
+  try { return DIL.renderLesson(seg).trim(); } catch (e) { return ''; }
+}
 // 选项类组件降级为无序列表
 const AS_ITEM = new Set(['radio', 'checkbox', 'list-item']);
 
@@ -152,20 +199,36 @@ function render(list, scope) {
   return out;
 }
 
-let total = 0;
+let total = 0, widgetTotal = 0;
 for (const k of Object.keys(lessons)) {
-  const svgs = extractTopLevelSvgs(lessons[k]);
+  const src = lessons[k];
+  // 1) 先把交互 card 切出并渲染成静态 HTML，用占位符穿过 SVG 提取与 AST。
+  const widgets = extractWidgets(src);
+  const widgetHtml = widgets.map(([s, e]) => renderWidget(src.slice(s, e)));
   const parts = [];
   let last = 0;
+  widgets.forEach(([s, e], idx) => {
+    parts.push(src.slice(last, s));
+    parts.push('\n\n@@DILWIDGET' + idx + '@@\n\n');
+    last = e;
+  });
+  parts.push(src.slice(last));
+  const masked = parts.join('');
+
+  // 2) 顶层 SVG 提取（widget 已占位，其内部 svg 随 widget 一起渲染）
+  const svgs = extractTopLevelSvgs(masked);
+  const parts2 = [];
+  last = 0;
   svgs.forEach((svg, idx) => {
-    const at = lessons[k].indexOf(svg, last);
+    const at = masked.indexOf(svg, last);
     if (at < 0) return;
-    parts.push(lessons[k].slice(last, at));
-    parts.push('\n\n@@DILSVG' + idx + '@@\n\n');
+    parts2.push(masked.slice(last, at));
+    parts2.push('\n\n@@DILSVG' + idx + '@@\n\n');
     last = at + svg.length;
   });
-  parts.push(lessons[k].slice(last));
-  const ast = DIL.parse(parts.join(''));
+  parts2.push(masked.slice(last));
+
+  const ast = DIL.parse(parts2.join(''));
   let md = render(ast, Object.create(null));
   md = md.replace(/\r/g, '')
          .replace(/[ \t]+\n/g, '\n')
@@ -179,7 +242,14 @@ for (const k of Object.keys(lessons)) {
     const block = html ? '\n\n```svg\n' + html + '\n```\n\n' : '';
     md = md.split(marker).join(block);
   });
+  widgets.forEach((_, idx) => {
+    const marker = '@@DILWIDGET' + idx + '@@';
+    const html = widgetHtml[idx];
+    const block = html ? '\n\n```widget\n' + html + '\n```\n\n' : '';
+    md = md.split(marker).join(block);
+    if (html) widgetTotal++;
+  });
   fs.writeFileSync(path.join(OUT, k + '.md'), md);
   total += md.length;
 }
-console.log('生成 ' + Object.keys(lessons).length + ' 篇，共 ' + total + ' 字符 -> ' + OUT);
+console.log('生成 ' + Object.keys(lessons).length + ' 篇，共 ' + total + ' 字符 -> ' + OUT + '（widget 快照 ' + widgetTotal + ' 个）');

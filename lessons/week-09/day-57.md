@@ -611,9 +611,29 @@ PASS
 
 ## 十、每日作业
 
-**作业完成清单**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>作业完成清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加未知工具测试**
 
-/5
+      <div class="d-caption">模型提出未注册工具时，执行器必须拒绝。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加伪造角色测试**
+
+      <div class="d-caption">验证模型无法通过额外参数改变当前用户角色。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：观察关键词误判**
+
+      <div class="d-caption">使用包含命令式文字的正常制度文档，解释 Mock 为什么可能误判。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加审计事件**
+
+      <div class="d-caption">记录请求 ID、拒绝原因及执行结果，不记录原始敏感文档。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：集成第56课项目**
+
+      <div class="d-caption">将独立安全控制机制接入只读企业运营 Agent。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

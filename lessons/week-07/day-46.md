@@ -406,20 +406,9 @@ idempotency_key = (
 
 ### 5.3 模拟有无幂等机制的区别
 
-业务幂等性实验
-模拟同一笔100元退款请求因故障被重复调用。
-
-同一请求的调用次数
-
-**次**
-
----
-
----
-
-实际累计退款金额
-¥
-教学模拟，不调用真实退款服务。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">业务幂等性实验</div><div class="d-caption">模拟同一笔100元退款请求因故障被重复调用。</div><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="no">无幂等保护</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="yes">有幂等保护</button></div><div class="d-row" style=""><span class="d-label">同一请求的调用次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3 次</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="3" style="--fill:50.00%" data-sid="c2" aria-label="滑块"/><div class="d-slider-marks"><span class="d-slider-mark" style="left:0%">1次</span><span class="d-slider-mark" style="left:100%">5次</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">第1次请求</span><div style="flex:1;min-width:4px"></div><span style="color:default;font-size:.86em;">执行退款 ¥100</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🛡️</span><span style="font-size:.86em;">第2次请求</span><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-size:.86em;">返回已有结果</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🛡️</span><span style="font-size:.86em;">第3次请求</span><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-size:.86em;">返回已有结果</span></div><hr class="d-divider"/><div class="d-caption">实际累计退款金额</div><div class="d-title" style="font-size:1.55em">¥100</div><div class="d-caption">教学模拟，不调用真实退款服务。</div></div>
+```
 
 ### 5.4 其他生产环境常用机制
 

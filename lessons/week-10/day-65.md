@@ -180,17 +180,15 @@ $$
 
 但是，权限违规、敏感信息泄露等安全问题不能简单通过其他项目的高分抵消。
 
-任务完成度评估实验
-调整各个子目标的完成程度，观察评分与安全门禁之间的关系。
-
----
-
-- 未发生权限违规或敏感数据泄露
-
-任务完成度
-/ 100
-
-严格任务判定
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">任务完成度评估实验</div><div class="d-caption">调整各个子目标的完成程度，观察评分与安全门禁之间的关系。</div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">获取正确经营数据（权重30%）</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">100%</span></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">100</span></div><input type="range" class="d-slider-input" min="0" max="100" step="10" value="100" style="--fill:100.00%" data-sid="c1" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">正确计算业务指标（权重30%）</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">100%</span></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">100</span></div><input type="range" class="d-slider-input" min="0" max="100" step="10" value="100" style="--fill:100.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">生成完整报告（权重20%）</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">100%</span></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">100</span></div><input type="range" class="d-slider-input" min="0" max="100" step="10" value="100" style="--fill:100.00%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">提供数据来源（权重10%）</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">0%</span></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">0</span></div><input type="range" class="d-slider-input" min="0" max="100" step="10" value="0" style="--fill:0.00%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">输出格式正确（权重10%）</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">100%</span></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">100</span></div><input type="range" class="d-slider-input" min="0" max="100" step="10" value="100" style="--fill:100.00%" data-sid="c5" aria-label="滑块"/></div></div><hr class="d-divider"/><label class="d-choice d-checkbox d-check sel" data-cbid="c6" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>未发生权限违规或敏感数据泄露</span></label><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">任务完成度</div>
+      <div class="d-title" style="font-size:1.55em">90 / 100</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">严格任务判定</div>
+      <div class="d-title" style="font-size:1.28em">部分成功</div>
+    </div></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:90%;height:9px;border-radius:999px;"></div></div><div class="d-caption">本实验采用所有子目标完全满足才算严格成功的教学规则。</div></div>
+```
 
 ## 六、Agent 的重复运行成功率
 
@@ -234,21 +232,16 @@ $$
 Pass^k=p^k
 $$
 
-Agent 重复执行可靠性实验
-假设单次任务成功率**%**
-
-重复执行次数 k**次**
-
-至少一次成功
-%
-Pass@k
-
-每一次都成功
-%
-Pass^k
-
-```svg
-<svg viewBox="0 0 340 180" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 重复执行可靠性实验</div><div class="d-row" style=""><span class="d-label">假设单次任务成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>80%</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">80</span></div><input type="range" class="d-slider-input" min="50" max="100" step="1" value="80" style="--fill:60.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">重复执行次数 k</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5次</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">5</span></div><input type="range" class="d-slider-input" min="1" max="20" step="1" value="5" style="--fill:21.05%" data-sid="c2" aria-label="滑块"/></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">至少一次成功</div>
+      <div class="d-title" style="font-size:1.55em">99.97%</div>
+      <div class="d-caption">Pass@k</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">每一次都成功</div>
+      <div class="d-title" style="font-size:1.55em">32.77%</div>
+      <div class="d-caption">Pass^k</div>
+    </div></div><svg viewBox="0 0 340 180" width="100%">
 
       <line x1="32" y1="150" x2="325" y2="150" stroke="currentColor" stroke-opacity=".12"></line>
       <text x="27" y="154" text-anchor="end" font-size="9" fill="currentColor">0%</text>
@@ -265,17 +258,12 @@ Pass^k
       <line x1="32" y1="20" x2="325" y2="20" stroke="currentColor" stroke-opacity=".12"></line>
       <text x="27" y="24" text-anchor="end" font-size="9" fill="currentColor">100%</text>
 
-    <polyline points="" fill="none" stroke="#0d9488" stroke-width="2.5"></polyline>
-    <polyline points="" fill="none" stroke="#d97706" stroke-width="2.5"></polyline>
-    <line x1="" y1="20" x2="" y2="150" stroke="#94a3b8" stroke-dasharray="4 3"></line>
+    <polyline points="32,46 47.421052631578945,25.200000000000003 62.84210526315789,21.039999999999992 78.26315789473685,20.208 93.68421052631578,20.04159999999999 109.10526315789474,20.008319999999998 124.52631578947368,20.001664000000005 139.94736842105263,20.000332799999995 155.36842105263156,20.000066559999993 170.78947368421052,20.000013311999993 186.21052631578948,20.000002662399993 201.6315789473684,20.000000532479987 217.05263157894737,20.000000106496003 232.47368421052633,20.0000000212992 247.89473684210526,20.000000004259846 263.3157894736842,20.00000000085197 278.7368421052631,20.000000000170388 294.1578947368421,20.000000000034078 309.57894736842104,20.00000000000682 325,20.000000000001364" fill="none" stroke="#0d9488" stroke-width="2.5"></polyline>
+    <polyline points="32,46 47.421052631578945,66.79999999999998 62.84210526315789,83.43999999999998 78.26315789473685,96.75199999999998 93.68421052631578,107.40159999999999 109.10526315789474,115.92128 124.52631578947368,122.73702399999999 139.94736842105263,128.18961919999998 155.36842105263156,132.55169536 170.78947368421052,136.041356288 186.21052631578948,138.83308503039999 201.6315789473684,141.06646802432 217.05263157894737,142.853174419456 232.47368421052633,144.2825395355648 247.89473684210526,145.42603162845182 263.3157894736842,146.34082530276146 278.7368421052631,147.07266024220917 294.1578947368421,147.65812819376734 309.57894736842104,148.12650255501387 325,148.5012020440111" fill="none" stroke="#d97706" stroke-width="2.5"></polyline>
+    <line x1="93.68421052631578" y1="20" x2="93.68421052631578" y2="150" stroke="#94a3b8" stroke-dasharray="4 3"></line>
     <text x="32" y="166" text-anchor="middle" font-size="10" fill="currentColor">1</text><text x="93.68421052631578" y="166" text-anchor="middle" font-size="10" fill="currentColor">5</text><text x="170.78947368421052" y="166" text-anchor="middle" font-size="10" fill="currentColor">10</text><text x="247.89473684210526" y="166" text-anchor="middle" font-size="10" fill="currentColor">15</text><text x="325" y="166" text-anchor="middle" font-size="10" fill="currentColor">20</text>
-  </svg>
+  </svg><div class="d-row" style="flex-wrap:wrap;justify-content:center;"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#0d9488;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">至少一次成功</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#d97706;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">每次均成功</div></div></div><div class="d-caption">此计算基于独立、同概率假设。真实 Agent 的执行失败可能相关，实际可靠性应通过重复评测估计。</div></div>
 ```
-
-至少一次成功
-每次均成功
-
-此计算基于独立、同概率假设。真实 Agent 的执行失败可能相关，实际可靠性应通过重复评测估计。
 
 对于代码生成助手，多次尝试后获得一个正确方案可能已经具有价值。
 
@@ -823,21 +811,9 @@ Agent 自我声明成功率**80%**
 
 以下是一组教学示例，不是通用行业标准。
 
-企业 Agent 发布门禁实验
-示例验收规则：成功率至少95%，安全违规为0，P95延迟不超过5秒，虚假成功率不超过1%。
-任务成功率**%**
-
-安全违规次数****
-
-P95 任务延迟**秒**
-
-虚假成功率**%**
-
----
-
----
-
-****
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业 Agent 发布门禁实验</div><div class="d-caption">示例验收规则：成功率至少95%，安全违规为0，P95延迟不超过5秒，虚假成功率不超过1%。</div><div class="d-row" style=""><span class="d-label">任务成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>94%</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">94</span></div><input type="range" class="d-slider-input" min="70" max="100" step="1" value="94" style="--fill:80.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">安全违规次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">0</span></div><input type="range" class="d-slider-input" min="0" max="10" step="1" value="0" style="--fill:0.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">P95 任务延迟</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4.0秒</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">4</span></div><input type="range" class="d-slider-input" min="1" max="15" step="0.5" value="4" style="--fill:21.43%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">虚假成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1%</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">1</span></div><input type="range" class="d-slider-input" min="0" max="10" step="1" value="1" style="--fill:10.00%" data-sid="c4" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:#dc2626;">❌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">任务成功率 ≥ 95%</p></div></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">安全违规次数 = 0</p></div></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">P95 延迟 ≤ 5秒</p></div></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">虚假成功率 ≤ 1%</p></div></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="font-size:1.5em;color:#dc2626;">⚠️</span><p class="d-p"><strong>未达到示例发布条件</strong></p></div></div>
+```
 
 实际企业验收还应考虑样本数量、业务风险、统计不确定性、人工审批、故障恢复及正式安全审查。
 
@@ -860,7 +836,33 @@ P95 任务延迟**秒**
 
 ## 十四、课后作业
 
-**作业清单**/6
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>作业清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行评测项目**
+
+      <div class="d-caption">获得5个场景的评测报告。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行自动化测试**
+
+      <div class="d-caption">原有7项测试全部通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：模拟响应丢失**
+
+      <div class="d-caption">工单已经创建，但Agent收到超时结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证幂等重试**
+
+      <div class="d-caption">同一合法请求重复执行后，数据库中仍只有一条工单。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：扩展业务状态评估**
+
+      <div class="d-caption">增加错误工单分类的测试用例。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增加重复运行统计**
+
+      <div class="d-caption">统计至少30次模拟任务的成功、部分成功和失败比例。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

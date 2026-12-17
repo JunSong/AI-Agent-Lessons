@@ -127,31 +127,15 @@ license: CC-BY-NC-SA-4.0
 
 ### 2.3 交互实验：感受流式响应的价值
 
-输出长度
-
-**Token**
-
-生成速度
-
-**Token/s**
-
-首 Token 延迟
-
-**ms**
-
----
-
-非流式：开始看到内容
-s
-
-流式：开始看到内容
-s
-
-非流式等待时间
-
-流式首内容等待时间
-
-理想化估算，不包含额外网络传输、排队及客户端缓冲时间。
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><span class="d-label">输出长度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>800 Token</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">800</span></div><input type="range" class="d-slider-input" min="100" max="4000" step="100" value="800" style="--fill:17.95%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">生成速度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>40 Token/s</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">40</span></div><input type="range" class="d-slider-input" min="10" max="150" step="5" value="40" style="--fill:21.43%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">首 Token 延迟</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>800 ms</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">800</span></div><input type="range" class="d-slider-input" min="100" max="5000" step="100" value="800" style="--fill:14.29%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">非流式：开始看到内容</div>
+      <div class="d-title" style="font-size:1.55em">20.78s</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">流式：开始看到内容</div>
+      <div class="d-title" style="font-size:1.55em">0.80s</div>
+    </div></div><div class="d-caption">非流式等待时间</div><div class="d-box d-bar" style="background:#94a3b8;height:20px;border-radius:4px;"></div><div class="d-caption">流式首内容等待时间</div><div class="d-box d-bar" style="background:#0d9488;width:3.850782190132371%;height:20px;border-radius:4px;"></div><div class="d-caption">理想化估算，不包含额外网络传输、排队及客户端缓冲时间。</div></div>
+```
 
 ## 三、Streaming 的底层原理
 
@@ -452,31 +436,15 @@ $$
 
 即在 0 到当前退避上限之间随机选择等待时间。
 
-**指数退避模拟器**
-
-初始等待
-
-**s**
-
-最大重试次数
-
-**次**
-
-单次退避上限
-
-**s**
-
----
-
----
-
-最大累计退避时间
-s
-
-Full Jitter 期望等待
-s
-
-不包含每次实际请求的耗时。最大重试次数为 5 时，总请求次数最多为 6。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>指数退避模拟器</strong></p><div class="d-row" style="align-items:center;"><span class="d-label">初始等待</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1s</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">1</span></div><input type="range" class="d-slider-input" min="0.5" max="3" step="0.5" value="1" style="--fill:20.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">最大重试次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5 次</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">5</span></div><input type="range" class="d-slider-input" min="1" max="8" step="1" value="5" style="--fill:57.14%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">单次退避上限</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>16s</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">16</span></div><input type="range" class="d-slider-input" min="4" max="32" step="4" value="16" style="--fill:42.86%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-caption">重试 1</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:6.25%;height:20px;border-radius:4px;"></div></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">1s</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">重试 2</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:12.5%;height:20px;border-radius:4px;"></div></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">2s</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">重试 3</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:25%;height:20px;border-radius:4px;"></div></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">4s</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">重试 4</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:50%;height:20px;border-radius:4px;"></div></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">8s</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">重试 5</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:100%;height:20px;border-radius:4px;"></div></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">16s</span></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">最大累计退避时间</div>
+      <div class="d-title" style="font-size:1.28em">31s</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">Full Jitter 期望等待</div>
+      <div class="d-title" style="font-size:1.28em">15.5s</div>
+    </div></div><div class="d-caption">不包含每次实际请求的耗时。最大重试次数为 5 时，总请求次数最多为 6。</div></div>
+```
 
 如果服务端提供有效的 `Retry-After` 信息，客户端还应将其纳入重试决策，并检查是否会超过整个任务的时间预算。
 
@@ -1204,13 +1172,9 @@ $$
 
 次上游模型请求。
 
-**多层重试放大模拟器**
-
----
-
-理论最坏情况下的上游请求次数
-次
-假设每层均耗尽重试次数，并且没有共享预算或提前终止机制。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>多层重试放大模拟器</strong></p><div class="d-row" style="align-items:center;"><span class="d-label">Agent 层</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>重试 3 次</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">3</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="3" style="--fill:60.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">模型客户端层</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>重试 3 次</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="3" style="--fill:60.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">网关层</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>重试 3 次</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">3</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="3" style="--fill:60.00%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-caption">理论最坏情况下的上游请求次数</div><div class="d-title" style="font-size:1.55em">64 次</div><div class="d-caption">假设每层均耗尽重试次数，并且没有共享预算或提前终止机制。</div></div>
+```
 
 因此，企业架构设计中应该明确哪一层负责哪一种重试，并建立统一的时间和成本预算。
 
@@ -1235,9 +1199,29 @@ $$
 
 ## 十四、课后作业
 
-**必做作业**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><p class="d-p"><strong>必做作业</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行七种故障模拟场景**
 
-/5
+      <div class="d-caption">验收标准：记录每种场景的状态、错误码和请求次数。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **执行八项单元测试**
+
+      <div class="d-caption">验收标准：所有测试通过，保存实际终端输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现流式工具参数缓冲区**
+
+      <div class="d-caption">验收标准：支持至少两个交错传输的工具调用，参数不得串流。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加 TTFT 与总耗时统计**
+
+      <div class="d-caption">验收标准：记录首次文本事件时间和完整请求时间，失败时允许 TTFT 为空。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **验证部分响应保护**
+
+      <div class="d-caption">验收标准：模型输出一半断开后，不自动追加新一轮生成内容。</div>
+    </span></label></div>
+```
 
 ### 选做作业
 

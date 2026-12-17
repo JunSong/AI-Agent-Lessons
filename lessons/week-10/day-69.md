@@ -104,36 +104,49 @@ $$
 
 ### 3.2 有无 KV Cache 的区别
 
-KV Cache 工作原理演示
-拖动滑块，观察生成过程中需要计算和复用的位置。
-当前生成步骤**第 步**
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">KV Cache 工作原理演示</div><div class="d-caption">拖动滑块，观察生成过程中需要计算和复用的位置。</div><div class="d-row" style=""><span class="d-label">当前生成步骤</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>第 4 步</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">4</span></div><input type="range" class="d-slider-input" min="1" max="8" step="1" value="4" style="--fill:42.86%" data-sid="c1" aria-label="滑块"/></div><p class="d-p"><strong>没有 KV Cache</strong></p><svg viewBox="0 0 330 105" width="100%">
 
-**没有 KV Cache**
+      <rect x="8" y="15" width="34" height="38" rx="4" fill="#d97706" fill-opacity=".2" stroke="#d97706"></rect>
+      <text x="25" y="30" font-size="10" text-anchor="middle" fill="currentColor">K,V</text>
+      <text x="25" y="44" font-size="10" text-anchor="middle" fill="currentColor">T1</text>
 
-```svg
-<svg viewBox="0 0 330 105" width="100%">
+      <rect x="48" y="15" width="34" height="38" rx="4" fill="#d97706" fill-opacity=".2" stroke="#d97706"></rect>
+      <text x="65" y="30" font-size="10" text-anchor="middle" fill="currentColor">K,V</text>
+      <text x="65" y="44" font-size="10" text-anchor="middle" fill="currentColor">T2</text>
 
-    <text x="165" y="78" font-size="12" text-anchor="middle" fill="#d97706">本步重新计算  个位置的 K、V</text>
-    <text x="165" y="96" font-size="10" text-anchor="middle" fill="currentColor">累计计算  个位置</text>
-  </svg>
+      <rect x="88" y="15" width="34" height="38" rx="4" fill="#d97706" fill-opacity=".2" stroke="#d97706"></rect>
+      <text x="105" y="30" font-size="10" text-anchor="middle" fill="currentColor">K,V</text>
+      <text x="105" y="44" font-size="10" text-anchor="middle" fill="currentColor">T3</text>
+
+      <rect x="128" y="15" width="34" height="38" rx="4" fill="#d97706" fill-opacity=".2" stroke="#d97706"></rect>
+      <text x="145" y="30" font-size="10" text-anchor="middle" fill="currentColor">K,V</text>
+      <text x="145" y="44" font-size="10" text-anchor="middle" fill="currentColor">T4</text>
+
+    <text x="165" y="78" font-size="12" text-anchor="middle" fill="#d97706">本步重新计算 4 个位置的 K、V</text>
+    <text x="165" y="96" font-size="10" text-anchor="middle" fill="currentColor">累计计算 10 个位置</text>
+  </svg><hr class="d-divider"/><p class="d-p"><strong>使用 KV Cache</strong></p><svg viewBox="0 0 330 105" width="100%">
+
+      <rect x="8" y="15" width="34" height="38" rx="4" fill="#0d9488" fill-opacity=".2" stroke="#0d9488"></rect>
+      <text x="25" y="30" font-size="10" text-anchor="middle" fill="currentColor">K,V</text>
+      <text x="25" y="44" font-size="10" text-anchor="middle" fill="currentColor">T1</text>
+
+      <rect x="48" y="15" width="34" height="38" rx="4" fill="#0d9488" fill-opacity=".2" stroke="#0d9488"></rect>
+      <text x="65" y="30" font-size="10" text-anchor="middle" fill="currentColor">K,V</text>
+      <text x="65" y="44" font-size="10" text-anchor="middle" fill="currentColor">T2</text>
+
+      <rect x="88" y="15" width="34" height="38" rx="4" fill="#0d9488" fill-opacity=".2" stroke="#0d9488"></rect>
+      <text x="105" y="30" font-size="10" text-anchor="middle" fill="currentColor">K,V</text>
+      <text x="105" y="44" font-size="10" text-anchor="middle" fill="currentColor">T3</text>
+
+      <rect x="128" y="15" width="34" height="38" rx="4" fill="#d97706" fill-opacity=".2" stroke="#d97706"></rect>
+      <text x="145" y="30" font-size="10" text-anchor="middle" fill="currentColor">K,V</text>
+      <text x="145" y="44" font-size="10" text-anchor="middle" fill="currentColor">T4</text>
+
+    <text x="165" y="78" font-size="12" text-anchor="middle" fill="#0d9488">复用 3 个历史位置，只新增 1 个</text>
+    <text x="165" y="96" font-size="10" text-anchor="middle" fill="currentColor">累计计算 4 个位置</text>
+  </svg><div class="d-row" style="flex-wrap:wrap;"><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#0d9488;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">复用历史状态</div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#d97706;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">新计算</div></div></div><div class="d-caption">此处仅统计简化的 K、V 位置计算次数，不代表完整 Transformer 的计算复杂度或实际加速倍数。</div></div>
 ```
-
----
-
-**使用 KV Cache**
-
-```svg
-<svg viewBox="0 0 330 105" width="100%">
-
-    <text x="165" y="78" font-size="12" text-anchor="middle" fill="#0d9488">复用  个历史位置，只新增 1 个</text>
-    <text x="165" y="96" font-size="10" text-anchor="middle" fill="currentColor">累计计算  个位置</text>
-  </svg>
-```
-
-复用历史状态
-新计算
-
-此处仅统计简化的 K、V 位置计算次数，不代表完整 Transformer 的计算复杂度或实际加速倍数。
 
 需要注意：KV Cache 并不意味着历史 Token 不再参与注意力计算。新生成的 Query 仍然需要与相关的历史 Key 进行计算，并聚合对应的 Value。
 
@@ -159,28 +172,9 @@ $$
 | B | Batch Size |
 | P | 每个数值占用的字节数 |
 
-KV Cache 显存估算器
-Transformer 层数****
-
-KV Head 数量
-
-上下文长度**Token**
-
-Batch Size****
-
-缓存数值精度
-
-- FP16 / BF16
-
-- 8-bit
-
-- FP32
-
----
-
-理论 KV Cache 占用
-GiB
-固定 Head Dimension = 128，不含模型权重、临时张量、内存碎片及量化元数据。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">KV Cache 显存估算器</div><div class="d-row" style=""><span class="d-label">Transformer 层数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>32</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">32</span></div><input type="range" class="d-slider-input" min="16" max="96" step="8" value="32" style="--fill:20.00%" data-sid="c1" aria-label="滑块"/></div><span class="d-label">KV Head 数量</span><div class="d-seg" data-sid="c2"><button class="d-seg-btn" type="button" data-sid="c2" data-val="4">4</button><button class="d-seg-btn sel" type="button" data-sid="c2" data-val="8">8</button><button class="d-seg-btn" type="button" data-sid="c2" data-val="16">16</button><button class="d-seg-btn" type="button" data-sid="c2" data-val="32">32</button></div><div class="d-row" style=""><span class="d-label">上下文长度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>8,192 Token</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">8192</span></div><input type="range" class="d-slider-input" min="1024" max="32768" step="1024" value="8192" style="--fill:22.58%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">Batch Size</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">1</span></div><input type="range" class="d-slider-input" min="1" max="16" step="0.15" value="1" style="--fill:0.00%" data-sid="c4" aria-label="滑块"/></div><span class="d-label">缓存数值精度</span><div class="d-radiogroup" data-rgid="c5" data-value="2" style=""><label class="d-choice d-radio" data-rval="2"><span class="d-radio-dot"></span><span>FP16 / BF16</span></label><label class="d-choice d-radio" data-rval="1"><span class="d-radio-dot"></span><span>8-bit</span></label><label class="d-choice d-radio" data-rval="4"><span class="d-radio-dot"></span><span>FP32</span></label></div><hr class="d-divider"/><div class="d-caption">理论 KV Cache 占用</div><div class="d-title" style="font-size:1.55em">1.00 GiB</div><div class="d-caption">固定 Head Dimension = 128，不含模型权重、临时张量、内存碎片及量化元数据。</div></div>
+```
 
 这也解释了为什么长上下文、高并发的大模型推理服务会面临显存压力。
 
@@ -334,28 +328,9 @@ Cloudflare AI Gateway 的官方文档也明确区分了供应商的 Prompt Cache
 
 这些是假设价格，不代表某个真实模型的当前报价。
 
-Prompt Cache 降本模拟器
-稳定前缀 Token****
-
-动态输入 Token****
-
-输出 Token****
-
-每日请求量****
-
-前缀缓存命中率**%**
-
-写入价格（元/百万）
-读取价格（元/百万）
-
----
-
-每日净节省¥
-成本降幅%
-无缓存月度成本¥
-使用缓存月度成本¥
-
-简化假设：每次命中均完整复用稳定前缀，每次未命中均产生一次前缀写入。未计入缓存基础设施成本。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Prompt Cache 降本模拟器</div><div class="d-row" style=""><span class="d-label">稳定前缀 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>9,000</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">9000</span></div><input type="range" class="d-slider-input" min="1000" max="32000" step="1000" value="9000" style="--fill:25.81%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">动态输入 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1000</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">1000</span></div><input type="range" class="d-slider-input" min="100" max="5000" step="100" value="1000" style="--fill:18.37%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">输出 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>500</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">500</span></div><input type="range" class="d-slider-input" min="100" max="3000" step="100" value="500" style="--fill:13.79%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">每日请求量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10,000</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">10000</span></div><input type="range" class="d-slider-input" min="1000" max="100000" step="1000" value="10000" style="--fill:9.09%" data-sid="c4" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">前缀缓存命中率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>90%</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">90</span></div><input type="range" class="d-slider-input" min="0" max="100" step="1" value="90" style="--fill:90.00%" data-sid="c5" aria-label="滑块"/></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><span class="d-label">写入价格（元/百万）</span><input class="d-field d-input" type="number" data-sid="c6" value="2.5" placeholder=""/></div><div class="d-grid-item"><span class="d-label">读取价格（元/百万）</span><input class="d-field d-input" type="number" data-sid="c7" value="0.2" placeholder=""/></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">无缓存</span><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:100%;height:24px;border-radius:4px;"></div></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">¥240.00</span></div><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">使用缓存</span><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:41.125%;height:24px;border-radius:4px;"></div></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">¥98.70</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">每日净节省</div><div class="d-title" style="font-size:1.28em">¥141.30</div></div><div class="d-grid-item"><div class="d-caption">成本降幅</div><div class="d-title" style="font-size:1.28em">58.9%</div></div><div class="d-grid-item"><div class="d-caption">无缓存月度成本</div><div class="d-title" style="font-size:1.14em">¥7200.00</div></div><div class="d-grid-item"><div class="d-caption">使用缓存月度成本</div><div class="d-title" style="font-size:1.14em">¥2961.00</div></div></div><div class="d-caption">简化假设：每次命中均完整复用稳定前缀，每次未命中均产生一次前缀写入。未计入缓存基础设施成本。</div></div>
+```
 
 ### 5.1 缓存也可能增加成本
 
@@ -429,16 +404,9 @@ $$
 
 来看以下教学示例。
 
-语义缓存误命中实验
-原始问题：公司年假怎么申请？
-相似度阈值****
-
----
-
-相似度命中数
-潜在误命中数
-
-相似度为人工构造的教学数据，不是实际 Embedding 模型计算结果。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">语义缓存误命中实验</div><div class="d-caption">原始问题：公司年假怎么申请？</div><div class="d-row" style=""><span class="d-label">相似度阈值</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0.90</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">0.9</span></div><input type="range" class="d-slider-input" min="0.3" max="1" step="0.01" value="0.9" style="--fill:85.71%" data-sid="c1" aria-label="滑块"/></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">如何提交年假申请？</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.97</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;overflow:hidden;"><div class="d-box d-bar" style="background:#0d9488;width:97%;height:8px;"></div></div><div class="d-caption">通过相似度筛选，示例中可复用</div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">如何取消年假申请？</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.94</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;overflow:hidden;"><div class="d-box d-bar" style="background:#dc2626;width:94%;height:8px;"></div></div><div class="d-caption">通过相似度筛选，但业务意图不同，属于误命中</div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">试用期员工如何申请年假？</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.92</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;overflow:hidden;"><div class="d-box d-bar" style="background:#dc2626;width:92%;height:8px;"></div></div><div class="d-caption">通过相似度筛选，但业务意图不同，属于误命中</div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">年假审批流程是什么？</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.89</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;overflow:hidden;"><div class="d-box d-bar" style="background:#94a3b8;width:89%;height:8px;"></div></div><div class="d-caption">低于阈值，不命中</div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">如何申请差旅报销？</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.38</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;overflow:hidden;"><div class="d-box d-bar" style="background:#94a3b8;width:38%;height:8px;"></div></div><div class="d-caption">低于阈值，不命中</div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">相似度命中数</div><div class="d-title" style="font-size:1.28em">3</div></div><div class="d-grid-item"><div class="d-caption">潜在误命中数</div><div class="d-title" style="font-size:1.28em">2</div></div></div><div class="d-caption">相似度为人工构造的教学数据，不是实际 Embedding 模型计算结果。</div></div>
+```
 
 尤其需要注意这些情况：
 
@@ -1105,7 +1073,33 @@ python3 -m unittest -v
 
 ## 十二、课后作业
 
-今日作业清单/6
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">今日作业清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行缓存程序**
+
+      <div class="d-caption">观察5次相同请求是否只调用一次模型。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行单元测试**
+
+      <div class="d-caption">检查租户隔离、用户隔离、TTL、权限撤销等7项测试。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加模型版本测试**
+
+      <div class="d-caption">修改模型名称后，验证旧缓存不会被错误复用。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：设计工具缓存策略**
+
+      <div class="d-caption">为库存、部门信息、历史报表、付款接口分别设计缓存策略。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现语义缓存**
+
+      <div class="d-caption">使用 Embedding 和相似度检索，并增加意图、实体和权限校验。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：设计网关缓存计费**
+
+      <div class="d-caption">区分 Prompt Cache 命中与完整响应缓存命中时的 Usage 和费用。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

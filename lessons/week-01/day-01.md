@@ -402,22 +402,18 @@ $$
 
 下面是一个简化的工单分类模型实验。假设模型已经为每条工单计算了一个属于网络故障的分数，我们通过阈值决定是否将它分配给网络部门。
 
-工单分类模拟器
-教学模拟数据，非真实模型推理结果
-
-分类阈值
-
----
-
-准确率
-%
-
-精确率
-
-召回率
-%
-
-重置实验
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">工单分类模拟器</div><div class="d-caption">教学模拟数据，非真实模型推理结果</div><div class="d-row" style="align-items:center;justify-content:between;"><span style="font-size:.86em;font-weight:600;">分类阈值</span><div class="d-title" style="font-size:1.28em">0.50</div></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">0.5</span></div><input type="range" class="d-slider-input" min="0" max="1" step="0.01" value="0.5" style="--fill:50.00%" data-sid="c1" aria-label="滑块"/><div class="d-slider-marks"><span class="d-slider-mark" style="left:0%">0</span><span class="d-slider-mark" style="left:50%">0.5</span><span class="d-slider-mark" style="left:100%">1.0</span></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">VPN 无法连接</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.95</span><div class="d-box" style="width:72px;padding:0;margin:0;text-align:right;"><span style="color:#16a34a;font-size:.86em;">网络工单</span></div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;overflow:hidden;"><div class="d-box d-bar" style="background:#0d9488;width:95%;height:7px;border-radius:999px;"></div></div><div class="d-caption">真实类别：网络故障</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">Wi-Fi 经常掉线</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.91</span><div class="d-box" style="width:72px;padding:0;margin:0;text-align:right;"><span style="color:#16a34a;font-size:.86em;">网络工单</span></div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;overflow:hidden;"><div class="d-box d-bar" style="background:#0d9488;width:91%;height:7px;border-radius:999px;"></div></div><div class="d-caption">真实类别：网络故障</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">无法访问内部网站</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.78</span><div class="d-box" style="width:72px;padding:0;margin:0;text-align:right;"><span style="color:#16a34a;font-size:.86em;">网络工单</span></div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;overflow:hidden;"><div class="d-box d-bar" style="background:#0d9488;width:78%;height:7px;border-radius:999px;"></div></div><div class="d-caption">真实类别：网络故障</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">电脑显示连接异常</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.62</span><div class="d-box" style="width:72px;padding:0;margin:0;text-align:right;"><span style="color:#16a34a;font-size:.86em;">网络工单</span></div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;overflow:hidden;"><div class="d-box d-bar" style="background:#0d9488;width:62%;height:7px;border-radius:999px;"></div></div><div class="d-caption">真实类别：非网络故障 · 分类错误</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">远程桌面连接超时</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.48</span><div class="d-box" style="width:72px;padding:0;margin:0;text-align:right;"><span style="color:var(--d-t2);font-size:.86em;">其他工单</span></div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;overflow:hidden;"><div class="d-box d-bar" style="background:#94a3b8;width:48%;height:7px;border-radius:999px;"></div></div><div class="d-caption">真实类别：网络故障 · 分类错误</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">数据库权限申请</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.24</span><div class="d-box" style="width:72px;padding:0;margin:0;text-align:right;"><span style="color:var(--d-t2);font-size:.86em;">其他工单</span></div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;overflow:hidden;"><div class="d-box d-bar" style="background:#94a3b8;width:24%;height:7px;border-radius:999px;"></div></div><div class="d-caption">真实类别：非网络故障</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">打印机缺少驱动</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.12</span><div class="d-box" style="width:72px;padding:0;margin:0;text-align:right;"><span style="color:var(--d-t2);font-size:.86em;">其他工单</span></div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;overflow:hidden;"><div class="d-box d-bar" style="background:#94a3b8;width:12%;height:7px;border-radius:999px;"></div></div><div class="d-caption">真实类别：非网络故障</div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">准确率</div>
+      <div class="d-title" style="font-size:1.28em">71.4%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">精确率</div>
+      <div class="d-title" style="font-size:1.28em">75.0%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">召回率</div>
+      <div class="d-title" style="font-size:1.28em">75.0%</div>
+    </div></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b2">重置实验</button></div>
+```
 
 尝试将阈值分别调整到 0.3、0.5 和 0.8，观察分类结果。
 
@@ -599,14 +595,29 @@ wifi 网络 超时 =&gt; network [PASS]
 
 ## 七、今日课后作业
 
-**必做作业**
-/ 5 已完成
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;justify-content:between;"><p class="d-p"><strong>必做作业</strong></p><div class="d-caption">0 / 5 已完成</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行并理解基础分类器**
 
----
+      <div class="d-caption">运行 main.py，确认 5 个测试用例均通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **扩展模型分类能力**
 
-**选做作业**
+      <div class="d-caption">增加 hardware 硬件故障类别，至少补充 5 条带标签的训练样本。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **编写独立测试用例**
 
-将训练数据从 Python 代码中分离出来，保存为 JSON 文件，并实现从文件加载训练数据的功能。
+      <div class="d-caption">新增至少 6 条未直接出现在训练集中的测试数据，覆盖三个类别。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **分析模型失败的原因**
+
+      <div class="d-caption">构造一个分类错误或语义模糊的工单，并记录实际结果及原因。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **绘制技术关系图**
+
+      <div class="d-caption">解释 AI、ML、DL、LLM、Agent 的区别与联系。</div>
+    </span></label><hr class="d-divider"/><p class="d-p"><strong>选做作业</strong></p><p class="d-p">将训练数据从 Python 代码中分离出来，保存为 JSON 文件，并实现从文件加载训练数据的功能。</p></div>
+```
 
 ### 作业验收标准
 

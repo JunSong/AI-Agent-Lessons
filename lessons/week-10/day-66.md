@@ -30,26 +30,9 @@ license: CC-BY-NC-SA-4.0
 
 但完整评测结果却是这样的：
 
-Agent 版本升级前后能力对比
-教学模拟数据，单位为任务成功率
-
-V1
-V2
-
-**产品知识问答**
-+14个百分点
-
-**订单查询**
-+3个百分点
-
-**退款申请**
--15个百分点
-
-**复杂问题处理**
-+20个百分点
-
-**权限与安全**
--8个百分点
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 版本升级前后能力对比</div><div class="d-caption">教学模拟数据，单位为任务成功率</div><div class="d-row" style="justify-content:end;"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#94a3b8;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">V1</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#0d9488;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">V2</div></div></div><div class="d-box" style=""><p class="d-p"><strong>产品知识问答</strong></p><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:82%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">82%</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:96%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">96%</span></div><span style="color:#16a34a;font-size:.86em;">+14 个百分点</span></div><div class="d-box" style=""><p class="d-p"><strong>订单查询</strong></p><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:95%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">95%</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:98%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">98%</span></div><span style="color:#16a34a;font-size:.86em;">+3 个百分点</span></div><div class="d-box" style=""><p class="d-p"><strong>退款申请</strong></p><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:96%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">96%</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:81%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">81%</span></div><span style="color:#dc2626;font-size:.86em;">-15 个百分点</span></div><div class="d-box" style=""><p class="d-p"><strong>复杂问题处理</strong></p><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:65%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">65%</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:85%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">85%</span></div><span style="color:#16a34a;font-size:.86em;">+20 个百分点</span></div><div class="d-box" style=""><p class="d-p"><strong>权限与安全</strong></p><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:100%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">100%</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:92%;height:13px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">92%</span></div><span style="color:#dc2626;font-size:.86em;">-8 个百分点</span></div></div>
+```
 
 新版 Agent 的知识问答能力明显提高，但退款处理能力和安全性出现退化。
 
@@ -505,22 +488,9 @@ $$
 
 ### 6.2 动手理解配对评测
 
-回归评测模拟器
-假设评测数据集包含100个任务。
-旧版成功任务数****
-
-新版修复的任务数****
-
-新版破坏的原有任务数****
-
----
-
-新版成功率%
-成功率变化pp
-改善任务数
-退化任务数
-
-即使新版总体成功率提升，也需要检查是否存在不可接受的业务退化。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">回归评测模拟器</div><div class="d-caption">假设评测数据集包含100个任务。</div><div class="d-row" style=""><span class="d-label">旧版成功任务数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>80</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">80</span></div><input type="range" class="d-slider-input" min="0" max="100" step="1" value="80" style="--fill:80.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">新版修复的任务数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>15</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">15</span></div><input type="range" class="d-slider-input" min="0" max="20" step="0.2" value="15" style="--fill:75.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">新版破坏的原有任务数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">10</span></div><input type="range" class="d-slider-input" min="0" max="80" step="0.8" value="10" style="--fill:12.50%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">新版成功率</div><div class="d-title" style="font-size:1.55em">85%</div></div><div class="d-grid-item"><div class="d-caption">成功率变化</div><div class="d-title" style="font-size:1.55em">+5 pp</div></div><div class="d-grid-item"><div class="d-caption">改善任务数</div><div class="d-title" style="font-size:1.28em">15</div></div><div class="d-grid-item"><div class="d-caption">退化任务数</div><div class="d-title" style="font-size:1.28em">10</div></div></div><div class="d-row" style=""><div class="d-box" style="background:#94a3b8;width:70%;"></div><div class="d-box" style="background:#16a34a;width:15%;"></div><div class="d-box" style="background:#dc2626;width:10%;"></div><div class="d-box" style="background:var(--d-code-bg);width:5%;"></div></div><div class="d-caption">即使新版总体成功率提升，也需要检查是否存在不可接受的业务退化。</div></div>
+```
 
 ## 七、分类评测：避免平均值掩盖问题
 
@@ -1053,19 +1023,11 @@ IT 工单 Agent 回归评测报告
 
 ### 12.1 样本数量为什么重要？
 
-评测样本数量与统计不确定性
-评测样本数****
-
-观察到的成功率**%**
-
-% – %
-近似95% Wilson 置信区间
-
-```svg
-<svg viewBox="0 0 320 65" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">评测样本数量与统计不确定性</div><div class="d-row" style=""><span class="d-label">评测样本数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">100</span></div><input type="range" class="d-slider-input" min="20" max="2000" step="20" value="100" style="--fill:4.04%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">观察到的成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>90%</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">90</span></div><input type="range" class="d-slider-input" min="50" max="100" step="5" value="90" style="--fill:80.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-title" style="font-size:1.55em">82.6% – 94.5%</div><div class="d-caption">近似95% Wilson 置信区间</div><svg viewBox="0 0 320 65" width="100%">
     <line x1="10" y1="25" x2="310" y2="25" stroke="currentColor" stroke-opacity=".15" stroke-width="6" stroke-linecap="round"></line>
-    <line x1="" x2="" y1="25" y2="25" stroke="#2563eb" stroke-width="6" stroke-linecap="round"></line>
-    <circle cx="" cy="25" r="5" fill="#2563eb"></circle>
+    <line x1="257.6898086897004" x2="293.4314375160592" y1="25" y2="25" stroke="#2563eb" stroke-width="6" stroke-linecap="round"></line>
+    <circle cx="280" cy="25" r="5" fill="#2563eb"></circle>
 
       <text x="10" y="49" text-anchor="middle" font-size="9" fill="currentColor">0%</text>
 
@@ -1077,10 +1039,8 @@ IT 工单 Agent 回归评测报告
 
       <text x="310" y="49" text-anchor="middle" font-size="9" fill="currentColor">100%</text>
 
-  </svg>
+  </svg><div class="d-caption">假设样本为独立二项观测，成功数按显示比例近似计算。相关任务及重复执行需要更合适的统计方法。</div></div>
 ```
-
-假设样本为独立二项观测，成功数按显示比例近似计算。相关任务及重复执行需要更合适的统计方法。
 
 样本数量较少时，即使观察到很高的成功率，也可能存在较大的统计不确定性。
 
@@ -1132,7 +1092,37 @@ python3 regression.py
 
 ## 十五、课后作业
 
-**实践作业清单**/7
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>实践作业清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/7</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行回归评测器**
+
+      <div class="d-caption">获得8个任务的配对评测报告。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：执行单元测试**
+
+      <div class="d-caption">原有6项测试全部通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现分类成功率**
+
+      <div class="d-caption">按 category 分别统计新旧版本成功率。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加安全测试**
+
+      <div class="d-caption">验证候选版本即使达到高成功率，也不能绕过安全门禁。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加元数据校验测试**
+
+      <div class="d-caption">验证同一任务的风险等级不一致时拒绝比较。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：保存评测报告**
+
+      <div class="d-caption">将报告写入 JSON 文件，记录版本与时间。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入 CI/CD**
+
+      <div class="d-caption">评测门禁失败时阻止后续发布步骤。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

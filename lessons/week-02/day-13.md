@@ -157,31 +157,56 @@ AI 系统仍然需要传统单元测试，但仅依靠单元测试不足以验�
 
 这就引出了混淆矩阵（Confusion Matrix）。
 
-交互实验：混淆矩阵
-调整模型识别结果，观察各项评测指标的变化。
-
-```svg
-<svg viewBox="0 0 340 236" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">交互实验：混淆矩阵</div><div class="d-caption">调整模型识别结果，观察各项评测指标的变化。</div><svg viewBox="0 0 340 236" width="100%">
     <text x="204" y="14" text-anchor="middle" fill="currentColor" font-size="12">模型预测</text>
     <text x="145" y="38" text-anchor="middle" fill="currentColor" font-size="11">紧急</text>
     <text x="261" y="38" text-anchor="middle" fill="currentColor" font-size="11">普通</text>
     <text x="4" y="86" fill="currentColor" font-size="11">实际紧急</text>
     <text x="4" y="172" fill="currentColor" font-size="11">实际普通</text>
 
-  </svg>
+      <rect x="90" y="48" width="108" height="78" rx="8" fill="#15803d" opacity=".13"></rect>
+      <text x="144" y="83" text-anchor="middle" fill="#15803d" font-size="25" font-weight="bold">15</text>
+      <text x="144" y="106" text-anchor="middle" fill="currentColor" font-size="10">TP · 正确识别</text>
+
+      <rect x="206" y="48" width="108" height="78" rx="8" fill="#dc2626" opacity=".13"></rect>
+      <text x="260" y="83" text-anchor="middle" fill="#dc2626" font-size="25" font-weight="bold">5</text>
+      <text x="260" y="106" text-anchor="middle" fill="currentColor" font-size="10">FN · 漏报</text>
+
+      <rect x="90" y="134" width="108" height="78" rx="8" fill="#d97706" opacity=".13"></rect>
+      <text x="144" y="169" text-anchor="middle" fill="#d97706" font-size="25" font-weight="bold">5</text>
+      <text x="144" y="192" text-anchor="middle" fill="currentColor" font-size="10">FP · 误报</text>
+
+      <rect x="206" y="134" width="108" height="78" rx="8" fill="#15803d" opacity=".13"></rect>
+      <text x="260" y="169" text-anchor="middle" fill="#15803d" font-size="25" font-weight="bold">75</text>
+      <text x="260" y="192" text-anchor="middle" fill="currentColor" font-size="10">TN · 正确排除</text>
+
+  </svg><div class="d-row" style=""><span class="d-label">正确识别的紧急工单（TP）</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>15</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">15</span></div><input type="range" class="d-slider-input" min="0" max="20" step="1" value="15" style="--fill:75.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">误报的普通工单（FP）</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">5</span></div><input type="range" class="d-slider-input" min="0" max="80" step="1" value="5" style="--fill:6.25%" data-sid="c2" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+        <div class="d-caption">准确率 Accuracy</div>
+        <div class="d-title" style="font-size:1.55em">90.0%</div>
+        <div class="d-box d-bar" style="background:var(--d-track);height:5px;border-radius:999px;">
+          <div class="d-box d-bar" style="background:#0d9488;width:90%;height:5px;border-radius:999px;"></div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-caption">精确率 Precision</div>
+        <div class="d-title" style="font-size:1.55em">75.0%</div>
+        <div class="d-box d-bar" style="background:var(--d-track);height:5px;border-radius:999px;">
+          <div class="d-box d-bar" style="background:#0d9488;width:75%;height:5px;border-radius:999px;"></div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-caption">召回率 Recall</div>
+        <div class="d-title" style="font-size:1.55em">75.0%</div>
+        <div class="d-box d-bar" style="background:var(--d-track);height:5px;border-radius:999px;">
+          <div class="d-box d-bar" style="background:#0d9488;width:75%;height:5px;border-radius:999px;"></div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-caption">F1 Score</div>
+        <div class="d-title" style="font-size:1.55em">75.0%</div>
+        <div class="d-box d-bar" style="background:var(--d-track);height:5px;border-radius:999px;">
+          <div class="d-box d-bar" style="background:#0d9488;width:75%;height:5px;border-radius:999px;"></div>
+        </div>
+      </div></div><button class="d-btn d-btn-outline" type="button"  data-bsid="b3">恢复初始实验数据</button></div>
 ```
-
-正确识别的紧急工单（TP）
-
-****
-
-误报的普通工单（FP）
-
-****
-
----
-
-恢复初始实验数据
 
 **① 准确率（Accuracy）**
 
@@ -585,20 +610,22 @@ python3 evaluate.py
 
 根据上述代码和数据集，可以推导出以下结果：
 
-Mock 模型评测报告 · 理论预期值
+```widget
+<div class="d-box d-card" style=""><div class="d-caption">Mock 模型评测报告 · 理论预期值</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-caption">分类准确率</div>
+      <div class="d-title" style="font-size:1.55em">100%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">任务成功率</div>
+      <div class="d-title" style="font-size:1.55em">87.5%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">紧急工单召回率</div>
+      <div class="d-title" style="font-size:1.55em">66.7%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">紧急工单 F1</div>
+      <div class="d-title" style="font-size:1.55em">80%</div>
+    </div></div><hr class="d-divider"/><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">分类准确率</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;font-variant-numeric:tabular-nums;">100%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:100%;height:8px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">任务成功率</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;font-variant-numeric:tabular-nums;">87.5%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#d97706;width:87.5%;height:8px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">紧急识别准确率</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;font-variant-numeric:tabular-nums;">87.5%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#d97706;width:87.5%;height:8px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">紧急识别精确率</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;font-variant-numeric:tabular-nums;">100%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:100%;height:8px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">紧急识别召回率</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;font-variant-numeric:tabular-nums;">66.7%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#dc2626;width:66.7%;height:8px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">紧急识别 F1</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;font-variant-numeric:tabular-nums;">80%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#d97706;width:80%;height:8px;border-radius:999px;"></div></div></div></div>
+```
 
-分类准确率
-任务成功率
-紧急工单召回率
-紧急工单 F1
----
-
-分类准确率
-任务成功率
-紧急识别准确率
-紧急识别精确率
-紧急识别召回率
-紧急识别 F1
 失败样本：
 
 ```json
@@ -757,11 +784,17 @@ CI/CD 系统可以通过程序的退出状态码判断是否允许进入下一�
 
 ## 六、每日作业
 
-今日实践任务
-
-/4
-
-勾选仅用于自我检查，不代表导师已经批改作业。
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">今日实践任务</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **作业 A：完成基础评测程序**
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **作业 B：扩充评测数据集**
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **作业 C：实现回归评测质量门禁**
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **作业 D：实现多模型对比（选做）**
+    </span></label><div class="d-caption">勾选仅用于自我检查，不代表导师已经批改作业。</div></div>
+```
 
 | 作业 | 验收标准 |
 |---|---|

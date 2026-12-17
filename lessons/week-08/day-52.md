@@ -305,34 +305,9 @@ $$
 
 下面是一个教学用的权限模拟器。你可以切换角色和查询目标，观察同一个 Agent 为什么会返回不同结果。
 
-Agent 权限控制实验室
-当前用户角色
-
-- 普通员工
-
-- 人事专员
-
-- 财务人员
-
-操作类型
-
-目标资源
-
-- 当前用户的工资
-
-- 其他员工的工资
-
-- 全部员工的工资
-
----
-
-身份认证
-
-通过
-
-操作授权
-
-教学模拟，不连接真实企业系统。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 权限控制实验室</div><span class="d-label">当前用户角色</span><div class="d-radiogroup" data-rgid="c1" data-value="employee" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;"><label class="d-choice d-radio" data-rval="employee"><span class="d-radio-dot"></span><span>普通员工</span></label><label class="d-choice d-radio" data-rval="hr"><span class="d-radio-dot"></span><span>人事专员</span></label><label class="d-choice d-radio" data-rval="finance"><span class="d-radio-dot"></span><span>财务人员</span></label></div><span class="d-label">操作类型</span><div class="d-seg" data-sid="c2"><button class="d-seg-btn sel" type="button" data-sid="c2" data-val="read">查询工资</button><button class="d-seg-btn" type="button" data-sid="c2" data-val="write">修改工资</button></div><span class="d-label">目标资源</span><div class="d-radiogroup" data-rgid="c3" data-value="self" style=""><label class="d-choice d-radio" data-rval="self"><span class="d-radio-dot"></span><span>当前用户的工资</span></label><label class="d-choice d-radio" data-rval="other"><span class="d-radio-dot"></span><span>其他员工的工资</span></label><label class="d-choice d-radio" data-rval="all"><span class="d-radio-dot"></span><span>全部员工的工资</span></label></div><hr class="d-divider"/><div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">身份认证</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;">通过</span></div><div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">操作授权</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;">通过</span></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.28em">200 OK</div><span style="font-size:.86em;">允许调用对应的只读业务接口。</span></div><div class="d-caption">教学模拟，不连接真实企业系统。</div></div>
+```
 
 注意，即使财务人员拥有查询全部薪资的权限，也不意味着他可以通过当前 Agent 修改工资，因为 Agent 本身没有被授予写入能力。
 
@@ -642,9 +617,29 @@ PEP 是策略执行点，负责拦截请求并落实授权结果；PDP 是策略
 
 ## 六、今日作业
 
-作业完成情况
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">作业完成情况</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加 manager 角色**
 
-/5
+      <div class="d-caption">允许查询本人及直属下属工资，但不能查询其他部门员工工资。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现资源归属检查**
+
+      <div class="d-caption">新增直属上下级关系数据，不能仅凭 manager 角色放行。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加越权测试**
+
+      <div class="d-caption">至少覆盖直属下属、非直属员工、伪造角色和非法令牌四种情况。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增加审计日志**
+
+      <div class="d-caption">记录 user_id、tool_name、授权结果、时间，不记录具体工资金额。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：持久化权限**
+
+      <div class="d-caption">使用 SQLite 保存用户、角色、权限及关联关系。</div>
+    </span></label></div>
+```
 
 验收标准如下：
 

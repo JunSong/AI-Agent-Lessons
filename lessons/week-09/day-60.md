@@ -257,20 +257,9 @@ Namespace 主要解决资源视图隔离问题，但不能单独解决资源耗�
 
 Cgroups（Control Groups）用于对进程组实施资源管理，包括 CPU、内存和进程数量等。
 
-资源限制模拟实验
-假设一个 Agent 正在运行内存密集型任务。
-
-沙箱内存上限
-
-**MB**
-
-任务申请内存
-
-**MB**
-
-资源需求与上限%
-
-需求处于配置上限内，但实际执行仍受其他资源和系统状态影响。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">资源限制模拟实验</div><div class="d-caption">假设一个 Agent 正在运行内存密集型任务。</div><div class="d-row" style=""><span class="d-label">沙箱内存上限</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>256 MB</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">256</span></div><input type="range" class="d-slider-input" min="128" max="1024" step="128" value="256" style="--fill:14.29%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">任务申请内存</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>512 MB</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">512</span></div><input type="range" class="d-slider-input" min="128" max="1024" step="128" value="512" style="--fill:42.86%" data-sid="c2" aria-label="滑块"/></div><div class="d-box" style=""><div class="d-row" style=""><div class="d-caption">资源需求与上限</div><div style="flex:1;min-width:4px"></div><div class="d-caption">200%</div></div><div class="d-box d-bar" style="background:var(--d-track);height:16px;border-radius:4px;"><div class="d-box d-bar" style="background:#dc2626;width:100%;height:16px;border-radius:4px;"></div></div></div><div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#dc2626;">⚠️</span><span style="font-size:.86em;">需求超过内存限制。实际系统可能进行内存回收、分配失败或触发 OOM 终止。</span></div></div>
+```
 
 ### 4.4 Seccomp
 
@@ -997,9 +986,33 @@ Docker 配置仍然需要结合宿主机内核安全、运行时版本、镜像�
 
 ## 十四、每日作业
 
-**作业清单**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>作业清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0 / 6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行受限工具执行器**
 
-/ 6
+      <div class="d-caption">使用示例 CSV 验证销售总额为 1100.00。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行六项自动化测试**
+
+      <div class="d-caption">记录真实测试结果，分析每项测试对应的安全风险。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完善异常处理**
+
+      <div class="d-caption">增加非法数字、缺失字段、空文件等测试，并返回统一业务错误。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：设计资源回收机制**
+
+      <div class="d-caption">画出正常完成、执行失败、超时取消三种任务生命周期。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：部署受限容器**
+
+      <div class="d-caption">在允许使用 Docker 的测试环境中验证只读文件系统、网络限制和资源限制。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：编写企业沙箱选型方案**
+
+      <div class="d-caption">假设企业禁止 KVM，对比加固容器、gVisor 和 WASM 的适用性。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

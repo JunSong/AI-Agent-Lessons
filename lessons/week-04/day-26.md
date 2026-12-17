@@ -311,44 +311,44 @@ S005
 
 你可以调整模型和工具的耗时，也可以模拟不同类型的异常，观察 Trace 如何变化。
 
-Agent Trace Playground
-
----
-
-请求总耗时
-s
-
-Trace 状态
-
-```svg
-<svg viewBox="0 0 340 160" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent Trace Playground</div><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="normal">正常执行</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="tool">工具失败</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="model">模型失败</button></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">模型判断耗时</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">600 ms</span></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">600</span></div><input type="range" class="d-slider-input" min="100" max="3000" step="100" value="600" style="--fill:17.24%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">工具执行耗时</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">300 ms</span></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">300</span></div><input type="range" class="d-slider-input" min="100" max="3000" step="100" value="300" style="--fill:6.90%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">答案生成耗时</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">1200 ms</span></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">1200</span></div><input type="range" class="d-slider-input" min="100" max="3000" step="100" value="1200" style="--fill:37.93%" data-sid="c4" aria-label="滑块"/></div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">请求总耗时</div>
+      <div class="d-title" style="font-size:1.55em">2.10s</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">Trace 状态</div>
+      <div class="d-title" style="font-size:1.28em">SUCCESS</div>
+    </div></div><svg viewBox="0 0 340 160" width="100%">
 
       <line x1="95" x2="95" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
-      <text x="95" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
+      <text x="95" y="149" text-anchor="middle" font-size="9" fill="currentColor">0ms</text>
 
       <line x1="153" x2="153" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
-      <text x="153" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
+      <text x="153" y="149" text-anchor="middle" font-size="9" fill="currentColor">525ms</text>
 
       <line x1="211" x2="211" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
-      <text x="211" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
+      <text x="211" y="149" text-anchor="middle" font-size="9" fill="currentColor">1050ms</text>
 
       <line x1="269" x2="269" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
-      <text x="269" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
+      <text x="269" y="149" text-anchor="middle" font-size="9" fill="currentColor">1575ms</text>
 
       <line x1="327" x2="327" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
-      <text x="327" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
+      <text x="327" y="149" text-anchor="middle" font-size="9" fill="currentColor">2100ms</text>
 
     <text x="3" y="17" font-size="11" fill="currentColor">Agent 请求</text>
-    <rect x="95" y="5" width="232" height="16" rx="3" fill=""></rect>
+    <rect x="95" y="5" width="232" height="16" rx="3" fill="#64748b"></rect>
 
-  </svg>
+      <text x="3" y="48" font-size="11" fill="currentColor">模型判断</text>
+      <rect x="95" y="35" width="66.28571428571428" height="19" rx="4" fill="#2563eb"></rect>
+
+      <text x="3" y="80" font-size="11" fill="currentColor">文件检索</text>
+      <rect x="161.28571428571428" y="67" width="33.14285714285714" height="19" rx="4" fill="#0d9488"></rect>
+
+      <text x="3" y="112" font-size="11" fill="currentColor">模型生成</text>
+      <rect x="194.42857142857142" y="99" width="132.57142857142856" height="19" rx="4" fill="#2563eb"></rect>
+
+  </svg><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>执行诊断</strong></p><span style="font-size:.86em;">模型生成是当前耗时最大的子操作，占请求耗时约57%。</span></div><div class="d-caption">教学模拟：采用串行执行，不包含网络开销、并发和其他运行时耗时。</div></div>
 ```
-
-**执行诊断**
-
-是当前耗时最大的子操作，占请求耗时约%。
-
-教学模拟：采用串行执行，不包含网络开销、并发和其他运行时耗时。
 
 ### 一个非常重要的耗时计算问题
 
@@ -947,11 +947,37 @@ Tempo / Jaeger
 
 ## 十二、每日作业与验收标准
 
-第26课作业清单
-
-/7
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第26课作业清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/7</div></div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行基础 Trace 模块**
+      <div class="d-caption">正常和失败两种路径均能执行，分别产生4条和3条日志。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行自动化测试**
+      <div class="d-caption">2个测试方法全部通过，提交终端输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证 Trace ID 唯一性**
+      <div class="d-caption">新增测试，连续调用两次 run()，确认两次 Trace ID 不同。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：解释 Span 耗时关系**
+      <div class="d-caption">说明为什么父子 Span 耗时不能直接相加，并举一个并发执行的例子。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增加重试链路**
+      <div class="d-caption">第一次工具调用失败、第二次成功，每次尝试具有独立 Span 和 attempt 字段。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增加 Token 用量字段**
+      <div class="d-caption">使用明确标记为 Mock 的模型用量数据，统计每次请求的输入与输出 Token。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入前几课的 Agent**
+      <div class="d-caption">为工具执行器、文件读取和模型适配层增加 Trace 记录。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第26课作业记录
+- [ ] 运行基础 Trace 模块：正常和失败两种路径均能执行，分别产生4条和3条日志。
+- [ ] 运行自动化测试：2个测试方法全部通过，提交终端输出。
+- [ ] 验证 Trace ID 唯一性：新增测试，连续调用两次 run()，确认两次 Trace ID 不同。
+- [ ] 解释 Span 耗时关系：说明为什么父子 Span 耗时不能直接相加，并举一个并发执行的例子。
+- [ ] 增加重试链路：第一次工具调用失败、第二次成功，每次尝试具有独立 Span 和 attempt 字段。
+- [ ] 增加 Token 用量字段：使用明确标记为 Mock 的模型用量数据，统计每次请求的输入与输出 Token。
+- [ ] 接入前几课的 Agent：为工具执行器、文件读取和模型适配层增加 Trace 记录。"><span class="d-icon" style="font-size:0.9em;">⧉</span> 复制作业记录</button></div>
+```
 
 提交作业时，建议附上 Python 源码、JSONL 日志、测试结果以及自己的理解。
 

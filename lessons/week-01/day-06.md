@@ -357,28 +357,36 @@ $$
 
 ### 5.2 交互式成本计算器
 
-LLM API 成本实验室
-以下价格均为教学假设，不代表任何模型当前官方报价。
-
-单次输入 Token
-
-其中缓存 Token
-
-单次输出 Token
-
-每月请求次数
-
----
-
-单价（美元 / 百万 Token）
-
-普通输入
-
-缓存输入
-
-输出
-
-请输入有效的非负数值，缓存 Token 不得超过输入 Token。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">LLM API 成本实验室</div><div class="d-caption">以下价格均为教学假设，不代表任何模型当前官方报价。</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <span class="d-label">单次输入 Token</span>
+      <input class="d-field d-input" type="number" data-sid="c1" value="2000" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">其中缓存 Token</span>
+      <input class="d-field d-input" type="number" data-sid="c2" value="1000" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">单次输出 Token</span>
+      <input class="d-field d-input" type="number" data-sid="c3" value="500" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">每月请求次数</span>
+      <input class="d-field d-input" type="number" data-sid="c4" value="10000" placeholder=""/>
+    </div></div><hr class="d-divider"/><div class="d-caption">单价（美元 / 百万 Token）</div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <span class="d-label">普通输入</span>
+      <input class="d-field d-input" type="number" data-sid="c5" value="2" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">缓存输入</span>
+      <input class="d-field d-input" type="number" data-sid="c6" value="0.2" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">输出</span>
+      <input class="d-field d-input" type="number" data-sid="c7" value="8" placeholder=""/>
+    </div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+        <div class="d-caption">单次调用成本</div>
+        <div class="d-title" style="font-size:1.28em">$0.006200</div>
+      </div><div class="d-grid-item">
+        <div class="d-caption">预计每月成本</div>
+        <div class="d-title" style="font-size:1.55em">$62.00</div>
+      </div></div><div class="d-box d-bar" style="background:var(--d-track);height:22px;border-radius:4px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#2563eb;width:32.25806451612903%;"></div><div class="d-box" style="background:#0d9488;width:3.225806451612903%;"></div><div class="d-box" style="background:#d97706;width:64.51612903225806%;"></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#2563eb;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span style="font-size:.86em;">普通输入</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">$20.00</span><div class="d-caption">32.3%</div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#0d9488;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span style="font-size:.86em;">缓存输入</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">$2.00</span><div class="d-caption">3.2%</div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#d97706;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span style="font-size:.86em;">输出</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">$40.00</span><div class="d-caption">64.5%</div></div><hr class="d-divider"/><div class="d-caption">预计月度总消耗：25,000,000 Token</div><span style="color:#16a34a;font-size:.86em;">相比无缓存计费，每月节省 $18.00</span></div>
+```
 
 你可以尝试将输出 Token 从 500 增加到 2,000，观察费用变化；也可以将缓存 Token 改为 0，观察缓存带来的成本差异。
 
@@ -486,22 +494,9 @@ Prompt Cache 并不是将之前的答案直接返回给用户。
 
 ### 7.2 限流模拟实验
 
-**模型 API 限流模拟器**
-假设服务商限制为 60 RPM、100,000 TPM。
-
-每分钟请求数量
-
-**次**
-
-每次请求的计量 Token
-
-****
-
----
-
-****
-
-按当前单次 Token 数，理论上每分钟最多允许 次请求。真实供应商的限流计量规则可能不同。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>模型 API 限流模拟器</strong></p><div class="d-caption">假设服务商限制为 60 RPM、100,000 TPM。</div><div class="d-row" style="align-items:center;"><span class="d-label">每分钟请求数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>30 次</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">30</span></div><input type="range" class="d-slider-input" min="1" max="100" step="1" value="30" style="--fill:29.29%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">每次请求的计量 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3,000</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3000</span></div><input type="range" class="d-slider-input" min="100" max="10000" step="100" value="3000" style="--fill:29.29%" data-sid="c2" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">RPM 使用率</span><div style="flex:1;min-width:4px"></div><span style="color:default;font-size:.86em;">30 / 60</span></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:50%;height:10px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">TPM 使用率</span><div style="flex:1;min-width:4px"></div><span style="color:default;font-size:.86em;">90,000 / 100,000</span></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:90%;height:10px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>处于模拟服务限制内</strong></p></div><div class="d-caption">按当前单次 Token 数，理论上每分钟最多允许 33 次请求。真实供应商的限流计量规则可能不同。</div></div>
+```
 
 这解释了为什么传统 API 网关只依靠 QPS 或 RPM，往往无法完整解决大模型服务的资源治理问题。
 
@@ -1174,31 +1169,18 @@ OK
 
 ### 13.3 额度预留交互实验
 
-**Token 额度预留模拟器**
-
-初始额度
-
-**Token**
-
-预计消耗
-
-**Token**
-
-实际消耗
-
-**Token**
-
----
-
-已消耗
-
-已预留
-
-可用额度
-
-重新实验
-
-简化的单请求模型。生产系统还需处理并发事务、重复结算、未知用量、超额消耗及异常恢复。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>Token 额度预留模拟器</strong></p><div class="d-row" style="align-items:center;"><span class="d-label">初始额度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1,000 Token</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">1000</span></div><input type="range" class="d-slider-input" min="500" max="3000" step="100" value="1000" style="--fill:20.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">预计消耗</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>800 Token</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">800</span></div><input type="range" class="d-slider-input" min="100" max="2000" step="100" value="800" style="--fill:36.84%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">实际消耗</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>500 Token</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">500</span></div><input type="range" class="d-slider-input" min="0" max="800" step="100" value="500" style="--fill:62.50%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-box d-bar" style="background:var(--d-track);height:26px;border-radius:4px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#dc2626;width:0%;"></div><div class="d-box" style="background:#d97706;width:0%;"></div><div class="d-box d-col" style="background:#0d9488;flex:1 1 0%;"></div></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">已消耗</div>
+      <div class="d-title" style="font-size:1.14em">0</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">已预留</div>
+      <div class="d-title" style="font-size:1.14em">0</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">可用额度</div>
+      <div class="d-title" style="font-size:1.14em">1000</div>
+    </div></div><button class="d-btn d-btn-block" type="button"  data-bsid="b4">发起模型调用并预留额度</button><button class="d-btn d-btn-block" type="button"  data-bsid="b5">完成调用并结算</button><div class="d-caption">简化的单请求模型。生产系统还需处理并发事务、重复结算、未知用量、超额消耗及异常恢复。</div></div>
+```
 
 真正的模型网关还需要考虑请求唯一标识、任务累计计费、额度周期、失败后的对账以及多模型统一计量。
 
@@ -1224,15 +1206,33 @@ OK
 
 ## 十五、课后作业
 
-**必做作业**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><p class="d-p"><strong>必做作业</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0 / 4</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行统一模型客户端**
 
-/ 4
+      <span style="font-size:.86em;">创建本课三个Python文件，运行Mock模式。</span>
 
----
+      <div class="d-caption">验收标准：正确输出1,500 Token及0.00336美元教学费用。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行自动化测试**
 
-**选做作业**
+      <span style="font-size:.86em;">执行python -m unittest -v。</span>
 
-使用真实模型 API 发起一次请求，记录实际返回的 Usage，并根据该模型的官方价格计算费用。不要在作业中提交 API Key。
+      <div class="d-caption">验收标准：10项测试全部通过，并保留终端结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加成本预算检查**
+
+      <span style="font-size:.86em;">调用模型前，根据预计输入和最大输出计算保守费用。</span>
+
+      <div class="d-caption">验收标准：预计费用超过预算时拒绝调用模型。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现累计用量统计**
+
+      <span style="font-size:.86em;">连续执行10次Mock请求，累计输入、输出和缓存Token。</span>
+
+      <div class="d-caption">验收标准：总Token为15,000，累计教学费用为0.0336美元。</div>
+    </span></label><hr class="d-divider"/><p class="d-p"><strong>选做作业</strong></p><p class="d-p">使用真实模型 API 发起一次请求，记录实际返回的 Usage，并根据该模型的官方价格计算费用。不要在作业中提交 API Key。</p></div>
+```
 
 ### 15.1 预算检查参考实现
 

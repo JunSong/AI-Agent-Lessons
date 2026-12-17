@@ -400,6 +400,10 @@ def main():
     for n in range(1, 85):
         raw = open(os.path.join(SRC, f'{n}.md'), encoding='utf-8').read()
         body, meta, title = clean_lesson(raw, n)
+        # 字数口径：只数正文可见文本。`widget`/`svg` 块是用 HTML 快照承载的
+        # 交互组件与示意图，其中的标签/属性字符不代表课文内容，统计时剔除，
+        # 保持 README / catalog 的「万字」与历史口径一致。
+        nchars = len(re.sub(r'```(?:widget|svg)\n.*?\n```', '', body, flags=re.S))
         w = week_of(n)
         rel = f'lessons/week-{w:02d}/day-{n:02d}.md'
         fm = ['---', f'lesson: {n}', f'week: {w}', f'day: {(n-1)%7+1}',
@@ -410,10 +414,10 @@ def main():
         fm += ['license: CC-BY-NC-SA-4.0', '---', '']
         content = '\n'.join(fm) + body
         open(os.path.join(ROOT, rel), 'w', encoding='utf-8').write(content)
-        total_chars += len(body)
+        total_chars += nchars
         catalog.append({'n': n, 'w': w, 'title': title, 'file': rel,
-                        'chars': len(body), **meta})
-        print(f'[{n:2d}/84] {rel}  {title[:34]}  ({len(body)}字)')
+                        'chars': nchars, **meta})
+        print(f'[{n:2d}/84] {rel}  {title[:34]}  ({nchars}字)')
 
     write_curriculum(catalog)
     write_readme(catalog, total_chars)

@@ -401,22 +401,9 @@ IT 工单 Agent 模拟器
 
 ### 8.1 Token 成本实验
 
-上下文压缩成本模拟器
-历史对话轮数轮
-
-每轮平均 Token
-
-保留最近原始对话轮
-
----
-
-完整历史输入****
-
-摘要 + 最近消息****
-
-预计单次输入 Token 节省比例
-%
-假设固定上下文为800 Token、历史摘要为600 Token。该计算不包含生成摘要本身的成本，也不是实际模型分词测量结果。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">上下文压缩成本模拟器</div><div class="d-row" style=""><span class="d-label">历史对话轮数</span><div style="flex:1;min-width:4px"></div><p class="d-p">50轮</p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">50</span></div><input type="range" class="d-slider-input" min="10" max="200" step="5" value="50" style="--fill:21.05%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">每轮平均 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p">400</p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">400</span></div><input type="range" class="d-slider-input" min="100" max="1000" step="50" value="400" style="--fill:33.33%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">保留最近原始对话</span><div style="flex:1;min-width:4px"></div><p class="d-p">6轮</p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">6</span></div><input type="range" class="d-slider-input" min="2" max="20" step="1" value="6" style="--fill:22.22%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">完整历史输入</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>20,800</strong></p></div><div class="d-box d-bar" style="background:#94a3b8;height:24px;border-radius:4px;"></div><div class="d-row" style=""><span style="font-size:.86em;">摘要 + 最近消息</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3,800</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:24px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:18.269230769230766%;height:24px;border-radius:4px;"></div></div></div><div class="d-caption">预计单次输入 Token 节省比例</div><div class="d-title" style="font-size:1.55em">81.7%</div><div class="d-caption">假设固定上下文为800 Token、历史摘要为600 Token。该计算不包含生成摘要本身的成本，也不是实际模型分词测量结果。</div></div>
+```
 
 上下文压缩的目标不是一味减少 Token，而是在有限预算内保留足够的信息，使模型能够正确完成任务。
 
@@ -1315,11 +1302,44 @@ assistant = Assistant(
 
 ## 十五、本周项目作业与验收
 
-第六周项目验收清单
-
-/7
-
-复制项目验收记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第六周项目验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/7</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行完整任务助手**
+      <div class="d-caption">验收标准：完成信息收集、知识查询、人工确认及模拟工单创建。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证跨进程恢复**
+      <div class="d-caption">验收标准：在等待确认时退出程序，重新启动后成功继续任务。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行10项自动化测试**
+      <div class="d-caption">验收标准：提供实际测试日志，并记录失败用例及修复过程。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：绘制系统架构图**
+      <div class="d-caption">验收标准：明确模型、运行时、状态存储、审批和工具之间的职责。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：整合第41课审批模块**
+      <div class="d-caption">验收标准：增加审批有效期、独立审批记录和操作参数校验。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增加第二种任务类型**
+      <div class="d-caption">验收标准：支持软件安装申请，且复用已有会话、记忆和审批模块。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入真实模型**
+      <div class="d-caption">验收标准：保留 Mock 测试能力，使用结构化输出和参数校验。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第42课项目验收记录
+- [ ] 运行完整任务助手
+验收：完成信息收集、知识查询、人工确认及模拟工单创建。
+- [ ] 验证跨进程恢复
+验收：在等待确认时退出程序，重新启动后成功继续任务。
+- [ ] 运行10项自动化测试
+验收：提供实际测试日志，并记录失败用例及修复过程。
+- [ ] 绘制系统架构图
+验收：明确模型、运行时、状态存储、审批和工具之间的职责。
+- [ ] 整合第41课审批模块
+验收：增加审批有效期、独立审批记录和操作参数校验。
+- [ ] 增加第二种任务类型
+验收：支持软件安装申请，且复用已有会话、记忆和审批模块。
+- [ ] 接入真实模型
+验收：保留 Mock 测试能力，使用结构化输出和参数校验。">复制项目验收记录</button></div>
+```
 
 对于有软件开发经验的你，我尤其建议完成“增加第二种任务类型”这个选做项目。
 

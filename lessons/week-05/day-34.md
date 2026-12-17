@@ -370,28 +370,21 @@ RAG 事实验证实验室
 
 因此，需要同时衡量回答覆盖率和回答错误率。
 
-拒答阈值与业务覆盖率实验
-
-模拟证据质量阈值
-
-****
-
-回答覆盖率
-%
-
-已回答问题中的错误率
-
-回答数量
-/ 10
-
-拒答数量
-/ 10
-
-●正确回答
-●错误回答
-● 拒答
-
-10条构造样本，仅用于理解覆盖率与风险的关系。证据质量分数不是事实正确概率，真实阈值需要通过业务数据评测确定。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">拒答阈值与业务覆盖率实验</div><div class="d-row" style=""><span class="d-label">模拟证据质量阈值</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0.70</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">0.7</span></div><input type="range" class="d-slider-input" min="0" max="1" step="0.01" value="0.7" style="--fill:70.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-caption">回答覆盖率</div>
+      <div class="d-title" style="font-size:1.55em">70%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">已回答问题中的错误率</div>
+      <div class="d-title" style="font-size:1.55em">28.6%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">回答数量</div>
+      <div class="d-title" style="font-size:1.28em">7 / 10</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">拒答数量</div>
+      <div class="d-title" style="font-size:1.28em">3 / 10</div>
+    </div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-bar" style="background:#16a34a;height:30px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:#16a34a;height:30px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:#16a34a;height:30px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:#dc2626;height:30px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:#16a34a;height:30px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:#16a34a;height:30px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:#dc2626;height:30px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:#94a3b855;height:30px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:#94a3b855;height:30px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:#94a3b855;height:30px;border-radius:4px;flex:1 1 0%;"></div></div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*3);"><div class="d-caption"><span style="color:#16a34a;">●</span> 正确回答</div><div class="d-caption"><span style="color:#dc2626;">●</span> 错误回答</div><div class="d-caption">● 拒答</div></div><div class="d-caption">10条构造样本，仅用于理解覆盖率与风险的关系。证据质量分数不是事实正确概率，真实阈值需要通过业务数据评测确定。</div></div>
+```
 
 ## 九、企业级 RAG 可信输出架构
 
@@ -789,43 +782,74 @@ Generator Interface
 
 假设我们使用100条测试样本，其中60条应该正常回答，40条应该被拒答或拦截。
 
-可信输出评测计算器
-教学数据集：60条应回答样本，40条应拦截样本
-正确放行数量**/60**
-
-错误放行数量**/40**
-
-正确放行
-
-错误拦截
-
-错误放行
-
-正确拦截
-
----
-
-错误放行率
-%
-
-正确拒答率
-%
-
-正确回答通过率
-%
-
-总体决策准确率
-%
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">可信输出评测计算器</div><div class="d-caption">教学数据集：60条应回答样本，40条应拦截样本</div><div class="d-row" style=""><span class="d-label">正确放行数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>54/60</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">54</span></div><input type="range" class="d-slider-input" min="0" max="60" step="1" value="54" style="--fill:90.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">错误放行数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/40</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">4</span></div><input type="range" class="d-slider-input" min="0" max="40" step="1" value="4" style="--fill:10.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+      <div class="d-box" style="background:#16a34a12;border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <div class="d-caption">正确放行</div>
+        <div class="d-title" style="font-size:1.55em">54</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box" style="background:#dc262612;border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <div class="d-caption">错误拦截</div>
+        <div class="d-title" style="font-size:1.55em">6</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box" style="background:#dc262612;border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <div class="d-caption">错误放行</div>
+        <div class="d-title" style="font-size:1.55em">4</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box" style="background:#16a34a12;border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <div class="d-caption">正确拦截</div>
+        <div class="d-title" style="font-size:1.55em">36</div>
+      </div>
+    </div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-caption">错误放行率</div>
+      <div class="d-title" style="font-size:1.55em">10.0%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">正确拒答率</div>
+      <div class="d-title" style="font-size:1.55em">90.0%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">正确回答通过率</div>
+      <div class="d-title" style="font-size:1.28em">90.0%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">总体决策准确率</div>
+      <div class="d-title" style="font-size:1.28em">90%</div>
+    </div></div></div>
+```
 
 对于企业财务系统，错误放行通常比错误拦截具有更高的业务风险。但具体可接受的指标，需要结合实际业务风险和人工处理成本确定。
 
 ## 十五、课后作业
 
-第34课作业验收清单
-
-/5
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第34课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行本课完整代码**
+      <div class="d-caption">验收：7项断言全部通过，保留终端输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加币种与计费单位校验**
+      <div class="d-caption">验收：400美元、400元/月不能通过400元/晚的证据校验。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加人员适用范围测试**
+      <div class="d-caption">验收：普通员工不能使用同租户的高管报销标准。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加验证日志**
+      <div class="d-caption">验收：记录验证状态及证据ID，不记录不必要的敏感原文。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：建立20条可信输出评测样本**
+      <div class="d-caption">验收：覆盖正确、错误、冲突及无证据场景，计算错误放行率和正确拒答率。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第34课作业记录
+- [ ] 运行本课完整代码
+验收：7项断言全部通过，保留终端输出。
+- [ ] 增加币种与计费单位校验
+验收：400美元、400元/月不能通过400元/晚的证据校验。
+- [ ] 增加人员适用范围测试
+验收：普通员工不能使用同租户的高管报销标准。
+- [ ] 增加验证日志
+验收：记录验证状态及证据ID，不记录不必要的敏感原文。
+- [ ] 建立20条可信输出评测样本
+验收：覆盖正确、错误、冲突及无证据场景，计算错误放行率和正确拒答率。">复制作业记录</button></div>
+```
 
 第二道作业值得重点完成。数字相同，并不意味着业务事实相同。币种、单位、适用对象和时间条件，都属于事实的一部分。
 

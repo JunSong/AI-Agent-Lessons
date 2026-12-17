@@ -461,40 +461,76 @@ async def process_document(doc):
 
 ### 3.1 交互实验：并发数量对耗时的影响
 
-Agent 并发调度模拟器
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 并发调度模拟器</div><div class="d-row" style="align-items:center;"><span class="d-label">任务总数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>12 个</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">12</span></div><input type="range" class="d-slider-input" min="1" max="30" step="1" value="12" style="--fill:37.93%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">最大并发数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3 个</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="1" max="10" step="1" value="3" style="--fill:22.22%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">单任务耗时</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2 秒</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">2</span></div><input type="range" class="d-slider-input" min="1" max="10" step="1" value="2" style="--fill:11.11%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">串行耗时</div>
+      <div class="d-title" style="font-size:1.28em">24s</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">并发耗时</div>
+      <div class="d-title" style="font-size:1.28em">8s</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">理论加速比</div>
+      <div class="d-title" style="font-size:1.28em">3.0×</div>
+    </div></div><svg viewBox="0 0 320 110" width="100%">
 
-任务总数
+      <rect x="48" y="5" width="63.5" height="20" rx="3" fill="#3b82f6" fill-opacity=".8"></rect>
 
-**个**
+        <text x="80.75" y="19" text-anchor="middle" font-size="9" fill="white">1</text>
 
-最大并发数
+      <rect x="48" y="31" width="63.5" height="20" rx="3" fill="#3b82f6" fill-opacity=".8"></rect>
 
-**个**
+        <text x="80.75" y="45" text-anchor="middle" font-size="9" fill="white">2</text>
 
-单任务耗时
+      <rect x="48" y="57" width="63.5" height="20" rx="3" fill="#3b82f6" fill-opacity=".8"></rect>
 
-**秒**
+        <text x="80.75" y="71" text-anchor="middle" font-size="9" fill="white">3</text>
 
----
+      <rect x="113.5" y="5" width="63.5" height="20" rx="3" fill="#16a34a" fill-opacity=".8"></rect>
 
-串行耗时
-s
+        <text x="146.25" y="19" text-anchor="middle" font-size="9" fill="white">4</text>
 
-并发耗时
-s
+      <rect x="113.5" y="31" width="63.5" height="20" rx="3" fill="#16a34a" fill-opacity=".8"></rect>
 
-理论加速比
-×
+        <text x="146.25" y="45" text-anchor="middle" font-size="9" fill="white">5</text>
 
-```svg
-<svg viewBox="" width="100%">
+      <rect x="113.5" y="57" width="63.5" height="20" rx="3" fill="#16a34a" fill-opacity=".8"></rect>
 
-    <text x="48" y="" font-size="10" fill="currentColor">0s</text>
-    <text x="310" y="" text-anchor="end" font-size="10" fill="currentColor">s</text>
-  </svg>
+        <text x="146.25" y="71" text-anchor="middle" font-size="9" fill="white">6</text>
+
+      <rect x="179" y="5" width="63.5" height="20" rx="3" fill="#d97706" fill-opacity=".8"></rect>
+
+        <text x="211.75" y="19" text-anchor="middle" font-size="9" fill="white">7</text>
+
+      <rect x="179" y="31" width="63.5" height="20" rx="3" fill="#d97706" fill-opacity=".8"></rect>
+
+        <text x="211.75" y="45" text-anchor="middle" font-size="9" fill="white">8</text>
+
+      <rect x="179" y="57" width="63.5" height="20" rx="3" fill="#d97706" fill-opacity=".8"></rect>
+
+        <text x="211.75" y="71" text-anchor="middle" font-size="9" fill="white">9</text>
+
+      <rect x="244.5" y="5" width="63.5" height="20" rx="3" fill="#8b5cf6" fill-opacity=".8"></rect>
+
+        <text x="277.25" y="19" text-anchor="middle" font-size="9" fill="white">10</text>
+
+      <rect x="244.5" y="31" width="63.5" height="20" rx="3" fill="#8b5cf6" fill-opacity=".8"></rect>
+
+        <text x="277.25" y="45" text-anchor="middle" font-size="9" fill="white">11</text>
+
+      <rect x="244.5" y="57" width="63.5" height="20" rx="3" fill="#8b5cf6" fill-opacity=".8"></rect>
+
+        <text x="277.25" y="71" text-anchor="middle" font-size="9" fill="white">12</text>
+
+      <text x="2" y="19" font-size="10" fill="currentColor">槽位1</text>
+
+      <text x="2" y="45" font-size="10" fill="currentColor">槽位2</text>
+
+      <text x="2" y="71" font-size="10" fill="currentColor">槽位3</text>
+
+    <text x="48" y="97" font-size="10" fill="currentColor">0s</text>
+    <text x="310" y="97" text-anchor="end" font-size="10" fill="currentColor">8s</text>
+  </svg><div class="d-caption">每个色块代表一个任务。假设任务耗时相同、没有资源争用及限流，结果为理论值，并非实际性能测试。</div></div>
 ```
-
-每个色块代表一个任务。假设任务耗时相同、没有资源争用及限流，结果为理论值，并非实际性能测试。
 
 ## 四、企业案例：智能运营报表 Agent
 

@@ -144,15 +144,9 @@ Token 可以暂时理解为模型处理文字的基本单位，它可能是一�
 
 模型可能产生这样的概率分布：
 
-**下一个 Token 的概率分布**
-输入：员工 需要 重置……
-
-密码
-账号
-设备
-权限
-其他
-教学模拟数据，并非某个真实大模型的实测输出。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>下一个 Token 的概率分布</strong></p><div class="d-caption">输入：员工 需要 重置……</div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:45px;padding:0;margin:0;"><span style="font-size:.86em;">密码</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:22px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:65%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:40px;padding:0;margin:0;text-align:right;"><span style="font-size:.86em;font-variant-numeric:tabular-nums;">65%</span></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:45px;padding:0;margin:0;"><span style="font-size:.86em;">账号</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:22px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:18%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:40px;padding:0;margin:0;text-align:right;"><span style="font-size:.86em;font-variant-numeric:tabular-nums;">18%</span></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:45px;padding:0;margin:0;"><span style="font-size:.86em;">设备</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:22px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:9%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:40px;padding:0;margin:0;text-align:right;"><span style="font-size:.86em;font-variant-numeric:tabular-nums;">9%</span></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:45px;padding:0;margin:0;"><span style="font-size:.86em;">权限</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:22px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:5%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:40px;padding:0;margin:0;text-align:right;"><span style="font-size:.86em;font-variant-numeric:tabular-nums;">5%</span></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:45px;padding:0;margin:0;"><span style="font-size:.86em;">其他</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:22px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:3%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:40px;padding:0;margin:0;text-align:right;"><span style="font-size:.86em;font-variant-numeric:tabular-nums;">3%</span></div></div><div class="d-caption">教学模拟数据，并非某个真实大模型的实测输出。</div></div>
+```
 
 模型不会直接从数据库中查找一句完整答案，而是根据输入上下文计算后续 Token 的分布。
 
@@ -162,21 +156,9 @@ Token 可以暂时理解为模型处理文字的基本单位，它可能是一�
 
 ### 2.4 自回归生成是如何运行的？
 
-**自回归生成模拟器**
-步骤 / 5
-
-当前上下文
-
-?
-
-**语言模型**
-计算下一个 Token 的概率
-
-本轮选择（贪心解码示例）
-
-上一步
-
-概率与 Token 切分均为教学简化示例。
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;justify-content:between;"><p class="d-p"><strong>自回归生成模拟器</strong></p><div class="d-caption">步骤 1 / 5</div></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">当前上下文</div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><div class="d-box d-border" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-weight:600;">员工</span></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="color:#0d9488;font-weight:600;">?</span></div></div></div><div class="d-box d-center" style="text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>语言模型</strong></p><div class="d-caption">计算下一个 Token 的概率</div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">需要</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:65%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">65%</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">正在</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:20%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">20%</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">已经</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:15%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">15%</span></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">本轮选择（贪心解码示例）</div><div class="d-title" style="font-size:1.28em">需要</div><span style="font-size:.86em;">将选中的 Token 追加到上下文，再进行下一轮预测。</span></div><div class="d-row" style=""><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b1">上一步</button><button class="d-btn d-btn-block" type="button"  data-bsid="b2">生成下一个 Token</button></div><div class="d-caption">概率与 Token 切分均为教学简化示例。</div></div>
+```
 
 实际模型生成文本时，通常会持续执行以下逻辑：
 
@@ -235,18 +217,14 @@ $$
 L=-\ln P(\text{正确 Token})
 $$
 
-**交叉熵损失实验**
-
-正确 Token 的预测概率
-%
-
-交叉熵损失
-
-训练目标
-**降低损失**
-
-```svg
-<svg viewBox="0 0 320 145" width="100%">
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>交叉熵损失实验</strong></p><div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">正确 Token 的预测概率</div><div class="d-title" style="font-size:1.28em">10%</div></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">0.1</span></div><input type="range" class="d-slider-input" min="0.01" max="0.99" step="0.01" value="0.1" style="--fill:9.18%" data-sid="c1" aria-label="滑块"/></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">交叉熵损失</div>
+      <div class="d-title" style="font-size:1.55em">2.3026</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">训练目标</div>
+      <strong>降低损失</strong>
+    </div></div><svg viewBox="0 0 320 145" width="100%">
 
       <line x1="35" y1="120" x2="305" y2="120" stroke="currentColor" stroke-opacity=".12"></line>
       <text x="25" y="124" font-size="10" fill="currentColor" text-anchor="end">0</text>
@@ -264,14 +242,12 @@ $$
       <text x="25" y="32" font-size="10" fill="currentColor" text-anchor="end">4</text>
 
     <path d="M37.7,14.081085722273912 L40.4,30.02347087515264 L43.1,39.34916836164042 L45.8,45.96585602803138 L48.5,51.09815770825821 L51.2,55.291553514519165 L53.900000000000006,58.837019150546105 L56.6,61.908241180910125 L59.3,64.61725100100695 L62,67.04054286113696 L64.7,69.23267699663643 L67.4,71.23393866739791 L70.1,73.07492094388925 L72.80000000000001,74.77940430342485 L75.5,76.36624034762474 L78.2,77.85062633378887 L80.9,79.24499263556687 L83.6,80.55963615388569 L86.3,81.80318224310203 L89,82.9829280140157 L91.69999999999999,84.10510178991262 L94.4,85.17506214951516 L97.1,86.19745268864435 L99.8,87.17632382027665 L102.5,88.11522969424252 L105.2,89.01730609676798 L107.9,89.88533364037346 L110.60000000000001,90.72178945630358 L113.3,91.5288898119628 L116,92.30862550050347 L118.7,93.06279142543227 L121.4,93.79301148666761 L124.10000000000001,94.50075963600294 L126.80000000000001,95.18737778844562 L129.5,95.85409113653041 L132.2,96.50202130676442 L134.9,97.13219771309106 L137.6,97.74556739598077 L140.3,98.34300358325576 L143,98.92531316689443 L145.7,99.49324325647298 L148.39999999999998,100.04748694279137 L151.1,100.58868838322583 L153.8,101.11744730239391 L156.5,101.63432298699125 L159.2,102.13983784152309 L161.89999999999998,102.63448056160524 L164.6,103.11870897315539 L167.3,103.59295257881831 L170,104.05761484712126 L172.7,104.51307527493339 L175.4,104.95969124964672 L178.1,105.3977997339727 L180.8,105.82771879325222 L183.5,106.24974898262073 L186.20000000000002,106.66417460918234 L188.89999999999998,107.07126488246855 L191.6,107.47127496484154 L194.29999999999998,107.86444693210544 L197,108.25101065338221 L199.7,108.63118459826006 L202.4,109.00517657831101 L205.1,109.37318442927915 L207.8,109.73539663954635 L210.5,110.09199292987356 L213.20000000000002,110.44314478888168 L215.9,110.78901596826611 L218.60000000000002,111.12976294132436 L221.29999999999998,111.46553532801086 L224,111.79647628940916 L226.7,112.12272289422415 L229.4,112.44440645964318 L232.1,112.7616528686869 L234.8,113.0745828659698 L237.5,113.38331233360904 L240.2,113.68795254885951 L242.9,113.98861042490863 L245.6,114.28538873613451 L248.3,114.57838632901539 L251,114.86769831977318 L253.70000000000002,115.15341627973999 L256.4,115.43562840935172 L259.1,115.71441970159565 L261.79999999999995,115.98987209567011 L264.5,116.26206462155118 L267.2,116.53107353610457 L269.9,116.79697245132932 L272.6,117.05983245527264 L275.3,117.31972222611311 L278,117.57670813987 L280.70000000000005,117.83085437216145 L283.4,118.08222299440183 L286.1,118.33087406479879 L288.79999999999995,118.57686571448399 L291.5,118.82025422908633 L294.2,119.06109412603413 L296.9,119.29943822785171 L299.6,119.53533773169706 L302.3,119.76884227536947" stroke="#0d9488" stroke-width="2.5" fill="none"></path>
-    <line x1="" y1="10" x2="" y2="120" stroke="#64748b" stroke-dasharray="3 3"></line>
-    <circle cx="" cy="" r="5" fill="#0d9488"></circle>
+    <line x1="62" y1="10" x2="62" y2="120" stroke="#64748b" stroke-dasharray="3 3"></line>
+    <circle cx="62" cy="67.04054286113696" r="5" fill="#0d9488"></circle>
     <text x="35" y="138" font-size="10" fill="currentColor">0%</text>
     <text x="305" y="138" font-size="10" fill="currentColor" text-anchor="end">100%</text>
-  </svg>
+  </svg><div class="d-caption">正确目标的概率越高，损失越低。训练过程通过优化算法调整模型参数，而非直接修改这一个概率。</div></div>
 ```
-
-正确目标的概率越高，损失越低。训练过程通过优化算法调整模型参数，而非直接修改这一个概率。
 
 模型训练的基本过程如下。
 
@@ -502,24 +478,9 @@ $$
 
 较低的 Temperature 会让高分 Token 更容易被选择；较高的 Temperature 会让低分 Token 获得更多被采样的机会。
 
-大模型采样参数实验室
-固定 Logits，观察解码参数如何改变生成概率。
-
-Temperature
-
-Top-K：保留概率最高的 K 个候选项
-
-Top-P：累计概率阈值
-
----
-
----
-
-参与采样的候选 Token
-**/ 5**
-
-重置参数
-本实验依次执行温度缩放、Top-K、Top-P 和概率重新归一化。实际推理引擎的处理顺序及支持参数可能不同。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">大模型采样参数实验室</div><div class="d-caption">固定 Logits，观察解码参数如何改变生成概率。</div><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">Temperature</span><div class="d-title" style="font-size:1.14em">1.0</div></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">1</span></div><input type="range" class="d-slider-input" min="0.1" max="2" step="0.1" value="1" style="--fill:47.37%" data-sid="c1" aria-label="滑块"/><div class="d-slider-marks"><span class="d-slider-mark" style="left:0%">保守</span><span class="d-slider-mark" style="left:47.36842105263158%">原始</span><span class="d-slider-mark" style="left:100%">更多样</span></div></div><span class="d-label">Top-K：保留概率最高的 K 个候选项</span><div class="d-seg" data-sid="c2"><button class="d-seg-btn" type="button" data-sid="c2" data-val="1">1</button><button class="d-seg-btn" type="button" data-sid="c2" data-val="2">2</button><button class="d-seg-btn" type="button" data-sid="c2" data-val="3">3</button><button class="d-seg-btn sel" type="button" data-sid="c2" data-val="5">5</button></div><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">Top-P：累计概率阈值</span><div class="d-title" style="font-size:1.14em">1.00</div></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">1</span></div><input type="range" class="d-slider-input" min="0.1" max="1" step="0.05" value="1" style="--fill:100.00%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-size:.86em;font-weight:600;">密码</span><div class="d-caption">Logit: 3.0</div><div style="flex:1;min-width:4px"></div><span style="color:default;font-size:.86em;font-variant-numeric:tabular-nums;">63.64%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:18px;border-radius:4px;"><div class="d-box d-bar" style="background:#0d9488;width:63.64086465588308%;height:18px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-size:.86em;font-weight:600;">账号</span><div class="d-caption">Logit: 2.0</div><div style="flex:1;min-width:4px"></div><span style="color:default;font-size:.86em;font-variant-numeric:tabular-nums;">23.41%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:18px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:23.412165725273663%;height:18px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-size:.86em;font-weight:600;">设备</span><div class="d-caption">Logit: 1.0</div><div style="flex:1;min-width:4px"></div><span style="color:default;font-size:.86em;font-variant-numeric:tabular-nums;">8.61%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:18px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:8.61285444362687%;height:18px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-size:.86em;font-weight:600;">权限</span><div class="d-caption">Logit: 0.0</div><div style="flex:1;min-width:4px"></div><span style="color:default;font-size:.86em;font-variant-numeric:tabular-nums;">3.17%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:18px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:3.168492079612427%;height:18px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-size:.86em;font-weight:600;">苹果</span><div class="d-caption">Logit: -1.0</div><div style="flex:1;min-width:4px"></div><span style="color:default;font-size:.86em;font-variant-numeric:tabular-nums;">1.17%</span></div><div class="d-box d-bar" style="background:var(--d-track);height:18px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:1.1656230956039606%;height:18px;border-radius:4px;"></div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">参与采样的候选 Token</div><p class="d-p"><strong>5 / 5</strong></p></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b4">重置参数</button><div class="d-caption">本实验依次执行温度缩放、Top-K、Top-P 和概率重新归一化。实际推理引擎的处理顺序及支持参数可能不同。</div></div>
+```
 
 请亲自完成三个实验：
 
@@ -1105,14 +1066,33 @@ print(model.generate(
 
 ## 十、今日课后作业
 
-**必做作业**
-/ 4
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;justify-content:between;"><p class="d-p"><strong>必做作业</strong></p><div class="d-caption">0 / 4</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **完成基础语言模型**
 
----
+      <span style="font-size:.86em;">创建三个 Python 文件，运行演示程序及全部 9 个测试。</span>
 
-**选做作业**
+      <div class="d-caption">验收：所有测试通过，输出概率符合预期。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **扩展硬件故障语料**
 
-将 Bigram 升级为 Trigram（三元语言模型），让模型根据前两个 Token 预测下一个 Token。比较两个模型在「普通员工需要审批」实验中的表现。
+      <span style="font-size:.86em;">增加 hardware 类别，至少编写 6 条处理建议训练语料。</span>
+
+      <div class="d-caption">验收：能够生成硬件处理建议，未知类别仍转人工。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现 Top-K 采样**
+
+      <span style="font-size:.86em;">在 generate() 中增加 top_k 参数，只允许概率最高的 K 个候选 Token 参与采样。</span>
+
+      <div class="d-caption">验收：K=1 时结果等价于贪心解码；新增至少两个测试。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **完成三个失败实验**
+
+      <span style="font-size:.86em;">记录训练数据污染、上下文缺失、重复生成的实际结果。</span>
+
+      <div class="d-caption">验收：能够解释每个失败案例的原因。</div>
+    </span></label><hr class="d-divider"/><p class="d-p"><strong>选做作业</strong></p><p class="d-p">将 Bigram 升级为 Trigram（三元语言模型），让模型根据前两个 Token 预测下一个 Token。比较两个模型在「普通员工需要审批」实验中的表现。</p></div>
+```
 
 ### 作业参考实现：Top-K
 

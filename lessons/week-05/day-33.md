@@ -595,35 +595,9 @@ Reranker 不是每套 RAG 系统都必须具备的组件。是否引入，应由
 
 下面是一个简化的交互实验。你可以调整检索参数和制度过滤规则，观察知识证据如何影响最终结果。
 
-企业 RAG 检索生成实验
-当前用户：企业 A 员工
-用户问题
-
-- 住宿报销上限是多少？
-
-- 如何申请年假？
-
-- 公司停车收费标准是多少？
-
-Top-K****
-
-相似度阈值****
-
-- 仅检索生效制度
-
-- 启用租户权限过滤
-
----
-
-**第一阶段：检索证据（条）**
-
----
-
-**第二阶段：模拟生成答案**
-
-根据首条检索证据：。来源：[]
-
-这是确定性 Mock 实验，不是真实 Embedding 或 LLM 推理。相似度及企业数据均为教学构造。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业 RAG 检索生成实验</div><div class="d-caption">当前用户：企业 A 员工</div><span class="d-label">用户问题</span><div class="d-radiogroup" data-rgid="c1" data-value="hotel" style=""><label class="d-choice d-radio" data-rval="hotel"><span class="d-radio-dot"></span><span>住宿报销上限是多少？</span></label><label class="d-choice d-radio" data-rval="leave"><span class="d-radio-dot"></span><span>如何申请年假？</span></label><label class="d-choice d-radio" data-rval="parking"><span class="d-radio-dot"></span><span>公司停车收费标准是多少？</span></label></div><div class="d-row" style=""><span class="d-label">Top-K</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="3" style="--fill:50.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">相似度阈值</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0.70</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">0.7</span></div><input type="range" class="d-slider-input" min="0" max="1" step="0.05" value="0.7" style="--fill:70.00%" data-sid="c3" aria-label="滑块"/></div><label class="d-choice d-checkbox d-check sel" data-cbid="c4" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>仅检索生效制度</span></label><label class="d-choice d-checkbox d-check sel" data-cbid="c5" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>启用租户权限过滤</span></label><hr class="d-divider"/><p class="d-p"><strong>第一阶段：检索证据（2条）</strong></p><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span style="font-size:.86em;font-weight:600;">[S1] 住宿报销上限400元/晚</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.96</span></div><div class="d-caption">企业 A · 生效</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span style="font-size:.86em;font-weight:600;">[S2] 住宿报销需要提供有效发票</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.85</span></div><div class="d-caption">企业 A · 生效</div></div><hr class="d-divider"/><p class="d-p"><strong>第二阶段：模拟生成答案</strong></p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p">根据首条检索证据：住宿报销上限400元/晚。来源：[S1]</p></div><div class="d-caption">这是确定性 Mock 实验，不是真实 Embedding 或 LLM 推理。相似度及企业数据均为教学构造。</div></div>
+```
 
 建议重点观察三个现象：关闭租户过滤后会发生什么；关闭制度状态过滤后会发生什么；当知识库没有停车收费制度时，系统是否应该继续生成一个具体金额。
 
@@ -1110,29 +1084,21 @@ LLM API Adapter
 
 你可以通过下面的计算器观察 Top-K 对模型输入成本的影响。
 
-RAG 输入 Token 成本计算器
-检索片段数量 Top-K****
-
-每个 Chunk 平均 Token 数****
-
-每日请求量****
-
-每百万输入 Token 价格（元）
-
----
-
-单次输入 Token
-
-每日输入 Token
-M
-
-每日输入费用
-¥
-
-30天输入费用
-¥
-
-固定输入500 Token。价格为可调整的教学假设，不代表任何真实模型报价。不含输出、Embedding、重排序及基础设施费用。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">RAG 输入 Token 成本计算器</div><div class="d-row" style=""><span class="d-label">检索片段数量 Top-K</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">5</span></div><input type="range" class="d-slider-input" min="1" max="30" step="1" value="5" style="--fill:13.79%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">每个 Chunk 平均 Token 数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>350</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">350</span></div><input type="range" class="d-slider-input" min="100" max="1000" step="50" value="350" style="--fill:27.78%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">每日请求量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10,000</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">10000</span></div><input type="range" class="d-slider-input" min="1000" max="100000" step="1000" value="10000" style="--fill:9.09%" data-sid="c3" aria-label="滑块"/></div><span class="d-label">每百万输入 Token 价格（元）</span><input class="d-field d-input" type="number" data-sid="c4" value="2" placeholder=""/><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-caption">单次输入 Token</div>
+      <div class="d-title" style="font-size:1.55em">2,250</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">每日输入 Token</div>
+      <div class="d-title" style="font-size:1.28em">22.50 M</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">每日输入费用</div>
+      <div class="d-title" style="font-size:1.28em">¥45.00</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">30天输入费用</div>
+      <div class="d-title" style="font-size:1.28em">¥1350.00</div>
+    </div></div><div class="d-caption">固定输入500 Token。价格为可调整的教学假设，不代表任何真实模型报价。不含输出、Embedding、重排序及基础设施费用。</div></div>
+```
 
 生产系统需要在证据覆盖率、上下文长度、响应延迟、模型成本之间找到平衡。
 
@@ -1158,11 +1124,33 @@ Evidence Recall@K、MRR、检索延迟
 
 ## 十六、课后作业
 
-第33课作业验收清单
-
-/6
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第33课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行完整 RAG 原型**
+      <div class="d-caption">保存程序运行结果，确认7项断言通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加一条企业采购制度**
+      <div class="d-caption">添加采购主题词和授权知识片段，验证能够检索并回答采购问题。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证跨租户隔离**
+      <div class="d-caption">分别以企业A和企业B查询住宿制度，确保返回各自的400元和900元标准。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证引用校验的缺陷**
+      <div class="d-caption">注入返回“500元。[S1]”的Generator，记录为何错误答案仍能通过校验。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现多证据生成**
+      <div class="d-caption">让Mock Generator使用多条证据，并增加相应的测试用例。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入真实模型**
+      <div class="d-caption">根据模型供应商官方文档实现Embedding和Generator适配层，记录版本、成本与实验结果。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第33课作业记录
+- [ ] 运行完整 RAG 原型：保存程序运行结果，确认7项断言通过。
+- [ ] 增加一条企业采购制度：添加采购主题词和授权知识片段，验证能够检索并回答采购问题。
+- [ ] 验证跨租户隔离：分别以企业A和企业B查询住宿制度，确保返回各自的400元和900元标准。
+- [ ] 验证引用校验的缺陷：注入返回“500元。[S1]”的Generator，记录为何错误答案仍能通过校验。
+- [ ] 实现多证据生成：让Mock Generator使用多条证据，并增加相应的测试用例。
+- [ ] 接入真实模型：根据模型供应商官方文档实现Embedding和Generator适配层，记录版本、成本与实验结果。">复制作业记录</button></div>
+```
 
 其中第四道作业非常重要。希望你能够主动发现系统设计的缺陷，而不仅仅是运行成功就认为系统已经可靠。
 

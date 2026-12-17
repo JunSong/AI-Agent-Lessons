@@ -155,26 +155,13 @@ NIST 发布的 AI 风险管理框架 AI RMF 1.0 中，MAP 1.4 也强调应明确
 
 下面是一套教学用的加权评分模型，并非行业统一标准。你可以调整各项评分，观察不同业务场景是否值得进入 PoC（概念验证）阶段。
 
-业务场景可行性评估
-
-- 存在尚未解决的重大安全或合规风险
-
----
-
-综合评分
-/ 100
-
-```svg
-<svg viewBox="0 0 110 65" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">业务场景可行性评估</div><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="客服工单助手">客服工单</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="知识库问答">知识库</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="自动退款">自动退款</button></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">业务频率</span><div class="d-caption">权重 20%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5/5</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">5</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="5" style="--fill:100.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-caption">任务是否高频发生</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">人工成本</span><div class="d-caption">权重 20%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/5</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">4</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="4" style="--fill:75.00%" data-sid="c3" aria-label="滑块"/></div><div class="d-caption">当前处理成本是否较高</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">Agent能力匹配度</span><div class="d-caption">权重 15%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/5</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">4</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="4" style="--fill:75.00%" data-sid="c4" aria-label="滑块"/></div><div class="d-caption">是否确实需要动态决策</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">数据可用性</span><div class="d-caption">权重 15%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/5</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">4</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="4" style="--fill:75.00%" data-sid="c5" aria-label="滑块"/></div><div class="d-caption">知识库和接口是否完善</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">结果可验证性</span><div class="d-caption">权重 15%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5/5</strong></p></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">5</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="5" style="--fill:100.00%" data-sid="c6" aria-label="滑块"/></div><div class="d-caption">是否存在明确验收标准</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">风险可控性</span><div class="d-caption">权重 15%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/5</strong></p></div><div class="d-slider-wrap" data-slider="c7"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c7">4</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="4" style="--fill:75.00%" data-sid="c7" aria-label="滑块"/></div><div class="d-caption">错误能否被拦截或恢复</div></div><label class="d-choice d-checkbox d-check" data-cbid="c8" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>存在尚未解决的重大安全或合规风险</span></label><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">综合评分</div><div class="d-title" style="font-size:1.55em">87 / 100</div></div><div class="d-box" style="width:110px;padding:0;margin:0;"><svg viewBox="0 0 110 65" width="100%">
         <path d="M10 55 A45 45 0 0 1 100 55" stroke="#94a3b8" stroke-opacity=".2" stroke-width="10" fill="none" stroke-linecap="round"></path>
-        <path d="M10 55 A45 45 0 0 1 100 55" pathLength="100" stroke="" stroke-width="10" fill="none" stroke-dasharray="" stroke-linecap="round"></path>
-        <text x="55" y="53" font-size="15" text-anchor="middle" font-weight="bold" fill="currentColor"></text>
-      </svg>
+        <path d="M10 55 A45 45 0 0 1 100 55" pathLength="100" stroke="#059669" stroke-width="10" fill="none" stroke-dasharray="87 100" stroke-linecap="round"></path>
+        <text x="55" y="53" font-size="15" text-anchor="middle" font-weight="bold" fill="currentColor">87</text>
+      </svg></div></div><p class="d-p"><strong>建议进入PoC验证</strong></p><div class="d-caption">评分仅用于辅助决策，不能代替安全审查、实际业务测试和成本测算。</div></div>
 ```
-
-****
-
-评分仅用于辅助决策，不能代替安全审查、实际业务测试和成本测算。
 
 注意，即使综合评分达到95分，只要存在无法接受的重大安全风险，也应该暂缓项目。
 
@@ -462,69 +449,97 @@ $$
 
 你可以修改下面的参数，模拟不同业务规模、模型成本和成功率对项目经济性的影响。
 
-企业 Agent 投资回报模拟器
-单位：人民币。假设业务量稳定，不考虑折现、税费和失败额外返工成本。
-
----
-
-每月兑现收益
-
-每月运营成本
-
-每月净收益
-
-第一年ROI
-
-投资回收期
-
-每月节省人工时间
-小时
-
----
-
-**累计净现金价值预测**
-
-```svg
-<svg viewBox="0 0 340 215" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业 Agent 投资回报模拟器</div><div class="d-caption">单位：人民币。假设业务量稳定，不考虑折现、税费和失败额外返工成本。</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-label">每月任务量</span>
+          <input class="d-field d-input" type="number" data-sid="c1" value="10000" placeholder=""/>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-label">初始投入（元）</span>
+          <input class="d-field d-input" type="number" data-sid="c2" value="100000" placeholder=""/>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-label">原人工耗时（分钟）</span>
+          <input class="d-field d-input" type="number" data-sid="c3" value="15" placeholder=""/>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-label">辅助后耗时（分钟）</span>
+          <input class="d-field d-input" type="number" data-sid="c4" value="6" placeholder=""/>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-label">人工小时成本（元）</span>
+          <input class="d-field d-input" type="number" data-sid="c5" value="60" placeholder=""/>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-label">单次尝试成本（元）</span>
+          <input class="d-field d-input" type="number" data-sid="c6" value="0.5" placeholder=""/>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-label">月固定成本（元）</span>
+          <input class="d-field d-input" type="number" data-sid="c7" value="5000" placeholder=""/>
+        </div>
+      </div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">Agent适用比例</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>70%</strong></p></div><div class="d-slider-wrap" data-slider="c8"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c8">70</span></div><input type="range" class="d-slider-input" min="0" max="100" step="5" value="70" style="--fill:70.00%" data-sid="c8" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">实际使用率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>80%</strong></p></div><div class="d-slider-wrap" data-slider="c9"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c9">80</span></div><input type="range" class="d-slider-input" min="0" max="100" step="5" value="80" style="--fill:80.00%" data-sid="c9" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">任务成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>90%</strong></p></div><div class="d-slider-wrap" data-slider="c10"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c10">90</span></div><input type="range" class="d-slider-input" min="0" max="100" step="5" value="90" style="--fill:90.00%" data-sid="c10" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">收益兑现率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>60%</strong></p></div><div class="d-slider-wrap" data-slider="c11"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c11">60</span></div><input type="range" class="d-slider-input" min="0" max="100" step="5" value="60" style="--fill:60.00%" data-sid="c11" aria-label="滑块"/></div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-caption">每月兑现收益</div>
+      <div class="d-title" style="font-size:1.28em">¥27,216</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">每月运营成本</div>
+      <div class="d-title" style="font-size:1.28em">¥7,800</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">每月净收益</div>
+      <div class="d-title" style="font-size:1.28em">¥19,416</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">第一年ROI</div>
+      <div class="d-title" style="font-size:1.28em">68.7%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">投资回收期</div>
+      <div class="d-title" style="font-size:1.14em">5.2个月</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">每月节省人工时间</div>
+      <div class="d-title" style="font-size:1.14em">756.0 小时</div>
+    </div></div><hr class="d-divider"/><p class="d-p"><strong>累计净现金价值预测</strong></p><svg viewBox="0 0 340 215" width="100%">
 
       <line x1="62" x2="325" y1="15" y2="15" stroke="currentColor" stroke-opacity=".09"></line>
-      <text x="55" y="19" text-anchor="end" font-size="9" fill="currentColor">万</text>
+      <text x="55" y="19" text-anchor="end" font-size="9" fill="currentColor">13.3万</text>
 
       <line x1="62" x2="325" y1="55" y2="55" stroke="currentColor" stroke-opacity=".09"></line>
-      <text x="55" y="59" text-anchor="end" font-size="9" fill="currentColor">万</text>
+      <text x="55" y="59" text-anchor="end" font-size="9" fill="currentColor">7.5万</text>
 
       <line x1="62" x2="325" y1="95" y2="95" stroke="currentColor" stroke-opacity=".09"></line>
-      <text x="55" y="99" text-anchor="end" font-size="9" fill="currentColor">万</text>
+      <text x="55" y="99" text-anchor="end" font-size="9" fill="currentColor">1.6万</text>
 
       <line x1="62" x2="325" y1="135" y2="135" stroke="currentColor" stroke-opacity=".09"></line>
-      <text x="55" y="139" text-anchor="end" font-size="9" fill="currentColor">万</text>
+      <text x="55" y="139" text-anchor="end" font-size="9" fill="currentColor">-4.2万</text>
 
       <line x1="62" x2="325" y1="175" y2="175" stroke="currentColor" stroke-opacity=".09"></line>
-      <text x="55" y="179" text-anchor="end" font-size="9" fill="currentColor">万</text>
+      <text x="55" y="179" text-anchor="end" font-size="9" fill="currentColor">-10.0万</text>
 
-    <line x1="62" x2="325" y1="" y2="" stroke="#94a3b8" stroke-dasharray="4 3"></line>
-    <polyline points="" fill="none" stroke="" stroke-width="2.5"></polyline>
+    <line x1="62" x2="325" y1="106.32811427001785" y2="106.32811427001785" stroke="#94a3b8" stroke-dasharray="4 3"></line>
+    <polyline points="62,175 83.91666666666667,161.66666666666666 105.83333333333334,148.33333333333334 127.75,135 149.66666666666669,121.66666666666667 171.58333333333331,108.33333333333333 193.5,95 215.41666666666666,81.66666666666667 237.33333333333334,68.33333333333334 259.25,55 281.16666666666663,41.66666666666667 303.08333333333337,28.333333333333336 325,15" fill="none" stroke="#059669" stroke-width="2.5"></polyline>
 
-      <circle cx="62" cy="" r="3" fill=""></circle>
+      <circle cx="62" cy="175" r="3" fill="#059669"></circle>
       <text x="62" y="194" font-size="10" text-anchor="middle" fill="currentColor">0月</text>
 
-      <circle cx="127.75" cy="" r="3" fill=""></circle>
+      <circle cx="127.75" cy="135" r="3" fill="#059669"></circle>
       <text x="127.75" y="194" font-size="10" text-anchor="middle" fill="currentColor">3月</text>
 
-      <circle cx="193.5" cy="" r="3" fill=""></circle>
+      <circle cx="193.5" cy="95" r="3" fill="#059669"></circle>
       <text x="193.5" y="194" font-size="10" text-anchor="middle" fill="currentColor">6月</text>
 
-      <circle cx="259.25" cy="" r="3" fill=""></circle>
+      <circle cx="259.25" cy="55" r="3" fill="#059669"></circle>
       <text x="259.25" y="194" font-size="10" text-anchor="middle" fill="currentColor">9月</text>
 
-      <circle cx="325" cy="" r="3" fill=""></circle>
+      <circle cx="325" cy="15" r="3" fill="#059669"></circle>
       <text x="325" y="194" font-size="10" text-anchor="middle" fill="currentColor">12月</text>
 
-  </svg>
+  </svg><div class="d-caption">累计价值＝累计兑现收益－累计运营成本－初始投入。只有兑现收益属于实际现金流时，才可直接视为现金流预测。</div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b12">恢复案例默认参数</button></div>
 ```
-
-累计价值＝累计兑现收益－累计运营成本－初始投入。只有兑现收益属于实际现金流时，才可直接视为现金流预测。
-恢复案例默认参数
 
 建议你重点观察收益兑现率、员工实际使用率和任务成功率这三个参数。
 
@@ -1015,9 +1030,37 @@ RAG + RBAC + 引用溯源· 难度：中等
 
 ## 十二、今日作业
 
-毕业项目立项作业
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">毕业项目立项作业</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/7</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成业务选题**
 
-/7
+      <div class="d-caption">选择一个真实或模拟的企业业务，明确当前人工流程。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：建立业务基线**
+
+      <div class="d-caption">记录任务量、人工耗时、人工成本、错误率等至少5项指标。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行ROI评估工具**
+
+      <div class="d-caption">完成源码并运行全部5项单元测试。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成敏感性分析**
+
+      <div class="d-caption">分别计算悲观、基准和乐观情景。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：定义Agent权限边界**
+
+      <div class="d-caption">明确允许操作、禁止操作以及需要人工审批的操作。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：计算盈亏平衡点**
+
+      <div class="d-caption">计算最低使用率、成功率或收益兑现率。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：设计业务验证实验**
+
+      <div class="d-caption">设计对照组、实验组、评估周期及验收指标。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

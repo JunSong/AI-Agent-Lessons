@@ -991,9 +991,33 @@ PASS
 
 ## 十二、今日作业
 
-**今日作业清单**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><p class="d-p"><strong>今日作业清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行实践工程**
 
-/6
+      <div class="d-caption">执行程序和全部7项单元测试，保存运行结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：新增第三个租户**
+
+      <div class="d-caption">创建同名 db 服务及独立知识，验证其他租户无法获取。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：模拟数据源故障**
+
+      <div class="d-caption">让监控接口抛出 TimeoutError，确认仍返回两条授权文档证据。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：编写故障分析报告**
+
+      <div class="d-caption">将事实、假设、建议分别列出，并引用 K1、T1、M1。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增加证据时效校验**
+
+      <div class="d-caption">区分有效数据与过期数据，禁止将过期监控直接视为当前状态。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增加工具调用审计**
+
+      <div class="d-caption">记录 trace_id、租户、工具名称、耗时与执行结果，避免记录敏感正文。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

@@ -336,12 +336,15 @@ $$
 
 其中输出部分是提前预留的预算。
 
-**上下文窗口实验室**
-模型上下文容量
-
-总预算需求
-
-当前请求处于模拟上下文预算内。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>上下文窗口实验室</strong></p><span class="d-label">模型上下文容量</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="4096">4K</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="8192">8K</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="16384">16K</button></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#2563eb;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span class="d-label">系统指令</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>500</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">500</span></div><input type="range" class="d-slider-input" min="100" max="2000" step="100" value="500" style="--fill:21.05%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#7c3aed;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span class="d-label">历史消息</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4,000</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">4000</span></div><input type="range" class="d-slider-input" min="100" max="14000" step="100" value="4000" style="--fill:28.06%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#0d9488;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span class="d-label">当前问题</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>500</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">500</span></div><input type="range" class="d-slider-input" min="100" max="3000" step="100" value="500" style="--fill:13.79%" data-sid="c4" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#d97706;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span class="d-label">输出预留</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1,000</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">1000</span></div><input type="range" class="d-slider-input" min="100" max="4000" step="100" value="1000" style="--fill:23.08%" data-sid="c5" aria-label="滑块"/></div><div class="d-box d-bar" style="background:var(--d-track);height:26px;border-radius:4px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#2563eb;width:6.103515625%;"></div><div class="d-box" style="background:#7c3aed;width:48.828125%;"></div><div class="d-box" style="background:#0d9488;width:6.103515625%;"></div><div class="d-box" style="background:#d97706;width:12.20703125%;"></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">总预算需求</div>
+      <div class="d-title" style="font-size:1.28em">6,000</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">剩余容量</div>
+      <div class="d-title" style="font-size:1.28em">2,192</div>
+    </div></div><span style="color:#16a34a;font-size:.86em;">当前请求处于模拟上下文预算内。</span></div>
+```
 
 ### 7.2 历史消息裁剪策略
 
@@ -1003,18 +1006,15 @@ PASS
 
 ## 十六、交互实验：多轮对话的成本增长
 
-**会话成本模拟器**
-
----
-
-完整历史费用
-$
-
-裁剪历史费用
-$
-
-模拟费用降低 %
-假设每轮长度固定，输入 $2/M、输出 $8/M，不考虑缓存、消息封装开销和其他费用。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>会话成本模拟器</strong></p><div class="d-row" style="align-items:center;"><span class="d-label">对话轮数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">10</span></div><input type="range" class="d-slider-input" min="1" max="100" step="1" value="10" style="--fill:9.09%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">系统指令 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>500</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">500</span></div><input type="range" class="d-slider-input" min="100" max="3000" step="100" value="500" style="--fill:13.79%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">每轮用户 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">100</span></div><input type="range" class="d-slider-input" min="50" max="1000" step="50" value="100" style="--fill:5.26%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">每轮回答 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>200</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">200</span></div><input type="range" class="d-slider-input" min="50" max="2000" step="50" value="200" style="--fill:7.69%" data-sid="c4" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">最多保留历史轮数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">3</span></div><input type="range" class="d-slider-input" min="0" max="20" step="1" value="3" style="--fill:15.00%" data-sid="c5" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">保留全部历史</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>19,500 Token</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:15px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:100%;height:15px;border-radius:4px;"></div></div><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">裁剪历史</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>13,200 Token</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:15px;border-radius:4px;"><div class="d-box d-bar" style="background:#0d9488;width:67.6923076923077%;height:15px;border-radius:4px;"></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">完整历史费用</div>
+      <div class="d-title" style="font-size:1.28em">$0.0550</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">裁剪历史费用</div>
+      <div class="d-title" style="font-size:1.28em">$0.0424</div>
+    </div></div><span style="color:#16a34a;font-weight:600;">模拟费用降低 22.9%</span><div class="d-caption">假设每轮长度固定，输入 $2/M、输出 $8/M，不考虑缓存、消息封装开销和其他费用。</div></div>
+```
 
 建议将对话轮数调整到 100，再观察保留全部历史与仅保留最近三轮历史的成本差异。
 
@@ -1079,9 +1079,39 @@ $
 
 ## 十八、课后作业
 
-**必做作业**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><p class="d-p"><strong>必做作业</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0 / 5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行完整 CLI**
 
-/ 5
+      <span style="font-size:.86em;">使用 Mock 模式完成至少三轮问答。</span>
+
+      <div class="d-caption">验收标准：程序正常返回结构化 JSON，并记录用量。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **验证会话持久化**
+
+      <span style="font-size:.86em;">退出程序后重新启动，检查 SQLite 历史。</span>
+
+      <div class="d-caption">验收标准：此前问答记录仍然存在。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **执行全部测试**
+
+      <span style="font-size:.86em;">运行 python3 -m unittest -v。</span>
+
+      <div class="d-caption">验收标准：7 项测试全部通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **验证预算拒绝**
+
+      <span style="font-size:.86em;">将 Session.ask 的 budget 设置为 Decimal('0')。</span>
+
+      <div class="d-caption">验收标准：调用被拒绝，数据库不增加记录。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加会话统计功能**
+
+      <span style="font-size:.86em;">实现 /stats 命令，输出历史轮数、累计输入、输出与费用。</span>
+
+      <div class="d-caption">验收标准：统计结果与数据库记录一致。</div>
+    </span></label></div>
+```
 
 ### 18.1 `/stats` 功能参考实现
 

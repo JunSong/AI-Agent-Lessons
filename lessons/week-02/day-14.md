@@ -796,11 +796,24 @@ Python 3.13.5 · 无第三方依赖
 
 ## 十、每日作业
 
-第二周综合项目验收清单
-
-/4 必做
-
-此清单仅供自我检查，尚未收到你的实际作业。
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第二周综合项目验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4 必做</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **A：运行完整项目（必做）**
+      <div class="d-caption">成功查询模拟天气、计算乘法并拒绝未知工具。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **B：扩展计算器（必做）**
+      <div class="d-caption">新增减法运算和对应的 Mock 请求，验证12−8=4。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **C：补充异常测试（必做）**
+      <div class="d-caption">覆盖额外字段、未知工具、超范围数字、字符串数字和未知城市。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **D：增加工具调用日志（必做）**
+      <div class="d-caption">记录工具名称、耗时和成功状态，不记录敏感原始输入。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **E：接入真实天气服务（选做）**
+      <div class="d-caption">标记数据来源与更新时间，接口失败时不得编造天气。</div>
+    </span></label><div class="d-caption">此清单仅供自我检查，尚未收到你的实际作业。</div></div>
+```
 
 提交作业时，除了源码和测试结果，还请回答一个架构设计问题：
 

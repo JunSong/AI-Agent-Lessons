@@ -220,11 +220,9 @@ $$
 
 ### 4.2 交互实验：任务依赖调度
 
-任务调度模拟器
-
-/5
-
-重新实验
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">任务调度模拟器</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">▶️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>A · 理解问题</strong></p><div class="d-caption">无前置依赖</div></div><button class="d-btn d-btn-outline" type="button"  data-bsid="b1">执行</button></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🔒</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>B · 获取监控</strong></p><div class="d-caption">依赖：A</div></div><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b2">执行</button></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🔒</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>C · 获取日志</strong></p><div class="d-caption">依赖：A</div></div><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b3">执行</button></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🔒</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>D · 综合分析</strong></p><div class="d-caption">依赖：B、C</div></div><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b4">执行</button></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🔒</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>E · 生成报告</strong></p><div class="d-caption">依赖：D</div></div><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b5">执行</button></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b6">重新实验</button></div>
+```
 
 完成 A 后，你可以先执行 B，也可以先执行 C。但只有 B 和 C 都完成后，D 才能开始。
 
@@ -1033,36 +1031,27 @@ OK
 
 假设每次规划、执行、评估都需要模型调用，那么一个任务的费用可能远高于普通问答。
 
-Agent 规划成本计算器
-教学估算：假设每个子任务调用一次模型，每次重新规划增加指定数量的任务，不含独立评估、缓存和工具费用。
-初始子任务数量
-
-重新规划次数
-
-每次重规划新增任务
-
-每次调用输入 Token
-
-每次调用输出 Token
-
-输入价格（元/百万 Token）
-
-输出价格（元/百万 Token）
-
----
-
-模型调用次数
-
-预计模型费用
-¥
-
-累计输入 Token
-****
-
-累计输出 Token
-****
-
-默认价格为虚构教学参数，不代表任何真实模型的报价。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 规划成本计算器</div><div class="d-caption">教学估算：假设每个子任务调用一次模型，每次重新规划增加指定数量的任务，不含独立评估、缓存和工具费用。</div><div class="d-row" style=""><span class="d-label">初始子任务数量</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;">8</span></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">8</span></div><input type="range" class="d-slider-input" min="1" max="30" step="0.29" value="8" style="--fill:24.14%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">重新规划次数</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;">2</span></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">2</span></div><input type="range" class="d-slider-input" min="0" max="10" step="0.1" value="2" style="--fill:20.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">每次重规划新增任务</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;">3</span></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">3</span></div><input type="range" class="d-slider-input" min="1" max="10" step="0.09" value="3" style="--fill:22.22%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">每次调用输入 Token</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;">2000</span></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">2000</span></div><input type="range" class="d-slider-input" min="500" max="20000" step="500" value="2000" style="--fill:7.69%" data-sid="c4" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">每次调用输出 Token</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;">500</span></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">500</span></div><input type="range" class="d-slider-input" min="100" max="5000" step="100" value="500" style="--fill:8.16%" data-sid="c5" aria-label="滑块"/></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <span class="d-label">输入价格（元/百万 Token）</span>
+      <input class="d-field d-input" type="number" data-sid="c6" value="3" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">输出价格（元/百万 Token）</span>
+      <input class="d-field d-input" type="number" data-sid="c7" value="15" placeholder=""/>
+    </div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">模型调用次数</div>
+      <div class="d-title" style="font-size:1.55em">17</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">预计模型费用</div>
+      <div class="d-title" style="font-size:1.55em">¥0.2295</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">累计输入 Token</div>
+      **34,000**
+    </div><div class="d-grid-item">
+      <div class="d-caption">累计输出 Token</div>
+      **8,500**
+    </div></div><div class="d-caption">默认价格为虚构教学参数，不代表任何真实模型的报价。</div></div>
+```
 
 企业级 Agent 应该在 Runtime 层控制最大执行步骤、最大重规划次数、Token 预算、任务截止时间以及工具调用次数。
 

@@ -277,33 +277,35 @@ KV Cache 可能保留上下文相关的内部计算状态，但它不能直接�
 
 它还需要容纳系统提示词、工具定义、RAG 检索结果、用户当前问题，以及模型输出所需的空间。
 
-上下文预算模拟器
-假设模型采用输入与输出共享总容量的限制方式。
-上下文容量
-
-- 8K
-
-- 32K
-
-- 128K
-
----
-
-总预算占用
-
-**%**
-
-系统与工具
-
-历史消息
-
-问题与证据
-
-预留输出
-
-总预算
-
-当前预算未超过假设的上下文容量。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">上下文预算模拟器</div><div class="d-caption">假设模型采用输入与输出共享总容量的限制方式。</div><span class="d-label">上下文容量</span><div class="d-radiogroup" data-rgid="c1" data-value="32768" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;"><label class="d-choice d-radio" data-rval="8192"><span class="d-radio-dot"></span><span>8K</span></label><label class="d-choice d-radio" data-rval="32768"><span class="d-radio-dot"></span><span>32K</span></label><label class="d-choice d-radio" data-rval="131072"><span class="d-radio-dot"></span><span>128K</span></label></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">系统提示词与工具定义</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">2,000</span></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">2000</span></div><input type="range" class="d-slider-input" min="0" max="8000" step="500" value="2000" style="--fill:25.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">历史消息</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">16,000</span></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">16000</span></div><input type="range" class="d-slider-input" min="0" max="64000" step="500" value="16000" style="--fill:25.00%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">当前问题与检索证据</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">6,000</span></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">6000</span></div><input type="range" class="d-slider-input" min="0" max="24000" step="500" value="6000" style="--fill:25.00%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">预留输出空间</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">4,000</span></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">4000</span></div><input type="range" class="d-slider-input" min="0" max="16000" step="500" value="4000" style="--fill:25.00%" data-sid="c5" aria-label="滑块"/></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-caption">总预算占用</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>85.4%</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:24px;border-radius:6px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#3b82f6;width:6.103515625%;"></div><div class="d-box" style="background:#8b5cf6;width:48.828125%;"></div><div class="d-box" style="background:#16a34a;width:18.310546875%;"></div><div class="d-box" style="background:#d97706;width:12.20703125%;"></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+          <div class="d-box d-dot" style="background:#3b82f6;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div>
+          <div class="d-caption">系统与工具</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+          <div class="d-box d-dot" style="background:#8b5cf6;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div>
+          <div class="d-caption">历史消息</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+          <div class="d-box d-dot" style="background:#16a34a;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div>
+          <div class="d-caption">问题与证据</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+          <div class="d-box d-dot" style="background:#d97706;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div>
+          <div class="d-caption">预留输出</div>
+        </div>
+      </div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">总预算</div>
+      <div class="d-title" style="font-size:1.28em">28,000</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">剩余容量</div>
+      <div class="d-title" style="font-size:1.28em">4,768</div>
+    </div></div><span style="color:#16a34a;font-size:.86em;">当前预算未超过假设的上下文容量。</span></div>
+```
 
 上下文过长主要会带来四类问题：模型调用成本增加、推理延迟增加、无关信息干扰，以及超过模型或服务端限制。
 
@@ -357,22 +359,49 @@ U = 用户消息，A = 助手消息。历史输入随轮数不断增长。
 
 只保留最近 N 轮完整对话。
 
-滑动窗口记忆实验
-已经完成的对话轮数****
-
-最多保留的历史轮数****
-
-System Prompt · 独立保留
-
-下一条用户消息
-
-保留历史轮数
-
-****
-
-移出历史轮数
-
-****
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">滑动窗口记忆实验</div><div class="d-row" style=""><span class="d-label">已经完成的对话轮数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>8</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">8</span></div><input type="range" class="d-slider-input" min="1" max="12" step="1" value="8" style="--fill:63.64%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">最多保留的历史轮数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="1" max="8" step="1" value="3" style="--fill:28.57%" data-sid="c2" aria-label="滑块"/></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-box d-center" style="background:#64748b18;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">System Prompt · 独立保留</span></div><div class="d-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+          <div class="d-box d-border d-center" style="background:var(--d-code-bg);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;font-weight:600;">第1轮</span>
+            <span style="color:var(--d-t2);font-size:.86em;">移出</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-border d-center" style="background:var(--d-code-bg);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;font-weight:600;">第2轮</span>
+            <span style="color:var(--d-t2);font-size:.86em;">移出</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-border d-center" style="background:var(--d-code-bg);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;font-weight:600;">第3轮</span>
+            <span style="color:var(--d-t2);font-size:.86em;">移出</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-border d-center" style="background:var(--d-code-bg);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;font-weight:600;">第4轮</span>
+            <span style="color:var(--d-t2);font-size:.86em;">移出</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-border d-center" style="background:var(--d-code-bg);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;font-weight:600;">第5轮</span>
+            <span style="color:var(--d-t2);font-size:.86em;">移出</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-border d-center" style="background:#16a34a16;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;font-weight:600;">第6轮</span>
+            <span style="color:#16a34a;font-size:.86em;">保留</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-border d-center" style="background:#16a34a16;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;font-weight:600;">第7轮</span>
+            <span style="color:#16a34a;font-size:.86em;">保留</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-border d-center" style="background:#16a34a16;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;font-weight:600;">第8轮</span>
+            <span style="color:#16a34a;font-size:.86em;">保留</span>
+          </div>
+        </div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">下一条用户消息</span></div></div><div class="d-row" style=""><div class="d-caption">保留历史轮数</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3</strong></p></div><div class="d-row" style=""><div class="d-caption">移出历史轮数</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5</strong></p></div><span style="color:#d97706;font-size:.86em;">第一轮提供的关键信息已不在窗口内。如果没有其他记忆机制，模型可能无法继续使用它。</span></div>
+```
 
 滑动窗口适合普通客服聊天、短期咨询等场景。
 
@@ -910,24 +939,9 @@ tenant_id + user_id + session_id
 
 我们暂时不考虑缓存折扣、不同轮次的输出长度和其他上下文来源。
 
-短期记忆 Token 消耗模拟器
-总对话轮数****
-
-每轮新增 Token****
-
-滑动窗口保留轮数****
-
----
-
-全量历史 · 累计输入 Token
-
-滑动窗口 · 累计输入 Token
-
----
-
-累计输入 Token 减少比例
-%
-这是教学估算，不代表真实 API 账单。未考虑输出计费、缓存及模型内部计算。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">短期记忆 Token 消耗模拟器</div><div class="d-row" style=""><span class="d-label">总对话轮数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>50</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">50</span></div><input type="range" class="d-slider-input" min="5" max="200" step="5" value="50" style="--fill:23.08%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">每轮新增 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>500</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">500</span></div><input type="range" class="d-slider-input" min="100" max="2000" step="100" value="500" style="--fill:21.05%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">滑动窗口保留轮数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">5</span></div><input type="range" class="d-slider-input" min="1" max="20" step="1" value="5" style="--fill:21.05%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-caption">全量历史 · 累计输入 Token</div><div class="d-title" style="font-size:1.28em">662,500</div><div class="d-box d-bar" style="background:#64748b;height:16px;border-radius:4px;"></div><div class="d-caption">滑动窗口 · 累计输入 Token</div><div class="d-title" style="font-size:1.28em">167,500</div><div class="d-box d-bar" style="background:var(--d-track);height:16px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:25.28301886792453%;height:16px;border-radius:4px;"></div></div><hr class="d-divider"/><div class="d-caption">累计输入 Token 减少比例</div><div class="d-title" style="font-size:1.55em">74.7%</div><div class="d-caption">这是教学估算，不代表真实 API 账单。未考虑输出计费、缓存及模型内部计算。</div></div>
+```
 
 这个实验说明，记忆管理不仅是功能设计问题，也是 Agent 系统的成本治理问题。
 
@@ -960,11 +974,39 @@ tenant_id + user_id + session_id
 
 ## 十二、每日作业
 
-第36课作业验收清单
-
-/6
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第36课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行短期记忆模块**
+      <div class="d-caption">验收标准：执行 day36.py，七个测试场景全部通过，保留实际终端输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证滑动窗口的遗忘行为**
+      <div class="d-caption">验收标准：分别设置 max_turns 为1、3、5，记录第一轮信息在何时被移出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加会话隔离测试**
+      <div class="d-caption">验收标准：构造相同租户、相同用户、不同 session_id 的两个会话，确保不会共享消息。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现会话记忆统计接口**
+      <div class="d-caption">验收标准：提供会话数、指定会话轮数和消息数，测试清除会话后的统计结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现基于 Token 预算的裁剪**
+      <div class="d-caption">验收标准：允许注入 Token 计数器；预算不足时移除最早的完整轮次，系统提示词独立保留。Mock 计数不冒充真实 Token。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现会话 TTL**
+      <div class="d-caption">验收标准：支持会话过期清理，并通过可注入时钟测试过期行为。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第36课作业记录
+- [ ] 运行短期记忆模块
+执行 day36.py，七个测试场景全部通过，保留实际终端输出。
+- [ ] 验证滑动窗口的遗忘行为
+分别设置 max_turns 为1、3、5，记录第一轮信息在何时被移出。
+- [ ] 增加会话隔离测试
+构造相同租户、相同用户、不同 session_id 的两个会话，确保不会共享消息。
+- [ ] 实现会话记忆统计接口
+提供会话数、指定会话轮数和消息数，测试清除会话后的统计结果。
+- [ ] 实现基于 Token 预算的裁剪
+允许注入 Token 计数器；预算不足时移除最早的完整轮次，系统提示词独立保留。Mock 计数不冒充真实 Token。
+- [ ] 实现会话 TTL
+支持会话过期清理，并通过可注入时钟测试过期行为。">复制作业记录</button></div>
+```
 
 建议你特别关注第三项作业。会话隔离是未来开发多租户企业 Agent 时非常重要的基础能力。
 

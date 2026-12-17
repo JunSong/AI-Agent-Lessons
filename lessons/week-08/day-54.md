@@ -173,24 +173,9 @@ RBAC 解决的是某个人是否具备执行某类操作的资格，而审批解
 
 假设一家企业制定了以下虚构退款审批制度。
 
-多级审批模拟实验
-调整退款金额，观察审批链如何变化。
-¥
-
-¥0
-¥20,000
-
----
-
-**Agent 创建退款申请**
-
-**业务执行层**
-
-所需人工审批节点
-
-**个**
-
-以上金额阈值仅为教学示例，不代表真实企业财务制度。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">多级审批模拟实验</div><div class="d-caption">调整退款金额，观察审批链如何变化。</div><div class="d-title" style="font-size:1.55em">¥3,500</div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">3500</span></div><input type="range" class="d-slider-input" min="0" max="20000" step="100" value="3500" style="--fill:17.50%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="justify-content:between;"><div class="d-caption">¥0</div><div class="d-caption">¥20,000</div></div><hr class="d-divider"/><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Agent 创建退款申请</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">👤</span><p class="d-p"><strong>客服主管</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">第 1 级</div></div><div class="d-caption">校验审批资格、金额、订单和申请内容</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">👤</span><p class="d-p"><strong>财务主管</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">第 2 级</div></div><div class="d-caption">校验审批资格、金额、订单和申请内容</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>业务执行层</strong></p><div class="d-caption">全部审批通过且执行前校验通过后执行</div></div><div class="d-row" style=""><div class="d-caption">所需人工审批节点</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2 个</strong></p></div><div class="d-caption">以上金额阈值仅为教学示例，不代表真实企业财务制度。</div></div>
+```
 
 审批链可以是串行审批，也可以是并行审批、会签审批或条件审批。
 
@@ -780,9 +765,29 @@ Outbox 可以降低数据库状态更新与任务投递之间的不一致风险�
 
 ## 六、每日作业
 
-**作业清单**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>作业清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现审批有效期**
 
-/5
+      <div class="d-caption">增加审批时间、审批人及 expires_at，过期后禁止执行。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现申请版本控制**
+
+      <div class="d-caption">审批后修改金额必须创建新申请或使原审批失效。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完善自动化测试**
+
+      <div class="d-caption">覆盖过期审批、参数变化、重复审批、跨租户和重复执行。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现 Outbox**
+
+      <div class="d-caption">增加持久化任务表，由后台 Worker 执行模拟退款。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：模拟网络超时**
+
+      <div class="d-caption">模拟支付成功但响应丢失，使用幂等键及对账机制恢复。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

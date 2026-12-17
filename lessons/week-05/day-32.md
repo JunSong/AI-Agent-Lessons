@@ -254,28 +254,15 @@ $$
 
 下面可以自行调整向量数量和维度，观察企业知识库的存储规模。
 
-向量存储容量计算器
-向量数量****
-
-向量维度
-
-数值存储格式
-
-- float32
-
-- float16
-
-- int8
-
----
-
-原始向量容量
-GB
-
-二进制容量
-GiB
-
-不包含索引、正文、元数据、副本和量化辅助数据。降低数值精度可能影响检索质量。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">向量存储容量计算器</div><div class="d-row" style=""><span class="d-label">向量数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1,000,000</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">1000000</span></div><input type="range" class="d-slider-input" min="100000" max="10000000" step="100000" value="1000000" style="--fill:9.09%" data-sid="c1" aria-label="滑块"/></div><span class="d-label">向量维度</span><div class="d-seg" data-sid="c2"><button class="d-seg-btn" type="button" data-sid="c2" data-val="384">384</button><button class="d-seg-btn sel" type="button" data-sid="c2" data-val="768">768</button><button class="d-seg-btn" type="button" data-sid="c2" data-val="1536">1536</button><button class="d-seg-btn" type="button" data-sid="c2" data-val="3072">3072</button></div><span class="d-label">数值存储格式</span><div class="d-radiogroup" data-rgid="c3" data-value="4" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;"><label class="d-choice d-radio" data-rval="4"><span class="d-radio-dot"></span><span>float32</span></label><label class="d-choice d-radio" data-rval="2"><span class="d-radio-dot"></span><span>float16</span></label><label class="d-choice d-radio" data-rval="1"><span class="d-radio-dot"></span><span>int8</span></label></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">原始向量容量</div>
+      <div class="d-title" style="font-size:1.55em">3.072 GB</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">二进制容量</div>
+      <div class="d-title" style="font-size:1.55em">2.86 GiB</div>
+    </div></div><div class="d-caption">不包含索引、正文、元数据、副本和量化辅助数据。降低数值精度可能影响检索质量。</div></div>
+```
 
 这也是为什么企业知识库不能只考虑 LLM 的 Token 成本，还需要考虑 Embedding、向量存储、索引构建和检索资源成本。
 
@@ -1123,22 +1110,9 @@ python3 day32.py
 
 ### 12.5 交互实验：验证元数据过滤
 
-企业知识库检索实验
-当前员工所属企业
-
-查询问题
-
-- 住宿费报销上限是多少？
-
-- 如何申请年假？
-
-- 启用租户与制度状态过滤
-
----
-
-**Top-2 检索结果**
-
-使用虚构企业数据和手工构造的二维向量，演示过滤与相似度排序的关系。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业知识库检索实验</div><span class="d-label">当前员工所属企业</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="A">企业 A</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="B">企业 B</button></div><span class="d-label">查询问题</span><div class="d-radiogroup" data-rgid="c2" data-value="stay" style=""><label class="d-choice d-radio" data-rval="stay"><span class="d-radio-dot"></span><span>住宿费报销上限是多少？</span></label><label class="d-choice d-radio" data-rval="leave"><span class="d-radio-dot"></span><span>如何申请年假？</span></label></div><label class="d-choice d-checkbox d-check sel" data-cbid="c3" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>启用租户与制度状态过滤</span></label><hr class="d-divider"/><p class="d-p"><strong>Top-2 检索结果</strong></p><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>1. 住宿上限400元</strong></p><div style="flex:1;min-width:4px"></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">0.9950</span></div><div class="d-caption">企业 A · 现行制度</div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:99.50371902099893%;height:6px;border-radius:999px;"></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>2. 年假申请</strong></p><div style="flex:1;min-width:4px"></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">0.0995</span></div><div class="d-caption">企业 A · 现行制度</div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:9.950371902099892%;height:6px;border-radius:999px;"></div></div></div><div class="d-caption">使用虚构企业数据和手工构造的二维向量，演示过滤与相似度排序的关系。</div></div>
+```
 
 建议你关闭过滤条件，观察系统返回了什么结果。
 
@@ -1193,11 +1167,25 @@ Top-K 知识证据
 
 ## 十四、课后作业
 
-第32课作业验收清单
-
-/4
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第32课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行基础向量检索程序**
+      <div class="d-caption">保存运行结果，确认3项基础断言全部通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加异常与权限测试**
+      <div class="d-caption">验证企业B只返回记录c；零向量、维度不匹配均抛出 ValueError。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：进行向量规模性能实验**
+      <div class="d-caption">使用固定随机种子生成1000和10000条768维向量，每组至少执行20次查询，记录中位数和P95延迟。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：对比精确搜索与ANN**
+      <div class="d-caption">安装一种支持ANN的数据库，使用相同数据集测量 Recall@10、P95，并记录数据库版本和索引参数。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第32课作业记录
+- [ ] 运行基础向量检索程序：保存运行结果，确认3项基础断言全部通过。
+- [ ] 增加异常与权限测试：验证企业B只返回记录c；零向量、维度不匹配均抛出 ValueError。
+- [ ] 进行向量规模性能实验：使用固定随机种子生成1000和10000条768维向量，每组至少执行20次查询，记录中位数和P95延迟。
+- [ ] 对比精确搜索与ANN：安装一种支持ANN的数据库，使用相同数据集测量 Recall@10、P95，并记录数据库版本和索引参数。">复制作业记录</button></div>
+```
 
 性能实验需要注意，不要直接将本地 Python 教学程序的测试结果外推为生产向量数据库的性能。
 

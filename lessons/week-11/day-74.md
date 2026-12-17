@@ -263,25 +263,9 @@ Namespace 解决的是资源的可见性与隔离问题，但它本身并不能�
 
 Cgroups（Control Groups）用于对进程组进行资源管理、统计与限制。
 
-Agent 容器资源配置实验
-假设服务器有 8 GB 内存、4 个逻辑 CPU
-容器内存上限
-
-CPU 配额
-
----
-
-内存上限占服务器内存比例
-
-**%**
-
-CPU 配额占服务器 CPU 容量比例
-
-**%**
-
-复制命令
-
-资源上限并不等于预留资源。CPU 配额也不意味着独占指定数量的 CPU 核心。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 容器资源配置实验</div><div class="d-caption">假设服务器有 8 GB 内存、4 个逻辑 CPU</div><span class="d-label">容器内存上限</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="256">256 MB</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="512">512 MB</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="1024">1 GB</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="2048">2 GB</button></div><span class="d-label">CPU 配额</span><div class="d-seg" data-sid="c2"><button class="d-seg-btn" type="button" data-sid="c2" data-val="0.5">0.5</button><button class="d-seg-btn sel" type="button" data-sid="c2" data-val="1">1</button><button class="d-seg-btn" type="button" data-sid="c2" data-val="2">2</button><button class="d-seg-btn" type="button" data-sid="c2" data-val="4">4</button></div><hr class="d-divider"/><div class="d-row" style=""><div class="d-caption">内存上限占服务器内存比例</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>6.25%</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:15px;border-radius:4px;"><div class="d-box d-bar" style="background:#2563eb;width:6.25%;height:15px;border-radius:4px;"></div></div><div class="d-row" style=""><div class="d-caption">CPU 配额占服务器 CPU 容量比例</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>25%</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:15px;border-radius:4px;"><div class="d-box d-bar" style="background:#0d9488;width:25%;height:15px;border-radius:4px;"></div></div><div class="d-box" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">docker run --memory=512m --cpus=1 agent:1.0.0</span><button class="d-btn d-btn-outline" type="button"  data-copy-text="docker run --memory=512m --cpus=1 agent:1.0.0"><span class="d-icon">⧉</span> 复制命令</button></div><div class="d-caption">资源上限并不等于预留资源。CPU 配额也不意味着独占指定数量的 CPU 核心。</div></div>
+```
 
 如果 Agent 因为处理大量文档而不断申请内存，超过容器内存限制时，可能触发 OOM，导致进程被终止。
 
@@ -1201,9 +1185,37 @@ Kubernetes 等容器编排平台
 
 ## 十三、今日作业
 
-课后实践清单
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">课后实践清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0 / 7</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成 Docker 镜像构建**
 
-/ 7
+      <div class="d-caption">构建 agent-demo:1.0.0 镜像，记录镜像大小。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成 API 与 Worker 部署**
+
+      <div class="d-caption">使用 Compose 启动两个服务，完成一次任务生成。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证数据持久化**
+
+      <div class="d-caption">删除并重建容器，确认原有任务仍然存在。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证 Worker 恢复**
+
+      <div class="d-caption">停止 Worker 后创建任务，再启动 Worker 并检查结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证最小权限**
+
+      <div class="d-caption">检查容器 UID、资源限制以及端口发布范围。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现多阶段构建**
+
+      <div class="d-caption">将依赖构建环境与最终运行环境分离，并比较镜像大小。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：设计企业部署架构**
+
+      <div class="d-caption">将 SQLite 替换为 PostgreSQL，加入消息系统、模型网关与审计服务，绘制架构图。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

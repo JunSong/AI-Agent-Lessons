@@ -583,10 +583,8 @@ agent
 
 这是开发可观测性系统时很容易犯的错误。
 
-串行与并行调用耗时实验
-
-```svg
-<svg viewBox="0 0 320 140" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">串行与并行调用耗时实验</div><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="serial">串行执行</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="parallel">并行执行</button></div><svg viewBox="0 0 320 140" width="100%">
 
       <line x1="80" x2="80" y1="22" y2="122" stroke="currentColor" stroke-opacity=".12"></line>
       <text x="80" y="13" font-size="10" text-anchor="middle" fill="currentColor">0</text>
@@ -604,18 +602,13 @@ agent
       <text x="300" y="13" font-size="10" text-anchor="middle" fill="currentColor">200</text>
 
     <text x="5" y="44" font-size="11" fill="currentColor">根任务</text>
-    <rect x="80" y="29" width="" height="22" rx="4" fill="#64748b"></rect>
+    <rect x="80" y="29" width="110" height="22" rx="4" fill="#64748b"></rect>
     <text x="5" y="79" font-size="11" fill="currentColor">工具 A</text>
     <rect x="80" y="64" width="110" height="22" rx="4" fill="#2563eb"></rect>
     <text x="5" y="114" font-size="11" fill="currentColor">工具 B</text>
-    <rect x="" y="99" width="110" height="22" rx="4" fill="#0d9488"></rect>
-  </svg>
+    <rect x="80" y="99" width="110" height="22" rx="4" fill="#0d9488"></rect>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">子操作耗时之和</div><div class="d-title" style="font-size:1.28em">200 ms</div></div><div class="d-grid-item"><div class="d-caption">理想端到端耗时</div><div class="d-title" style="font-size:1.28em">100 ms</div></div></div><div class="d-caption">假设两个工具各耗时100ms，忽略调度和其他额外开销。</div></div>
 ```
-
-子操作耗时之和200 ms
-理想端到端耗时ms
-
-假设两个工具各耗时100ms，忽略调度和其他额外开销。
 
 并行操作的时间可能发生重叠，父 Span 的时间也已经包含子 Span 的执行时间。
 
@@ -702,7 +695,33 @@ OpenTelemetry 本身并不是一个完整的日志存储系统或可视化平台
 
 ## 十一、课后作业
 
-实践作业清单/6
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">实践作业清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行正常请求实验**
+
+      <div class="d-caption">生成 ok.jsonl，检查6条 Span。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行故障请求实验**
+
+      <div class="d-caption">确认数据库、工具及根 Span 的异常状态。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **验证父子关系**
+
+      <div class="d-caption">确认每个非根 Span 的父 ID 均存在。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现工具重试追踪**
+
+      <div class="d-caption">最多尝试两次，每次尝试创建独立 Span。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **检查敏感数据**
+
+      <div class="d-caption">追踪记录不得包含密钥或真实客户隐私。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：统计延迟指标**
+
+      <div class="d-caption">至少运行20次，计算错误率及延迟分位数。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

@@ -932,17 +932,23 @@ python agent.py task-002
 
 ## 11. 交互实验：观察检查点与任务恢复
 
-Agent 断点恢复模拟器
-
-/4
-
-内存执行进度
-
-数据库检查点
-
-所有步骤已成功提交，任务完成。
-
-重置实验
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">Agent 断点恢复模拟器</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4</div></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:8px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">读取工单</p></div><div class="d-caption">待执行</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">分析问题</p></div><div class="d-caption">待执行</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">生成建议</p></div><div class="d-caption">待执行</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">保存报告</p></div><div class="d-caption">待执行</div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <div class="d-caption">内存执行进度</div>
+        <div class="d-title" style="font-size:1.28em">0</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <div class="d-caption">数据库检查点</div>
+        <div class="d-title" style="font-size:1.28em">0</div>
+      </div>
+    </div></div><span class="d-cond" data-cond="offline" data-on="0"><span class="d-cond-t" style="display:none"><button class="d-btn d-btn-block" type="button"  data-bsid="b1">重启并恢复任务</button><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+        <button class="d-btn d-btn-block" type="button"  data-bsid="b2">执行下一步</button>
+      </div><div class="d-grid-item">
+        <button class="d-btn d-btn-outline d-btn-block" type="button" disabled data-bsid="b3">提交检查点</button>
+      </div></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b4">模拟服务器崩溃</button></span><span class="d-cond-f" style="display:inline"><span style="color:#16a34a;font-weight:600;">所有步骤已成功提交，任务完成。</span></span></span><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="color:var(--d-t2);font-size:.86em;">1. 任务已创建，Checkpoint=0</span></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b5">重置实验</button></div>
+```
 
 建议你先执行并提交前两个步骤，然后执行第三步但不要提交检查点，直接模拟服务器崩溃。
 
@@ -1198,11 +1204,39 @@ WHERE task_id = ?
 
 ## 15. 每日作业
 
-第39课作业验收清单
-
-/6
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第39课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行任务执行器**
+      <div class="d-caption">验收标准：执行前两步后退出程序，再次启动，确认从第三步继续执行。提交运行日志。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行六项自动化测试**
+      <div class="d-caption">验收标准：所有测试实际通过，提交 unittest 输出结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：扩展任务状态机**
+      <div class="d-caption">验收标准：增加 WAITING、FAILED、CANCELLED 状态，拒绝非法状态转换，至少新增4项测试。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：设计外部操作幂等机制**
+      <div class="d-caption">验收标准：说明 operation_id 如何生成、保存和复用，以及外部操作成功但本地提交失败时如何恢复。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增加独立执行记录**
+      <div class="d-caption">验收标准：新增 runs 表，允许一个任务关联多个执行实例，记录开始、结束时间和执行结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现乐观锁**
+      <div class="d-caption">验收标准：使用 version 条件更新，模拟两个执行者读取同一版本，验证过期更新被拒绝。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第39课作业记录
+- [ ] 运行任务执行器
+验收：执行前两步后退出程序，再次启动，确认从第三步继续执行。提交运行日志。
+- [ ] 运行六项自动化测试
+验收：所有测试实际通过，提交 unittest 输出结果。
+- [ ] 扩展任务状态机
+验收：增加 WAITING、FAILED、CANCELLED 状态，拒绝非法状态转换，至少新增4项测试。
+- [ ] 设计外部操作幂等机制
+验收：说明 operation_id 如何生成、保存和复用，以及外部操作成功但本地提交失败时如何恢复。
+- [ ] 增加独立执行记录
+验收：新增 runs 表，允许一个任务关联多个执行实例，记录开始、结束时间和执行结果。
+- [ ] 实现乐观锁
+验收：使用 version 条件更新，模拟两个执行者读取同一版本，验证过期更新被拒绝。">复制作业记录</button></div>
+```
 
 第四项作业非常重要。建议你结合传统订单系统的设计经验，认真思考本地数据库事务和外部业务操作之间的一致性边界。
 

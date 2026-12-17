@@ -361,20 +361,9 @@ $$
 delay=\min(cap,\ base\times 2^{n-1})
 $$
 
-指数退避模拟器
-初始等待时间秒
-
-最大重试次数次
-
-单次等待上限秒
-
----
-
----
-
-累计等待时间（不包含任务执行耗时）
-秒
-生产环境通常还需要加入随机抖动 Jitter，避免大量任务同时重试。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">指数退避模拟器</div><div class="d-row" style=""><span class="d-label">初始等待时间</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;">2 秒</span></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">2</span></div><input type="range" class="d-slider-input" min="1" max="10" step="1" value="2" style="--fill:11.11%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">最大重试次数</span><div style="flex:1;min-width:4px"></div><p class="d-p">5 次</p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">5</span></div><input type="range" class="d-slider-input" min="1" max="8" step="1" value="5" style="--fill:57.14%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">单次等待上限</span><div style="flex:1;min-width:4px"></div><p class="d-p">60 秒</p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">60</span></div><input type="range" class="d-slider-input" min="10" max="120" step="10" value="60" style="--fill:45.45%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-caption">重试 1</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:6.25%;height:19px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">2s</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">重试 2</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:12.5%;height:19px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">4s</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">重试 3</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:25%;height:19px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">8s</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">重试 4</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:50%;height:19px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">16s</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">重试 5</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:100%;height:19px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">32s</span></div><hr class="d-divider"/><div class="d-caption">累计等待时间（不包含任务执行耗时）</div><div class="d-title" style="font-size:1.55em">62 秒</div><div class="d-caption">生产环境通常还需要加入随机抖动 Jitter，避免大量任务同时重试。</div></div>
+```
 
 并不是所有错误都应该重试。
 
@@ -826,40 +815,32 @@ python3 task_queue.py submit "删除报告" req-001
 
 ## 十、交互实验：Worker 如何影响任务积压
 
-Agent 任务队列容量模拟器
-每分钟新任务个
-
-Worker 数量个
-
-平均任务耗时秒
-
----
-
-理论处理能力 / 分钟
-
-10分钟后预计积压
-个
-
-```svg
-<svg viewBox="0 0 330 170" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 任务队列容量模拟器</div><div class="d-row" style=""><span class="d-label">每分钟新任务</span><div style="flex:1;min-width:4px"></div><p class="d-p">12 个</p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">12</span></div><input type="range" class="d-slider-input" min="1" max="60" step="1" value="12" style="--fill:18.64%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">Worker 数量</span><div style="flex:1;min-width:4px"></div><p class="d-p">2 个</p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">2</span></div><input type="range" class="d-slider-input" min="1" max="16" step="1" value="2" style="--fill:6.67%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">平均任务耗时</span><div style="flex:1;min-width:4px"></div><p class="d-p">15 秒</p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">15</span></div><input type="range" class="d-slider-input" min="5" max="120" step="5" value="15" style="--fill:8.70%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">理论处理能力 / 分钟</div>
+      <div class="d-title" style="font-size:1.55em">8.0</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">10分钟后预计积压</div>
+      <div class="d-title" style="font-size:1.55em">40 个</div>
+    </div></div><svg viewBox="0 0 330 170" width="100%">
 
       <line x1="40" y1="15" x2="315" y2="15" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="19" font-size="9" text-anchor="end" fill="currentColor"></text>
+      <text x="33" y="19" font-size="9" text-anchor="end" fill="currentColor">40</text>
 
       <line x1="40" y1="47" x2="315" y2="47" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="51" font-size="9" text-anchor="end" fill="currentColor"></text>
+      <text x="33" y="51" font-size="9" text-anchor="end" fill="currentColor">30</text>
 
       <line x1="40" y1="79" x2="315" y2="79" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="83" font-size="9" text-anchor="end" fill="currentColor"></text>
+      <text x="33" y="83" font-size="9" text-anchor="end" fill="currentColor">20</text>
 
       <line x1="40" y1="111" x2="315" y2="111" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="115" font-size="9" text-anchor="end" fill="currentColor"></text>
+      <text x="33" y="115" font-size="9" text-anchor="end" fill="currentColor">10</text>
 
       <line x1="40" y1="143" x2="315" y2="143" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="147" font-size="9" text-anchor="end" fill="currentColor"></text>
+      <text x="33" y="147" font-size="9" text-anchor="end" fill="currentColor">0</text>
 
-    <path d="" fill="#2563eb" fill-opacity=".09"></path>
-    <polyline points="" fill="none" stroke="#2563eb" stroke-width="2.5"></polyline>
+    <path d="M40 143 L40 143 L67.5 130.2 L95 117.4 L122.5 104.6 L150 91.8 L177.5 79 L205 66.2 L232.5 53.400000000000006 L260 40.599999999999994 L287.5 27.799999999999997 L315 15 L315 143 Z" fill="#2563eb" fill-opacity=".09"></path>
+    <polyline points="40,143 67.5,130.2 95,117.4 122.5,104.6 150,91.8 177.5,79 205,66.2 232.5,53.400000000000006 260,40.599999999999994 287.5,27.799999999999997 315,15" fill="none" stroke="#2563eb" stroke-width="2.5"></polyline>
 
       <text x="40" y="160" font-size="10" text-anchor="middle" fill="currentColor">0m</text>
 
@@ -873,10 +854,8 @@ Worker 数量个
 
       <text x="315" y="160" font-size="10" text-anchor="middle" fill="currentColor">10m</text>
 
-  </svg>
+  </svg><span style="color:#dc2626;">任务到达速率超过处理能力，队列将持续积压。</span><div class="d-caption">简化的流体容量模型，假设每个 Worker 同时处理一个任务，不考虑任务耗时波动、模型限流、重试及其他资源瓶颈。</div></div>
 ```
-
-简化的流体容量模型，假设每个 Worker 同时处理一个任务，不考虑任务耗时波动、模型限流、重试及其他资源瓶颈。
 
 实际企业系统不能只根据 Worker 数量进行扩容。
 
@@ -903,7 +882,33 @@ Worker 数量个
 
 ## 十二、课后作业
 
-今日作业清单/6
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">今日作业清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行任务队列**
+
+      <div class="d-caption">验证正常、临时失败和持续失败三种任务。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证提交幂等性**
+
+      <div class="d-caption">重复提交相同请求，确认只生成一个任务。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证崩溃恢复**
+
+      <div class="d-caption">终止正在运行的 Worker，观察租约过期后的任务恢复。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：启动两个 Worker**
+
+      <div class="d-caption">提交10个任务，观察任务分配及最终状态。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现任务取消**
+
+      <div class="d-caption">允许取消尚未被领取的任务。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现租约续期**
+
+      <div class="d-caption">防止正常执行的长时间任务因租约过期被重新领取。</div>
+    </span></label></div>
+```
 
 ### 验收标准
 

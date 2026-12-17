@@ -458,45 +458,40 @@ Handoff 不只是让一个 Agent 给另一个 Agent 发送消息，而是将后�
 
 ### 6.2 交互实验：计算多 Agent 调用成本
 
-多 Agent 成本模拟器
-
-Agent 数量
-
-**个**
-
-每个 Agent 平均调用次数
-
-**次**
-
-每次调用平均总 Token
-
-****
-
-假设综合单价（元 / 百万 Token）
-
----
-
-模型调用次数
-次
-
-单任务 Token
-
-单任务成本
-¥
-
-每月执行1万次
-¥
-
-简化估算，不包含输入输出差异定价、缓存、重试和工具费用。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">多 Agent 成本模拟器</div><div class="d-row" style=""><span class="d-label">Agent 数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3 个</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">3</span></div><input type="range" class="d-slider-input" min="1" max="10" step="1" value="3" style="--fill:22.22%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">每个 Agent 平均调用次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2 次</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">2</span></div><input type="range" class="d-slider-input" min="1" max="10" step="1" value="2" style="--fill:11.11%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">每次调用平均总 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2,500</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">2500</span></div><input type="range" class="d-slider-input" min="500" max="10000" step="500" value="2500" style="--fill:21.05%" data-sid="c3" aria-label="滑块"/></div><span class="d-label">假设综合单价（元 / 百万 Token）</span><input class="d-field d-input" type="number" data-sid="c4" value="10" placeholder=""/><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">模型调用次数</div>
+      <div class="d-title" style="font-size:1.28em">6 次</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">单任务 Token</div>
+      <div class="d-title" style="font-size:1.28em">15,000</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">单任务成本</div>
+      <div class="d-title" style="font-size:1.28em">¥0.150</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">每月执行1万次</div>
+      <div class="d-title" style="font-size:1.28em">¥1,500</div>
+    </div></div><div class="d-caption">简化估算，不包含输入输出差异定价、缓存、重试和工具费用。</div></div>
+```
 
 如果未来开发企业 Agent 平台，应当在整个任务层面管理预算，而不是仅仅限制某一个 Agent 的调用次数。
 
 ### 6.3 多 Agent 是否能降低执行延迟？
 
-串行与并行执行对比
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">串行与并行执行对比</div><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="serial">串行执行</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="parallel">并行执行</button></div><svg viewBox="0 0 340 145" width="100%">
 
-```svg
-<svg viewBox="0 0 340 145" width="100%">
+      <text x="3" y="24" font-size="10" fill="currentColor">Agent 1</text>
+      <rect x="65" y="8" width="55" height="23" rx="4" fill="#3b82f6" fill-opacity=".75"></rect>
+      <text x="92.5" y="23" font-size="10" text-anchor="middle" fill="white">10s</text>
+
+      <text x="3" y="59" font-size="10" fill="currentColor">Agent 2</text>
+      <rect x="65" y="43" width="82.5" height="23" rx="4" fill="#16a34a" fill-opacity=".75"></rect>
+      <text x="106.25" y="58" font-size="10" text-anchor="middle" fill="white">15s</text>
+
+      <text x="3" y="94" font-size="10" fill="currentColor">Agent 3</text>
+      <rect x="65" y="78" width="110" height="23" rx="4" fill="#8b5cf6" fill-opacity=".75"></rect>
+      <text x="120" y="93" font-size="10" text-anchor="middle" fill="white">20s</text>
 
     <path d="M65 114 H313" stroke="#94a3b8"></path>
 
@@ -510,15 +505,14 @@ Agent 数量
 
       <text x="285" y="130" font-size="10" text-anchor="middle" fill="currentColor">40s</text>
 
-  </svg>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">理想执行耗时</div>
+      <div class="d-title" style="font-size:1.55em">20 秒</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">相对串行节省</div>
+      <div class="d-title" style="font-size:1.55em">55.6%</div>
+    </div></div><div class="d-caption">假设三个任务完全独立，不考虑资源竞争、限流及汇总开销。</div></div>
 ```
-
-理想执行耗时
-秒
-
-相对串行节省
-
-假设三个任务完全独立，不考虑资源竞争、限流及汇总开销。
 
 只有能够独立执行的任务才适合并行。如果分析 Agent 必须等待研究 Agent 提供数据，那么两者之间存在依赖关系，不能简单地同时执行。
 

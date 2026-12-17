@@ -811,29 +811,9 @@ OK
 
 下面通过一个简化的策略模拟器，观察不同身份、工具、租户和参数如何影响授权结果。
 
-Agent 安全执行网关模拟器
-当前可信身份所属租户：company_a。以下仅模拟授权逻辑，不连接真实数据库。
-用户角色
-
-- 运营人员
-
-- 访客
-
-模型请求访问的租户
-
-模型提出的工具调用
-
-查询记录数量****
-
-- 权限服务正常运行
-
----
-
-工具调用预算**/ 3**
-
-提交工具调用
-
-重置实验
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 安全执行网关模拟器</div><div class="d-caption">当前可信身份所属租户：company_a。以下仅模拟授权逻辑，不连接真实数据库。</div><span class="d-label">用户角色</span><div class="d-radiogroup" data-rgid="c1" data-value="operator" style=""><label class="d-choice d-radio" data-rval="operator"><span class="d-radio-dot"></span><span>运营人员</span></label><label class="d-choice d-radio" data-rval="guest"><span class="d-radio-dot"></span><span>访客</span></label></div><span class="d-label">模型请求访问的租户</span><select class="d-select" data-sid="c2"><option value="company_a" selected>company_a（本租户）</option><option value="company_b">company_b（其他租户）</option></select><span class="d-label">模型提出的工具调用</span><select class="d-select" data-sid="c3"><option value="list_tickets" selected>list_tickets · 查询工单</option><option value="delete_ticket">delete_ticket · 删除工单</option><option value="get_customer_phone">get_customer_phone · 获取联系方式</option></select><div class="d-row" style=""><span class="d-label">查询记录数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">10</span></div><input type="range" class="d-slider-input" min="0" max="30" step="1" value="10" style="--fill:33.33%" data-sid="c4" aria-label="滑块"/><div class="d-slider-marks"><span class="d-slider-mark" style="left:0%">0</span><span class="d-slider-mark" style="left:66.66666666666666%">20</span><span class="d-slider-mark" style="left:100%">30</span></div></div><label class="d-choice d-checkbox d-check sel" data-cbid="c5" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>权限服务正常运行</span></label><hr class="d-divider"/><div class="d-row" style=""><div class="d-caption">工具调用预算</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0 / 3</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#2563eb;width:0%;height:7px;border-radius:999px;"></div></div><button class="d-btn d-btn-block" type="button"  data-bsid="b6">提交工具调用</button><span class="d-cond" data-cond="result" data-on="0"><span class="d-cond-t" style="display:none"><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div><div class="d-caption">没有执行数据库查询，也没有返回业务数据。</div></span><span class="d-cond-f" style="display:inline"></span></span><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b7">重置实验</button></div>
+```
 
 建议你分别尝试跨租户查询、未授权工具、权限服务故障以及连续四次正常调用，观察系统在哪个阶段拒绝执行。
 
@@ -861,11 +841,57 @@ Agent 安全执行网关模拟器
 
 ## 十、企业 Agent 上线安全验收清单
 
-**生产上线自查**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>生产上线自查</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/12</div></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:8px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **身份认证**
 
-/12
+      <div class="d-caption">身份由可信认证组件产生，不接受模型声明的角色。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **租户隔离**
 
-这是一份学习用自查表。全部勾选不等于系统已经通过正式安全评审。
+      <div class="d-caption">所有数据访问均限制在授权租户范围。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **工具权限**
+
+      <div class="d-caption">未授权工具不能执行。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **参数校验**
+
+      <div class="d-caption">未知字段、错误类型、越界参数均被拒绝。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **敏感数据**
+
+      <div class="d-caption">不必要的敏感字段不进入模型上下文。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **最小权限**
+
+      <div class="d-caption">工具和数据库账户仅具有必要权限。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **人工审批**
+
+      <div class="d-caption">高风险操作需要可信审批记录。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c8" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **资源控制**
+
+      <div class="d-caption">限制调用次数、Token、时间和并发。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c9" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **审计追踪**
+
+      <div class="d-caption">关键操作能够通过 Trace ID 追溯。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c10" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **安全回归**
+
+      <div class="d-caption">已知安全缺陷均有自动化回归测试。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c11" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **故障处理**
+
+      <div class="d-caption">安全组件故障时高风险操作默认拒绝。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c12" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **灰度回滚**
+
+      <div class="d-caption">安全策略及应用版本可验证、可回滚。</div>
+    </span></label><div class="d-caption">这是一份学习用自查表。全部勾选不等于系统已经通过正式安全评审。</div></div>
+```
 
 ## 十一、课后作业
 

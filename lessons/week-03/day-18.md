@@ -1303,7 +1303,27 @@ python -m unittest -v
 
 ## 十四、每日作业
 
-第18课作业验收清单/4 必做
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第18课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4 必做</div></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:8px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行状态机案例（必做）**
+      <div class="d-caption">能够完成启动、等待审批、批准和完成的全过程，最终版本为4。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行九项单元测试（必做）**
+      <div class="d-caption">全部通过，保留真实测试输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加 CANCELLING 状态（必做）**
+      <div class="d-caption">运行中的任务收到取消事件后先进入 CANCELLING，收到 CANCEL_ACK 后才进入 CANCELLED。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **绘制 Agent 状态机流程图（必做）**
+      <div class="d-caption">包含正常完成、暂停恢复、人工审批、失败、取消及终态保护。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加事件幂等机制（选做）**
+      <div class="d-caption">使用 event_id 作为唯一标识，重复提交同一事件不会重复更新状态。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加审批超时机制（选做）**
+      <div class="d-caption">等待审批超过设定期限后，通过合法事件进入独立的超时状态或失败状态。</div>
+    </span></label></div>
+```
 
 第三项必做作业尤其重要。你需要思考取消请求发出后，Worker 如何知道自己需要停止，以及 Worker 无法响应时，任务应该如何处理。
 

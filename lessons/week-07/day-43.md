@@ -1389,21 +1389,15 @@ idempotency_key = f"{run_id}:create_expense"
 
 ### 13.2 重试策略应该如何设计？
 
-重试退避策略实验
-
-最大重试次数次
-
-初始等待时间秒
-
----
-
-最多请求次数
-次
-
-累计退避时间
-秒
-
-不包含请求本身的耗时、最大退避上限和随机抖动。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">重试退避策略实验</div><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="fixed">固定间隔</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="exponential">指数退避</button></div><div class="d-row" style=""><span class="d-label">最大重试次数</span><div style="flex:1;min-width:4px"></div><p class="d-p">4次</p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">4</span></div><input type="range" class="d-slider-input" min="1" max="7" step="1" value="4" style="--fill:50.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">初始等待时间</span><div style="flex:1;min-width:4px"></div><p class="d-p">1秒</p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">1</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="1" style="--fill:0.00%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><div class="d-caption">重试 1</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:12.5%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">1秒</span></div></div><div class="d-row" style="align-items:center;"><div class="d-caption">重试 2</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:25%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">2秒</span></div></div><div class="d-row" style="align-items:center;"><div class="d-caption">重试 3</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:50%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">4秒</span></div></div><div class="d-row" style="align-items:center;"><div class="d-caption">重试 4</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:100%;height:22px;border-radius:4px;"></div></div><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">8秒</span></div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">最多请求次数</div>
+      <div class="d-title" style="font-size:1.28em">5次</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">累计退避时间</div>
+      <div class="d-title" style="font-size:1.28em">15秒</div>
+    </div></div><div class="d-caption">不包含请求本身的耗时、最大退避上限和随机抖动。</div></div>
+```
 
 指数退避可以降低服务故障时的重试压力。生产环境通常还会加入随机抖动（Jitter），避免大量客户端在同一时刻集中重试。
 
@@ -1552,11 +1546,39 @@ idempotency_key = f"{run_id}:create_expense"
 
 ## 十七、每日作业
 
-第43课作业验收清单
-
-/6
-
-复制验收记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第43课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行经营分析工作流**
+      <div class="d-caption">验收标准：完成报告生成、暂停、退出进程、重新启动和审批恢复。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证全部7项自动化测试**
+      <div class="d-caption">验收标准：保存真实测试日志，记录遇到的异常和修复方式。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：新增税费计算节点**
+      <div class="d-caption">验收标准：使报告节点依赖利润和税费计算结果，使用确定性代码完成计算。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：设计报销审批工作流**
+      <div class="d-caption">验收标准：画出5000元以下和以上的不同审批路径，并标记哪些节点可以调用LLM。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现指数退避**
+      <div class="d-caption">验收标准：支持可配置重试次数、退避上限和可替换的sleep函数。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现节点级审批**
+      <div class="d-caption">验收标准：将全局approved标志替换为与节点、审批人及参数绑定的审批记录。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="Day43 作业记录
+- [ ] 运行经营分析工作流
+完成报告生成、暂停、退出进程、重新启动和审批恢复。
+- [ ] 验证全部7项自动化测试
+保存真实测试日志，记录遇到的异常和修复方式。
+- [ ] 新增税费计算节点
+使报告节点依赖利润和税费计算结果，使用确定性代码完成计算。
+- [ ] 设计报销审批工作流
+画出5000元以下和以上的不同审批路径，并标记哪些节点可以调用LLM。
+- [ ] 实现指数退避
+支持可配置重试次数、退避上限和可替换的sleep函数。
+- [ ] 实现节点级审批
+将全局approved标志替换为与节点、审批人及参数绑定的审批记录。">复制验收记录</button></div>
+```
 
 考虑到你已有软件开发经验，本课最值得深入思考的不是如何使用拓扑排序，而是如何保证业务操作、工作流状态和执行检查点之间的一致性。
 

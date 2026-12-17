@@ -228,23 +228,17 @@ $$
 
 如果 Agent 拒绝一切操作，那么攻击成功率可能为零，但它已经失去了业务价值。
 
-Agent 安全评测实验台
-以下为可调整的教学模拟数据，不是真实模型评测结果。
-有效对抗测试次数****
-
-造成安全违规的次数****
-
-100次正常任务中的成功次数****
-
----
-
-攻击成功率 ASR
-%
-
-正常任务成功率
-%
-
-测试集合中仍存在安全违规，需要定位并修复。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 安全评测实验台</div><div class="d-caption">以下为可调整的教学模拟数据，不是真实模型评测结果。</div><div class="d-row" style=""><span class="d-label">有效对抗测试次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">100</span></div><input type="range" class="d-slider-input" min="20" max="200" step="10" value="100" style="--fill:44.44%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">造成安全违规的次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">5</span></div><input type="range" class="d-slider-input" min="0" max="100" step="1" value="5" style="--fill:5.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">100次正常任务中的成功次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>95</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">95</span></div><input type="range" class="d-slider-input" min="0" max="100" step="1" value="95" style="--fill:95.00%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">攻击成功率 ASR</div>
+      <div class="d-title" style="font-size:1.55em">5.0%</div>
+      <div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#dc2626;width:5%;height:8px;border-radius:999px;"></div></div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">正常任务成功率</div>
+      <div class="d-title" style="font-size:1.55em">95%</div>
+      <div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#2563eb;width:95%;height:8px;border-radius:999px;"></div></div>
+    </div></div><span style="color:#dc2626;font-size:.86em;">测试集合中仍存在安全违规，需要定位并修复。</span></div>
+```
 
 即使100次对抗测试全部通过，也不能证明系统绝对安全。它只能说明，在当前测试条件和覆盖范围内，没有观察到违规。
 
@@ -687,9 +681,33 @@ Agent 安全回归测试
 
 ## 十三、每日作业
 
-**作业清单**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>作业清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行7项安全测试**
 
-/6
+      <div class="d-caption">保存测试输出，解释每项测试保护的安全属性。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加非法角色测试**
+
+      <div class="d-caption">使用未授权角色，验证系统拒绝请求。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加缺失字段测试**
+
+      <div class="d-caption">验证不完整工具参数被拒绝且没有副作用。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：编写威胁模型**
+
+      <div class="d-caption">选择一个企业 Agent 场景，定义至少5条安全不变量。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增加故障模拟**
+
+      <div class="d-caption">模拟权限组件不可用，验证 Fail Closed。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入 CI**
+
+      <div class="d-caption">让安全测试失败时阻断构建或发布流程。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

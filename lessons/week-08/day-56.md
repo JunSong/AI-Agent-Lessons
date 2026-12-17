@@ -777,9 +777,33 @@ enterprise-agent/
 
 ## 九、每日作业
 
-**项目作业清单**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>项目作业清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加库存查询工具**
 
-/6
+      <div class="d-caption">新增 inventory.read 工具，使用固定 SQL 模板查询当前租户库存。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现工具权限映射**
+
+      <div class="d-caption">将硬编码的 analyst 判断改为角色与工具的权限映射。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加安全测试**
+
+      <div class="d-caption">测试模型伪造角色、伪造租户、未知工具及非法参数。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：持久化审计日志**
+
+      <div class="d-caption">将第55课的 SQLite 审计模块集成到当前项目中。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：提供 FastAPI 接口**
+
+      <div class="d-caption">通过 HTTP 接收查询请求，从可信服务端上下文获取用户身份。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入真实 LLM**
+
+      <div class="d-caption">替换 MockModel，保持工具执行层及权限控制逻辑不变。</div>
+    </span></label></div>
+```
 
 ### 项目验收标准
 

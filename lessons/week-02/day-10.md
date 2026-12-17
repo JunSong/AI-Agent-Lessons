@@ -247,21 +247,8 @@ $$
 
 ### 交互实验：多阶段任务的可靠性
 
-每阶段条件成功率
-
-**%**
-
-必须成功的阶段数量
-
-****
-
----
-
-端到端任务成功率
-%
-
-```svg
-<svg viewBox="0 0 340 195" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><span class="d-label">每阶段条件成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>95%</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">95</span></div><input type="range" class="d-slider-input" min="70" max="100" step="1" value="95" style="--fill:83.33%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">必须成功的阶段数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">5</span></div><input type="range" class="d-slider-input" min="1" max="20" step="1" value="5" style="--fill:21.05%" data-sid="c2" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-caption">端到端任务成功率</div><div class="d-title" style="font-size:1.55em">77.38%</div><svg viewBox="0 0 340 195" width="100%">
 
       <line x1="35" y1="160" x2="325" y2="160" stroke="currentColor" opacity=".1"></line>
       <text x="28" y="164" font-size="9" text-anchor="end" fill="currentColor">0%</text>
@@ -278,9 +265,9 @@ $$
       <line x1="35" y1="20" x2="325" y2="20" stroke="currentColor" opacity=".1"></line>
       <text x="28" y="24" font-size="9" text-anchor="end" fill="currentColor">100%</text>
 
-    <path d="" stroke="#2563eb" stroke-width="2.5" fill="none"></path>
-    <line x1="" x2="" y1="20" y2="160" stroke="#94a3b8" stroke-dasharray="4 4"></line>
-    <circle cx="" cy="" r="5" fill="#2563eb"></circle>
+    <path d="M35 27 L50.2 33.650000000000006 L65.4 39.967500000000015 L80.6 45.96912500000002 L95.8 51.67066875000003 L111 57.087135312500024 L126.19999999999999 62.23277854687504 L141.39999999999998 67.12113961953129 L156.6 71.76508263855473 L171.79999999999998 76.176828506627 L187 80.36798708129565 L202.2 84.34958772723087 L217.39999999999998 88.13210834086932 L232.6 91.72550292382587 L247.79999999999998 95.13922777763457 L263 98.38226638875284 L278.2 101.46315306931521 L293.4 104.38999541584946 L308.59999999999997 107.17049564505699 L323.8 109.81197086280413" stroke="#2563eb" stroke-width="2.5" fill="none"></path>
+    <line x1="95.8" x2="95.8" y1="20" y2="160" stroke="#94a3b8" stroke-dasharray="4 4"></line>
+    <circle cx="95.8" cy="51.67066875000003" r="5" fill="#2563eb"></circle>
 
       <text x="35" y="176" font-size="10" text-anchor="middle" fill="currentColor">1</text>
 
@@ -293,10 +280,8 @@ $$
       <text x="323.8" y="176" font-size="10" text-anchor="middle" fill="currentColor">20</text>
 
     <text x="180" y="192" font-size="10" text-anchor="middle" fill="currentColor">任务阶段数量</text>
-  </svg>
+  </svg><div class="d-caption">教学模型：假设各阶段在此前阶段成功的条件下具有相同成功率，且所有阶段都必须成功。不是实际模型测量数据。</div></div>
 ```
-
-教学模型：假设各阶段在此前阶段成功的条件下具有相同成功率，且所有阶段都必须成功。不是实际模型测量数据。
 
 任务拆分的价值不是单纯增加步骤，而是使每个步骤更容易完成、验证、修复和控制。
 
@@ -1087,38 +1072,21 @@ network、account、hardware、other。
 
 ## 十三、什么时候应该拆分任务？
 
-**多阶段调用成本估算**
-
-每日业务任务量
-
-****
-
-每任务模型调用次数
-
-****
-
-每次调用平均输入 Token
-
-****
-
-每次调用平均耗时
-
-**ms**
-
----
-
-每日模型调用次数
-
-每日输入 Token
-M
-
-单任务串行模型耗时
-秒
-
-相对单次调用数量
-倍
-
-简化估算，假设各阶段调用规模相同，不考虑输出 Token、缓存、重试、并发和网络开销。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>多阶段调用成本估算</strong></p><div class="d-row" style="align-items:center;"><span class="d-label">每日业务任务量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10,000</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">10000</span></div><input type="range" class="d-slider-input" min="1000" max="50000" step="1000" value="10000" style="--fill:18.37%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">每任务模型调用次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="1" max="10" step="1" value="3" style="--fill:22.22%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">每次调用平均输入 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>500</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">500</span></div><input type="range" class="d-slider-input" min="100" max="2000" step="100" value="500" style="--fill:21.05%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">每次调用平均耗时</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>800 ms</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">800</span></div><input type="range" class="d-slider-input" min="200" max="3000" step="100" value="800" style="--fill:21.43%" data-sid="c4" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">每日模型调用次数</div>
+      <div class="d-title" style="font-size:1.28em">30,000</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">每日输入 Token</div>
+      <div class="d-title" style="font-size:1.28em">15.00 M</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">单任务串行模型耗时</div>
+      <div class="d-title" style="font-size:1.28em">2.40 秒</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">相对单次调用数量</div>
+      <div class="d-title" style="font-size:1.28em">3 倍</div>
+    </div></div><div class="d-caption">简化估算，假设各阶段调用规模相同，不考虑输出 Token、缓存、重试、并发和网络开销。</div></div>
+```
 
 实际工程中的选择可以参考下表：
 
@@ -1208,9 +1176,29 @@ M
 
 ## 十六、课后作业
 
-**必做作业**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><p class="d-p"><strong>必做作业</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0 / 5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行多阶段工单流水线**
 
-/ 5
+      <div class="d-caption">验收标准：至少输入4种不同类型的工单，记录中间状态和最终结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **完成8项自动化测试**
+
+      <div class="d-caption">验收标准：保存实际测试结果，确认非法输出会导致流水线中断。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加影响范围冲突测试**
+
+      <div class="d-caption">验收标准：例如只有财务部门的一名员工无法连接VPN，分析现有Mock为什么可能判断错误。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现处理建议阶段**
+
+      <div class="d-caption">验收标准：新增recommend阶段，只允许生成建议文本，不允许执行系统操作。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加阶段执行耗时**
+
+      <div class="d-caption">验收标准：使用time.perf_counter记录各阶段耗时，成功和失败均需记录。</div>
+    </span></label></div>
+```
 
 ### 选做作业
 

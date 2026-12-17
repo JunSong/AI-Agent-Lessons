@@ -462,21 +462,9 @@ turn-001
 
 指数退避（Exponential Backoff）会逐渐延长等待时间。
 
-指数退避计算器
-
-初始等待时间
-
-**秒**
-
-最大重试次数
-
-**次**
-
----
-
-累计等待时间（不含请求执行时间）
-秒
-本例将单次等待上限设置为30秒，未加入随机抖动。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">指数退避计算器</div><div class="d-row" style=""><span class="d-label">初始等待时间</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1 秒</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">1</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="1" style="--fill:0.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">最大重试次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4 次</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">4</span></div><input type="range" class="d-slider-input" min="1" max="6" step="1" value="4" style="--fill:60.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><div class="d-caption">第 1 次</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:3.3333333333333335%;height:18px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">1 秒</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">第 2 次</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:6.666666666666667%;height:18px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">2 秒</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">第 3 次</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:13.333333333333334%;height:18px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">4 秒</span></div><div class="d-row" style="align-items:center;"><div class="d-caption">第 4 次</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:26.666666666666668%;height:18px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">8 秒</span></div><hr class="d-divider"/><div class="d-caption">累计等待时间（不含请求执行时间）</div><div class="d-title" style="font-size:1.28em">15 秒</div><div class="d-caption">本例将单次等待上限设置为30秒，未加入随机抖动。</div></div>
+```
 
 实际生产系统还会加入 Jitter（随机抖动），避免大量客户端在相同时间重新请求，形成新的流量高峰。
 
@@ -1255,11 +1243,39 @@ Content-Type: application/json
 
 ## 十五、课后作业
 
-第51课作业验收清单
-
-/6
-
-提交作业自查记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第51课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **必做 A：运行工单 Agent**
+        <div class="d-caption">验收标准：输入故障描述，拒绝确认时不创建工单；确认后成功创建。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **必做 B：运行自动化测试**
+        <div class="d-caption">验收标准：七项测试全部通过，保留真实终端输出。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **必做 C：模拟响应丢失**
+        <div class="d-caption">验收标准：第一次创建成功后主动抛出 TimeoutError，使用原 Action ID 重试，数据库只有一张工单。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **必做 D：分析标识设计**
+        <div class="d-caption">验收标准：画出一个 Turn 包含两个 Action，每个 Action 包含多个 Attempt 的结构图。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **选做 E：实现执行状态持久化**
+        <div class="d-caption">验收标准：支持 PENDING、EXECUTING、UNKNOWN、SUCCEEDED 等状态，进程重启后仍可恢复原 Action ID。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **选做 F：封装 HTTP API**
+        <div class="d-caption">验收标准：使用 FastAPI 暴露工单接口，支持幂等请求头、权限校验和参数冲突响应。</div>
+      </div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b7">提交作业自查记录</button></div>
+```
 
 ## 十六、课后自测
 

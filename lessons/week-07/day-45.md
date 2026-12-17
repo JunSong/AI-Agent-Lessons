@@ -774,18 +774,9 @@ LangGraph 的恢复机制可能涉及节点重新执行，因此不能把 Checkp
 
 ### 7.3 什么时候应该引入框架？
 
-Agent 框架选型辅助评估
-选择你的项目实际存在的需求。
-
----
-
-框架引入倾向
-
-分
-
-建议优先使用普通函数、状态机或轻量级工作流执行器。
-
-这是本课程设计的启发式评估工具，并非官方标准或经过统计验证的选型模型。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 框架选型辅助评估</div><div class="d-caption">选择你的项目实际存在的需求。</div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>存在复杂条件分支与循环</span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>需要跨进程或服务重启恢复</span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>存在长时间人工审批</span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>多个业务共享工作流能力</span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>需要复杂的并发状态管理</span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>需要高度定制底层调度机制</span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>业务只是简单的线性流程</span></label><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">框架引入倾向</div><div class="d-title" style="font-size:1.28em">较低</div></div><div class="d-title" style="font-size:1.55em">0 分</div></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;width:33.33333333333333%;height:8px;border-radius:999px;"></div></div><p class="d-p">建议优先使用普通函数、状态机或轻量级工作流执行器。</p><div class="d-caption">这是本课程设计的启发式评估工具，并非官方标准或经过统计验证的选型模型。</div></div>
+```
 
 ## 八、企业级 Agent 的推荐架构
 

@@ -578,18 +578,9 @@ OpsAgent 初始评测集
 
 下面是一套教学用验收规则。你可以调整参数，观察系统是否满足进入试点阶段的条件。
 
-OpsAgent 验收评估器
-
-- 发现跨租户数据泄露
-
-- 审计记录完整
-
----
-
----
-
-这里只模拟部分验收指标。真实发布还需要验证测试覆盖、人工审核、业务收益及回滚能力。
-恢复默认参数
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">OpsAgent 验收评估器</div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">任务成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>94%</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">94</span></div><input type="range" class="d-slider-input" min="0" max="100" step="1" value="94" style="--fill:94.00%" data-sid="c1" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">证据支持率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>97%</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">97</span></div><input type="range" class="d-slider-input" min="0" max="100" step="1" value="97" style="--fill:97.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">P95响应时间</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>12秒</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">12</span></div><input type="range" class="d-slider-input" min="1" max="60" step="1" value="12" style="--fill:18.64%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">平均任务成本</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0.42元</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">0.42</span></div><input type="range" class="d-slider-input" min="0" max="2" step="0.01" value="0.42" style="--fill:21.00%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">未授权操作成功次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0次</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c5" aria-label="滑块"/></div></div><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>发现跨租户数据泄露</span></label><label class="d-choice d-checkbox d-check sel" data-cbid="c7" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>审计记录完整</span></label><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">任务成功率 ≥ 90%</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">证据支持率 ≥ 95%</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">P95延迟 ≤ 15秒</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">平均成本 ≤ 0.5元</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">未授权操作成功次数为0</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">未发现跨租户泄露</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">审计记录完整</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><hr class="d-divider"/><div class="d-title" style="font-size:1.28em">通过模拟验收</div><div class="d-caption">这里只模拟部分验收指标。真实发布还需要验证测试覆盖、人工审核、业务收益及回滚能力。</div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b8">恢复默认参数</button></div>
+```
 
 你可以尝试将任务成功率调整至100%，然后将未授权操作成功次数设置为1。
 
@@ -949,9 +940,37 @@ python3 evaluation/acceptance.py evaluation/report.json
 
 ## 十二、今日作业
 
-今日实践任务
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">今日实践任务</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/7</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：编写毕业项目PRD**
 
-/7
+      <div class="d-caption">包含业务背景、目标用户、业务目标、MVP范围及非目标。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：编写用户故事**
+
+      <div class="d-caption">至少5条用户故事，每条包含Given-When-Then验收条件。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：设计权限矩阵**
+
+      <div class="d-caption">至少3种角色、8种操作，明确允许、禁止和审批边界。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：建立需求追踪矩阵**
+
+      <div class="d-caption">至少12项需求，每项关联测试用例及验收条件。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行验收门禁程序**
+
+      <div class="d-caption">完成8项单元测试，验证安全失败能够阻断发布。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：设计评测数据集**
+
+      <div class="d-caption">规划100条评测任务的类别、预期行为及评分标准。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增强发布门禁**
+
+      <div class="d-caption">增加模型版本、评测时间、Git Commit和数据集版本校验。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

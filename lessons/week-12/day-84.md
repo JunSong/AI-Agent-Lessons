@@ -307,14 +307,18 @@ W12 · 企业 Agent 项目交付
 
 下面是一份教学用的综合评估工具。你可以根据自己实际完成的项目进行评分。
 
-毕业项目自评
-0分：未验证；5分：有充分验收证据
-
-/100
-
----
-
-复制自评结果
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-title" style="font-size:1.14em">毕业项目自评</div><div class="d-caption">0分：未验证；5分：有充分验收证据</div></div><div class="d-title" style="font-size:1.55em">0/100</div></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#2563eb;width:0%;height:8px;border-radius:999px;"></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>业务需求与价值</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">目标明确，有真实业务需求和收益依据</div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c1" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>系统架构设计</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">模块职责清晰，架构复杂度合理</div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>模型与工具调用</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">模型可替换，工具调用有校验</div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>RAG 与数据质量</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">检索有效，引用可追溯</div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>任务编排与状态管理</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">任务可终止、恢复，状态可追踪</div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c5" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>安全与权限控制</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/20</span></div><div class="d-caption">授权、隔离、注入防护及人工审批</div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c6" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>评测与可观测性</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/15</span></div><div class="d-caption">存在可复现的评测与运行记录</div><div class="d-slider-wrap" data-slider="c7"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c7">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c7" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>部署与回滚</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">具备发布、恢复和回滚证据</div><div class="d-slider-wrap" data-slider="c8"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c8">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c8" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>成本与性能</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/5</span></div><div class="d-caption">有实际成本和延迟统计</div><div class="d-slider-wrap" data-slider="c9"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c9">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c9" aria-label="滑块"/></div></div><hr class="d-divider"/><div class="d-caption">请根据实际项目证据填写，不要仅凭课程阅读情况评分。</div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="业务需求与价值：0/10
+系统架构设计：0/10
+模型与工具调用：0/10
+RAG 与数据质量：0/10
+任务编排与状态管理：0/10
+安全与权限控制：0/20
+评测与可观测性：0/15
+部署与回滚：0/10
+成本与性能：0/5
+总分：0/100">复制自评结果</button></div>
+```
 
 注意：综合评分只是辅助工具。即使总分达到95分，只要存在严重越权、跨租户泄露等安全缺陷，依然不能上线。
 
@@ -473,27 +477,9 @@ python3 defense.py
 
 ## 十、交互实验：模拟上线验收
 
-Agent Release Gate 模拟控制台
-
-- 所有必要安全门禁均已通过
-
-未解决严重缺陷
-
-**个**
-
-评测样本数量
-
-****
-
-任务成功率
-
-**%**
-
----
-
-验收决策
-
-重置实验
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent Release Gate 模拟控制台</div><label class="d-choice d-checkbox d-check sel" data-cbid="c1" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>所有必要安全门禁均已通过</span></label><div class="d-row" style=""><div class="d-caption">未解决严重缺陷</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0 个</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><div class="d-caption">评测样本数量</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">100</span></div><input type="range" class="d-slider-input" min="10" max="500" step="10" value="100" style="--fill:18.37%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style=""><div class="d-caption">任务成功率</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>96%</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">96</span></div><input type="range" class="d-slider-input" min="0" max="100" step="1" value="96" style="--fill:96.00%" data-sid="c4" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-caption">验收决策</div><div class="d-title" style="font-size:1.55em">REVIEW</div><p class="d-p">可以提交人工审核，但尚未取得上线许可。</p><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b5">重置实验</button></div>
+```
 
 试着将任务成功率调整到100%，再将严重缺陷数量调整为1。
 
@@ -515,27 +501,27 @@ $$
 
 假设企业开发了一个运维 Agent，每月辅助处理10000个工单，每个工单平均节省8分钟，人工综合成本为100元/小时。
 
-企业 Agent 月度收益计算器
-
-每月处理任务数
-
-每个任务节省分钟
-
-人工成本（元/小时）
-
-月度综合成本（元）
-
----
-
-理论月度净收益
-¥
-
-节省工时
-小时
-
-理论 ROI
-
-教学模拟：综合成本应包含模型、基础设施、开发摊销、维护和人工审核。节省工时不一定能够直接转化为现金收益。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业 Agent 月度收益计算器</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <span class="d-label">每月处理任务数</span>
+      <input class="d-field d-input" type="number" data-sid="c1" value="10000" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">每个任务节省分钟</span>
+      <input class="d-field d-input" type="number" data-sid="c2" value="8" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">人工成本（元/小时）</span>
+      <input class="d-field d-input" type="number" data-sid="c3" value="100" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">月度综合成本（元）</span>
+      <input class="d-field d-input" type="number" data-sid="c4" value="20000" placeholder=""/>
+    </div></div><hr class="d-divider"/><div class="d-caption">理论月度净收益</div><div class="d-title" style="font-size:1.55em">¥113,333</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">节省工时</div>
+      <div class="d-title" style="font-size:1.14em">1333.3 小时</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">理论 ROI</div>
+      <div class="d-title" style="font-size:1.14em">566.7%</div>
+    </div></div><div class="d-box" style=""><div class="d-row" style=""><div class="d-caption">理论人工收益</div><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;">¥133,333</span></div><div class="d-box d-bar" style="background:var(--d-track);height:16px;border-radius:4px;"><div class="d-box d-bar" style="background:#059669;width:100%;height:16px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><div class="d-caption">综合运行成本</div><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;">¥20,000</span></div><div class="d-box d-bar" style="background:var(--d-track);height:16px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:15.000000000000002%;height:16px;border-radius:4px;"></div></div></div><div class="d-caption">教学模拟：综合成本应包含模型、基础设施、开发摊销、维护和人工审核。节省工时不一定能够直接转化为现金收益。</div></div>
+```
 
 真正的企业 ROI 还需要考虑业务质量提升、故障损失减少、员工使用率、错误处理成本以及长期维护成本。
 
@@ -655,9 +641,30 @@ $$
 
 ## 十五、毕业作业
 
-**毕业作业进度**
-
-/7
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>毕业作业进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.14em">0/7</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：独立绘制企业 Agent 架构图**
+      <div class="d-caption">标明模型、工具、状态、权限及数据流向。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：编写完整技术设计文档**
+      <div class="d-caption">包含需求、模块职责、接口、数据模型、安全策略和部署方案。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：建立评测数据集**
+      <div class="d-caption">至少100条分层测试样例，覆盖正常任务、越权、注入和异常场景。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成安全缺陷修复与复测**
+      <div class="d-caption">如果具备OpsAgent源码，针对OPS-SEC-001提供修复前后的测试证据。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行最终验收门禁**
+      <div class="d-caption">提交源码、执行结果及失败场景分析。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成项目答辩**
+      <div class="d-caption">解释技术选型、业务价值、系统边界和上线风险。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：建立自动化验收流水线**
+      <div class="d-caption">将安全测试、评测及发布版本绑定，集成到CI/CD。</div>
+    </span></label></div>
+```
 
 ### 最终验收标准
 

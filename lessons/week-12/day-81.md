@@ -853,9 +853,27 @@ def test_forged(self):
 
 ## 十三、今日作业
 
-**作业清单**
-
-/6
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><p class="d-p"><strong>作业清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行端到端工程**
+      <div class="d-caption">运行 agent.py 和全部6项测试，记录结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现首次失败后成功**
+      <div class="d-caption">让 Mock 模型第一次返回非法JSON，第二次返回合法报告。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加任务持久化**
+      <div class="d-caption">使用SQLite保存任务ID、状态、报告和Trace，重启后能够查询。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证审核边界**
+      <div class="d-caption">测试未授权审核、重复审核和未完成任务审核。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：封装FastAPI**
+      <div class="d-caption">提供任务创建、任务查询、人工审核三个接口。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入真实模型**
+      <div class="d-caption">实现可替换模型适配器，API密钥通过环境变量读取，并保留Mock测试。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

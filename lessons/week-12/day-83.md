@@ -403,226 +403,217 @@ $$
 
 当灰度比例为10%时，桶编号0至9进入新版本，其余进入旧版本。
 
-交互实验：灰度流量分桶
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">交互实验：灰度流量分桶</div><div class="d-row" style="align-items:center;"><div class="d-caption">新版本灰度比例</div><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">10%</div></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">10</span></div><input type="range" class="d-slider-input" min="0" max="100" step="5" value="10" style="--fill:10.00%" data-sid="c1" aria-label="滑块"/><div class="d-slider-marks"><span class="d-slider-mark" style="left:0%">0%</span><span class="d-slider-mark" style="left:25%">25%</span><span class="d-slider-mark" style="left:50%">50%</span><span class="d-slider-mark" style="left:75%">75%</span><span class="d-slider-mark" style="left:100%">100%</span></div></div><svg viewBox="0 0 300 300" width="100%">
 
-新版本灰度比例
+      <rect x="3" y="3" width="24" height="24" rx="4" fill="#d97706" fill-opacity=".85"></rect>
 
-%
+      <rect x="33" y="3" width="24" height="24" rx="4" fill="#d97706" fill-opacity=".85"></rect>
 
-```svg
-<svg viewBox="0 0 300 300" width="100%">
+      <rect x="63" y="3" width="24" height="24" rx="4" fill="#d97706" fill-opacity=".85"></rect>
 
-      <rect x="3" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="93" y="3" width="24" height="24" rx="4" fill="#d97706" fill-opacity=".85"></rect>
 
-      <rect x="33" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="123" y="3" width="24" height="24" rx="4" fill="#d97706" fill-opacity=".85"></rect>
 
-      <rect x="63" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="153" y="3" width="24" height="24" rx="4" fill="#d97706" fill-opacity=".85"></rect>
 
-      <rect x="93" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="183" y="3" width="24" height="24" rx="4" fill="#d97706" fill-opacity=".85"></rect>
 
-      <rect x="123" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="213" y="3" width="24" height="24" rx="4" fill="#d97706" fill-opacity=".85"></rect>
 
-      <rect x="153" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="243" y="3" width="24" height="24" rx="4" fill="#d97706" fill-opacity=".85"></rect>
 
-      <rect x="183" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="273" y="3" width="24" height="24" rx="4" fill="#d97706" fill-opacity=".85"></rect>
 
-      <rect x="213" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="3" y="33" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="243" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="33" y="33" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="273" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="63" y="33" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="3" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="93" y="33" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="33" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="123" y="33" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="63" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="153" y="33" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="93" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="183" y="33" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="123" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="213" y="33" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="153" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="243" y="33" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="183" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="273" y="33" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="213" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="3" y="63" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="243" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="33" y="63" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="273" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="63" y="63" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="3" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="93" y="63" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="33" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="123" y="63" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="63" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="153" y="63" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="93" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="183" y="63" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="123" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="213" y="63" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="153" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="243" y="63" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="183" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="273" y="63" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="213" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="3" y="93" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="243" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="33" y="93" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="273" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="63" y="93" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="3" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="93" y="93" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="33" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="123" y="93" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="63" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="153" y="93" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="93" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="183" y="93" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="123" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="213" y="93" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="153" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="243" y="93" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="183" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="273" y="93" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="213" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="3" y="123" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="243" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="33" y="123" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="273" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="63" y="123" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="3" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="93" y="123" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="33" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="123" y="123" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="63" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="153" y="123" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="93" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="183" y="123" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="123" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="213" y="123" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="153" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="243" y="123" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="183" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="273" y="123" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="213" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="3" y="153" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="243" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="33" y="153" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="273" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="63" y="153" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="3" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="93" y="153" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="33" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="123" y="153" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="63" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="153" y="153" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="93" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="183" y="153" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="123" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="213" y="153" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="153" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="243" y="153" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="183" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="273" y="153" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="213" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="3" y="183" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="243" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="33" y="183" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="273" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="63" y="183" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="3" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="93" y="183" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="33" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="123" y="183" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="63" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="153" y="183" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="93" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="183" y="183" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="123" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="213" y="183" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="153" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="243" y="183" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="183" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="273" y="183" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="213" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="3" y="213" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="243" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="33" y="213" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="273" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="63" y="213" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="3" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="93" y="213" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="33" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="123" y="213" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="63" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="153" y="213" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="93" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="183" y="213" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="123" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="213" y="213" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="153" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="243" y="213" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="183" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="273" y="213" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="213" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="3" y="243" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="243" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="33" y="243" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="273" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="63" y="243" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="3" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="93" y="243" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="33" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="123" y="243" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="63" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="153" y="243" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="93" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="183" y="243" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="123" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="213" y="243" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="153" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="243" y="243" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="183" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="273" y="243" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="213" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="3" y="273" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="243" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="33" y="273" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="273" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="63" y="273" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="3" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="93" y="273" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="33" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="123" y="273" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="63" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="153" y="273" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="93" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="183" y="273" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="123" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="213" y="273" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="153" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="243" y="273" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="183" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+      <rect x="273" y="273" width="24" height="24" rx="4" fill="#2563eb" fill-opacity=".85"></rect>
 
-      <rect x="213" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
-
-      <rect x="243" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
-
-      <rect x="273" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
-
-  </svg>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption"><span style="color:#2563eb;">●</span> 稳定版本 V1</div>
+      <div class="d-title" style="font-size:1.28em">90%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption"><span style="color:#d97706;">●</span> 候选版本 V2</div>
+      <div class="d-title" style="font-size:1.28em">10%</div>
+    </div></div><div class="d-caption">每个方块代表一个逻辑流量桶，而非一个真实用户。实际请求比例可能因租户流量差异而偏离配置比例。</div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b2">模拟回滚至稳定版本</button></div>
 ```
-
-●稳定版本 V1
-%
-
-●候选版本 V2
-%
-
-每个方块代表一个逻辑流量桶，而非一个真实用户。实际请求比例可能因租户流量差异而偏离配置比例。
-模拟回滚至稳定版本
 
 ### 如何选择分桶维度？
 
@@ -927,30 +918,15 @@ PASS
 
 ## 十一、交互实验：自动回滚决策
 
-模拟企业 Agent 发布控制台
-
-- 候选版本已通过安全验收
-
----
-
-已观察任务数
-
-****
-
-失败任务数
-
-****
-
-- 检测到安全事件
-
----
-
-任务失败率
-%
-
-发布控制决策
-
-重置实验
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">模拟企业 Agent 发布控制台</div><label class="d-choice d-checkbox d-check sel" data-cbid="c1" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>候选版本已通过安全验收</span></label><hr class="d-divider"/><div class="d-row" style=""><div class="d-caption">已观察任务数</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">100</span></div><input type="range" class="d-slider-input" min="20" max="500" step="20" value="100" style="--fill:16.67%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><div class="d-caption">失败任务数</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>6</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">6</span></div><input type="range" class="d-slider-input" min="0" max="50" step="1" value="6" style="--fill:12.00%" data-sid="c3" aria-label="滑块"/></div><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>检测到安全事件</span></label><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">任务失败率</div>
+      <div class="d-title" style="font-size:1.55em">6.00%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">发布控制决策</div>
+      <div class="d-title" style="font-size:1.28em">自动回滚</div>
+    </div></div><div class="d-caption">失败率超过教学阈值，停止候选版本流量。</div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b5">重置实验</button></div>
+```
 
 ## 十二、为什么回滚不是简单地切换版本？
 
@@ -1086,9 +1062,27 @@ tenant_id + task_id + operation_id
 
 ## 十五、今日作业
 
-**今日实践清单**
-
-/6
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>今日实践清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行灰度发布程序**
+      <div class="d-caption">复现107个候选租户及全部断言通过的结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现任务版本绑定**
+      <div class="d-caption">同一任务在灰度比例变化后仍使用原来的版本。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加发布审计日志**
+      <div class="d-caption">记录发布版本、灰度比例、变更时间、操作者及原因。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：设计OpsAgent回滚方案**
+      <div class="d-caption">覆盖代码、模型、Prompt、知识库和任务状态。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：SQLite持久化**
+      <div class="d-caption">让发布控制器重启后恢复已保存的发布状态。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入FastAPI**
+      <div class="d-caption">实现发布状态查询、受授权的灰度调整和紧急回滚接口。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

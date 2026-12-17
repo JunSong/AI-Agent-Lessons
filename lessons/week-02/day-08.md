@@ -360,22 +360,14 @@ messages = [
 
 ### 5.1 三种不同版本的 Prompt
 
-**Prompt 版本对比实验**
-
-输入工单
-在家办公时，VPN 无法连接公司内网。
-
-示例模型输出
-
-任务明确
-
-JSON 输出
-
-字段完整
-
-包含异常处理规则
-
-以上输出是人工构造的教学示例，不是真实模型 A/B 测试结果。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>Prompt 版本对比实验</strong></p><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="0">V1</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="1">V2</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="2">V3</button></div><div class="d-caption">输入工单</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">在家办公时，VPN 无法连接公司内网。</p></div><div class="d-caption">V3 工程化指令</div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p">根据企业分类规则判断工单类别。仅输出包含 category、priority、summary、requires_human 的JSON对象。信息不足时使用 other 并要求人工介入，不得编造故障原因。</p></div><div class="d-caption">示例模型输出</div><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
+  "category": "network",
+  "priority": "medium",
+  "summary": "员工无法通过VPN访问内网",
+  "requires_human": true
+}</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">任务明确</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">JSON 输出</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">字段完整</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">包含异常处理规则</span></div><div class="d-caption">结果更适合应用程序消费，但仍需要程序校验和真实模型评测。</div><div class="d-caption">以上输出是人工构造的教学示例，不是真实模型 A/B 测试结果。</div></div>
+```
 
 ### 5.2 如何处理业务规则冲突？
 
@@ -1010,23 +1002,15 @@ $$
 
 ### 11.3 交互实验：评估 Prompt 改进效果
 
-**Prompt A/B 评测模拟器**
-
-测试样本数量
-
-****
-
----
-
----
-
-准确率变化
-pp
-
-输入用量变化
-%
-
-pp 表示百分点。所有数据均为可调整的教学假设，不代表实际模型评测成绩。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>Prompt A/B 评测模拟器</strong></p><div class="d-row" style="align-items:center;"><span class="d-label">测试样本数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">100</span></div><input type="range" class="d-slider-input" min="20" max="200" step="10" value="100" style="--fill:44.44%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">旧版正确样本</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>72</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">72</span></div><input type="range" class="d-slider-input" min="0" max="100" step="1" value="72" style="--fill:72.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">新版正确样本</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>89</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">89</span></div><input type="range" class="d-slider-input" min="0" max="100" step="1" value="89" style="--fill:89.00%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">旧版 Prompt</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>72.0%</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:20px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:72%;height:100%;border-radius:4px;"></div></div><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">新版 Prompt</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>89.0%</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:20px;border-radius:4px;"><div class="d-box d-bar" style="background:#0d9488;width:89%;height:100%;border-radius:4px;"></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-label">旧版平均输入 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>200</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">200</span></div><input type="range" class="d-slider-input" min="50" max="2000" step="50" value="200" style="--fill:7.69%" data-sid="c4" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">新版平均输入 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>450</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">450</span></div><input type="range" class="d-slider-input" min="50" max="2000" step="50" value="450" style="--fill:20.51%" data-sid="c5" aria-label="滑块"/></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">准确率变化</div>
+      <div class="d-title" style="font-size:1.28em">+17.0 pp</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">输入用量变化</div>
+      <div class="d-title" style="font-size:1.28em">+125%</div>
+    </div></div><div class="d-caption">pp 表示百分点。所有数据均为可调整的教学假设，不代表实际模型评测成绩。</div></div>
+```
 
 你会发现，Prompt 优化并不一定意味着 Prompt 越长越好。
 
@@ -1095,9 +1079,39 @@ Prompt 的表现会受到模型架构、训练方式、指令遵循能力和模�
 
 ## 十四、课后作业
 
-**必做作业**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><p class="d-p"><strong>必做作业</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0 / 5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现 Prompt Builder**
 
-/ 5
+      <span style="font-size:.86em;">创建 prompts.py，分离开发者指令和用户输入。</span>
+
+      <div class="d-caption">验收标准：空输入被拒绝，消息角色与内容正确。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现输出校验器**
+
+      <span style="font-size:.86em;">完成 JSON、字段、类型及业务规则校验。</span>
+
+      <div class="d-caption">验收标准：非法分类、非法优先级、字符串布尔值均被拒绝。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **执行自动化测试**
+
+      <span style="font-size:.86em;">运行 unittest，并记录实际输出。</span>
+
+      <div class="d-caption">验收标准：七项测试全部通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **设计企业测试样本**
+
+      <span style="font-size:.86em;">自行编写10条工单，包含信息不足和规则冲突的情况。</span>
+
+      <div class="d-caption">验收标准：每条样本都有人工标注的预期结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **优化 Prompt**
+
+      <span style="font-size:.86em;">将当前版本复制为 v1.1.0，尝试增加安全事件分类。</span>
+
+      <div class="d-caption">验收标准：同步修改分类规则、校验器与测试样本，不破坏已有分类。</div>
+    </span></label></div>
+```
 
 ### 选做作业
 

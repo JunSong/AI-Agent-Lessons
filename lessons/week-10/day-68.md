@@ -137,29 +137,15 @@ Prefill 阶段能够对已知输入进行较高程度的并行处理，而传统
 
 以下计算器使用教学假设价格，不代表任何厂商当前报价。
 
-Agent Token 成本计算器
-单次模型调用输入 Token****
-
-单次模型调用输出 Token****
-
-输入价格（元/百万 Token）
-
-输出价格（元/百万 Token）
-
-每个任务调用模型次数**次**
-
-每日任务量****
-
----
-
-输入成本占比输出成本占比
-
-单次模型调用¥
-单个 Agent 任务¥
-每日模型费用¥
-每月模型费用（30天）¥
-
-假设每次模型调用消耗相同，不包含缓存折扣、工具、基础设施及人工成本。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent Token 成本计算器</div><div class="d-row" style=""><span class="d-label">单次模型调用输入 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4,000</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">4000</span></div><input type="range" class="d-slider-input" min="500" max="32000" step="500" value="4000" style="--fill:11.11%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">单次模型调用输出 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1,000</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">1000</span></div><input type="range" class="d-slider-input" min="100" max="8000" step="100" value="1000" style="--fill:11.39%" data-sid="c2" aria-label="滑块"/></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <span class="d-label">输入价格（元/百万 Token）</span>
+      <input class="d-field d-input" type="number" data-sid="c3" value="2" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">输出价格（元/百万 Token）</span>
+      <input class="d-field d-input" type="number" data-sid="c4" value="8" placeholder=""/>
+    </div></div><div class="d-row" style=""><span class="d-label">每个任务调用模型次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3 次</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">3</span></div><input type="range" class="d-slider-input" min="1" max="20" step="0.19" value="3" style="--fill:10.53%" data-sid="c5" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">每日任务量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10,000</strong></p></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">10000</span></div><input type="range" class="d-slider-input" min="1000" max="100000" step="1000" value="10000" style="--fill:9.09%" data-sid="c6" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-row" style=""><div class="d-caption">输入成本占比</div><div style="flex:1;min-width:4px"></div><div class="d-caption">输出成本占比</div></div><div class="d-row" style=""><div class="d-box" style="background:#2563eb;width:50%;"></div><div class="d-box d-col" style="background:#0d9488;flex:1 1 0%;"></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">单次模型调用</div><div class="d-title" style="font-size:1.28em">¥0.0160</div></div><div class="d-grid-item"><div class="d-caption">单个 Agent 任务</div><div class="d-title" style="font-size:1.28em">¥0.0480</div></div><div class="d-grid-item"><div class="d-caption">每日模型费用</div><div class="d-title" style="font-size:1.28em">¥480</div></div><div class="d-grid-item"><div class="d-caption">每月模型费用（30天）</div><div class="d-title" style="font-size:1.28em">¥14,400</div></div></div><div class="d-caption">假设每次模型调用消耗相同，不包含缓存折扣、工具、基础设施及人工成本。</div></div>
+```
 
 建议你亲自调整调用次数和输入 Token 数量，观察月度费用的变化。
 
@@ -234,31 +220,23 @@ $$
 
 来看两个模型方案。
 
-模型方案经济性对比实验
-假设两个方案分别执行10000个相同任务。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">模型方案经济性对比实验</div><div class="d-caption">假设两个方案分别执行10000个相同任务。</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <strong>方案 A：低价模型</strong>
 
-**方案 A：低价模型**
+      <span class="d-label">平均任务成本（元）</span>
+      <input class="d-field d-input" type="number" data-sid="c1" value="0.04" placeholder=""/>
+      <div class="d-row" style=""><div class="d-caption">成功率</div><div style="flex:1;min-width:4px"></div>**60%**</div>
+      <div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">60</span></div><input type="range" class="d-slider-input" min="10" max="100" step="0.9" value="60" style="--fill:55.56%" data-sid="c2" aria-label="滑块"/></div>
+    </div><div class="d-grid-item">
+      <strong>方案 B：高价模型</strong>
 
-平均任务成本（元）
-
-成功率**%**
-
-**方案 B：高价模型**
-
-平均任务成本（元）
-
-成功率**%**
-
----
-
-指标方案 A方案 B
-总费用¥¥
-成功任务
-成功任务成本¥¥
-
-****
-
-最终模型选型仍需满足安全、准确率、延迟和业务验收要求。
+      <span class="d-label">平均任务成本（元）</span>
+      <input class="d-field d-input" type="number" data-sid="c3" value="0.06" placeholder=""/>
+      <div class="d-row" style=""><div class="d-caption">成功率</div><div style="flex:1;min-width:4px"></div>**95%**</div>
+      <div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">95</span></div><input type="range" class="d-slider-input" min="10" max="100" step="0.9" value="95" style="--fill:94.44%" data-sid="c4" aria-label="滑块"/></div>
+    </div></div><hr class="d-divider"/><table class="d-table"><tr><td><p class="d-p">指标</p></td><td><p class="d-p">方案 A</p></td><td><p class="d-p">方案 B</p></td></tr><tr><td><p class="d-p">总费用</p></td><td><p class="d-p">¥400</p></td><td><p class="d-p">¥600</p></td></tr><tr><td><p class="d-p">成功任务</p></td><td><p class="d-p">6000</p></td><td><p class="d-p">9500</p></td></tr><tr><td><p class="d-p">成功任务成本</p></td><td><p class="d-p">¥0.0667</p></td><td><p class="d-p">¥0.0632</p></td></tr></table><div class="d-row" style=""><span style="font-size:.86em;">方案 A</span><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:100%;height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">¥0.0667</span></div><div class="d-row" style=""><span style="font-size:.86em;">方案 B</span><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:94.73684210526316%;height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">¥0.0632</span></div><p class="d-p"><strong>方案 B 的成功任务成本更低。</strong></p><div class="d-caption">最终模型选型仍需满足安全、准确率、延迟和业务验收要求。</div></div>
+```
 
 这就是为什么不能仅仅根据模型 API 的价格表进行企业模型选型。
 
@@ -340,22 +318,9 @@ Time Per Output Token，用于描述首 Token 之后的生成速度。
 
 ### 6.4 延迟计算实验
 
-LLM 流式响应延迟模拟器
-首 Token 延迟（TTFT）**ms**
-
-输出 Token 数量****
-
-平均 Token 生成间隔**ms**
-
-首 Token 等待
-后续生成
-
-用户开始收到内容秒
-完整输出耗时秒
-后续生成速度Token / 秒
-首 Token 后生成耗时秒
-
-简化模型：假设每个内容块恰好包含一个 Token，生成间隔固定，不考虑额外结束开销。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">LLM 流式响应延迟模拟器</div><div class="d-row" style=""><span class="d-label">首 Token 延迟（TTFT）</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>500 ms</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">500</span></div><input type="range" class="d-slider-input" min="100" max="3000" step="100" value="500" style="--fill:13.79%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">输出 Token 数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>300</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">300</span></div><input type="range" class="d-slider-input" min="50" max="2000" step="50" value="300" style="--fill:12.82%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">平均 Token 生成间隔</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>20 ms</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">20</span></div><input type="range" class="d-slider-input" min="5" max="100" step="5" value="20" style="--fill:15.79%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box" style="background:#d97706;width:7.716049382716049%;"></div><div class="d-box d-col" style="background:#2563eb;flex:1 1 0%;"></div></div><div class="d-row" style="flex-wrap:wrap;"><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#d97706;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">首 Token 等待</div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#2563eb;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">后续生成</div></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">用户开始收到内容</div><div class="d-title" style="font-size:1.28em">0.50 秒</div></div><div class="d-grid-item"><div class="d-caption">完整输出耗时</div><div class="d-title" style="font-size:1.28em">6.48 秒</div></div><div class="d-grid-item"><div class="d-caption">后续生成速度</div><div class="d-title" style="font-size:1.28em">50.0</div><div class="d-caption">Token / 秒</div></div><div class="d-grid-item"><div class="d-caption">首 Token 后生成耗时</div><div class="d-title" style="font-size:1.28em">5.98 秒</div></div></div><div class="d-caption">简化模型：假设每个内容块恰好包含一个 Token，生成间隔固定，不考虑额外结束开销。</div></div>
+```
 
 对应的简化公式为：
 
@@ -1007,7 +972,33 @@ python3 -m unittest -v
 
 ## 十二、课后作业
 
-作业清单/6
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">作业清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行统计程序**
+
+      <div class="d-caption">运行 metrics_demo.py，记录全部统计指标。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行单元测试**
+
+      <div class="d-caption">确保5项测试全部通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：比较两种模型方案**
+
+      <div class="d-caption">分别构造不同价格、成功率的100个任务，比较成功任务成本。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现任务预算判断**
+
+      <div class="d-caption">增加最大成本、最大模型调用次数和任务超时限制的判断逻辑。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入上一课 Trace**
+
+      <div class="d-caption">从 Span 记录中提取延迟，结合模型 Usage 统计任务成本。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：设计网关计费账本**
+
+      <div class="d-caption">使用 SQLite 实现计费事件幂等写入和按任务聚合。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

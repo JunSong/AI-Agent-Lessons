@@ -298,23 +298,20 @@ Tool Calling 并不是一种替代 RPC 的通信协议。
 
 ### 交互实验：体验工具选择与权限校验
 
-当前登录用户
-
-用户请求
-
-查询 IT-1001
-
-查询 IT-1003
-
-关闭 IT-1001
-
-计算 128 * 36
-
-计算 100 / 0
-
-执行工具调用模拟
-
-教学模拟：工具选择采用关键词规则，不调用真实大模型或企业数据库。
+```widget
+<div class="d-box d-card" style=""><span class="d-label">当前登录用户</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="alice">alice</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="bob">bob</button></div><span class="d-label">用户请求</span><textarea class="d-field d-textarea" data-sid="c2" rows="2" placeholder="">帮我查询 IT-1001 的状态</textarea><div class="d-row" style="flex-wrap:wrap;"><button class="d-btn d-btn-outline" type="button"  data-bsid="b3">查询 IT-1001</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4">查询 IT-1003</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b5">关闭 IT-1001</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b6">计算 128 * 36</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b7">计算 100 / 0</button></div><button class="d-btn d-btn-block" type="button"  data-bsid="b8">执行工具调用模拟</button><span class="d-cond" data-cond="run" data-on="0"><span class="d-cond-t" style="display:none"><hr class="d-divider"/><div class="d-caption">模型提出的工具请求</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
+  "call_id": "call_001",
+  "name": "get_ticket",
+  "arguments": {
+    "ticket_id": "IT-1001"
+  }
+}</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:#16a34a;">🛡️</span><p class="d-p"><strong>执行成功</strong></p></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
+  "ok": true,
+  "ticket_id": "IT-1001",
+  "status": "处理中",
+  "title": "VPN 无法连接"
+}</span></div><p class="d-p"><strong>最终回答</strong></p><p class="d-p">工单 IT-1001 当前状态为：处理中。</p></span><span class="d-cond-f" style="display:inline"></span></span><div class="d-caption">教学模拟：工具选择采用关键词规则，不调用真实大模型或企业数据库。</div></div>
+```
 
 建议你重点测试 alice 查询 IT-1003，以及切换成 bob 后再次查询。
 
@@ -1030,29 +1027,9 @@ OK
 
 那么串行执行时间约为 1.8 秒。
 
-**工具调用延迟模拟器**
-
-单次模型响应耗时
-
-**ms**
-
-单次工具执行耗时
-
-**ms**
-
-工具调用数量
-
-****
-
----
-
-逐次调用、逐次回传
-秒
-
-一次请求全部独立工具并行执行
-秒
-
-理想化估算。假设工具耗时相同、并行资源充足，忽略网络、排队、重试和额外上下文成本。存在依赖关系的工具不能直接采用此并行模型。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>工具调用延迟模拟器</strong></p><div class="d-row" style="align-items:center;"><span class="d-label">单次模型响应耗时</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>800 ms</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">800</span></div><input type="range" class="d-slider-input" min="200" max="3000" step="100" value="800" style="--fill:21.43%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">单次工具执行耗时</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>200 ms</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">200</span></div><input type="range" class="d-slider-input" min="50" max="2000" step="50" value="200" style="--fill:7.69%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">工具调用数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">3</span></div><input type="range" class="d-slider-input" min="1" max="10" step="1" value="3" style="--fill:22.22%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-caption">逐次调用、逐次回传</div><div class="d-title" style="font-size:1.28em">3.80 秒</div><div class="d-box d-bar" style="background:#64748b;height:16px;border-radius:4px;"></div><div class="d-caption">一次请求全部独立工具并行执行</div><div class="d-title" style="font-size:1.28em">1.80 秒</div><div class="d-box d-bar" style="background:#0d9488;width:47.368421052631575%;height:16px;border-radius:4px;"></div><div class="d-caption">理想化估算。假设工具耗时相同、并行资源充足，忽略网络、排队、重试和额外上下文成本。存在依赖关系的工具不能直接采用此并行模型。</div></div>
+```
 
 工具定义本身也会占用模型上下文。将几百个复杂工具全部提供给模型，可能增加输入 Token 消耗，并影响工具选择效果。
 
@@ -1124,9 +1101,29 @@ Tool Calling 不等于 MCP，支持 Tool Calling 的应用也不一定就是完�
 
 ## 十六、课后作业
 
-**必做作业**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><p class="d-p"><strong>必做作业</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行工具调用程序**
 
-/5
+      <div class="d-caption">验收标准：完成工单查询、计算器、除零异常等至少7种场景。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行9项单元测试**
+
+      <div class="d-caption">验收标准：保存实际测试结果，确认非法工具和越权访问被拦截。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **新增 get_my_tickets 工具**
+
+      <div class="d-caption">验收标准：只返回当前登录用户的工单，不接受模型传入的 user_id。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **新增工具调用耗时记录**
+
+      <div class="d-caption">验收标准：使用 time.perf_counter() 记录每次工具执行耗时。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **验证参数注入防御**
+
+      <div class="d-caption">验收标准：构造额外字段、错误类型、非法工单编号，确认均不会越权。</div>
+    </span></label></div>
+```
 
 ### 必做作业参考实现
 

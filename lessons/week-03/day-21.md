@@ -314,21 +314,9 @@ SQLite 状态持久化
 
 点击下面的执行按钮，观察任务之间的依赖关系以及状态变化。
 
-Agent 执行模拟器
-
-/4
-
----
-
-- 模拟首次查询失败
-
-累计执行尝试
-
-**次**
-
-重置
-
-这是前端教学模拟，不会调用真实模型、数据库或业务系统。
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">Agent 执行模拟器</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4</div></div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">▶️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>获取工单数据</strong></p><div class="d-caption">fetch_tickets · 依赖：无</div><div class="d-caption">就绪</div></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>统计投诉类型</strong></p><div class="d-caption">count_categories · 依赖：t1</div><div class="d-caption">等待前置任务</div></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>识别高风险工单</strong></p><div class="d-caption">find_high_risk · 依赖：t1</div><div class="d-caption">等待前置任务</div></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>生成分析报告</strong></p><div class="d-caption">build_report · 依赖：t2, t3</div><div class="d-caption">等待前置任务</div></div></div><hr class="d-divider"/><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>模拟首次查询失败</span></label><div class="d-row" style=""><div class="d-caption">累计执行尝试</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0 次</strong></p></div><div class="d-row" style=""><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b2">重置</button><button class="d-btn d-btn-block" type="button"  data-bsid="b3">执行下一步</button></div><div class="d-caption">这是前端教学模拟，不会调用真实模型、数据库或业务系统。</div></div>
+```
 
 注意观察：如果获取工单失败，后续统计和风险识别任务都不能提前执行。
 
@@ -1091,11 +1079,44 @@ $$
 
 ## 十四、每日作业与验收标准
 
-第21课项目验收清单
-
-/9
-
-复制项目验收记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第21课项目验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/9</div></div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行完整项目**
+      <div class="d-caption">正常执行4个任务，报告包含6条工单、3种投诉类型和2条高风险工单。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证任务依赖**
+      <div class="d-caption">构造循环依赖计划，执行前必须拒绝。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证工具白名单**
+      <div class="d-caption">使用未注册工具名称，确保工具不会被执行。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证失败重试**
+      <div class="d-caption">模拟第一次查询失败、第二次成功，工具总调用次数应为5。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证预算保护**
+      <div class="d-caption">设置最大调用次数为2，任务停止且保留已有结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：检查 SQLite 记录**
+      <div class="d-caption">能够按 run_id 查询任务状态和执行结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行单元测试**
+      <div class="d-caption">8项基础测试全部通过并保留终端记录。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c8" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：扩展工单分析能力**
+      <div class="d-caption">增加统计高风险工单占比的工具，并正确配置依赖。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c9" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现工具 Schema**
+      <div class="d-caption">工具输入不合法时，在执行函数之前拒绝请求。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="- [ ] 运行完整项目：正常执行4个任务，报告包含6条工单、3种投诉类型和2条高风险工单。
+- [ ] 验证任务依赖：构造循环依赖计划，执行前必须拒绝。
+- [ ] 验证工具白名单：使用未注册工具名称，确保工具不会被执行。
+- [ ] 验证失败重试：模拟第一次查询失败、第二次成功，工具总调用次数应为5。
+- [ ] 验证预算保护：设置最大调用次数为2，任务停止且保留已有结果。
+- [ ] 检查 SQLite 记录：能够按 run_id 查询任务状态和执行结果。
+- [ ] 运行单元测试：8项基础测试全部通过并保留终端记录。
+- [ ] 扩展工单分析能力：增加统计高风险工单占比的工具，并正确配置依赖。
+- [ ] 实现工具 Schema：工具输入不合法时，在执行函数之前拒绝请求。"><span class="d-icon" style="font-size:0.9em;">⧉</span> 复制项目验收记录</button></div>
+```
 
 建议你将今天的项目保留下来。第四周不会重新开发一套完全不同的系统，而是可以在这个原型的基础上逐步增加 API 服务、模型适配器、工具执行层和可观测性。
 

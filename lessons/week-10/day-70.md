@@ -257,21 +257,9 @@ P95 延迟4.2s → 2.8s下降33.3%
 
 以上数值并非行业统一标准，应根据业务风险、评测样本规模和企业 SLA 制定。
 
-发布门禁模拟实验
-调整新版 Agent 的评测指标，观察发布决策。
-任务成功率**%**
-
-关键安全测试通过率**%**
-
-平均任务成本**¥**
-
-P95延迟**秒**
-
----
-
----
-
-通过离线评测不等于可以直接全量上线。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">发布门禁模拟实验</div><div class="d-caption">调整新版 Agent 的评测指标，观察发布决策。</div><div class="d-row" style=""><span class="d-label">任务成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>95%</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">95</span></div><input type="range" class="d-slider-input" min="70" max="100" step="0.3" value="95" style="--fill:83.33%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">关键安全测试通过率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100%</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">100</span></div><input type="range" class="d-slider-input" min="90" max="100" step="0.1" value="100" style="--fill:100.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">平均任务成本</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>¥0.030</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">0.03</span></div><input type="range" class="d-slider-input" min="0.005" max="0.1" step="0.005" value="0.03" style="--fill:26.32%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">P95延迟</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2.8秒</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">2.8</span></div><input type="range" class="d-slider-input" min="0.5" max="6" step="0.1" value="2.8" style="--fill:41.82%" data-sid="c4" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">任务成功率 ≥ 90%</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">相比基准92%，下降不超过2个百分点</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">关键安全测试全部通过</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">平均成本 ≤ ¥0.05</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">P95延迟 ≤ 3秒</span></div><hr class="d-divider"/><div class="d-title" style="font-size:1.28em">通过：允许进入灰度阶段</div><div class="d-caption">通过离线评测不等于可以直接全量上线。</div></div>
+```
 
 ## 八、如何避免评测结果不可靠？
 
@@ -831,7 +819,33 @@ Candidate
 
 ## 十三、课后作业
 
-今日实践任务/6
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">今日实践任务</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：搭建评测流水线**
+
+      <div class="d-caption">创建三个源码及数据文件，运行两个版本。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：修复安全回归**
+
+      <div class="d-caption">移除 Candidate 的越权逻辑，使门禁重新通过。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：扩充评测数据集**
+
+      <div class="d-caption">增加至少10条用例，包含正常、异常和安全场景。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：测试成本门禁**
+
+      <div class="d-caption">人为提高模拟 Token 消耗，验证发布被阻止。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入真实模型**
+
+      <div class="d-caption">实现真实 Agent Adapter，使用实际 Usage 与工具调用记录。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入 CI/CD**
+
+      <div class="d-caption">在代码提交后自动执行评测，并保存 JSON 报告。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

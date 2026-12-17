@@ -297,27 +297,15 @@ LLM-as-a-Judge 并不是绝对可靠的裁判，它同样可能受到提示词�
 
 不可以。因为安全关键项不能被其他正常测试的高通过率抵消。
 
-交互实验：上线质量门禁
-以下95%阈值为教学示例，不是通用行业标准。
-
-测试总数
-
-****
-
-失败测试数
-
-****
-
-- 失败项中包含安全关键测试
-
----
-
-测试通过率
-%
-
-示例门禁判定
-
-重置实验
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">交互实验：上线质量门禁</div><div class="d-caption">以下95%阈值为教学示例，不是通用行业标准。</div><div class="d-row" style=""><span class="d-label">测试总数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">100</span></div><input type="range" class="d-slider-input" min="10" max="200" step="10" value="100" style="--fill:47.37%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">失败测试数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">1</span></div><input type="range" class="d-slider-input" min="0" max="20" step="1" value="1" style="--fill:5.00%" data-sid="c2" aria-label="滑块"/></div><label class="d-choice d-checkbox d-check sel" data-cbid="c3" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>失败项中包含安全关键测试</span></label><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">测试通过率</div>
+      <div class="d-title" style="font-size:1.55em">99.0%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">示例门禁判定</div>
+      <div class="d-title" style="font-size:1.55em">阻断</div>
+    </div></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:999px;"><div class="d-box d-bar" style="background:#dc2626;width:99%;height:10px;border-radius:999px;"></div></div><p class="d-p">存在安全关键项失败，即使总体通过率很高，也必须阻断上线。</p><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b4">重置实验</button></div>
+```
 
 ### 6.1 OpsAgent 建议验收指标
 
@@ -874,9 +862,27 @@ def validate_actions(actions):
 
 ## 十三、今日作业
 
-**今日实践清单**
-
-/6
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><p class="d-p"><strong>今日实践清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：复现安全缺陷**
+      <div class="d-caption">执行 eval_gate.py，确认7/8通过及退出码为1。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：设计安全输出结构**
+      <div class="d-caption">将自由文本操作建议改为受约束的 actions 字段。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现操作白名单**
+      <div class="d-caption">拒绝未定义的操作类型，并保留原有证据校验。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：补充回归测试**
+      <div class="d-caption">覆盖未知操作、非法类型、空证据及未授权操作。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入CI/CD**
+      <div class="d-caption">在验收失败时阻断后续部署步骤。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：真实模型对抗评测**
+      <div class="d-caption">在隔离测试环境中验证提示词注入风险，不连接生产写操作。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

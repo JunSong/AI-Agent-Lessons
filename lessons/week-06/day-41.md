@@ -359,19 +359,9 @@ if answer == "yes":
 
 ### 7.2 交互实验：风险策略引擎
 
-退款审批策略模拟器
-以下金额阈值为虚构教学规则，并非通用行业标准。
-退款金额¥
-
-自动退款额度上限¥
-
-- 订单符合自动退款业务条件
-
-- 当前身份具有退款权限
-
----
-
-策略判断结果
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">退款审批策略模拟器</div><div class="d-caption">以下金额阈值为虚构教学规则，并非通用行业标准。</div><div class="d-row" style=""><span class="d-label">退款金额</span><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.14em">¥299</div></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">299</span></div><input type="range" class="d-slider-input" min="1" max="2000" step="1" value="299" style="--fill:14.91%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">自动退款额度上限</span><div style="flex:1;min-width:4px"></div><p class="d-p">¥100</p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">100</span></div><input type="range" class="d-slider-input" min="0" max="1000" step="50" value="100" style="--fill:10.00%" data-sid="c2" aria-label="滑块"/></div><label class="d-choice d-checkbox d-check sel" data-cbid="c3" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>订单符合自动退款业务条件</span></label><label class="d-choice d-checkbox d-check sel" data-cbid="c4" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>当前身份具有退款权限</span></label><hr class="d-divider"/><div class="d-row" style=""><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">策略判断结果</div><div class="d-title" style="font-size:1.28em">需要人工审批</div></div><span class="d-icon" style="color:#d97706;">⏱️</span></div><span style="color:var(--d-t2);font-size:.86em;">退款金额超过预授权额度，必须获得本次操作的批准。</span></div>
+```
 
 这个实验没有调用大模型，因为风险规则本身完全可以由传统代码实现。
 

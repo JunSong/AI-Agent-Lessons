@@ -773,9 +773,29 @@ Outbox · 消息队列 · 重试与去重
 
 ## 七、每日作业
 
-**作业完成清单**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>作业完成清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加业务操作 ID**
 
-/5
+      <div class="d-caption">同一个业务操作重试时保持 operation_id 不变，并能够区分不同执行尝试。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：区分授权与执行事件**
+
+      <div class="d-caption">增加事件类型，分别记录授权结果和业务执行结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现敏感字段过滤**
+
+      <div class="d-caption">建立字段白名单和长度限制，防止密钥及完整请求进入日志。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现独立检查点**
+
+      <div class="d-caption">使用独立文件模拟保存链头和记录数量，检测尾部删除。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：增加异常审计查询**
+
+      <div class="d-caption">查询指定租户的拒绝事件，并按操作类型统计。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

@@ -402,26 +402,23 @@ Workflow 与 Agent 执行路径对比实验
 - Agent 额外进行三次模型决策。
 - 两种方案共用一次最终报告生成，其成本暂不计入比较。
 
-企业 Agent 成本对比计算器
-以下均为可调整的假设成本，不是任何真实模型或服务的报价。
-
-单次工具成本（元）
-
-单次模型决策成本（元）
-
-每月任务量
-
-**次**
-
----
-
-Workflow 月成本
-¥
-单任务 ¥
-
-Agent 月成本
-¥
-单任务 ¥
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业 Agent 成本对比计算器</div><div class="d-caption">以下均为可调整的假设成本，不是任何真实模型或服务的报价。</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <span class="d-label">单次工具成本（元）</span>
+      <input class="d-field d-input" type="number" data-sid="c1" value="0.02" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">单次模型决策成本（元）</span>
+      <input class="d-field d-input" type="number" data-sid="c2" value="0.03" placeholder=""/>
+    </div></div><div class="d-row" style=""><span class="d-label">每月任务量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10,000 次</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">10000</span></div><input type="range" class="d-slider-input" min="1000" max="100000" step="1000" value="10000" style="--fill:9.09%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">Workflow 月成本</div>
+      <div class="d-title" style="font-size:1.55em">¥800</div>
+      <div class="d-caption">单任务 ¥0.080</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">Agent 月成本</div>
+      <div class="d-title" style="font-size:1.55em">¥1,300</div>
+      <div class="d-caption">单任务 ¥0.130</div>
+    </div></div><div class="d-box" style=""><div class="d-caption">Workflow</div><div class="d-box d-bar" style="background:var(--d-track);height:15px;border-radius:4px;"><div class="d-box d-bar" style="background:#2563eb;width:61.53846153846154%;height:15px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-caption">Agent</div><div class="d-box d-bar" style="background:var(--d-track);height:15px;border-radius:4px;"><div class="d-box d-bar" style="background:#0d9488;width:100%;height:15px;border-radius:4px;"></div></div></div><span style="font-size:.86em;">当前假设下，Agent 每月多支出 ¥500.00。</span></div>
+```
 
 这个模型没有考虑任务成功率、重试、延迟、人工审核成本等因素。
 
@@ -862,11 +859,27 @@ Workflow、LLM 与 Agent 的职责分工
 
 ## 十一、每日作业
 
-第16课作业验收清单
-
-/4 必做
-
-当前尚未收到本课作业，以上为自主验收清单。
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第16课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4 必做</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行两个版本的调查系统（必做）**
+      <div class="d-caption">四种投诉场景均能运行，工具调用顺序与预期一致。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **执行自动化测试（必做）**
+      <div class="d-caption">七项测试全部通过，保留实际测试输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现条件分支 Workflow（必做）**
+      <div class="d-caption">增加投诉分类和条件分支，使工作流减少无关工具调用。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **完成架构对比分析（必做）**
+      <div class="d-caption">比较固定 Workflow、条件 Workflow 和 Agent 模拟版本的优缺点。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现混合架构（选做）**
+      <div class="d-caption">Workflow 调用调查 Agent，调查结束后进入人工审批状态。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **增加成本统计（选做）**
+      <div class="d-caption">分别统计工具调用次数、决策次数和模拟成本。</div>
+    </span></label><div class="d-caption">当前尚未收到本课作业，以上为自主验收清单。</div></div>
+```
 
 今天最重要的作业是第三项。
 

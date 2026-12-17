@@ -371,20 +371,9 @@ $$
 
 下面通过一个交互实验理解权重的影响。
 
-记忆检索排序实验
-当前任务：设计数据库连接管理模块。所有记忆及评分均为教学模拟数据。
-
-检索数量 Top-K
-
-- 1
-
-- 3
-
-- 5
-
----
-
-实际系统需要通过评测数据确定排序策略。过期、已撤销和无权访问的记忆应在排序前排除。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">记忆检索排序实验</div><div class="d-caption">当前任务：设计数据库连接管理模块。所有记忆及评分均为教学模拟数据。</div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">相关性权重</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>60</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">60</span></div><input type="range" class="d-slider-input" min="0" max="100" step="5" value="60" style="--fill:60.00%" data-sid="c1" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">新鲜度权重</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>25</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">25</span></div><input type="range" class="d-slider-input" min="0" max="100" step="5" value="25" style="--fill:25.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">重要性权重</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>15</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">15</span></div><input type="range" class="d-slider-input" min="0" max="100" step="5" value="15" style="--fill:15.00%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-row" style="align-items:center;"><span class="d-label">检索数量 Top-K</span><div style="flex:1;min-width:4px"></div><div class="d-radiogroup" data-rgid="c4" data-value="3" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;"><label class="d-choice d-radio" data-rval="1"><span class="d-radio-dot"></span><span>1</span></label><label class="d-choice d-radio" data-rval="3"><span class="d-radio-dot"></span><span>3</span></label><label class="d-choice d-radio" data-rval="5"><span class="d-radio-dot"></span><span>5</span></label></div></div><hr class="d-divider"/><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="color:default;font-size:.86em;">1. 昨天发生数据库连接超时</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">91.8</span></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:91.75%;height:9px;border-radius:999px;"></div></div><div class="d-caption">选入上下文</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="color:default;font-size:.86em;">2. 团队使用 PostgreSQL</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">88.0</span></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:88%;height:9px;border-radius:999px;"></div></div><div class="d-caption">选入上下文</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="color:default;font-size:.86em;">3. 用户偏好 TypeScript</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">66.5</span></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:66.5%;height:9px;border-radius:999px;"></div></div><div class="d-caption">选入上下文</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;">4. 三个月前使用 MySQL</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">58.0</span></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#94a3b8;width:57.99999999999999%;height:9px;border-radius:999px;"></div></div><div class="d-caption">暂不选入</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;">5. 用户偏好深色界面</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">31.5</span></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#94a3b8;width:31.5%;height:9px;border-radius:999px;"></div></div><div class="d-caption">暂不选入</div></div><div class="d-caption">实际系统需要通过评测数据确定排序策略。过期、已撤销和无权访问的记忆应在排序前排除。</div></div>
+```
 
 注意，新鲜度不能简单地决定真实性。昨天保存的错误信息，不一定比一年前经过确认的事实更加可靠。
 
@@ -1169,23 +1158,15 @@ self.clock = clock
 
 允许测试代码控制当前时间。
 
-TTL 记忆过期实验
-记忆有效期**秒**
-
-保存后经过的时间**秒**
-
-剩余有效时间
-秒
-
-记忆状态
-
----
-
-Recall 查询结果
-
-preferred_language = TypeScript
-
-逻辑过期与物理删除是两个步骤。过期记录可以先停止使用，再由清理任务删除。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">TTL 记忆过期实验</div><div class="d-row" style=""><span class="d-label">记忆有效期</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>60 秒</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">60</span></div><input type="range" class="d-slider-input" min="10" max="120" step="10" value="60" style="--fill:45.45%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">保存后经过的时间</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>20 秒</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">20</span></div><input type="range" class="d-slider-input" min="0" max="150" step="1" value="20" style="--fill:13.33%" data-sid="c2" aria-label="滑块"/></div><div class="d-box d-bar" style="background:var(--d-track);height:14px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:33.33333333333333%;height:14px;border-radius:999px;"></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">剩余有效时间</div>
+      <div class="d-title" style="font-size:1.55em">40 秒</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">记忆状态</div>
+      <div class="d-title" style="font-size:1.28em">有效</div>
+    </div></div><hr class="d-divider"/><div class="d-caption">Recall 查询结果</div><span style="color:#16a34a;">preferred_language = TypeScript</span><div class="d-caption">逻辑过期与物理删除是两个步骤。过期记录可以先停止使用，再由清理任务删除。</div></div>
+```
 
 这种依赖注入方式能够让测试更加快速、稳定且可重复。
 
@@ -1261,11 +1242,39 @@ preferred_language = TypeScript
 
 ## 十四、每日作业
 
-第37课作业验收清单
-
-/6
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第37课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证跨进程记忆**
+      <div class="d-caption">验收标准：分别运行保存和查询命令，确认程序退出后重新启动仍能读取偏好。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成九项自动化测试**
+      <div class="d-caption">验收标准：执行 unittest，保留真实测试输出；如果失败，记录错误及修复方式。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加记忆列表功能**
+      <div class="d-caption">验收标准：实现 list_memories，只返回指定租户、指定用户的未过期记录，并增加隔离测试。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现记忆更新历史**
+      <div class="d-caption">验收标准：新增 memory_history 表，更新记忆时在同一事务中保存旧值与版本。验证两次更新后可以查询历史。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现关键词检索**
+      <div class="d-caption">验收标准：根据关键词查询记忆内容，使用参数化 SQL，限制结果数量，并排除过期和越权记录。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：实现记忆审计日志**
+      <div class="d-caption">验收标准：记录新增、更新、删除操作的操作者、时间、记录标识和结果，避免在日志中直接保存敏感内容。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第37课作业记录
+- [ ] 验证跨进程记忆
+分别运行保存和查询命令，确认程序退出后重新启动仍能读取偏好。
+- [ ] 完成九项自动化测试
+执行 unittest，保留真实测试输出；如果失败，记录错误及修复方式。
+- [ ] 增加记忆列表功能
+实现 list_memories，只返回指定租户、指定用户的未过期记录，并增加隔离测试。
+- [ ] 实现记忆更新历史
+新增 memory_history 表，更新记忆时在同一事务中保存旧值与版本。验证两次更新后可以查询历史。
+- [ ] 实现关键词检索
+根据关键词查询记忆内容，使用参数化 SQL，限制结果数量，并排除过期和越权记录。
+- [ ] 实现记忆审计日志
+记录新增、更新、删除操作的操作者、时间、记录标识和结果，避免在日志中直接保存敏感内容。">复制作业记录</button></div>
+```
 
 第四项作业尤其值得认真完成。它将帮助你理解数据库事务、记忆一致性、版本管理和可回滚设计之间的联系。
 

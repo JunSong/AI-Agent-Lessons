@@ -835,11 +835,27 @@ python3 -m unittest -v test_agent.py
 
 ## 十一、每日作业
 
-第15课作业验收清单
-
-/4 必做
-
-这是自我验收清单，尚未收到或批改你的本课作业。
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第15课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4 必做</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **运行 Agent 原型（必做）**
+      <div class="d-caption">三个模拟场景分别选择不同的诊断工具，并保存运行输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **完成自动化测试（必做）**
+      <div class="d-caption">六项 unittest 测试全部通过，并提交实际测试结果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **扩展新的故障场景（必做）**
+      <div class="d-caption">新增内存异常场景及 check_memory 工具，不破坏原有测试。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **绘制自己的 Agent 架构图（必做）**
+      <div class="d-caption">至少包含目标、决策、工具、状态、观察和终止条件。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现人工审批机制（选做）**
+      <div class="d-caption">遇到 restart_service 时进入待审批状态，不实际执行重启。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **设计模型适配接口（选做）**
+      <div class="d-caption">允许替换规则决策模块，但不改变工具执行和权限控制层。</div>
+    </span></label><div class="d-caption">这是自我验收清单，尚未收到或批改你的本课作业。</div></div>
+```
 
 另外，请思考一个架构问题：如果某个任务的执行路径已经完全确定，使用 Agent 替代传统工作流，究竟会带来什么额外收益？又会增加哪些风险？
 

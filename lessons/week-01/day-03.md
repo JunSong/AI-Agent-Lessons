@@ -489,16 +489,15 @@ $$
 
 假设我们使用一个具有 32,768 Token 上下文窗口的教学模型。你可以调整各项输入内容，观察预算变化。
 
-上下文窗口预算计算器
-模型上下文容量（假设值）
-
-总预算需求
-
-当前用户问题固定占用 500 Token。
-
-当前预算符合假设的上下文容量限制。
-
-恢复默认实验参数
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">上下文窗口预算计算器</div><span class="d-label">模型上下文容量（假设值）</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="8192">8K</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="32768">32K</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="131072">128K</button></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">总预算需求</div>
+      <div class="d-title" style="font-size:1.55em">27,096</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">剩余空间</div>
+      <div class="d-title" style="font-size:1.55em">5,672</div>
+    </div></div><div class="d-box d-bar" style="background:var(--d-track);height:24px;border-radius:6px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box d-bar" style="background:#2563eb;width:4.57763671875%;height:24px;"></div><div class="d-box d-bar" style="background:#8b5cf6;width:24.4140625%;height:24px;"></div><div class="d-box d-bar" style="background:#0d9488;width:1.52587890625%;height:24px;"></div><div class="d-box d-bar" style="background:#d97706;width:30.517578125%;height:24px;"></div><div class="d-box d-bar" style="background:#64748b;width:9.1552734375%;height:24px;"></div><div class="d-box d-bar" style="background:#16a34a;width:12.5%;height:24px;"></div></div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*2);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#2563eb;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">系统指令</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#8b5cf6;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">历史对话</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#0d9488;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">用户问题</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#d97706;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">检索文档</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#64748b;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">工具信息</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#16a34a;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">输出预留</div></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">系统指令</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">1,500</span></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">1500</span></div><input type="range" class="d-slider-input" min="0" max="10000" step="100" value="1500" style="--fill:15.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">历史对话</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">8,000</span></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">8000</span></div><input type="range" class="d-slider-input" min="0" max="40000" step="100" value="8000" style="--fill:20.00%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">检索文档</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">10,000</span></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">10000</span></div><input type="range" class="d-slider-input" min="0" max="40000" step="100" value="10000" style="--fill:25.00%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">工具信息</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">3,000</span></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">3000</span></div><input type="range" class="d-slider-input" min="0" max="10000" step="100" value="3000" style="--fill:30.00%" data-sid="c5" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">输出预留</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">4,096</span></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">4096</span></div><input type="range" class="d-slider-input" min="0" max="16000" step="100" value="4096" style="--fill:25.60%" data-sid="c6" aria-label="滑块"/></div></div><div class="d-caption">当前用户问题固定占用 500 Token。</div><span style="color:#16a34a;font-weight:600;">当前预算符合假设的上下文容量限制。</span><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b7">恢复默认实验参数</button></div>
+```
 
 ### 5.5 超过上下文窗口会发生什么？
 
@@ -843,24 +842,27 @@ $$
 
 其中价格以每百万 Token 为单位。
 
-**模型 API 成本模拟器**
-人民币计价，所有默认价格均为教学假设，不是实际供应商报价。
-
-每次输入 Token
-
-每次输出 Token
-
-输入价格（元/百万）
-
-输出价格（元/百万）
-
-每月请求次数
-
----
-
-请输入有效的非负数值。
-
-不包含缓存折扣、推理 Token 特殊计费、工具调用费用及其他服务费用。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>模型 API 成本模拟器</strong></p><div class="d-caption">人民币计价，所有默认价格均为教学假设，不是实际供应商报价。</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <span class="d-label">每次输入 Token</span>
+      <input class="d-field d-input" type="number" data-sid="c1" value="12000" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">每次输出 Token</span>
+      <input class="d-field d-input" type="number" data-sid="c2" value="1500" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">输入价格（元/百万）</span>
+      <input class="d-field d-input" type="number" data-sid="c3" value="2" placeholder=""/>
+    </div><div class="d-grid-item">
+      <span class="d-label">输出价格（元/百万）</span>
+      <input class="d-field d-input" type="number" data-sid="c4" value="8" placeholder=""/>
+    </div></div><span class="d-label">每月请求次数</span><input class="d-field d-input" type="number" data-sid="c5" value="10000" placeholder=""/><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+        <div class="d-caption">单次请求成本</div>
+        <div class="d-title" style="font-size:1.28em">¥0.0360</div>
+      </div><div class="d-grid-item">
+        <div class="d-caption">预计月度成本</div>
+        <div class="d-title" style="font-size:1.55em">¥360.00</div>
+      </div></div><div class="d-box d-bar" style="background:var(--d-track);height:18px;border-radius:4px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#2563eb;width:66.66666666666666%;"></div><div class="d-box" style="background:#0d9488;width:33.33333333333333%;"></div></div><div class="d-row" style="justify-content:between;"><div class="d-caption">输入成本 ¥240.00</div><div class="d-caption">输出成本 ¥120.00</div></div><div class="d-caption">不包含缓存折扣、推理 Token 特殊计费、工具调用费用及其他服务费用。</div></div>
+```
 
 在企业模型网关中，需要区分三个不同的指标：
 
@@ -1684,14 +1686,33 @@ class TokenizedBigram:
 
 ## 十四、今日课后作业
 
-**必做作业**
-/ 4
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;justify-content:between;"><p class="d-p"><strong>必做作业</strong></p><div class="d-caption">0 / 4</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现并测试字节级 BPE**
 
----
+      <span style="font-size:.86em;">创建四个 Python 文件，运行演示程序和全部测试。</span>
 
-**选做作业**
+      <div class="d-caption">验收标准：10 个测试通过，中文、英文、Emoji 编解码一致。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **比较不同语言的 Token 消耗**
 
-实现 Tokenizer 词表与合并规则的 JSON 持久化功能。程序重启后能够加载原有规则，并得到完全一致的编码结果。
+      <span style="font-size:.86em;">准备中文、英文、Python 代码、JSON 各一段，记录字符数、字节数和 Token 数。</span>
+
+      <div class="d-caption">验收标准：完成四组实际数据，并解释差异。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **实现上下文预算控制**
+
+      <span style="font-size:.86em;">构造一个超限工单请求，观察高优先级内容和必要内容的保留情况。</span>
+
+      <div class="d-caption">验收标准：必要内容不丢失，总预算不超限。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **完成三个失败实验**
+
+      <span style="font-size:.86em;">记录实际输出和异常信息。</span>
+
+      <div class="d-caption">验收标准：能够独立解释每个实验失败的原因。</div>
+    </span></label><hr class="d-divider"/><p class="d-p"><strong>选做作业</strong></p><p class="d-p">实现 Tokenizer 词表与合并规则的 JSON 持久化功能。程序重启后能够加载原有规则，并得到完全一致的编码结果。</p></div>
+```
 
 ### 作业数据记录表
 

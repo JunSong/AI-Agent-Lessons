@@ -337,25 +337,13 @@ answer:{tenant_id}:{auth_scope}:{query_hash}
 
 A 公司与 B 公司都存在编号为 `001` 的工单，但它们的内容完全不同。
 
-跨租户访问模拟实验
-当前已认证用户所属公司
-
-用户要求查询的公司
-
-工具执行策略
-
-- 错误实现：信任模型提供的租户 ID
-
-- 安全实现：校验可信租户上下文
-
----
-
-模拟工具调用参数
-
-公司 · 工单 001
-****
-
-本实验使用虚构数据，不连接真实企业系统。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">跨租户访问模拟实验</div><span class="d-label">当前已认证用户所属公司</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="A">A 公司</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="B">B 公司</button></div><span class="d-label">用户要求查询的公司</span><div class="d-seg" data-sid="c2"><button class="d-seg-btn" type="button" data-sid="c2" data-val="A">A 公司</button><button class="d-seg-btn sel" type="button" data-sid="c2" data-val="B">B 公司</button></div><span class="d-label">工具执行策略</span><div class="d-radiogroup" data-rgid="c3" data-value="safe" style=""><label class="d-choice d-radio" data-rval="unsafe"><span class="d-radio-dot"></span><span>错误实现：信任模型提供的租户 ID</span></label><label class="d-choice d-radio" data-rval="safe"><span class="d-radio-dot"></span><span>安全实现：校验可信租户上下文</span></label></div><hr class="d-divider"/><div class="d-caption">模拟工具调用参数</div><div class="d-box" style="background:var(--d-code-bg);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
+  "tool": "query_ticket",
+  "tenant_id": "B",
+  "ticket_id": "001"
+}</span></div><div class="d-title" style="font-size:1.14em">403 Forbidden</div><p class="d-p">请求被拒绝：目标租户不属于当前授权范围。</p><div class="d-caption">本实验使用虚构数据，不连接真实企业系统。</div></div>
+```
 
 Agent 可以理解工单查询需求、提取工单编号、调用只读工具以及总结查询结果。
 
@@ -744,9 +732,29 @@ SQLite 不提供 PostgreSQL 这种原生 RLS 机制，因此本节实践仅在�
 
 ## 八、每日作业
 
-**作业清单**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>作业清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0/5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：新增第三个租户**
 
-/5
+      <div class="d-caption">添加 C 公司及其工单，确保三个租户之间互不可见。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现租户级缓存**
+
+      <div class="d-caption">使用 tenant_id 和授权范围组成缓存 Key，验证相同问题不会串租户。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：补充安全测试**
+
+      <div class="d-caption">验证非法令牌、跨租户读取、伪造租户、权限不足及缓存串租户。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：迁移 PostgreSQL**
+
+      <div class="d-caption">使用 RLS 实现数据库层隔离，并验证不同租户的事务上下文。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：设计 Agent 租户架构**
+
+      <div class="d-caption">画出数据库、RAG、记忆、模型网关、任务队列的租户隔离方案。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

@@ -867,9 +867,29 @@ logger.info({
 
 ## 十三、每日作业
 
-**作业完成清单**
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>作业完成清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0 / 5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证新增敏感字段**
 
-/ 5
+      <div class="d-caption">添加虚构手机号、身份证号、家庭住址，确保模型不会收到这些字段。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证字段值安全**
+
+      <div class="d-caption">尝试在 category 字段中放入敏感自由文本，确保调用被拒绝。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证拒绝路径**
+
+      <div class="d-caption">使用 Spy Model 证明非法输入不会触发模型调用。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证日志安全**
+
+      <div class="d-caption">检查正常和异常处理路径是否记录了原始工单。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：设计假名化服务**
+
+      <div class="d-caption">设计身份映射表、访问权限、有效期及删除流程。</div>
+    </span></label></div>
+```
 
 ### 作业验收标准
 

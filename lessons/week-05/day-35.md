@@ -200,42 +200,21 @@ C1：普通员工住宿上限400元/晚。
 
 ## 六、交互实验：模拟企业知识检索
 
-企业知识库检索实验室
-使用虚构制度与预设相似度，观察过滤条件对检索结果的影响。
-
-当前租户
-
-- 企业 A
-
-- 企业 B
-
-员工身份
-
-- 普通员工
-
-- 高管
-
-用户问题
-
-- 住宿报销上限是多少？
-
-- 报销需要什么发票？
-
-- 启用租户与角色权限过滤
-
-- 过滤失效文档
-
-Top-K 检索数量****
-
----
-
-**检索结果：条**
-
----
-
-**模拟生成结果**
-
-。来源：。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业知识库检索实验室</div><div class="d-caption">使用虚构制度与预设相似度，观察过滤条件对检索结果的影响。</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <span class="d-label">当前租户</span>
+      <div class="d-radiogroup" data-rgid="c1" data-value="A" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;">
+        <label class="d-choice d-radio" data-rval="A"><span class="d-radio-dot"></span><span>企业 A</span></label>
+        <label class="d-choice d-radio" data-rval="B"><span class="d-radio-dot"></span><span>企业 B</span></label>
+      </div>
+    </div><div class="d-grid-item">
+      <span class="d-label">员工身份</span>
+      <div class="d-radiogroup" data-rgid="c2" data-value="employee" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;">
+        <label class="d-choice d-radio" data-rval="employee"><span class="d-radio-dot"></span><span>普通员工</span></label>
+        <label class="d-choice d-radio" data-rval="executive"><span class="d-radio-dot"></span><span>高管</span></label>
+      </div>
+    </div></div><span class="d-label">用户问题</span><div class="d-radiogroup" data-rgid="c3" data-value="hotel" style=""><label class="d-choice d-radio" data-rval="hotel"><span class="d-radio-dot"></span><span>住宿报销上限是多少？</span></label><label class="d-choice d-radio" data-rval="invoice"><span class="d-radio-dot"></span><span>报销需要什么发票？</span></label></div><label class="d-choice d-checkbox d-check sel" data-cbid="c4" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>启用租户与角色权限过滤</span></label><label class="d-choice d-checkbox d-check sel" data-cbid="c5" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>过滤失效文档</span></label><div class="d-row" style=""><span class="d-label">Top-K 检索数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3</strong></p></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">3</span></div><input type="range" class="d-slider-input" min="1" max="6" step="1" value="3" style="--fill:40.00%" data-sid="c6" aria-label="滑块"/></div><hr class="d-divider"/><p class="d-p"><strong>检索结果：1 条</strong></p><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>C1</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">相似度 0.96</div></div><p class="d-p">普通员工住宿上限400元/晚</p><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;width:96%;height:6px;border-radius:999px;"></div></div><div class="d-caption">企业 A · 普通员工 · 现行有效</div></div><hr class="d-divider"/><p class="d-p"><strong>模拟生成结果</strong></p><p class="d-p">普通员工住宿上限400元/晚。来源：C1。</p></div>
+```
 
 建议你分别关闭版本过滤和权限过滤，观察检索结果如何变化。
 
@@ -729,39 +708,9 @@ $$
 
 约为614.4 MB，不包括原文、元数据、索引结构和数据库额外开销。
 
-企业知识库容量估算器
-知识片段数量****
-
-Embedding 维度
-
-- 384
-
-- 768
-
-- 1536
-
-- 3072
-
-向量元素类型
-
-- float32
-
-- float16
-
----
-
-原始向量存储空间
-MB
-
----
-
-每次检索 Top-K****
-
-平均片段 Token 数****
-
-每次请求附加的证据 Token
-Tokens
-未计入系统提示词、用户问题、历史消息、输出 Token 和索引额外空间。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业知识库容量估算器</div><div class="d-row" style=""><span class="d-label">知识片段数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100,000</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">100000</span></div><input type="range" class="d-slider-input" min="10000" max="1000000" step="10000" value="100000" style="--fill:9.09%" data-sid="c1" aria-label="滑块"/></div><span class="d-label">Embedding 维度</span><div class="d-radiogroup" data-rgid="c2" data-value="1536" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;"><label class="d-choice d-radio" data-rval="384"><span class="d-radio-dot"></span><span>384</span></label><label class="d-choice d-radio" data-rval="768"><span class="d-radio-dot"></span><span>768</span></label><label class="d-choice d-radio" data-rval="1536"><span class="d-radio-dot"></span><span>1536</span></label><label class="d-choice d-radio" data-rval="3072"><span class="d-radio-dot"></span><span>3072</span></label></div><span class="d-label">向量元素类型</span><div class="d-radiogroup" data-rgid="c3" data-value="4" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;"><label class="d-choice d-radio" data-rval="4"><span class="d-radio-dot"></span><span>float32</span></label><label class="d-choice d-radio" data-rval="2"><span class="d-radio-dot"></span><span>float16</span></label></div><hr class="d-divider"/><div class="d-caption">原始向量存储空间</div><div class="d-title" style="font-size:1.55em">614.4 MB</div><hr class="d-divider"/><div class="d-row" style=""><span class="d-label">每次检索 Top-K</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">5</span></div><input type="range" class="d-slider-input" min="1" max="20" step="1" value="5" style="--fill:21.05%" data-sid="c4" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">平均片段 Token 数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>500</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">500</span></div><input type="range" class="d-slider-input" min="100" max="2000" step="100" value="500" style="--fill:21.05%" data-sid="c5" aria-label="滑块"/></div><div class="d-caption">每次请求附加的证据 Token</div><div class="d-title" style="font-size:1.55em">2,500 Tokens</div><div class="d-caption">未计入系统提示词、用户问题、历史消息、输出 Token 和索引额外空间。</div></div>
+```
 
 这也是为什么企业知识库不能盲目增加 Chunk 大小和 Top-K 数量。
 
@@ -844,11 +793,44 @@ RAG 主要解决的是知识获取问题，Agent 主要解决的是任务执行�
 
 ## 十四、课后作业
 
-第五周项目验收清单
-
-/7
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第五周项目验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/7</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行完整知识库原型**
+      <div class="d-caption">验收：8个测试场景全部通过，并保留实际终端输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现持久化知识库**
+      <div class="d-caption">验收：程序重启后仍可检索原有知识，重复启动不重复导入演示数据。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：新增IT权限管理制度**
+      <div class="d-caption">验收：至少新增5个知识片段，并能够返回相关证据及引用。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现文档版本切换**
+      <div class="d-caption">验收：V4生效后V3不再参与现行问答，切换操作使用数据库事务。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加证据冲突检测**
+      <div class="d-caption">验收：同范围、同业务事实存在冲突时拒答，而不是简单选择第一条证据。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入真实Embedding模型**
+      <div class="d-caption">验收：替换向量化模块，重新构建索引，并比较至少20条问题的检索效果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：封装FastAPI服务**
+      <div class="d-caption">验收：提供问答接口、输入校验及自动化接口测试。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第五周项目作业记录
+- [ ] 运行完整知识库原型
+验收：8个测试场景全部通过，并保留实际终端输出。
+- [ ] 实现持久化知识库
+验收：程序重启后仍可检索原有知识，重复启动不重复导入演示数据。
+- [ ] 新增IT权限管理制度
+验收：至少新增5个知识片段，并能够返回相关证据及引用。
+- [ ] 实现文档版本切换
+验收：V4生效后V3不再参与现行问答，切换操作使用数据库事务。
+- [ ] 增加证据冲突检测
+验收：同范围、同业务事实存在冲突时拒答，而不是简单选择第一条证据。
+- [ ] 接入真实Embedding模型
+验收：替换向量化模块，重新构建索引，并比较至少20条问题的检索效果。
+- [ ] 封装FastAPI服务
+验收：提供问答接口、输入校验及自动化接口测试。">复制作业记录</button></div>
+```
 
 建议将这个项目保留在自己的代码仓库中。后续学习 Agent 记忆、工具调用、企业权限和系统部署时，可以继续扩展，而不需要每周都从零创建一个互不相关的项目。
 
