@@ -205,7 +205,7 @@ AI-Agent-Lessons/
 ├── lessons/               84 篇课文，按周分目录
 │   ├── week-01/day-01.md … day-07.md
 │   └── …
-├── docs/LICENSE-CHOICES.md 协议选型对比（已选定方案 F）
+├── docs/LICENSE-CHOICES.md 开源协议选型对比与决策记录
 └── assets/sponsor/         赞赏码图片
 ```
 
@@ -229,7 +229,7 @@ AI-Agent-Lessons/
 
 ## 开源协议
 
-本项目采用**双许可（方案 F）**：
+本项目采用**双许可**：
 
 - **代码与配置**（构建脚本、`curriculum.yaml` / `catalog.json` 的数据结构、示例代码）：[MIT](LICENSE)，可自由使用（含商用）。
 - **课程内容**（84 篇课文、大纲、讲解、图表文字、自测题）：[CC BY-NC-SA 4.0](CONTENT_LICENSE.md)，可署名转载、翻译、演绎与非商业教学，**禁止商业使用**，衍生作品须以相同协议开放。
