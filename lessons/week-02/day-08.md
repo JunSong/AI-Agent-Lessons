@@ -51,6 +51,37 @@ license: CC-BY-NC-SA-4.0
 
 Prompt Engineering，即提示词工程，是通过设计、组织、验证和迭代模型输入，使模型输出更加符合任务目标的一套工程方法。
 
+```svg
+<svg viewBox="0 0 340 280" width="100%">
+    <rect x="65" y="8" width="210" height="36" rx="7" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="170" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">人类业务需求</text>
+    <path d="M170 44 V64 H83 V83 M170 64 H257 V83" stroke="#94a3b8" fill="none"></path>
+    <rect x="5" y="83" width="155" height="45" rx="6" fill="#dc2626" fill-opacity=".07" stroke="#dc2626"></rect>
+    <text x="82" y="101" text-anchor="middle" font-size="12" fill="#dc2626">模糊的自然语言</text>
+    <text x="82" y="117" text-anchor="middle" font-size="10" fill="currentColor">帮我分析一下</text>
+    <rect x="180" y="83" width="155" height="45" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+    <text x="257" y="101" text-anchor="middle" font-size="12" fill="#2563eb">工程化任务描述</text>
+    <text x="257" y="117" text-anchor="middle" font-size="10" fill="currentColor">目标 · 规则 · 输出</text>
+
+      <path d="M82 128 V151" stroke="#94a3b8"></path>
+      <rect x="22" y="151" width="120" height="34" rx="6" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed"></rect>
+      <text x="82" y="172" font-size="12" text-anchor="middle" fill="currentColor">同一个 LLM</text>
+      <path d="M82 185 V210" stroke="#94a3b8"></path>
+
+      <path d="M257 128 V151" stroke="#94a3b8"></path>
+      <rect x="197" y="151" width="120" height="34" rx="6" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed"></rect>
+      <text x="257" y="172" font-size="12" text-anchor="middle" fill="currentColor">同一个 LLM</text>
+      <path d="M257 185 V210" stroke="#94a3b8"></path>
+
+    <rect x="5" y="210" width="155" height="58" rx="6" fill="#dc2626" fill-opacity=".07" stroke="#dc2626"></rect>
+    <text x="82" y="230" text-anchor="middle" font-size="12" fill="currentColor">输出方向不明确</text>
+    <text x="82" y="248" text-anchor="middle" font-size="10" fill="currentColor">难以自动验收</text>
+    <rect x="180" y="210" width="155" height="58" rx="6" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+    <text x="257" y="230" text-anchor="middle" font-size="12" fill="currentColor">输出目标明确</text>
+    <text x="257" y="248" text-anchor="middle" font-size="10" fill="currentColor">可进一步程序校验</text>
+  </svg>
+```
+
 OpenAI 和 Anthropic 的官方提示词指南都强调明确任务、提供必要信息、减少歧义以及持续迭代的重要性。
 
 ### 2.2 为什么 Prompt Engineering 会出现？
@@ -119,6 +150,34 @@ Prompt B：从科技行业角度看，苹果是一种类型的
 因此，Prompt 并不是在运行时修改模型权重，而是在改变模型推理时的输入条件。
 
 ### 3.2 Prompt、RAG、微调之间的区别
+
+```svg
+<svg viewBox="0 0 340 250" width="100%">
+
+      <rect x="5" y="8" width="220" height="52" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="15" y="28" font-size="12" font-weight="bold" fill="#2563eb">Prompt Engineering</text>
+      <text x="15" y="46" font-size="10" fill="currentColor">改变任务指令和输入条件</text>
+      <path d="M225 34 H250" stroke="#94a3b8"></path>
+      <rect x="250" y="15" width="85" height="38" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="292" y="38" font-size="11" text-anchor="middle" fill="currentColor">输入层面</text>
+
+      <rect x="5" y="78" width="220" height="52" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="15" y="98" font-size="12" font-weight="bold" fill="#0d9488">RAG 检索增强生成</text>
+      <text x="15" y="116" font-size="10" fill="currentColor">检索外部资料并补充上下文</text>
+      <path d="M225 104 H250" stroke="#94a3b8"></path>
+      <rect x="250" y="85" width="85" height="38" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="292" y="108" font-size="11" text-anchor="middle" fill="currentColor">输入层面</text>
+
+      <rect x="5" y="148" width="220" height="52" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="15" y="168" font-size="12" font-weight="bold" fill="#7c3aed">Fine-tuning 微调</text>
+      <text x="15" y="186" font-size="10" fill="currentColor">通过训练改变模型或适配器参数</text>
+      <path d="M225 174 H250" stroke="#94a3b8"></path>
+      <rect x="250" y="155" width="85" height="38" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="292" y="178" font-size="11" text-anchor="middle" fill="currentColor">改变参数</text>
+
+    <text x="170" y="232" font-size="11" text-anchor="middle" fill="currentColor">三种方法可以组合使用，并不相互排斥</text>
+  </svg>
+```
 
 例如，开发企业客服助手：
 
@@ -350,6 +409,41 @@ OpenAI 的 API 文档对不同消息角色的指令优先关系有明确说明�
 
 它应该像普通软件组件一样接受版本管理、测试和发布控制。
 
+```svg
+<svg viewBox="0 0 340 315" width="100%">
+
+      <rect x="95" y="5" width="150" height="42" rx="7" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="170" y="30" text-anchor="middle" font-size="12" fill="currentColor">定义业务目标</text>
+
+      <rect x="185" y="75" width="150" height="42" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="260" y="100" text-anchor="middle" font-size="12" fill="currentColor">设计 Prompt</text>
+
+      <rect x="185" y="155" width="150" height="42" rx="7" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="260" y="180" text-anchor="middle" font-size="12" fill="currentColor">运行测试样本</text>
+
+      <rect x="95" y="235" width="150" height="42" rx="7" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="260" text-anchor="middle" font-size="12" fill="currentColor">评估与发布</text>
+
+      <rect x="5" y="155" width="150" height="42" rx="7" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="80" y="180" text-anchor="middle" font-size="12" fill="currentColor">分析失败原因</text>
+
+      <rect x="5" y="75" width="150" height="42" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="80" y="100" text-anchor="middle" font-size="12" fill="currentColor">修改并版本化</text>
+
+    <g stroke="#94a3b8" fill="none" stroke-width="1.4">
+      <path d="M170 47 V60 H260 V75 l-4 -5 m4 5 l4 -5"></path>
+      <path d="M260 117 V155 l-4 -5 m4 5 l4 -5"></path>
+      <path d="M260 197 V218 H170 V235 l-4 -5 m4 5 l4 -5"></path>
+      <path d="M185 176 H155 l5 -4 m-5 4 l5 4"></path>
+      <path d="M80 155 V117 l-4 5 m4 -5 l4 5"></path>
+      <path d="M155 96 H185 l-5 -4 m5 4 l-5 4"></path>
+    </g>
+    <text x="170" y="168" font-size="9" text-anchor="middle" fill="#d97706">失败</text>
+    <text x="270" y="214" font-size="10" fill="#0d9488">通过</text>
+    <text x="170" y="300" font-size="11" text-anchor="middle" fill="currentColor">Prompt 是需要持续维护的软件资产</text>
+  </svg>
+```
+
 建议在每次模型调用记录中保留 Prompt 版本、模型版本、用量、执行结果和必要的评测信息。
 
 例如：
@@ -375,6 +469,40 @@ OpenAI 官方文档同样建议对生产 Prompt 进行代码化管理，并建�
 今天我们将扩展 Day 07 的模型适配设计。
 
 不重新引入模型 SDK，也不引入 LangChain，而是增加三个组件：Prompt Builder、Validator 和 Evaluation。
+
+```svg
+<svg viewBox="0 0 340 300" width="100%">
+
+      <rect x="30" y="5" width="280" height="34" rx="6" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="170" y="26" font-size="12" text-anchor="middle" fill="currentColor">企业工单输入</text>
+
+      <rect x="30" y="55" width="280" height="34" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="76" font-size="12" text-anchor="middle" fill="currentColor">Prompt Builder</text>
+
+      <rect x="30" y="105" width="280" height="34" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="170" y="126" font-size="12" text-anchor="middle" fill="currentColor">Day 07 模型 Provider 接口</text>
+
+      <rect x="30" y="155" width="280" height="34" rx="6" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="170" y="176" font-size="12" text-anchor="middle" fill="currentColor">JSON 解析与业务校验</text>
+
+      <rect x="30" y="205" width="280" height="34" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="226" font-size="12" text-anchor="middle" fill="currentColor">结构化工单分类建议</text>
+
+      <rect x="30" y="255" width="280" height="34" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="276" font-size="12" text-anchor="middle" fill="currentColor">评测与版本记录</text>
+
+      <path d="M170 39 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 89 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 139 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 189 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 239 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+  </svg>
+```
 
 ### 7.1 项目目录
 
@@ -925,6 +1053,43 @@ Prompt 的表现会受到模型架构、训练方式、指令遵循能力和模�
 ---
 
 ## 十三、今天的知识结构图
+
+```svg
+<svg viewBox="0 0 340 340" width="100%">
+    <rect x="50" y="5" width="240" height="40" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="170" y="30" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">Prompt Engineering</text>
+    <path d="M170 45 V62 H85 V78 M170 62 H255 V78" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="78" width="160" height="48" rx="6" fill="#7c3aed" fill-opacity=".07" stroke="#7c3aed"></rect>
+      <text x="85" y="96" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">底层原理</text>
+      <text x="85" y="113" font-size="10" text-anchor="middle" fill="currentColor">改变条件概率分布</text>
+
+      <rect x="175" y="78" width="160" height="48" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="255" y="96" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">任务设计</text>
+      <text x="255" y="113" font-size="10" text-anchor="middle" fill="currentColor">角色、任务、上下文</text>
+
+      <rect x="5" y="145" width="160" height="48" rx="6" fill="#d97706" fill-opacity=".07" stroke="#d97706"></rect>
+      <text x="85" y="163" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">业务约束</text>
+      <text x="85" y="180" font-size="10" text-anchor="middle" fill="currentColor">规则、异常、边界</text>
+
+      <rect x="175" y="145" width="160" height="48" rx="6" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="255" y="163" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">输出设计</text>
+      <text x="255" y="180" font-size="10" text-anchor="middle" fill="currentColor">格式、类型、枚举</text>
+
+      <rect x="5" y="212" width="160" height="48" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="85" y="230" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">工程管理</text>
+      <text x="85" y="247" font-size="10" text-anchor="middle" fill="currentColor">版本、测试、回滚</text>
+
+      <rect x="175" y="212" width="160" height="48" rx="6" fill="#7c3aed" fill-opacity=".07" stroke="#7c3aed"></rect>
+      <text x="255" y="230" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">模型评测</text>
+      <text x="255" y="247" font-size="10" text-anchor="middle" fill="currentColor">准确率、成本、安全</text>
+
+    <path d="M85 126 V145 M255 126 V145 M85 193 V212 M255 193 V212 M85 260 V275 H170 V290 M255 260 V275 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="20" y="290" width="300" height="43" rx="7" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="170" y="308" font-size="13" font-weight="bold" text-anchor="middle" fill="#0d9488">可测试的企业 AI 任务组件</text>
+    <text x="170" y="323" font-size="10" text-anchor="middle" fill="currentColor">明确输入 · 明确输出 · 明确责任边界</text>
+  </svg>
+```
 
 ---
 

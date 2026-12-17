@@ -47,6 +47,61 @@ license: CC-BY-NC-SA-4.0
 
 ## 三、企业 Agent 整体部署架构
 
+```svg
+<svg viewBox="0 0 350 520" width="100%">
+    <rect x="85" y="8" width="180" height="38" rx="6" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="175" y="31" font-size="12" text-anchor="middle" fill="currentColor">Web / 企业应用 / CLI</text>
+    <path d="M175 46 V66" stroke="#94a3b8" stroke-width="1.5"></path>
+    <rect x="65" y="66" width="220" height="48" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="175" y="85" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">API Gateway</text>
+    <text x="175" y="102" font-size="10" text-anchor="middle" fill="currentColor">认证 / 限流 / 请求校验</text>
+    <path d="M175 114 V134" stroke="#94a3b8"></path>
+    <rect x="65" y="134" width="220" height="48" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="175" y="153" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Agent API Service</text>
+    <text x="175" y="170" font-size="10" text-anchor="middle" fill="currentColor">创建任务 / 查询状态</text>
+    <path d="M175 182 V195 H80 V210 M175 195 H270 V210" stroke="#94a3b8" fill="none"></path>
+    <rect x="10" y="210" width="140" height="46" rx="6" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="80" y="229" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Task Queue</text>
+    <text x="80" y="244" font-size="10" text-anchor="middle" fill="currentColor">待执行任务</text>
+    <rect x="200" y="210" width="140" height="46" rx="6" fill="#0891b2" fill-opacity=".08" stroke="#0891b2"></rect>
+    <text x="270" y="229" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Database</text>
+    <text x="270" y="244" font-size="10" text-anchor="middle" fill="currentColor">状态 / 结果 / 审计</text>
+    <path d="M80 256 V275 H175 V288 M270 256 V275 H175" stroke="#94a3b8" fill="none"></path>
+    <rect x="35" y="288" width="280" height="85" rx="6" fill="#7c3aed" fill-opacity=".06" stroke="#7c3aed"></rect>
+    <text x="175" y="308" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Agent Worker / Runtime</text>
+
+      <rect x="45" y="321" width="62" height="35" rx="4" fill="#7c3aed" fill-opacity=".1"></rect>
+      <text x="76" y="342" font-size="10" text-anchor="middle" fill="currentColor">任务规划</text>
+
+      <rect x="111" y="321" width="62" height="35" rx="4" fill="#7c3aed" fill-opacity=".1"></rect>
+      <text x="142" y="342" font-size="10" text-anchor="middle" fill="currentColor">模型推理</text>
+
+      <rect x="177" y="321" width="62" height="35" rx="4" fill="#7c3aed" fill-opacity=".1"></rect>
+      <text x="208" y="342" font-size="10" text-anchor="middle" fill="currentColor">权限校验</text>
+
+      <rect x="243" y="321" width="62" height="35" rx="4" fill="#7c3aed" fill-opacity=".1"></rect>
+      <text x="274" y="342" font-size="10" text-anchor="middle" fill="currentColor">工具执行</text>
+
+    <path d="M175 373 V390 H60 V405 M175 390 V405 M175 390 H290 V405" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="405" width="110" height="48" rx="5" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+      <text x="60" y="424" font-size="10" text-anchor="middle" fill="currentColor">Model Gateway</text>
+      <text x="60" y="440" font-size="10" text-anchor="middle" fill="currentColor">模型 / 额度</text>
+
+      <rect x="120" y="405" width="110" height="48" rx="5" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+      <text x="175" y="424" font-size="10" text-anchor="middle" fill="currentColor">Knowledge Base</text>
+      <text x="175" y="440" font-size="10" text-anchor="middle" fill="currentColor">知识库检索</text>
+
+      <rect x="235" y="405" width="110" height="48" rx="5" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+      <text x="290" y="424" font-size="10" text-anchor="middle" fill="currentColor">Business Tools</text>
+      <text x="290" y="440" font-size="10" text-anchor="middle" fill="currentColor">业务系统</text>
+
+    <rect x="5" y="475" width="340" height="38" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="175" y="491" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">横切基础设施</text>
+    <text x="175" y="505" font-size="10" text-anchor="middle" fill="currentColor">日志 / Metrics / Traces / CI/CD / 告警</text>
+  </svg>
+```
+
 图1：企业 Agent 参考部署架构。今天实现其中的最小可运行子集。
 
 ### 3.1 各组件为什么存在？
@@ -73,6 +128,38 @@ license: CC-BY-NC-SA-4.0
 
 假设用户提交一个耗时30秒的任务。如果服务器立即返回任务 ID，用户就可以通过任务 ID 查询执行状态，而不必一直保持原来的 HTTP 连接。
 
+```svg
+<svg viewBox="0 0 340 285" width="100%">
+
+      <rect x="110" y="5" width="110" height="48" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="165" y="24" font-size="11" font-weight="bold" text-anchor="middle" fill="#64748b">QUEUED</text>
+      <text x="165" y="41" font-size="10" text-anchor="middle" fill="currentColor">等待执行</text>
+
+      <rect x="110" y="75" width="110" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="165" y="94" font-size="11" font-weight="bold" text-anchor="middle" fill="#2563eb">RUNNING</text>
+      <text x="165" y="111" font-size="10" text-anchor="middle" fill="currentColor">正在执行</text>
+
+      <rect x="5" y="155" width="110" height="48" rx="6" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="60" y="174" font-size="11" font-weight="bold" text-anchor="middle" fill="#059669">SUCCEEDED</text>
+      <text x="60" y="191" font-size="10" text-anchor="middle" fill="currentColor">执行成功</text>
+
+      <rect x="115" y="155" width="110" height="48" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".07"></rect>
+      <text x="170" y="174" font-size="11" font-weight="bold" text-anchor="middle" fill="#dc2626">FAILED</text>
+      <text x="170" y="191" font-size="10" text-anchor="middle" fill="currentColor">执行失败</text>
+
+      <rect x="225" y="155" width="110" height="48" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".07"></rect>
+      <text x="280" y="174" font-size="11" font-weight="bold" text-anchor="middle" fill="#d97706">BLOCKED</text>
+      <text x="280" y="191" font-size="10" text-anchor="middle" fill="currentColor">权限拦截</text>
+
+    <path d="M165 53 V75 M165 123 V139 H60 V155 M165 139 H170 V155 M165 139 H280 V155" stroke="#94a3b8" fill="none"></path>
+    <path d="M110 99 H85 V29 H110" stroke="#d97706" stroke-dasharray="4 3" fill="none"></path>
+    <text x="40" y="68" font-size="10" fill="#d97706">恢复重试</text>
+    <rect x="20" y="230" width="300" height="45" rx="5" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="248" font-size="11" text-anchor="middle" fill="currentColor">状态转换必须由程序控制</text>
+    <text x="170" y="264" font-size="10" text-anchor="middle" fill="currentColor">不能由模型任意修改任务状态</text>
+  </svg>
+```
+
 图2：本课使用的简化任务状态机。
 
 实际生产系统还可能包含 `CANCELLED`、`WAITING_APPROVAL`、`RETRYING` 和 `EXPIRED` 等状态。
@@ -81,9 +168,55 @@ license: CC-BY-NC-SA-4.0
 
 **同步模式**
 
+```svg
+<svg viewBox="0 0 330 110" width="100%">
+    <text x="35" y="12" font-size="11" text-anchor="middle" fill="currentColor">客户端</text>
+    <text x="165" y="12" font-size="11" text-anchor="middle" fill="currentColor">API</text>
+    <text x="295" y="12" font-size="11" text-anchor="middle" fill="currentColor">Agent</text>
+
+      <line x1="35" y1="20" x2="35" y2="105" stroke="#94a3b8" stroke-dasharray="3 3"></line>
+
+      <line x1="165" y1="20" x2="165" y2="105" stroke="#94a3b8" stroke-dasharray="3 3"></line>
+
+      <line x1="295" y1="20" x2="295" y2="105" stroke="#94a3b8" stroke-dasharray="3 3"></line>
+
+    <path d="M35 30 H165 V45 H295 V85 H165 V100 H35" stroke="#2563eb" stroke-width="1.5" fill="none"></path>
+    <text x="100" y="27" font-size="10" text-anchor="middle" fill="currentColor">提交请求</text>
+    <text x="230" y="42" font-size="10" text-anchor="middle" fill="currentColor">执行任务</text>
+    <rect x="10" y="38" width="50" height="54" rx="3" fill="#d97706" fill-opacity=".13"></rect>
+    <text x="35" y="67" font-size="10" text-anchor="middle" fill="#d97706">等待中</text>
+    <text x="100" y="96" font-size="10" text-anchor="middle" fill="currentColor">最终结果</text>
+  </svg>
+```
+
 ---
 
 **异步模式**
+
+```svg
+<svg viewBox="0 0 330 150" width="100%">
+    <text x="35" y="12" font-size="11" text-anchor="middle" fill="currentColor">客户端</text>
+    <text x="165" y="12" font-size="11" text-anchor="middle" fill="currentColor">API / DB</text>
+    <text x="295" y="12" font-size="11" text-anchor="middle" fill="currentColor">Worker</text>
+
+      <line x1="35" y1="20" x2="35" y2="145" stroke="#94a3b8" stroke-dasharray="3 3"></line>
+
+      <line x1="165" y1="20" x2="165" y2="145" stroke="#94a3b8" stroke-dasharray="3 3"></line>
+
+      <line x1="295" y1="20" x2="295" y2="145" stroke="#94a3b8" stroke-dasharray="3 3"></line>
+
+    <path d="M35 30 H165 V48 H35" stroke="#2563eb" stroke-width="1.5" fill="none"></path>
+    <text x="100" y="27" font-size="10" text-anchor="middle" fill="currentColor">提交任务</text>
+    <text x="100" y="45" font-size="10" text-anchor="middle" fill="#059669">202 + Task ID</text>
+    <path d="M295 60 H165 M165 72 H295 M295 110 H165" stroke="#7c3aed" stroke-width="1.5" fill="none"></path>
+    <text x="230" y="57" font-size="10" text-anchor="middle" fill="currentColor">领取任务</text>
+    <text x="230" y="106" font-size="10" text-anchor="middle" fill="currentColor">保存结果</text>
+    <rect x="283" y="75" width="24" height="29" rx="3" fill="#7c3aed" fill-opacity=".2"></rect>
+    <path d="M35 125 H165 V140 H35" stroke="#059669" stroke-width="1.5" fill="none"></path>
+    <text x="100" y="122" font-size="10" text-anchor="middle" fill="currentColor">查询任务状态</text>
+    <text x="100" y="137" font-size="10" text-anchor="middle" fill="currentColor">返回结果</text>
+  </svg>
+```
 
 图3：异步任务使 HTTP 请求生命周期与 Agent 执行生命周期分离。
 
@@ -285,6 +418,31 @@ def recover():
 假设有两个 Worker 同时查询任务队列。
 
 如果查询和更新之间没有原子性保障，就可能出现以下情况：
+
+```svg
+<svg viewBox="0 0 340 175" width="100%">
+    <text x="50" y="15" font-size="12" text-anchor="middle" fill="currentColor">Worker A</text>
+    <text x="170" y="15" font-size="12" text-anchor="middle" fill="currentColor">Database</text>
+    <text x="290" y="15" font-size="12" text-anchor="middle" fill="currentColor">Worker B</text>
+
+      <line x1="50" y1="25" x2="50" y2="150" stroke="#94a3b8" stroke-dasharray="3 3"></line>
+
+      <line x1="170" y1="25" x2="170" y2="150" stroke="#94a3b8" stroke-dasharray="3 3"></line>
+
+      <line x1="290" y1="25" x2="290" y2="150" stroke="#94a3b8" stroke-dasharray="3 3"></line>
+
+    <path d="M50 35 H170 M290 55 H170 M170 75 H50 M170 95 H290" stroke="#2563eb" stroke-width="1.5"></path>
+    <text x="110" y="31" font-size="10" text-anchor="middle" fill="currentColor">查询任务</text>
+    <text x="230" y="51" font-size="10" text-anchor="middle" fill="currentColor">查询任务</text>
+    <text x="110" y="71" font-size="10" text-anchor="middle" fill="currentColor">Task 001</text>
+    <text x="230" y="91" font-size="10" text-anchor="middle" fill="currentColor">Task 001</text>
+    <rect x="10" y="110" width="80" height="35" rx="5" fill="#dc2626" fill-opacity=".12"></rect>
+    <rect x="250" y="110" width="80" height="35" rx="5" fill="#dc2626" fill-opacity=".12"></rect>
+    <text x="50" y="131" font-size="10" text-anchor="middle" fill="#dc2626">执行001</text>
+    <text x="290" y="131" font-size="10" text-anchor="middle" fill="#dc2626">执行001</text>
+    <text x="170" y="168" font-size="11" font-weight="bold" text-anchor="middle" fill="#dc2626">同一个任务被重复领取</text>
+  </svg>
+```
 
 图4：非原子任务领取可能导致重复执行。
 
@@ -759,6 +917,30 @@ volumes:
 
 Docker Compose 官方文档明确区分了容器已经启动与服务已经就绪。使用 `healthcheck` 配合 `service_healthy`，可以让依赖服务在健康检查通过之后再启动。
 
+```svg
+<svg viewBox="0 0 340 250" width="100%">
+    <rect x="5" y="5" width="330" height="240" rx="8" fill="#64748b" fill-opacity=".04" stroke="#94a3b8" stroke-dasharray="5 3"></rect>
+    <text x="170" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Docker Host</text>
+    <rect x="70" y="38" width="200" height="30" rx="5" fill="#64748b" fill-opacity=".1"></rect>
+    <text x="170" y="57" font-size="11" text-anchor="middle" fill="currentColor">enterprise-agent:1.0.0</text>
+    <path d="M170 68 V85 H85 V98 M170 85 H255 V98" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="15" y="98" width="140" height="60" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="85" y="120" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">API Container</text>
+      <text x="85" y="139" font-size="10" text-anchor="middle" fill="currentColor">Uvicorn :8000</text>
+      <path d="M85 158 V175 H170 V190" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="185" y="98" width="140" height="60" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="255" y="120" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Worker Container</text>
+      <text x="255" y="139" font-size="10" text-anchor="middle" fill="currentColor">python worker.py</text>
+      <path d="M255 158 V175 H170 V190" stroke="#94a3b8" fill="none"></path>
+
+    <rect x="65" y="190" width="210" height="43" rx="6" stroke="#0891b2" fill="#0891b2" fill-opacity=".08"></rect>
+    <text x="170" y="207" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Named Volume</text>
+    <text x="170" y="222" font-size="10" text-anchor="middle" fill="currentColor">/data/agent.db</text>
+  </svg>
+```
+
 图5：同一个镜像启动两种服务，共享持久化数据卷。
 
 ### 9.3 启动容器
@@ -821,6 +1003,36 @@ docker compose start worker
 
 ### 10.2 为什么任务恢复需要幂等性？
 
+```svg
+<svg viewBox="0 0 340 270" width="100%">
+
+      <rect x="40" y="5" width="260" height="43" rx="5" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="170" y="22" font-size="12" text-anchor="middle" fill="currentColor">Worker 领取任务</text>
+      <text x="170" y="37" font-size="10" text-anchor="middle" fill="currentColor">状态：RUNNING</text>
+      <path d="M170 48 V58" stroke="#94a3b8"></path>
+
+      <rect x="40" y="58" width="260" height="43" rx="5" fill="#7c3aed" fill-opacity=".07" stroke="#7c3aed"></rect>
+      <text x="170" y="75" font-size="12" text-anchor="middle" fill="currentColor">调用业务工具</text>
+      <text x="170" y="90" font-size="10" text-anchor="middle" fill="currentColor">外部操作可能已经成功</text>
+      <path d="M170 101 V111" stroke="#94a3b8"></path>
+
+      <rect x="40" y="111" width="260" height="43" rx="5" fill="#dc2626" fill-opacity=".07" stroke="#dc2626"></rect>
+      <text x="170" y="128" font-size="12" text-anchor="middle" fill="currentColor">Worker 意外退出</text>
+      <text x="170" y="143" font-size="10" text-anchor="middle" fill="currentColor">任务结果尚未保存</text>
+      <path d="M170 154 V164" stroke="#94a3b8"></path>
+
+      <rect x="40" y="164" width="260" height="43" rx="5" fill="#d97706" fill-opacity=".07" stroke="#d97706"></rect>
+      <text x="170" y="181" font-size="12" text-anchor="middle" fill="currentColor">重启后恢复任务</text>
+      <text x="170" y="196" font-size="10" text-anchor="middle" fill="currentColor">再次进入 QUEUED</text>
+      <path d="M170 207 V217" stroke="#94a3b8"></path>
+
+      <rect x="40" y="217" width="260" height="43" rx="5" fill="#dc2626" fill-opacity=".07" stroke="#dc2626"></rect>
+      <text x="170" y="234" font-size="12" text-anchor="middle" fill="currentColor">重新执行</text>
+      <text x="170" y="249" font-size="10" text-anchor="middle" fill="currentColor">可能重复产生业务副作用</text>
+
+  </svg>
+```
+
 图6：任务状态恢复并不能自动消除重复业务操作。
 
 本课只开放只读订单查询，因此重复执行的风险相对较低。
@@ -830,6 +1042,41 @@ docker compose start worker
 同时，本课的 `recover()` 只适用于单 Worker 部署。多 Worker 环境需要任务租约、心跳、过期判断和防止旧 Worker 继续提交结果的机制。
 
 ## 十一、如何建立 CI/CD 发布流水线？
+
+```svg
+<svg viewBox="0 0 340 310" width="100%">
+
+      <rect x="35" y="5" width="270" height="40" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="170" y="21" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Git Commit / Pull Request</text>
+      <text x="170" y="35" font-size="10" text-anchor="middle" fill="currentColor">代码变更</text>
+      <path d="M170 45 V55" stroke="#94a3b8"></path>
+
+      <rect x="35" y="55" width="270" height="40" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="71" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">CI：自动测试</text>
+      <text x="170" y="85" font-size="10" text-anchor="middle" fill="currentColor">单元测试 / 集成测试 / 行为评测</text>
+      <path d="M170 95 V105" stroke="#94a3b8"></path>
+
+      <rect x="35" y="105" width="270" height="40" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="121" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Build：构建镜像</text>
+      <text x="170" y="135" font-size="10" text-anchor="middle" fill="currentColor">固定版本 / 安全扫描</text>
+      <path d="M170 145 V155" stroke="#94a3b8"></path>
+
+      <rect x="35" y="155" width="270" height="40" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="170" y="171" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Staging：预发布环境</text>
+      <text x="170" y="185" font-size="10" text-anchor="middle" fill="currentColor">部署验证 / 故障恢复测试</text>
+      <path d="M170 195 V205" stroke="#94a3b8"></path>
+
+      <rect x="35" y="205" width="270" height="40" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".07"></rect>
+      <text x="170" y="221" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Release Gate：发布门禁</text>
+      <text x="170" y="235" font-size="10" text-anchor="middle" fill="currentColor">评测达标 / 人工审批</text>
+      <path d="M170 245 V255" stroke="#94a3b8"></path>
+
+      <rect x="35" y="255" width="270" height="40" rx="5" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="170" y="271" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Production：生产发布</text>
+      <text x="170" y="285" font-size="10" text-anchor="middle" fill="currentColor">监控 / 灰度 / 回滚</text>
+
+  </svg>
+```
 
 图7：企业 Agent 的完整发布链路。
 
@@ -913,6 +1160,25 @@ eval-v6
 ### 13.1 是否必须使用 Kubernetes？
 
 不一定。
+
+```svg
+<svg viewBox="0 0 340 225" width="100%">
+
+      <rect x="10" y="125" width="100" height="85" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"></rect>
+      <text x="60" y="147" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">单机部署</text>
+      <text x="60" y="165" font-size="10" text-anchor="middle" fill="currentColor">验证业务</text>
+
+      <rect x="120" y="75" width="100" height="135" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="170" y="97" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">容器化部署</text>
+      <text x="170" y="115" font-size="10" text-anchor="middle" fill="currentColor">稳定交付</text>
+
+      <rect x="230" y="25" width="100" height="185" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".1"></rect>
+      <text x="280" y="47" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">集群部署</text>
+      <text x="280" y="65" font-size="10" text-anchor="middle" fill="currentColor">弹性与高可用</text>
+
+    <text x="170" y="223" font-size="10" text-anchor="middle" fill="currentColor">随业务规模与可靠性要求逐步演进</text>
+  </svg>
+```
 
 对于刚刚验证商业价值的企业 Agent，单机容器化部署可能已经足够。过早引入复杂集群会增加运维成本和系统复杂度。
 

@@ -48,6 +48,41 @@ text = "请帮我重置密码"
 
 字符串需要经过编码和向量化，才能参与这些计算。
 
+```svg
+<svg viewBox="0 0 340 390" width="100%">
+
+      <rect x="25" y="5" width="290" height="57" rx="9" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="170" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748b">原始文本</text>
+      <text x="170" y="46" text-anchor="middle" font-size="12" fill="currentColor">请帮我重置密码</text>
+
+      <rect x="25" y="81" width="290" height="57" rx="9" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="102" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">Tokenizer 分词</text>
+      <text x="170" y="122" text-anchor="middle" font-size="12" fill="currentColor">请 | 帮我 | 重置 | 密码</text>
+
+      <rect x="25" y="157" width="290" height="57" rx="9" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="170" y="178" text-anchor="middle" font-size="14" font-weight="bold" fill="#7c3aed">Token ID 序列</text>
+      <text x="170" y="198" text-anchor="middle" font-size="12" fill="currentColor">[105, 206, 307, 408]</text>
+
+      <rect x="25" y="233" width="290" height="57" rx="9" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="254" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d9488">Embedding 向量</text>
+      <text x="170" y="274" text-anchor="middle" font-size="12" fill="currentColor">每个 ID 映射为一个向量</text>
+
+      <rect x="25" y="309" width="290" height="57" rx="9" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="170" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#d97706">Transformer</text>
+      <text x="170" y="350" text-anchor="middle" font-size="12" fill="currentColor">注意力机制与神经网络计算</text>
+
+      <path d="M170 62 V81 M165 76 L170 81 L175 76" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 138 V157 M165 152 L170 157 L175 152" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 214 V233 M165 228 L170 233 L175 228" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 290 V309 M165 304 L170 309 L175 304" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+    <text x="170" y="383" font-size="10" text-anchor="middle" fill="currentColor">分词结果及 ID 均为教学模拟</text>
+  </svg>
+```
+
 图 2-1：文本进入大语言模型之前的转换过程。
 
 这里有几个非常容易混淆的概念。
@@ -245,6 +280,10 @@ n e w       × 3
 
 统计所有相邻字符组合。
 
+```chart
+{"chartType":"bar","xKey":"pair","series":[{"dataKey":"count","label":"出现次数","axisLabel":"次"}],"data":[{"pair":"l + o","count":7},{"pair":"o + w","count":7},{"pair":"n + e","count":3},{"pair":"e + w","count":3},{"pair":"w + e","count":2},{"pair":"e + r","count":2}]}
+```
+
 出现次数最多的是 `l + o` 和 `o + w`，均为 7 次。假设我们使用固定的字典序规则处理并列情况，那么先合并 `l + o`。
 
 **BPE 训练过程模拟器**
@@ -318,6 +357,46 @@ a b c → a bc
 
 任何有效 UTF-8 文本都可以表示为字节序列，因此即使遇到训练时没有见过的汉字或 Emoji，也可以回退到基础字节进行编码。
 
+```svg
+<svg viewBox="0 0 340 290" width="100%">
+    <rect x="20" y="5" width="300" height="43" rx="8" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+    <text x="170" y="31" font-size="14" text-anchor="middle" fill="currentColor">原始文本：你好</text>
+    <path d="M170 48 V69" stroke="#64748b"></path>
+    <text x="183" y="63" font-size="10" fill="currentColor">UTF-8</text>
+
+      <rect x="9" y="70" width="48" height="35" rx="5" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="33" y="92" text-anchor="middle" font-size="12" fill="currentColor">E4</text>
+
+      <rect x="64" y="70" width="48" height="35" rx="5" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="88" y="92" text-anchor="middle" font-size="12" fill="currentColor">BD</text>
+
+      <rect x="119" y="70" width="48" height="35" rx="5" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="143" y="92" text-anchor="middle" font-size="12" fill="currentColor">A0</text>
+
+      <rect x="174" y="70" width="48" height="35" rx="5" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="198" y="92" text-anchor="middle" font-size="12" fill="currentColor">E5</text>
+
+      <rect x="229" y="70" width="48" height="35" rx="5" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="253" y="92" text-anchor="middle" font-size="12" fill="currentColor">A5</text>
+
+      <rect x="284" y="70" width="48" height="35" rx="5" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="308" y="92" text-anchor="middle" font-size="12" fill="currentColor">BD</text>
+
+    <path d="M170 105 V145" stroke="#64748b"></path>
+    <text x="181" y="129" font-size="10" fill="currentColor">应用合并规则</text>
+    <rect x="10" y="146" width="155" height="40" rx="7" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <rect x="175" y="146" width="155" height="40" rx="7" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="87" y="171" text-anchor="middle" font-size="13" fill="currentColor">E4 BD A0</text>
+    <text x="252" y="171" text-anchor="middle" font-size="13" fill="currentColor">E5 A5 BD</text>
+    <path d="M87 186 V215 M252 186 V215" stroke="#64748b"></path>
+    <rect x="10" y="215" width="155" height="40" rx="7" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed"></rect>
+    <rect x="175" y="215" width="155" height="40" rx="7" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed"></rect>
+    <text x="87" y="240" text-anchor="middle" font-size="13" fill="currentColor">Token ID 300</text>
+    <text x="252" y="240" text-anchor="middle" font-size="13" fill="currentColor">Token ID 301</text>
+    <text x="170" y="281" text-anchor="middle" font-size="10" fill="currentColor">合并结果与编号为教学模拟</text>
+  </svg>
+```
+
 图 4-1：字节级 BPE 编码过程示意。
 
 需要注意，一个 Token 对应的字节序列不一定能够独立解码为完整字符。正确做法通常是先拼接全部 Token 对应的字节，再进行 UTF-8 解码。
@@ -351,6 +430,32 @@ response = llm(
 ### 5.2 上下文窗口里面都有什么？
 
 **企业 Agent 的上下文组成**
+
+```svg
+<svg viewBox="0 0 340 310" width="100%">
+    <rect x="5" y="5" width="330" height="295" rx="12" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"></rect>
+    <text x="170" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">上下文窗口</text>
+
+      <rect x="19" y="39" width="302" height="30" rx="5" fill="#2563eb" fill-opacity=".13" stroke="#2563eb"></rect>
+      <text x="170" y="58" font-size="12" text-anchor="middle" fill="currentColor">系统指令 System Prompt</text>
+
+      <rect x="19" y="73" width="302" height="40" rx="5" fill="#7c3aed" fill-opacity=".13" stroke="#7c3aed"></rect>
+      <text x="170" y="97" font-size="12" text-anchor="middle" fill="currentColor">历史对话 Conversation History</text>
+
+      <rect x="19" y="117" width="302" height="30" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+      <text x="170" y="136" font-size="12" text-anchor="middle" fill="currentColor">当前用户问题</text>
+
+      <rect x="19" y="151" width="302" height="45" rx="5" fill="#d97706" fill-opacity=".13" stroke="#d97706"></rect>
+      <text x="170" y="177.5" font-size="12" text-anchor="middle" fill="currentColor">检索文档 RAG Context</text>
+
+      <rect x="19" y="200" width="302" height="30" rx="5" fill="#64748b" fill-opacity=".13" stroke="#64748b"></rect>
+      <text x="170" y="219" font-size="12" text-anchor="middle" fill="currentColor">工具定义与执行结果</text>
+
+      <rect x="19" y="234" width="302" height="48" rx="5" fill="#16a34a" fill-opacity=".13" stroke="#16a34a"></rect>
+      <text x="170" y="262" font-size="12" text-anchor="middle" fill="currentColor">预留模型输出空间</text>
+
+  </svg>
+```
 
 图 5-1：典型上下文预算组成。不同模型及 API 的具体计量方式可能不同。
 
@@ -418,8 +523,180 @@ $$
 
 在标准全注意力机制中，序列里的不同位置需要计算相互之间的关联。
 
+```svg
+<svg viewBox="0 0 150 150" width="100%">
+
+              <rect x="15" y="15" width="27" height="27" rx="3" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="45" y="15" width="27" height="27" rx="3" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="75" y="15" width="27" height="27" rx="3" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="105" y="15" width="27" height="27" rx="3" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="15" y="45" width="27" height="27" rx="3" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="45" y="45" width="27" height="27" rx="3" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="75" y="45" width="27" height="27" rx="3" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="105" y="45" width="27" height="27" rx="3" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="15" y="75" width="27" height="27" rx="3" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="45" y="75" width="27" height="27" rx="3" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="75" y="75" width="27" height="27" rx="3" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="105" y="75" width="27" height="27" rx="3" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="15" y="105" width="27" height="27" rx="3" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="45" y="105" width="27" height="27" rx="3" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="75" y="105" width="27" height="27" rx="3" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="105" y="105" width="27" height="27" rx="3" fill="#2563eb" fill-opacity="0.65"></rect>
+
+        </svg>
+```
+
 **4 个 Token**
 10 个因果注意力位置对
+
+```svg
+<svg viewBox="0 0 150 150" width="100%">
+
+              <rect x="15" y="15" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="30" y="15" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="45" y="15" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="60" y="15" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="75" y="15" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="90" y="15" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="105" y="15" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="120" y="15" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="15" y="30" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="30" y="30" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="45" y="30" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="60" y="30" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="75" y="30" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="90" y="30" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="105" y="30" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="120" y="30" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="15" y="45" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="30" y="45" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="45" y="45" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="60" y="45" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="75" y="45" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="90" y="45" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="105" y="45" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="120" y="45" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="15" y="60" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="30" y="60" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="45" y="60" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="60" y="60" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="75" y="60" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="90" y="60" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="105" y="60" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="120" y="60" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="15" y="75" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="30" y="75" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="45" y="75" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="60" y="75" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="75" y="75" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="90" y="75" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="105" y="75" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="120" y="75" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="15" y="90" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="30" y="90" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="45" y="90" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="60" y="90" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="75" y="90" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="90" y="90" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="105" y="90" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="120" y="90" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="15" y="105" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="30" y="105" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="45" y="105" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="60" y="105" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="75" y="105" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="90" y="105" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="105" y="105" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="120" y="105" width="13" height="13" rx="1.5" fill="#94a3b8" fill-opacity="0.12"></rect>
+
+              <rect x="15" y="120" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="30" y="120" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="45" y="120" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="60" y="120" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="75" y="120" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="90" y="120" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="105" y="120" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+              <rect x="120" y="120" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
+
+        </svg>
+```
 
 **8 个 Token**
 36 个因果注意力位置对
@@ -626,6 +903,40 @@ $$
 如果直接发送请求，就可能导致模型服务拒绝请求。
 
 ### 8.2 正确的处理方式
+
+```svg
+<svg viewBox="0 0 340 405" width="100%">
+
+      <rect x="20" y="5" width="300" height="46" rx="8" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="23" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">组装模型输入</text>
+      <text x="170" y="39" text-anchor="middle" font-size="10" fill="currentColor">系统指令、用户问题、历史、文档、工具</text>
+
+      <rect x="20" y="67" width="300" height="46" rx="8" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Tokenizer / 用量估算</text>
+      <text x="170" y="101" text-anchor="middle" font-size="10" fill="currentColor">计算各部分的 Token 预算</text>
+
+    <path d="M170 51 V67 M170 113 V129" stroke="#64748b"></path>
+    <path d="M170 129 L275 165 L170 201 L65 165 Z" fill="#d97706" fill-opacity=".08" stroke="#d97706"></path>
+    <text x="170" y="169" text-anchor="middle" font-size="12" fill="currentColor">是否符合预算？</text>
+    <path d="M65 165 H37 V221 M275 165 H305 V221" fill="none" stroke="#64748b"></path>
+    <text x="40" y="155" font-size="11" fill="#16a34a">是</text>
+    <text x="299" y="155" font-size="11" fill="#d97706">否</text>
+    <rect x="5" y="221" width="150" height="55" rx="7" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
+    <text x="80" y="243" text-anchor="middle" font-size="12" fill="currentColor">调用模型</text>
+    <text x="80" y="260" text-anchor="middle" font-size="10" fill="currentColor">记录实际 Token 用量</text>
+    <rect x="185" y="221" width="150" height="55" rx="7" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="260" y="242" text-anchor="middle" font-size="12" fill="currentColor">调整可选上下文</text>
+    <text x="260" y="260" text-anchor="middle" font-size="10" fill="currentColor">历史裁剪、文档筛选</text>
+    <path d="M260 276 V293" stroke="#64748b"></path>
+    <rect x="185" y="293" width="150" height="43" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="260" y="319" text-anchor="middle" font-size="12" fill="currentColor">重新计算预算</text>
+    <path d="M335 314 H339 V165 H275" fill="none" stroke="#64748b" stroke-dasharray="3 3"></path>
+    <path d="M260 336 V353" stroke="#64748b"></path>
+    <rect x="185" y="353" width="150" height="43" rx="7" fill="#dc2626" fill-opacity=".06" stroke="#dc2626"></rect>
+    <text x="260" y="370" text-anchor="middle" font-size="11" fill="currentColor">必要内容仍超限</text>
+    <text x="260" y="385" text-anchor="middle" font-size="11" fill="currentColor">拒绝或转人工处理</text>
+  </svg>
+```
 
 图 8-1：企业 Agent 的上下文预算控制流程。
 
@@ -1291,6 +1602,35 @@ sentence.split()
 
 现在可以将语言模型的数据流升级为：
 
+```svg
+<svg viewBox="0 0 340 230" width="100%">
+
+      <rect x="20" y="5" width="300" height="33" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+      <text x="170" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">原始训练文本</text>
+
+      <rect x="20" y="50" width="300" height="33" rx="6" fill="#2563eb" fill-opacity=".09" stroke="#2563eb"></rect>
+      <text x="170" y="71" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Day 03：ByteBPETokenizer</text>
+
+      <rect x="20" y="95" width="300" height="33" rx="6" fill="#7c3aed" fill-opacity=".09" stroke="#7c3aed"></rect>
+      <text x="170" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Day 02：Bigram 概率模型</text>
+
+      <rect x="20" y="140" width="300" height="33" rx="6" fill="#0d9488" fill-opacity=".09" stroke="#0d9488"></rect>
+      <text x="170" y="161" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">生成新的 Token ID 序列</text>
+
+      <rect x="20" y="185" width="300" height="33" rx="6" fill="#16a34a" fill-opacity=".09" stroke="#16a34a"></rect>
+      <text x="170" y="206" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Tokenizer.decode() 恢复文本</text>
+
+      <path d="M170 38 V50" stroke="#64748b" stroke-width="1.5"></path>
+
+      <path d="M170 83 V95" stroke="#64748b" stroke-width="1.5"></path>
+
+      <path d="M170 128 V140" stroke="#64748b" stroke-width="1.5"></path>
+
+      <path d="M170 173 V185" stroke="#64748b" stroke-width="1.5"></path>
+
+  </svg>
+```
+
 图 13-1：将 Day 02 的语言模型升级为 Token ID 驱动的模型。
 
 为了不修改上一课的原始代码，可以先实现一个适配器。
@@ -1406,6 +1746,66 @@ with open("tokenizer.json", "w") as f:
 ---
 
 ## 十六、本节知识全景图
+
+```svg
+<svg viewBox="0 0 340 465" width="100%">
+    <rect x="65" y="5" width="210" height="40" rx="8" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+    <text x="170" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">Token 与上下文窗口</text>
+    <path d="M170 45 V60 H83 V75 M170 60 H257 V75" fill="none" stroke="#64748b"></path>
+
+      <rect x="5" y="75" width="156" height="37" rx="6" fill="#2563eb" fill-opacity=".13" stroke="#2563eb"></rect>
+      <text x="83" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">文本表示</text>
+
+      <rect x="179" y="75" width="156" height="37" rx="6" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+      <text x="257" y="98" text-anchor="middle" font-size="13" font-weight="bold" fill="#0d9488">资源管理</text>
+
+      <rect x="5" y="127" width="156" height="48" rx="7" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="83" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">字符与 UTF-8</text>
+      <text x="83" y="162" text-anchor="middle" font-size="10" fill="currentColor">字符串转换为字节</text>
+
+      <rect x="5" y="190" width="156" height="48" rx="7" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="83" y="209" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">BPE 训练</text>
+      <text x="83" y="225" text-anchor="middle" font-size="10" fill="currentColor">统计频率、学习合并</text>
+
+      <rect x="5" y="253" width="156" height="48" rx="7" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="83" y="272" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">BPE 编码</text>
+      <text x="83" y="288" text-anchor="middle" font-size="10" fill="currentColor">应用规则、生成 ID</text>
+
+      <rect x="5" y="316" width="156" height="48" rx="7" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="83" y="335" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Embedding</text>
+      <text x="83" y="351" text-anchor="middle" font-size="10" fill="currentColor">ID 转换为向量</text>
+
+      <rect x="179" y="127" width="156" height="48" rx="7" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="257" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">上下文窗口</text>
+      <text x="257" y="162" text-anchor="middle" font-size="10" fill="currentColor">输入与输出容量</text>
+
+      <rect x="179" y="190" width="156" height="48" rx="7" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="257" y="209" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">注意力计算</text>
+      <text x="257" y="225" text-anchor="middle" font-size="10" fill="currentColor">序列长度影响开销</text>
+
+      <rect x="179" y="253" width="156" height="48" rx="7" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="257" y="272" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">KV Cache</text>
+      <text x="257" y="288" text-anchor="middle" font-size="10" fill="currentColor">复用计算、占用内存</text>
+
+      <rect x="179" y="316" width="156" height="48" rx="7" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="257" y="335" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Token 预算</text>
+      <text x="257" y="351" text-anchor="middle" font-size="10" fill="currentColor">裁剪、限额、成本</text>
+
+      <path d="M83 112 V127 M257 112 V127" stroke="#64748b"></path>
+
+      <path d="M83 175 V190 M257 175 V190" stroke="#64748b"></path>
+
+      <path d="M83 238 V253 M257 238 V253" stroke="#64748b"></path>
+
+      <path d="M83 301 V316 M257 301 V316" stroke="#64748b"></path>
+
+    <path d="M83 364 V383 H170 V395 M257 364 V383 H170" fill="none" stroke="#64748b"></path>
+    <rect x="15" y="395" width="310" height="58" rx="8" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="170" y="416" text-anchor="middle" font-size="13" font-weight="bold" fill="#d97706">企业 Agent 工程能力</text>
+    <text x="170" y="433" text-anchor="middle" font-size="11" fill="currentColor">上下文管理 · 模型网关 · 成本控制</text>
+    <text x="170" y="446" text-anchor="middle" font-size="10" fill="currentColor">保留安全约束与必要业务信息</text>
+  </svg>
+```
 
 Day 03 知识结构总览。
 

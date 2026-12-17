@@ -83,6 +83,39 @@ $$
 
 语言模型并不是 ChatGPT 出现之后才诞生的。它经历了长期的发展。
 
+```svg
+<svg viewBox="0 0 340 385" width="100%">
+
+      <rect x="15" y="5" width="310" height="57" rx="9" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+      <text x="170" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748b">统计语言模型 N-gram</text>
+      <text x="170" y="47" text-anchor="middle" font-size="11" fill="currentColor">通过统计词语组合的频率预测后续内容</text>
+
+      <rect x="15" y="85" width="310" height="57" rx="9" fill="#2563eb" fill-opacity=".09" stroke="#2563eb"></rect>
+      <text x="170" y="108" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">神经概率语言模型</text>
+      <text x="170" y="127" text-anchor="middle" font-size="11" fill="currentColor">使用神经网络学习词语表示与概率</text>
+
+      <rect x="15" y="165" width="310" height="57" rx="9" fill="#7c3aed" fill-opacity=".09" stroke="#7c3aed"></rect>
+      <text x="170" y="188" text-anchor="middle" font-size="14" font-weight="bold" fill="#7c3aed">RNN / LSTM 语言模型</text>
+      <text x="170" y="207" text-anchor="middle" font-size="11" fill="currentColor">通过循环状态处理序列上下文</text>
+
+      <rect x="15" y="245" width="310" height="57" rx="9" fill="#0d9488" fill-opacity=".09" stroke="#0d9488"></rect>
+      <text x="170" y="268" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d9488">Transformer 语言模型</text>
+      <text x="170" y="287" text-anchor="middle" font-size="11" fill="currentColor">利用注意力机制建立上下文关联</text>
+
+      <path d="M170 62 V82 M165 77 L170 82 L175 77" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 142 V162 M165 157 L170 162 L175 157" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 222 V242 M165 237 L170 242 L175 237" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 302 V322 M165 317 L170 322 L175 317" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+    <rect x="15" y="325" width="310" height="55" rx="9" fill="#d97706" fill-opacity=".1" stroke="#d97706"></rect>
+    <text x="170" y="347" text-anchor="middle" font-size="14" font-weight="bold" fill="#d97706">现代大语言模型 LLM</text>
+    <text x="170" y="365" text-anchor="middle" font-size="11" fill="currentColor">大规模数据、模型参数与训练计算</text>
+  </svg>
+```
+
 图 2-1：语言模型的主要技术演进路线，非唯一发展路径。
 
 | 模型类型 | 核心思想 | 主要局限 |
@@ -212,9 +245,71 @@ $$
 训练目标
 **降低损失**
 
+```svg
+<svg viewBox="0 0 320 145" width="100%">
+
+      <line x1="35" y1="120" x2="305" y2="120" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="25" y="124" font-size="10" fill="currentColor" text-anchor="end">0</text>
+
+      <line x1="35" y1="97" x2="305" y2="97" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="25" y="101" font-size="10" fill="currentColor" text-anchor="end">1</text>
+
+      <line x1="35" y1="74" x2="305" y2="74" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="25" y="78" font-size="10" fill="currentColor" text-anchor="end">2</text>
+
+      <line x1="35" y1="51" x2="305" y2="51" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="25" y="55" font-size="10" fill="currentColor" text-anchor="end">3</text>
+
+      <line x1="35" y1="28" x2="305" y2="28" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="25" y="32" font-size="10" fill="currentColor" text-anchor="end">4</text>
+
+    <path d="M37.7,14.081085722273912 L40.4,30.02347087515264 L43.1,39.34916836164042 L45.8,45.96585602803138 L48.5,51.09815770825821 L51.2,55.291553514519165 L53.900000000000006,58.837019150546105 L56.6,61.908241180910125 L59.3,64.61725100100695 L62,67.04054286113696 L64.7,69.23267699663643 L67.4,71.23393866739791 L70.1,73.07492094388925 L72.80000000000001,74.77940430342485 L75.5,76.36624034762474 L78.2,77.85062633378887 L80.9,79.24499263556687 L83.6,80.55963615388569 L86.3,81.80318224310203 L89,82.9829280140157 L91.69999999999999,84.10510178991262 L94.4,85.17506214951516 L97.1,86.19745268864435 L99.8,87.17632382027665 L102.5,88.11522969424252 L105.2,89.01730609676798 L107.9,89.88533364037346 L110.60000000000001,90.72178945630358 L113.3,91.5288898119628 L116,92.30862550050347 L118.7,93.06279142543227 L121.4,93.79301148666761 L124.10000000000001,94.50075963600294 L126.80000000000001,95.18737778844562 L129.5,95.85409113653041 L132.2,96.50202130676442 L134.9,97.13219771309106 L137.6,97.74556739598077 L140.3,98.34300358325576 L143,98.92531316689443 L145.7,99.49324325647298 L148.39999999999998,100.04748694279137 L151.1,100.58868838322583 L153.8,101.11744730239391 L156.5,101.63432298699125 L159.2,102.13983784152309 L161.89999999999998,102.63448056160524 L164.6,103.11870897315539 L167.3,103.59295257881831 L170,104.05761484712126 L172.7,104.51307527493339 L175.4,104.95969124964672 L178.1,105.3977997339727 L180.8,105.82771879325222 L183.5,106.24974898262073 L186.20000000000002,106.66417460918234 L188.89999999999998,107.07126488246855 L191.6,107.47127496484154 L194.29999999999998,107.86444693210544 L197,108.25101065338221 L199.7,108.63118459826006 L202.4,109.00517657831101 L205.1,109.37318442927915 L207.8,109.73539663954635 L210.5,110.09199292987356 L213.20000000000002,110.44314478888168 L215.9,110.78901596826611 L218.60000000000002,111.12976294132436 L221.29999999999998,111.46553532801086 L224,111.79647628940916 L226.7,112.12272289422415 L229.4,112.44440645964318 L232.1,112.7616528686869 L234.8,113.0745828659698 L237.5,113.38331233360904 L240.2,113.68795254885951 L242.9,113.98861042490863 L245.6,114.28538873613451 L248.3,114.57838632901539 L251,114.86769831977318 L253.70000000000002,115.15341627973999 L256.4,115.43562840935172 L259.1,115.71441970159565 L261.79999999999995,115.98987209567011 L264.5,116.26206462155118 L267.2,116.53107353610457 L269.9,116.79697245132932 L272.6,117.05983245527264 L275.3,117.31972222611311 L278,117.57670813987 L280.70000000000005,117.83085437216145 L283.4,118.08222299440183 L286.1,118.33087406479879 L288.79999999999995,118.57686571448399 L291.5,118.82025422908633 L294.2,119.06109412603413 L296.9,119.29943822785171 L299.6,119.53533773169706 L302.3,119.76884227536947" stroke="#0d9488" stroke-width="2.5" fill="none"></path>
+    <line x1="" y1="10" x2="" y2="120" stroke="#64748b" stroke-dasharray="3 3"></line>
+    <circle cx="" cy="" r="5" fill="#0d9488"></circle>
+    <text x="35" y="138" font-size="10" fill="currentColor">0%</text>
+    <text x="305" y="138" font-size="10" fill="currentColor" text-anchor="end">100%</text>
+  </svg>
+```
+
 正确目标的概率越高，损失越低。训练过程通过优化算法调整模型参数，而非直接修改这一个概率。
 
 模型训练的基本过程如下。
+
+```svg
+<svg viewBox="0 0 340 265" width="100%">
+
+      <rect x="25" y="5" width="245" height="43" rx="7" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="147" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">训练语料</text>
+      <text x="147" y="37" font-size="10" text-anchor="middle" fill="currentColor">构造上下文与目标 Token</text>
+
+      <rect x="25" y="57" width="245" height="43" rx="7" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="147" y="74" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">前向计算</text>
+      <text x="147" y="89" font-size="10" text-anchor="middle" fill="currentColor">计算模型预测概率</text>
+
+      <rect x="25" y="109" width="245" height="43" rx="7" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="147" y="126" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">计算损失</text>
+      <text x="147" y="141" font-size="10" text-anchor="middle" fill="currentColor">预测结果与真实目标的差距</text>
+
+      <rect x="25" y="161" width="245" height="43" rx="7" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="147" y="178" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">反向传播</text>
+      <text x="147" y="193" font-size="10" text-anchor="middle" fill="currentColor">计算参数对应的梯度</text>
+
+      <rect x="25" y="213" width="245" height="43" rx="7" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="147" y="230" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">优化器更新参数</text>
+      <text x="147" y="245" font-size="10" text-anchor="middle" fill="currentColor">降低后续训练的损失</text>
+
+      <path d="M147 48 V57 M143 53 L147 57 L151 53" fill="none" stroke="#64748b"></path>
+
+      <path d="M147 100 V109 M143 105 L147 109 L151 105" fill="none" stroke="#64748b"></path>
+
+      <path d="M147 152 V161 M143 157 L147 161 L151 157" fill="none" stroke="#64748b"></path>
+
+      <path d="M147 204 V213 M143 209 L147 213 L151 209" fill="none" stroke="#64748b"></path>
+
+    <path d="M270 235 H320 V78 H270 M276 73 L270 78 L276 83" fill="none" stroke="#0d9488" stroke-width="1.5"></path>
+    <text x="311" y="155" font-size="10" fill="#0d9488" text-anchor="middle" transform="rotate(-90 311 155)">重复训练</text>
+  </svg>
+```
 
 图 3-1：神经语言模型训练过程简化示意。
 
@@ -243,6 +338,45 @@ $$
 模型需要结合上下文理解这些关联，而不仅仅是统计相邻词语出现的次数。
 
 注意力机制允许模型根据当前 Token 的表示，对上下文中其他 Token 的表示进行加权聚合。
+
+```svg
+<svg viewBox="0 0 340 215" width="100%">
+
+      <rect x="8" y="20" width="56" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="36" y="40" text-anchor="middle" font-size="12" fill="currentColor">员工</text>
+
+      <rect x="75" y="20" width="56" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="103" y="40" text-anchor="middle" font-size="12" fill="currentColor">提交</text>
+
+      <rect x="142" y="20" width="56" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="170" y="40" text-anchor="middle" font-size="12" fill="currentColor">权限</text>
+
+      <rect x="209" y="20" width="56" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="237" y="40" text-anchor="middle" font-size="12" fill="currentColor">申请</text>
+
+      <rect x="276" y="20" width="56" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="304" y="40" text-anchor="middle" font-size="12" fill="currentColor">他</text>
+
+      <path d="M36 53 Q36 110 304 155" fill="none" stroke="#0d9488" stroke-width="5" stroke-opacity="0.8500000000000001"></path>
+      <text x="36" y="69" text-anchor="middle" font-size="10" fill="#0d9488">65%</text>
+
+      <path d="M103 53 Q103 110 304 155" fill="none" stroke="#0d9488" stroke-width="1" stroke-opacity="0.25"></path>
+      <text x="103" y="69" text-anchor="middle" font-size="10" fill="#0d9488">5%</text>
+
+      <path d="M170 53 Q170 110 304 155" fill="none" stroke="#0d9488" stroke-width="2" stroke-opacity="0.30000000000000004"></path>
+      <text x="170" y="69" text-anchor="middle" font-size="10" fill="#0d9488">10%</text>
+
+      <path d="M237 53 Q237 110 304 155" fill="none" stroke="#0d9488" stroke-width="2" stroke-opacity="0.35"></path>
+      <text x="237" y="69" text-anchor="middle" font-size="10" fill="#0d9488">15%</text>
+
+      <path d="M304 53 Q304 110 304 155" fill="none" stroke="#0d9488" stroke-width="1" stroke-opacity="0.25"></path>
+      <text x="304" y="69" text-anchor="middle" font-size="10" fill="#0d9488">5%</text>
+
+    <rect x="265" y="155" width="68" height="35" rx="7" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+    <text x="299" y="177" text-anchor="middle" font-size="11" fill="currentColor">他 · 新表示</text>
+    <text x="170" y="207" text-anchor="middle" font-size="10" fill="currentColor">根据注意力权重聚合上下文信息</text>
+  </svg>
+```
 
 图 4-1：单个注意力头的教学示意。权重为虚构数据，真实注意力权重不能直接等同于语义解释。
 
@@ -278,6 +412,49 @@ $$
 你暂时不需要手写完整的 Transformer，但应该知道模型不是简单地根据关键词查找答案，而是在多层神经网络中不断更新 Token 的表示。
 
 ### 4.3 一次大模型推理的内部流程
+
+```svg
+<svg viewBox="0 0 340 430" width="100%">
+
+      <rect x="35" y="5" width="270" height="45" rx="8" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+      <text x="170" y="23" font-size="13" font-weight="bold" text-anchor="middle" fill="#64748b">输入文本</text>
+      <text x="170" y="39" font-size="10" text-anchor="middle" fill="currentColor">员工需要重置密码</text>
+
+      <rect x="35" y="65" width="270" height="45" rx="8" fill="#2563eb" fill-opacity=".09" stroke="#2563eb"></rect>
+      <text x="170" y="83" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">Tokenizer</text>
+      <text x="170" y="99" font-size="10" text-anchor="middle" fill="currentColor">将文本转换为 Token ID</text>
+
+      <rect x="35" y="125" width="270" height="45" rx="8" fill="#7c3aed" fill-opacity=".09" stroke="#7c3aed"></rect>
+      <text x="170" y="143" font-size="13" font-weight="bold" text-anchor="middle" fill="#7c3aed">Embedding 与位置信息</text>
+      <text x="170" y="159" font-size="10" text-anchor="middle" fill="currentColor">转换为模型可处理的向量表示</text>
+
+    <rect x="25" y="185" width="290" height="104" rx="10" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+    <text x="170" y="203" text-anchor="middle" font-size="13" font-weight="bold" fill="#0d9488">多层 Transformer Block</text>
+    <rect x="42" y="215" width="256" height="25" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+    <text x="170" y="232" text-anchor="middle" font-size="11" fill="currentColor">因果自注意力机制</text>
+    <rect x="42" y="248" width="256" height="25" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+    <text x="170" y="265" text-anchor="middle" font-size="11" fill="currentColor">前馈网络、归一化、残差连接</text>
+
+      <rect x="35" y="305" width="270" height="45" rx="8" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="170" y="323" font-size="13" font-weight="bold" text-anchor="middle" fill="#d97706">输出投影层</text>
+      <text x="170" y="339" font-size="10" text-anchor="middle" fill="currentColor">计算词表对应的 Logits</text>
+
+      <rect x="35" y="365" width="270" height="45" rx="8" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="170" y="383" font-size="13" font-weight="bold" text-anchor="middle" fill="#d97706">解码策略</text>
+      <text x="170" y="399" font-size="10" text-anchor="middle" fill="currentColor">Softmax / Temperature / Sampling</text>
+
+      <path d="M170 50 V65 M165 60 L170 65 L175 60" fill="none" stroke="#64748b"></path>
+
+      <path d="M170 110 V125 M165 120 L170 125 L175 120" fill="none" stroke="#64748b"></path>
+
+      <path d="M170 170 V185 M165 180 L170 185 L175 180" fill="none" stroke="#64748b"></path>
+
+      <path d="M170 289 V305 M165 300 L170 305 L175 300" fill="none" stroke="#64748b"></path>
+
+      <path d="M170 350 V365 M165 360 L170 365 L175 360" fill="none" stroke="#64748b"></path>
+
+  </svg>
+```
 
 图 4-2：典型 Decoder-only Transformer 推理架构。不同模型的具体实现存在差异。
 
@@ -392,6 +569,24 @@ Top-P：累计概率阈值
 
 **语言合理性与事实正确性是两个不同维度**
 
+```svg
+<svg viewBox="0 0 340 250" width="100%">
+    <rect x="42" y="10" width="140" height="100" fill="#d97706" fill-opacity=".10"></rect>
+    <rect x="182" y="10" width="140" height="100" fill="#16a34a" fill-opacity=".10"></rect>
+    <rect x="42" y="110" width="140" height="100" fill="#dc2626" fill-opacity=".07"></rect>
+    <rect x="182" y="110" width="140" height="100" fill="#2563eb" fill-opacity=".07"></rect>
+    <path d="M42 10 V210 H322 M182 10 V210 M42 110 H322" fill="none" stroke="currentColor" stroke-opacity=".35"></path>
+    <text x="112" y="49" text-anchor="middle" font-size="13" font-weight="bold" fill="#d97706">流畅的幻觉</text>
+    <text x="112" y="69" text-anchor="middle" font-size="10" fill="currentColor">说得很像真的</text>
+    <text x="252" y="49" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a34a">理想答案</text>
+    <text x="252" y="69" text-anchor="middle" font-size="10" fill="currentColor">准确且表达清晰</text>
+    <text x="112" y="153" text-anchor="middle" font-size="13" fill="#dc2626">低质量错误</text>
+    <text x="252" y="153" text-anchor="middle" font-size="13" fill="#2563eb">正确但难读</text>
+    <text x="182" y="239" text-anchor="middle" font-size="12" fill="currentColor">事实正确性 →</text>
+    <text x="15" y="110" transform="rotate(-90 15 110)" text-anchor="middle" font-size="12" fill="currentColor">语言流畅度 →</text>
+  </svg>
+```
+
 图 6-1：语言模型生成质量的两个独立评价维度。
 
 这就是为什么企业 Agent 不能仅仅依靠一个大模型完成所有工作。
@@ -426,6 +621,35 @@ account
 
 ```text
 请 重置 密码
+```
+
+```svg
+<svg viewBox="0 0 340 265" width="100%">
+
+      <rect x="25" y="5" width="290" height="45" rx="8" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+      <text x="170" y="23" font-size="13" font-weight="bold" text-anchor="middle" fill="#64748b">员工提交 IT 工单</text>
+      <text x="170" y="39" font-size="11" text-anchor="middle" fill="currentColor">账号密码忘记</text>
+
+      <rect x="25" y="65" width="290" height="45" rx="8" fill="#2563eb" fill-opacity=".09" stroke="#2563eb"></rect>
+      <text x="170" y="83" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">Day 01：工单分类模型</text>
+      <text x="170" y="99" font-size="11" text-anchor="middle" fill="currentColor">分类结果：account</text>
+
+      <rect x="25" y="125" width="290" height="45" rx="8" fill="#0d9488" fill-opacity=".09" stroke="#0d9488"></rect>
+      <text x="170" y="143" font-size="13" font-weight="bold" text-anchor="middle" fill="#0d9488">Day 02：语言模型</text>
+      <text x="170" y="159" font-size="11" text-anchor="middle" fill="currentColor">根据类别生成处理建议</text>
+
+      <rect x="25" y="185" width="290" height="45" rx="8" fill="#7c3aed" fill-opacity=".09" stroke="#7c3aed"></rect>
+      <text x="170" y="203" font-size="13" font-weight="bold" text-anchor="middle" fill="#7c3aed">建议结果</text>
+      <text x="170" y="219" font-size="11" text-anchor="middle" fill="currentColor">请重置密码</text>
+
+      <path d="M170 50 V65 M165 60 L170 65 L175 60" fill="none" stroke="#64748b"></path>
+
+      <path d="M170 110 V125 M165 120 L170 125 L175 120" fill="none" stroke="#64748b"></path>
+
+      <path d="M170 170 V185 M165 180 L170 185 L175 180" fill="none" stroke="#64748b"></path>
+
+    <text x="170" y="252" font-size="11" text-anchor="middle" fill="#d97706">只生成建议，不执行密码重置操作</text>
+  </svg>
 ```
 
 这个案例展示了分类模型和生成模型的职责区别：前者输出类别，后者输出文本。
@@ -593,6 +817,37 @@ sentences = [
 ```
 
 执行 `fit()` 后，模型会统计相邻 Token 的出现次数。
+
+```svg
+<svg viewBox="0 0 340 190" width="100%">
+
+      <rect x="5" y="76" width="60" height="34" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="35" y="98" font-size="12" text-anchor="middle" fill="currentColor">BOS</text>
+
+      <rect x="75" y="76" width="60" height="34" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="105" y="98" font-size="12" text-anchor="middle" fill="currentColor">请</text>
+
+      <rect x="145" y="76" width="60" height="34" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="175" y="98" font-size="12" text-anchor="middle" fill="currentColor">重置</text>
+
+      <rect x="225" y="20" width="60" height="34" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="255" y="42" font-size="12" text-anchor="middle" fill="currentColor">密码</text>
+
+      <rect x="225" y="130" width="60" height="34" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="255" y="152" font-size="12" text-anchor="middle" fill="currentColor">账号</text>
+
+    <path d="M65 93 H75 M135 93 H145" stroke="#64748b" stroke-width="1.5"></path>
+    <path d="M205 93 Q215 93 225 37" fill="none" stroke="#0d9488" stroke-width="2.5"></path>
+    <path d="M205 93 Q215 93 225 147" fill="none" stroke="#64748b" stroke-width="1.5"></path>
+    <text x="70" y="84" font-size="9" text-anchor="middle" fill="currentColor">3</text>
+    <text x="140" y="84" font-size="9" text-anchor="middle" fill="currentColor">3</text>
+    <text x="209" y="48" font-size="11" fill="#0d9488">2</text>
+    <text x="209" y="145" font-size="11" fill="currentColor">1</text>
+    <rect x="294" y="76" width="42" height="34" rx="6" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="315" y="97" text-anchor="middle" font-size="10" fill="currentColor">EOS</text>
+    <path d="M285 37 Q315 37 315 76 M285 147 Q315 147 315 110" fill="none" stroke="#64748b"></path>
+  </svg>
+```
 
 图 8-1：Bigram 模型学习到的 Token 转移关系，连线数字表示出现次数。
 
@@ -899,6 +1154,68 @@ probs = apply_top_k(probs, top_k)
 ---
 
 ## 十二、本节知识全景图
+
+```svg
+<svg viewBox="0 0 340 435" width="100%">
+    <rect x="90" y="5" width="160" height="38" rx="8" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="170" y="29" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">语言模型</text>
+    <path d="M170 43 V55 H83 V68 M170 55 H257 V68" fill="none" stroke="#64748b"></path>
+    <rect x="8" y="68" width="150" height="40" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="83" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">训练阶段</text>
+    <rect x="182" y="68" width="150" height="40" rx="7" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="257" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#0d9488">推理阶段</text>
+
+      <rect x="8" y="123" width="150" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="83" y="141" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">训练语料</text>
+      <text x="83" y="156" text-anchor="middle" font-size="10" fill="currentColor">构造预测任务</text>
+
+      <rect x="8" y="183" width="150" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="83" y="201" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">预测与损失</text>
+      <text x="83" y="216" text-anchor="middle" font-size="10" fill="currentColor">交叉熵</text>
+
+      <rect x="8" y="243" width="150" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="83" y="261" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">优化模型参数</text>
+      <text x="83" y="276" text-anchor="middle" font-size="10" fill="currentColor">反向传播与优化器</text>
+
+      <rect x="182" y="123" width="150" height="45" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="257" y="141" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">输入上下文</text>
+      <text x="257" y="156" text-anchor="middle" font-size="10" fill="currentColor">Token 与向量表示</text>
+
+      <rect x="182" y="183" width="150" height="45" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="257" y="201" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Transformer</text>
+      <text x="257" y="216" text-anchor="middle" font-size="10" fill="currentColor">Attention 等计算</text>
+
+      <rect x="182" y="243" width="150" height="45" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="257" y="261" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">输出 Logits</text>
+      <text x="257" y="276" text-anchor="middle" font-size="10" fill="currentColor">候选 Token 分数</text>
+
+      <rect x="182" y="303" width="150" height="45" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="257" y="321" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">解码与采样</text>
+      <text x="257" y="336" text-anchor="middle" font-size="10" fill="currentColor">Softmax / T / K / P</text>
+
+      <rect x="182" y="363" width="150" height="45" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="257" y="381" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">生成新 Token</text>
+      <text x="257" y="396" text-anchor="middle" font-size="10" fill="currentColor">追加上下文或结束</text>
+
+      <path d="M83 108 V123 M257 108 V123" stroke="#64748b"></path>
+
+      <path d="M83 168 V183 M257 168 V183" stroke="#64748b"></path>
+
+      <path d="M83 228 V243 M257 228 V243" stroke="#64748b"></path>
+
+      <path d="M257 288 V303" stroke="#64748b"></path>
+
+      <path d="M257 348 V363" stroke="#64748b"></path>
+
+    <path d="M158 265 H182" stroke="#2563eb" stroke-dasharray="4 3"></path>
+    <rect x="8" y="320" width="150" height="88" rx="7" fill="#d97706" fill-opacity=".09" stroke="#d97706"></rect>
+    <text x="83" y="342" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">能力边界</text>
+    <text x="83" y="361" text-anchor="middle" font-size="10" fill="currentColor">可能产生幻觉</text>
+    <text x="83" y="377" text-anchor="middle" font-size="10" fill="currentColor">不保证事实正确</text>
+    <text x="83" y="393" text-anchor="middle" font-size="10" fill="currentColor">不具备天然执行权限</text>
+    <text x="170" y="428" text-anchor="middle" font-size="11" fill="currentColor">Day 02 · 大语言模型生成原理</text>
+  </svg>
+```
 
 今天最重要的认知是：大语言模型并不是一个传统的搜索引擎，也不是一个能够保证事实正确的数据库。
 

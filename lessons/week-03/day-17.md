@@ -34,6 +34,27 @@ license: CC-BY-NC-SA-4.0
 
 我们之前开发的大模型问答程序，通常采用一次请求、一次响应的方式。
 
+```svg
+<svg viewBox="0 0 340 160" width="100%">
+    <defs><marker id="a17" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="5" y="40" width="90" height="65" rx="8" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+      <text x="50" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">用户</text>
+      <text x="50" y="85" text-anchor="middle" font-size="11" fill="currentColor">提出问题</text>
+
+      <rect x="125" y="40" width="90" height="65" rx="8" fill="#7c3aed" fill-opacity=".12" stroke="#7c3aed"></rect>
+      <text x="170" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">LLM</text>
+      <text x="170" y="85" text-anchor="middle" font-size="11" fill="currentColor">生成答案</text>
+
+      <rect x="245" y="40" width="90" height="65" rx="8" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+      <text x="290" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">应用程序</text>
+      <text x="290" y="85" text-anchor="middle" font-size="11" fill="currentColor">返回结果</text>
+
+    <path d="M95 72 H122 M215 72 H242" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a17)"></path>
+    <text x="170" y="135" text-anchor="middle" font-size="12" fill="currentColor">一次模型调用，完成一次回答</text>
+  </svg>
+```
+
 例如用户提出：
 
 > 帮我分析一下订单系统为什么出现大量 HTTP 500 错误。
@@ -53,6 +74,41 @@ license: CC-BY-NC-SA-4.0
 
 Agent 不仅可以生成建议，还可以通过宿主程序调用工具、获取真实数据，并根据数据继续决策。
 
+```svg
+<svg viewBox="0 0 340 390" width="100%">
+    <defs><marker id="b17" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+    <rect x="85" y="4" width="170" height="35" rx="6" fill="#64748b"></rect>
+    <text x="170" y="26" text-anchor="middle" fill="white" font-size="12">目标：调查 HTTP 500</text>
+    <path d="M170 39 V55" stroke="#94a3b8" marker-end="url(#b17)"></path>
+    <rect x="12" y="56" width="316" height="270" rx="12" fill="#7c3aed" fill-opacity=".04" stroke="#7c3aed" stroke-dasharray="5 4"></rect>
+    <text x="24" y="76" fill="#7c3aed" font-size="12" font-weight="bold">Agent Loop</text>
+
+      <rect x="48" y="87" width="244" height="34" rx="6" fill="#2563eb"></rect>
+      <text x="170" y="108" text-anchor="middle" font-size="12" fill="white">Observe · 读取当前状态</text>
+      <path d="M170 121 V136" stroke="#94a3b8" marker-end="url(#b17)"></path>
+
+      <rect x="48" y="137" width="244" height="34" rx="6" fill="#7c3aed"></rect>
+      <text x="170" y="158" text-anchor="middle" font-size="12" fill="white">Decide · 模型选择行动</text>
+      <path d="M170 171 V186" stroke="#94a3b8" marker-end="url(#b17)"></path>
+
+      <rect x="48" y="187" width="244" height="34" rx="6" fill="#0d9488"></rect>
+      <text x="170" y="208" text-anchor="middle" font-size="12" fill="white">Act · 宿主程序执行工具</text>
+      <path d="M170 221 V236" stroke="#94a3b8" marker-end="url(#b17)"></path>
+
+      <rect x="48" y="237" width="244" height="34" rx="6" fill="#64748b"></rect>
+      <text x="170" y="258" text-anchor="middle" font-size="12" fill="white">Update · 保存观察结果</text>
+
+    <path d="M170 271 V280" stroke="#94a3b8"></path>
+    <path d="M170 280 L236 299 L170 318 L104 299Z" fill="#d97706" fill-opacity=".14" stroke="#d97706"></path>
+    <text x="170" y="303" text-anchor="middle" fill="currentColor" font-size="11">是否继续？</text>
+    <path d="M236 299 H310 V104 H294" fill="none" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#b17)"></path>
+    <text x="277" y="290" fill="#7c3aed" font-size="11">继续</text>
+    <path d="M170 318 V346" stroke="#94a3b8" marker-end="url(#b17)"></path>
+    <rect x="85" y="347" width="170" height="35" rx="6" fill="#0d9488"></rect>
+    <text x="170" y="369" text-anchor="middle" font-size="12" fill="white">结束并输出调查报告</text>
+  </svg>
+```
+
 典型 Agent 控制循环的简化示意。终止条件实际上应在多个执行阶段进行检查。
 
 Agent 与普通 LLM 应用最大的区别之一，就是它建立了一个持续的反馈闭环。
@@ -60,6 +116,35 @@ Agent 与普通 LLM 应用最大的区别之一，就是它建立了一个持续
 每一次行动的结果，都可能影响下一次行动。
 
 ## 三、深入理解 Agent Loop 的五个环节
+
+```svg
+<svg viewBox="0 0 340 270" width="100%">
+    <defs><marker id="c17" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="110" y="5" width="115" height="54" rx="8" fill="#2563eb"></rect>
+      <text x="167.5" y="27" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Observe</text>
+      <text x="167.5" y="45" text-anchor="middle" font-size="12" fill="white">观察</text>
+
+      <rect x="225" y="85" width="115" height="54" rx="8" fill="#7c3aed"></rect>
+      <text x="282.5" y="107" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Decide</text>
+      <text x="282.5" y="125" text-anchor="middle" font-size="12" fill="white">决策</text>
+
+      <rect x="110" y="165" width="115" height="54" rx="8" fill="#0d9488"></rect>
+      <text x="167.5" y="187" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Act</text>
+      <text x="167.5" y="205" text-anchor="middle" font-size="12" fill="white">行动</text>
+
+      <rect x="0" y="85" width="115" height="54" rx="8" fill="#64748b"></rect>
+      <text x="57.5" y="107" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Update</text>
+      <text x="57.5" y="125" text-anchor="middle" font-size="12" fill="white">更新</text>
+
+    <path d="M225 32 H282 V82 M282 139 V192 H228 M110 192 H57 V142 M57 85 V32 H107" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#c17)"></path>
+    <text x="170" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">Agent</text>
+    <text x="170" y="124" text-anchor="middle" font-size="12" fill="currentColor">Runtime</text>
+    <path d="M170 219 V233" stroke="#94a3b8" marker-end="url(#c17)"></path>
+    <rect x="105" y="234" width="130" height="32" rx="6" fill="#d97706" fill-opacity=".15" stroke="#d97706"></rect>
+    <text x="170" y="254" text-anchor="middle" font-size="12" fill="currentColor">Stop · 终止控制</text>
+  </svg>
+```
 
 本课程采用的五环节教学模型，并非所有 Agent 框架都使用相同的术语。
 
@@ -197,6 +282,60 @@ Agent 不能无限执行下去。
 
 ## 四、模型与 Agent Runtime 的职责区别
 
+```svg
+<svg viewBox="0 0 340 340" width="100%">
+    <defs><marker id="d17" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+    <rect x="8" y="4" width="324" height="92" rx="9" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+    <text x="170" y="25" text-anchor="middle" fill="#7c3aed" font-weight="bold" font-size="14">LLM：决策与语言能力</text>
+
+      <rect x="18" y="43" width="96" height="35" rx="5" fill="#7c3aed"></rect>
+      <text x="66" y="65" text-anchor="middle" fill="white" font-size="11">理解目标</text>
+
+      <rect x="122" y="43" width="96" height="35" rx="5" fill="#7c3aed"></rect>
+      <text x="170" y="65" text-anchor="middle" fill="white" font-size="11">选择行动</text>
+
+      <rect x="226" y="43" width="96" height="35" rx="5" fill="#7c3aed"></rect>
+      <text x="274" y="65" text-anchor="middle" fill="white" font-size="11">生成报告</text>
+
+    <path d="M130 96 V124 M210 124 V96" stroke="#94a3b8" marker-end="url(#d17)"></path>
+    <text x="170" y="115" text-anchor="middle" font-size="10" fill="currentColor">消息</text>
+    <rect x="8" y="125" width="324" height="125" rx="9" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+    <text x="170" y="146" text-anchor="middle" fill="#2563eb" font-weight="bold" font-size="14">Agent Runtime：执行与控制</text>
+
+      <rect x="18" y="159" width="96" height="31" rx="5" fill="#2563eb" fill-opacity=".14"></rect>
+      <text x="66" y="179" text-anchor="middle" font-size="11" fill="currentColor">控制循环</text>
+
+      <rect x="122" y="159" width="96" height="31" rx="5" fill="#2563eb" fill-opacity=".14"></rect>
+      <text x="170" y="179" text-anchor="middle" font-size="11" fill="currentColor">状态管理</text>
+
+      <rect x="226" y="159" width="96" height="31" rx="5" fill="#2563eb" fill-opacity=".14"></rect>
+      <text x="274" y="179" text-anchor="middle" font-size="11" fill="currentColor">权限校验</text>
+
+      <rect x="18" y="199" width="96" height="31" rx="5" fill="#2563eb" fill-opacity=".14"></rect>
+      <text x="66" y="219" text-anchor="middle" font-size="11" fill="currentColor">工具执行</text>
+
+      <rect x="122" y="199" width="96" height="31" rx="5" fill="#2563eb" fill-opacity=".14"></rect>
+      <text x="170" y="219" text-anchor="middle" font-size="11" fill="currentColor">预算限制</text>
+
+      <rect x="226" y="199" width="96" height="31" rx="5" fill="#2563eb" fill-opacity=".14"></rect>
+      <text x="274" y="219" text-anchor="middle" font-size="11" fill="currentColor">日志追踪</text>
+
+    <path d="M170 250 V270" stroke="#94a3b8" marker-end="url(#d17)"></path>
+    <rect x="8" y="271" width="324" height="65" rx="9" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+    <text x="170" y="290" text-anchor="middle" fill="#0d9488" font-weight="bold" font-size="12">外部环境与工具</text>
+
+      <rect x="18" y="299" width="96" height="26" rx="5" fill="#0d9488" fill-opacity=".15"></rect>
+      <text x="66" y="316" text-anchor="middle" font-size="11" fill="currentColor">文件系统</text>
+
+      <rect x="122" y="299" width="96" height="26" rx="5" fill="#0d9488" fill-opacity=".15"></rect>
+      <text x="170" y="316" text-anchor="middle" font-size="11" fill="currentColor">企业 API</text>
+
+      <rect x="226" y="299" width="96" height="26" rx="5" fill="#0d9488" fill-opacity=".15"></rect>
+      <text x="274" y="316" text-anchor="middle" font-size="11" fill="currentColor">数据库</text>
+
+  </svg>
+```
+
 我们可以把 LLM 类比为一个能够提出行动方案的决策模块，而 Runtime 是负责执行这些方案的工程系统。
 
 但这个类比也有边界：模型不是可靠的业务规则引擎，它的输出可能存在错误、不确定性或不符合权限要求的内容。
@@ -271,6 +410,50 @@ Agent Runtime 模拟器
 在真实 LLM Agent 中，模型通常需要多轮接收消息。
 
 以下是一个抽象的交互时序，不绑定具体模型供应商的 API 格式。
+
+```svg
+<svg viewBox="0 0 340 380" width="100%">
+    <defs><marker id="e17" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L5 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="4" y="4" width="78" height="30" rx="5" fill="#2563eb"></rect>
+      <text x="43" y="23" text-anchor="middle" fill="white" font-size="12">Runtime</text>
+      <path d="M43 34 V375" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="131" y="4" width="78" height="30" rx="5" fill="#7c3aed"></rect>
+      <text x="170" y="23" text-anchor="middle" fill="white" font-size="12">LLM</text>
+      <path d="M170 34 V375" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="258" y="4" width="78" height="30" rx="5" fill="#0d9488"></rect>
+      <text x="297" y="23" text-anchor="middle" fill="white" font-size="12">工具</text>
+      <path d="M297 34 V375" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <text x="106.5" y="59" text-anchor="middle" font-size="10" fill="currentColor">目标 + 工具描述</text>
+      <path d="M43 67 H170" stroke="#94a3b8" marker-end="url(#e17)"></path>
+
+      <text x="106.5" y="97" text-anchor="middle" font-size="10" fill="currentColor">调用日志工具</text>
+      <path d="M170 105 H43" stroke="#94a3b8" marker-end="url(#e17)"></path>
+
+      <text x="170" y="135" text-anchor="middle" font-size="10" fill="currentColor">校验后执行 query_logs</text>
+      <path d="M43 143 H297" stroke="#94a3b8" marker-end="url(#e17)"></path>
+
+      <text x="170" y="173" text-anchor="middle" font-size="10" fill="currentColor">返回错误日志</text>
+      <path d="M297 181 H43" stroke="#94a3b8" marker-end="url(#e17)"></path>
+
+      <text x="106.5" y="211" text-anchor="middle" font-size="10" fill="currentColor">历史 + 工具结果</text>
+      <path d="M43 219 H170" stroke="#94a3b8" marker-end="url(#e17)"></path>
+
+      <text x="106.5" y="249" text-anchor="middle" font-size="10" fill="currentColor">查询数据库指标</text>
+      <path d="M170 257 H43" stroke="#94a3b8" marker-end="url(#e17)"></path>
+
+      <text x="170" y="287" text-anchor="middle" font-size="10" fill="currentColor">执行 query_database</text>
+      <path d="M43 295 H297" stroke="#94a3b8" marker-end="url(#e17)"></path>
+
+      <text x="170" y="325" text-anchor="middle" font-size="10" fill="currentColor">返回数据库指标</text>
+      <path d="M297 333 H43" stroke="#94a3b8" marker-end="url(#e17)"></path>
+
+    <text x="170" y="365" text-anchor="middle" font-size="11" fill="currentColor">继续循环或结束任务</text>
+  </svg>
+```
 
 为什么 Runtime 要将工具执行结果再次发送给模型？
 
@@ -753,6 +936,24 @@ python -m unittest -v
 
 当前架构已经将决策模块与 Runtime 分离。
 
+```svg
+<svg viewBox="0 0 340 215" width="100%">
+    <rect x="8" y="5" width="150" height="54" rx="7" fill="#64748b" fill-opacity=".13" stroke="#64748b"></rect>
+    <text x="83" y="26" text-anchor="middle" font-size="13" fill="currentColor">Mock Policy</text>
+    <text x="83" y="44" text-anchor="middle" font-size="11" fill="currentColor">本地测试</text>
+    <rect x="182" y="5" width="150" height="54" rx="7" fill="#7c3aed" fill-opacity=".13" stroke="#7c3aed"></rect>
+    <text x="257" y="26" text-anchor="middle" font-size="13" fill="currentColor">LLM Policy</text>
+    <text x="257" y="44" text-anchor="middle" font-size="11" fill="currentColor">真实模型 API</text>
+    <path d="M83 59 V77 H257 V59 M170 77 V90" stroke="#94a3b8" fill="none"></path>
+    <rect x="70" y="90" width="200" height="34" rx="6" fill="#64748b"></rect>
+    <text x="170" y="111" text-anchor="middle" fill="white" font-size="12">统一 Action 接口</text>
+    <path d="M170 124 V139" stroke="#94a3b8"></path>
+    <rect x="30" y="139" width="280" height="65" rx="8" fill="#2563eb"></rect>
+    <text x="170" y="162" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Agent Runtime</text>
+    <text x="170" y="183" text-anchor="middle" fill="white" font-size="11">循环 · 状态 · 权限 · 预算 · 工具</text>
+  </svg>
+```
+
 决策模块可以替换，核心执行层保持稳定。
 
 未来，我们只需要实现类似下面的适配器：
@@ -785,6 +986,27 @@ result = run_agent(
 学习 Agent 时，你经常会看到 ReAct 这个概念。
 
 ReAct 来自论文《ReAct: Synergizing Reasoning and Acting in Language Models》，其核心思想是让语言模型的推理与外部行动相互结合。
+
+```svg
+<svg viewBox="0 0 340 180" width="100%">
+
+      <rect x="5" y="25" width="90" height="65" rx="8" fill="#7c3aed" fill-opacity=".12" stroke="#7c3aed"></rect>
+      <text x="50" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Reason</text>
+      <text x="50" y="70" text-anchor="middle" font-size="11" fill="currentColor">分析与决策</text>
+
+      <rect x="125" y="25" width="90" height="65" rx="8" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"></rect>
+      <text x="170" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Act</text>
+      <text x="170" y="70" text-anchor="middle" font-size="11" fill="currentColor">执行行动</text>
+
+      <rect x="245" y="25" width="90" height="65" rx="8" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+      <text x="290" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Observe</text>
+      <text x="290" y="70" text-anchor="middle" font-size="11" fill="currentColor">获取反馈</text>
+
+    <path d="M95 57 H125 M215 57 H245 M290 90 V120 H50 V90" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+    <path d="M46 97 L50 90 L54 97" stroke="#94a3b8" fill="none"></path>
+    <text x="170" y="143" text-anchor="middle" font-size="12" fill="currentColor">利用行动反馈改善后续决策</text>
+  </svg>
+```
 
 但是，Agent Loop 与 ReAct 并不完全等价。
 
@@ -853,6 +1075,52 @@ Agent Runtime 能力建设路线
 在生产环境中，不能简单地禁止所有重复调用，因为某些工具可能需要定期查询最新状态。你需要考虑工具名称、调用参数、结果变化以及业务场景。
 
 ## 十三、本课知识总结
+
+```svg
+<svg viewBox="0 0 340 315" width="100%">
+    <rect x="90" y="5" width="160" height="43" rx="8" fill="#7c3aed"></rect>
+    <text x="170" y="23" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Agent Loop</text>
+    <text x="170" y="39" text-anchor="middle" font-size="11" fill="white">智能体运行核心</text>
+    <path d="M170 48 V65 H82 V78 M170 65 H258 V78" stroke="#94a3b8" fill="none"></path>
+    <rect x="8" y="78" width="148" height="32" rx="6" fill="#2563eb"></rect>
+    <text x="82" y="98" text-anchor="middle" fill="white" font-size="12">动态任务执行</text>
+    <rect x="184" y="78" width="148" height="32" rx="6" fill="#0d9488"></rect>
+    <text x="258" y="98" text-anchor="middle" fill="white" font-size="12">确定性工程控制</text>
+
+      <rect x="8" y="122" width="148" height="27" rx="5" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="82" y="140" text-anchor="middle" font-size="11" fill="currentColor">观察 Observe</text>
+
+      <rect x="8" y="156" width="148" height="27" rx="5" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="82" y="174" text-anchor="middle" font-size="11" fill="currentColor">决策 Decide</text>
+
+      <rect x="8" y="190" width="148" height="27" rx="5" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="82" y="208" text-anchor="middle" font-size="11" fill="currentColor">行动 Act</text>
+
+      <rect x="8" y="224" width="148" height="27" rx="5" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="82" y="242" text-anchor="middle" font-size="11" fill="currentColor">更新 Update</text>
+
+      <rect x="8" y="258" width="148" height="27" rx="5" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="82" y="276" text-anchor="middle" font-size="11" fill="currentColor">结束 Stop</text>
+
+      <rect x="184" y="122" width="148" height="27" rx="5" fill="#0d9488" fill-opacity=".1"></rect>
+      <text x="258" y="140" text-anchor="middle" font-size="11" fill="currentColor">状态管理</text>
+
+      <rect x="184" y="156" width="148" height="27" rx="5" fill="#0d9488" fill-opacity=".1"></rect>
+      <text x="258" y="174" text-anchor="middle" font-size="11" fill="currentColor">工具权限</text>
+
+      <rect x="184" y="190" width="148" height="27" rx="5" fill="#0d9488" fill-opacity=".1"></rect>
+      <text x="258" y="208" text-anchor="middle" font-size="11" fill="currentColor">调用预算</text>
+
+      <rect x="184" y="224" width="148" height="27" rx="5" fill="#0d9488" fill-opacity=".1"></rect>
+      <text x="258" y="242" text-anchor="middle" font-size="11" fill="currentColor">异常处理</text>
+
+      <rect x="184" y="258" width="148" height="27" rx="5" fill="#0d9488" fill-opacity=".1"></rect>
+      <text x="258" y="276" text-anchor="middle" font-size="11" fill="currentColor">执行追踪</text>
+
+    <rect x="8" y="292" width="324" height="21" rx="5" fill="#d97706" fill-opacity=".14"></rect>
+    <text x="170" y="306" text-anchor="middle" font-size="11" fill="currentColor">模型提出行动，Runtime 控制执行</text>
+  </svg>
+```
 
 今天需要建立的核心认知是：
 

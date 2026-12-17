@@ -48,6 +48,36 @@ license: CC-BY-NC-SA-4.0
 
 工具调用就是连接这两种能力的桥梁。
 
+```svg
+<svg viewBox="0 0 340 290" width="100%">
+    <rect x="106" y="5" width="128" height="38" rx="8" fill="#64748b"></rect>
+    <text x="170" y="29" fill="#fff" font-size="13" text-anchor="middle">用户自然语言请求</text>
+    <path d="M170 43 V67" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5"></path>
+    <path d="M165 61 L170 68 L175 61" fill="none" stroke="currentColor" stroke-opacity=".6"></path>
+    <rect x="86" y="69" width="168" height="64" rx="10" fill="#2563eb"></rect>
+    <text x="170" y="94" fill="#fff" text-anchor="middle" font-weight="bold" font-size="16">大语言模型 LLM</text>
+    <text x="170" y="115" fill="#dbeafe" text-anchor="middle" font-size="11">理解意图 · 选择工具 · 生成参数</text>
+    <path d="M170 133 V155" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5"></path>
+    <rect x="70" y="155" width="200" height="43" rx="8" fill="#0d9488"></rect>
+    <text x="170" y="174" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">应用程序 / 工具执行层</text>
+    <text x="170" y="188" text-anchor="middle" fill="#ccfbf1" font-size="10">权限控制 · 参数校验 · 实际执行</text>
+    <path d="M170 198 V214 H55 V233 M170 214 V233 M170 214 H285 V233" stroke="currentColor" stroke-opacity=".5" fill="none" stroke-width="1.5"></path>
+
+      <rect x="3" y="233" width="104" height="51" rx="8" fill="#64748b" fill-opacity=".12" stroke="#64748b" stroke-opacity=".5"></rect>
+      <text x="55" y="254" fill="currentColor" text-anchor="middle" font-size="13" font-weight="bold">天气 API</text>
+      <text x="55" y="270" fill="currentColor" text-anchor="middle" font-size="10">实时信息</text>
+
+      <rect x="118" y="233" width="104" height="51" rx="8" fill="#64748b" fill-opacity=".12" stroke="#64748b" stroke-opacity=".5"></rect>
+      <text x="170" y="254" fill="currentColor" text-anchor="middle" font-size="13" font-weight="bold">计算器</text>
+      <text x="170" y="270" fill="currentColor" text-anchor="middle" font-size="10">准确计算</text>
+
+      <rect x="233" y="233" width="104" height="51" rx="8" fill="#64748b" fill-opacity=".12" stroke="#64748b" stroke-opacity=".5"></rect>
+      <text x="285" y="254" fill="currentColor" text-anchor="middle" font-size="13" font-weight="bold">企业 API</text>
+      <text x="285" y="270" fill="currentColor" text-anchor="middle" font-size="10">业务数据</text>
+
+  </svg>
+```
+
 大模型负责理解和提出调用建议，应用程序负责实际执行，外部工具负责提供专业能力。
 
 如果从传统软件开发的角度理解，可以把大模型看成一个具有自然语言理解能力的动态请求路由组件。但与普通路由器不同，它的判断具有不确定性，因此不能直接信任它生成的执行指令。
@@ -78,6 +108,62 @@ license: CC-BY-NC-SA-4.0
 真正执行计算的是我们自己编写的 Python 程序。
 
 工具调用完整时序图
+
+```svg
+<svg viewBox="0 0 350 355" width="100%">
+
+      <rect x="3" y="4" width="78" height="32" rx="5" fill="#64748b" fill-opacity=".15" stroke="#64748b" stroke-opacity=".4"></rect>
+      <text x="42" y="24" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">用户</text>
+      <line x1="42" y1="36" x2="42" y2="346" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 4"></line>
+
+      <rect x="91" y="4" width="78" height="32" rx="5" fill="#64748b" fill-opacity=".15" stroke="#64748b" stroke-opacity=".4"></rect>
+      <text x="130" y="24" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">应用程序</text>
+      <line x1="130" y1="36" x2="130" y2="346" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 4"></line>
+
+      <rect x="179" y="4" width="78" height="32" rx="5" fill="#64748b" fill-opacity=".15" stroke="#64748b" stroke-opacity=".4"></rect>
+      <text x="218" y="24" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">LLM</text>
+      <line x1="218" y1="36" x2="218" y2="346" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 4"></line>
+
+      <rect x="267" y="4" width="78" height="32" rx="5" fill="#64748b" fill-opacity=".15" stroke="#64748b" stroke-opacity=".4"></rect>
+      <text x="306" y="24" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">工具</text>
+      <line x1="306" y1="36" x2="306" y2="346" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 4"></line>
+
+      <text x="86" y="60" text-anchor="middle" fill="currentColor" font-size="10">① 用户请求</text>
+      <line x1="42" y1="67" x2="130" y2="67" stroke="#2563eb" stroke-width="1.4"></line>
+      <path d="M124 64 L130 67 L124 70" fill="none" stroke="#2563eb" stroke-width="1.4"></path>
+
+      <text x="174" y="98" text-anchor="middle" fill="currentColor" font-size="10">② 请求+工具定义</text>
+      <line x1="130" y1="105" x2="218" y2="105" stroke="#2563eb" stroke-width="1.4"></line>
+      <path d="M212 102 L218 105 L212 108" fill="none" stroke="#2563eb" stroke-width="1.4"></path>
+
+      <text x="174" y="136" text-anchor="middle" fill="currentColor" font-size="10">③ 调用建议</text>
+      <line x1="218" y1="143" x2="130" y2="143" stroke="#2563eb" stroke-width="1.4"></line>
+      <path d="M136 140 L130 143 L136 146" fill="none" stroke="#2563eb" stroke-width="1.4"></path>
+
+      <text x="218" y="198" text-anchor="middle" fill="currentColor" font-size="10">⑤ 执行工具</text>
+      <line x1="130" y1="205" x2="306" y2="205" stroke="#2563eb" stroke-width="1.4"></line>
+      <path d="M300 202 L306 205 L300 208" fill="none" stroke="#2563eb" stroke-width="1.4"></path>
+
+      <text x="218" y="236" text-anchor="middle" fill="currentColor" font-size="10">⑥ 返回结果</text>
+      <line x1="306" y1="243" x2="130" y2="243" stroke="#2563eb" stroke-width="1.4"></line>
+      <path d="M136 240 L130 243 L136 246" fill="none" stroke="#2563eb" stroke-width="1.4"></path>
+
+      <text x="174" y="270" text-anchor="middle" fill="currentColor" font-size="10">⑦ 工具结果</text>
+      <line x1="130" y1="277" x2="218" y2="277" stroke="#2563eb" stroke-width="1.4"></line>
+      <path d="M212 274 L218 277 L212 280" fill="none" stroke="#2563eb" stroke-width="1.4"></path>
+
+      <text x="174" y="303" text-anchor="middle" fill="currentColor" font-size="10">⑧ 最终回答</text>
+      <line x1="218" y1="310" x2="130" y2="310" stroke="#2563eb" stroke-width="1.4"></line>
+      <path d="M136 307 L130 310 L136 313" fill="none" stroke="#2563eb" stroke-width="1.4"></path>
+
+      <text x="86" y="336" text-anchor="middle" fill="currentColor" font-size="10">⑨ 返回用户</text>
+      <line x1="130" y1="343" x2="42" y2="343" stroke="#2563eb" stroke-width="1.4"></line>
+      <path d="M48 340 L42 343 L48 346" fill="none" stroke="#2563eb" stroke-width="1.4"></path>
+
+    <rect x="78" y="158" width="104" height="27" rx="5" fill="#0d9488"></rect>
+    <text x="130" y="175" text-anchor="middle" fill="#fff" font-size="10">④ 权限与参数校验</text>
+  </svg>
+```
 
 典型的真实模型工具调用过程。本课的最小实现省略第二次模型调用，直接返回工具结果。
 
@@ -179,6 +265,36 @@ Tool Calling 实验台
 假设一家企业希望开发一个面向员工的差旅助理。
 
 员工可以通过自然语言查询目的地天气、计算差旅费用，未来还可以查询公司的差旅制度和报销标准。
+
+```svg
+<svg viewBox="0 0 340 285" width="100%">
+    <rect x="85" y="4" width="170" height="38" rx="8" fill="#64748b"></rect>
+    <text x="170" y="28" text-anchor="middle" fill="#fff" font-size="13">员工 / 企业聊天入口</text>
+    <path d="M170 42 V60" stroke="currentColor" stroke-opacity=".5"></path>
+    <rect x="85" y="60" width="170" height="45" rx="8" fill="#2563eb"></rect>
+    <text x="170" y="80" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">智能差旅助理</text>
+    <text x="170" y="94" text-anchor="middle" fill="#dbeafe" font-size="10">LLM + Prompt + Tool Calling</text>
+    <path d="M170 105 V124" stroke="currentColor" stroke-opacity=".5"></path>
+    <rect x="85" y="124" width="170" height="42" rx="8" fill="#0d9488"></rect>
+    <text x="170" y="149" text-anchor="middle" fill="#fff" font-size="13">工具执行与权限控制</text>
+    <path d="M170 166 V183 H55 V200 M170 183 V200 M170 183 H285 V200" stroke="currentColor" stroke-opacity=".5" fill="none"></path>
+
+      <rect x="3" y="200" width="104" height="49" rx="7" fill="#0d9488" fill-opacity=".12" stroke="#0d9488" stroke-opacity=".5"></rect>
+      <text x="55" y="220" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">天气查询</text>
+      <text x="55" y="237" text-anchor="middle" fill="#0d9488" font-size="10">本期实现</text>
+
+      <rect x="118" y="200" width="104" height="49" rx="7" fill="#0d9488" fill-opacity=".12" stroke="#0d9488" stroke-opacity=".5"></rect>
+      <text x="170" y="220" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">费用计算</text>
+      <text x="170" y="237" text-anchor="middle" fill="#0d9488" font-size="10">本期实现</text>
+
+      <rect x="233" y="200" width="104" height="49" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b" stroke-opacity=".5"></rect>
+      <text x="285" y="220" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">制度检索</text>
+      <text x="285" y="237" text-anchor="middle" fill="#64748b" font-size="10">后续扩展</text>
+
+    <rect x="4" y="261" width="332" height="22" rx="5" fill="#dc2626" fill-opacity=".1"></rect>
+    <text x="170" y="276" text-anchor="middle" fill="#dc2626" font-size="11">禁止：自动付款 / 绕过审批 / 修改报销记录</text>
+  </svg>
+```
 
 ### 3.1 业务能力与边界
 
@@ -470,6 +586,13 @@ $ python3 day14.py
 自然语言理解
 通常需要 API Key
 
+```svg
+<svg viewBox="0 0 300 38" height="38px">
+    <path d="M75 0 V15 H150 V36 M225 0 V15 H150" stroke="currentColor" stroke-opacity=".5" fill="none" stroke-width="1.5"></path>
+    <path d="M145 30 L150 37 L155 30" stroke="currentColor" stroke-opacity=".5" fill="none"></path>
+  </svg>
+```
+
 **统一模型适配接口**
 model(question) → Tool Call
 
@@ -539,6 +662,13 @@ assert not assist(
 5 / 5 通过
 Python 3.13.5 · 无第三方依赖
 
+```svg
+<svg viewBox="0 0 100 100" width="90px" height="90px">
+      <circle cx="50" cy="50" r="39" fill="none" stroke="#16a34a" stroke-width="9"></circle>
+      <text x="50" y="55" text-anchor="middle" font-size="23" font-weight="bold" fill="currentColor">100%</text>
+    </svg>
+```
+
 ---
 
 计算器返回正确结果
@@ -578,6 +708,33 @@ Python 3.13.5 · 无第三方依赖
 
 **具备循环的 Agent**
 
+```svg
+<svg viewBox="0 0 155 240" width="100%">
+
+            <rect x="5" y="3" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
+            <text x="62" y="23" text-anchor="middle" fill="currentColor" font-size="11">接收目标</text>
+            <path d="M62 35 V48" stroke="currentColor" stroke-opacity=".5"></path>
+
+            <rect x="5" y="48" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
+            <text x="62" y="68" text-anchor="middle" fill="currentColor" font-size="11">分析与规划</text>
+            <path d="M62 80 V93" stroke="currentColor" stroke-opacity=".5"></path>
+
+            <rect x="5" y="93" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
+            <text x="62" y="113" text-anchor="middle" fill="currentColor" font-size="11">执行工具</text>
+            <path d="M62 125 V138" stroke="currentColor" stroke-opacity=".5"></path>
+
+            <rect x="5" y="138" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
+            <text x="62" y="158" text-anchor="middle" fill="currentColor" font-size="11">观察执行结果</text>
+
+          <path d="M119 154 H144 V64 H119" stroke="#0d9488" stroke-width="1.8" fill="none"></path>
+          <path d="M125 60 L119 64 L125 68" stroke="#0d9488" fill="none"></path>
+          <text x="137" y="110" text-anchor="middle" fill="#0d9488" font-size="10" transform="rotate(-90 137 110)">继续迭代</text>
+          <path d="M62 170 V195" stroke="currentColor" stroke-opacity=".5"></path>
+          <rect x="5" y="195" width="114" height="32" rx="6" fill="#0d9488"></rect>
+          <text x="62" y="215" text-anchor="middle" fill="#fff" font-size="11">完成或终止任务</text>
+        </svg>
+```
+
 多步骤观察与执行
 
 例如，用户提出一个更复杂的需求：
@@ -591,6 +748,47 @@ Python 3.13.5 · 无第三方依赖
 这正是第三周即将学习的内容。
 
 ## 九、第二周知识体系回顾
+
+```svg
+<svg viewBox="0 0 340 310" width="100%">
+    <rect x="95" y="126" width="150" height="57" rx="10" fill="#2563eb"></rect>
+    <text x="170" y="149" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">AI 应用开发基础</text>
+    <text x="170" y="167" text-anchor="middle" fill="#dbeafe" font-size="11">第二周知识体系</text>
+
+      <path d="M170 126 L77 53" fill="none" stroke="#0d9488" stroke-opacity=".45"></path>
+      <rect x="2" y="3" width="150" height="50" rx="7" fill="#0d9488" fill-opacity=".12" stroke="#0d9488" stroke-opacity=".4"></rect>
+      <text x="77" y="21" text-anchor="middle" fill="#0d9488" font-size="10">Day08</text>
+      <text x="77" y="38" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">Prompt 基本原则</text>
+
+      <path d="M170 126 L263 53" fill="none" stroke="#0d9488" stroke-opacity=".45"></path>
+      <rect x="188" y="3" width="150" height="50" rx="7" fill="#0d9488" fill-opacity=".12" stroke="#0d9488" stroke-opacity=".4"></rect>
+      <text x="263" y="21" text-anchor="middle" fill="#0d9488" font-size="10">Day09</text>
+      <text x="263" y="38" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">Few-shot 示例</text>
+
+      <path d="M170 126 L77 115" fill="none" stroke="#7c3aed" stroke-opacity=".45"></path>
+      <rect x="2" y="65" width="150" height="50" rx="7" fill="#7c3aed" fill-opacity=".12" stroke="#7c3aed" stroke-opacity=".4"></rect>
+      <text x="77" y="83" text-anchor="middle" fill="#7c3aed" font-size="10">Day10</text>
+      <text x="77" y="100" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">任务拆分与边界</text>
+
+      <path d="M170 126 L263 115" fill="none" stroke="#7c3aed" stroke-opacity=".45"></path>
+      <rect x="188" y="65" width="150" height="50" rx="7" fill="#7c3aed" fill-opacity=".12" stroke="#7c3aed" stroke-opacity=".4"></rect>
+      <text x="263" y="83" text-anchor="middle" fill="#7c3aed" font-size="10">Day11</text>
+      <text x="263" y="100" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">Tool Calling</text>
+
+      <path d="M170 183 L77 207" fill="none" stroke="#d97706" stroke-opacity=".45"></path>
+      <rect x="2" y="207" width="150" height="50" rx="7" fill="#d97706" fill-opacity=".12" stroke="#d97706" stroke-opacity=".4"></rect>
+      <text x="77" y="225" text-anchor="middle" fill="#d97706" font-size="10">Day12</text>
+      <text x="77" y="242" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">流式与错误处理</text>
+
+      <path d="M170 183 L263 207" fill="none" stroke="#d97706" stroke-opacity=".45"></path>
+      <rect x="188" y="207" width="150" height="50" rx="7" fill="#d97706" fill-opacity=".12" stroke="#d97706" stroke-opacity=".4"></rect>
+      <text x="263" y="225" text-anchor="middle" fill="#d97706" font-size="10">Day13</text>
+      <text x="263" y="242" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">模型评测</text>
+
+    <rect x="52" y="274" width="236" height="31" rx="7" fill="#15803d"></rect>
+    <text x="170" y="294" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Day14 综合项目：工具调用助理</text>
+  </svg>
+```
 
 第二周的学习目标并不是让你熟练使用某个 Agent 框架，而是让你能够理解框架内部正在做什么。
 

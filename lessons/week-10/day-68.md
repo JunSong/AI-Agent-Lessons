@@ -24,6 +24,24 @@ license: CC-BY-NC-SA-4.0
 
 ## 二、企业 Agent 的三个核心衡量维度
 
+```svg
+<svg viewBox="0 0 340 245" width="100%">
+  <path d="M170 32 L45 210 L295 210 Z" fill="#64748b" fill-opacity=".04" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"></path>
+  <circle cx="170" cy="48" r="43" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></circle>
+  <circle cx="65" cy="193" r="43" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"></circle>
+  <circle cx="275" cy="193" r="43" fill="#d97706" fill-opacity=".12" stroke="#d97706"></circle>
+  <text x="170" y="45" text-anchor="middle" font-size="16" font-weight="bold" fill="#2563eb">质量</text>
+  <text x="170" y="62" text-anchor="middle" font-size="10" fill="currentColor">Quality</text>
+  <text x="65" y="190" text-anchor="middle" font-size="16" font-weight="bold" fill="#0d9488">成本</text>
+  <text x="65" y="207" text-anchor="middle" font-size="10" fill="currentColor">Cost</text>
+  <text x="275" y="190" text-anchor="middle" font-size="16" font-weight="bold" fill="#d97706">效率</text>
+  <text x="275" y="207" text-anchor="middle" font-size="10" fill="currentColor">Latency</text>
+  <rect x="112" y="121" width="116" height="48" rx="8" fill="#64748b" fill-opacity=".1" stroke="#94a3b8"></rect>
+  <text x="170" y="141" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">企业级 Agent</text>
+  <text x="170" y="157" text-anchor="middle" font-size="10" fill="currentColor">综合优化</text>
+</svg>
+```
+
 这三个维度经常存在相互制约的关系。
 
 例如，使用更强大的模型可能提高任务成功率，但也可能增加成本；增加 Agent 的反思次数可能改善回答质量，但会增加等待时间；减少上下文长度可以降低成本，却可能导致重要信息丢失。
@@ -58,6 +76,56 @@ $$
 ### 3.2 为什么输出 Token 通常更贵？
 
 要理解这个问题，需要回顾大模型的两个主要推理阶段。
+
+```svg
+<svg viewBox="0 0 340 225" width="100%">
+    <rect x="10" y="8" width="320" height="95" rx="8" stroke="#2563eb" fill="#2563eb" fill-opacity=".05"></rect>
+    <text x="25" y="29" font-size="13" font-weight="bold" fill="#2563eb">阶段一：Prefill（预填充）</text>
+
+      <rect x="25" y="43" width="34" height="29" rx="4" fill="#2563eb" fill-opacity=".16" stroke="#2563eb" stroke-opacity=".4"></rect>
+      <text x="42" y="62" font-size="12" text-anchor="middle" fill="currentColor">请</text>
+
+      <rect x="67" y="43" width="34" height="29" rx="4" fill="#2563eb" fill-opacity=".16" stroke="#2563eb" stroke-opacity=".4"></rect>
+      <text x="84" y="62" font-size="12" text-anchor="middle" fill="currentColor">帮</text>
+
+      <rect x="109" y="43" width="34" height="29" rx="4" fill="#2563eb" fill-opacity=".16" stroke="#2563eb" stroke-opacity=".4"></rect>
+      <text x="126" y="62" font-size="12" text-anchor="middle" fill="currentColor">我</text>
+
+      <rect x="151" y="43" width="34" height="29" rx="4" fill="#2563eb" fill-opacity=".16" stroke="#2563eb" stroke-opacity=".4"></rect>
+      <text x="168" y="62" font-size="12" text-anchor="middle" fill="currentColor">查</text>
+
+      <rect x="193" y="43" width="34" height="29" rx="4" fill="#2563eb" fill-opacity=".16" stroke="#2563eb" stroke-opacity=".4"></rect>
+      <text x="210" y="62" font-size="12" text-anchor="middle" fill="currentColor">询</text>
+
+      <rect x="235" y="43" width="34" height="29" rx="4" fill="#2563eb" fill-opacity=".16" stroke="#2563eb" stroke-opacity=".4"></rect>
+      <text x="252" y="62" font-size="12" text-anchor="middle" fill="currentColor">工</text>
+
+      <rect x="277" y="43" width="34" height="29" rx="4" fill="#2563eb" fill-opacity=".16" stroke="#2563eb" stroke-opacity=".4"></rect>
+      <text x="294" y="62" font-size="12" text-anchor="middle" fill="currentColor">单</text>
+
+    <text x="170" y="89" text-anchor="middle" font-size="11" fill="currentColor">对输入序列进行较高程度的并行计算</text>
+    <path d="M170 103 V122" stroke="#94a3b8" stroke-width="1.5"></path>
+    <rect x="10" y="122" width="320" height="95" rx="8" stroke="#0d9488" fill="#0d9488" fill-opacity=".05"></rect>
+    <text x="25" y="143" font-size="13" font-weight="bold" fill="#0d9488">阶段二：Decode（解码）</text>
+
+      <rect x="25" y="157" width="58" height="29" rx="4" fill="#0d9488" fill-opacity=".15" stroke="#0d9488" stroke-opacity=".5"></rect>
+      <text x="54" y="176" font-size="12" text-anchor="middle" fill="currentColor">已</text>
+      <path d="M83 171 H99 l-4 -4 m4 4 l-4 4" stroke="#0d9488" fill="none"></path>
+
+      <rect x="102" y="157" width="58" height="29" rx="4" fill="#0d9488" fill-opacity=".15" stroke="#0d9488" stroke-opacity=".5"></rect>
+      <text x="131" y="176" font-size="12" text-anchor="middle" fill="currentColor">查</text>
+      <path d="M160 171 H176 l-4 -4 m4 4 l-4 4" stroke="#0d9488" fill="none"></path>
+
+      <rect x="179" y="157" width="58" height="29" rx="4" fill="#0d9488" fill-opacity=".15" stroke="#0d9488" stroke-opacity=".5"></rect>
+      <text x="208" y="176" font-size="12" text-anchor="middle" fill="currentColor">到</text>
+      <path d="M237 171 H253 l-4 -4 m4 4 l-4 4" stroke="#0d9488" fill="none"></path>
+
+      <rect x="256" y="157" width="58" height="29" rx="4" fill="#0d9488" fill-opacity=".15" stroke="#0d9488" stroke-opacity=".5"></rect>
+      <text x="285" y="176" font-size="12" text-anchor="middle" fill="currentColor">工单</text>
+
+    <text x="170" y="204" text-anchor="middle" font-size="11" fill="currentColor">自回归生成，后续 Token 依赖前面的结果</text>
+  </svg>
+```
 
 示意图中的文字块仅用于解释计算过程，不代表真实分词结果。
 
@@ -142,6 +210,10 @@ Agent Token 成本计算器
 
 假设每轮新增1000 Token，初始上下文为2000 Token：
 
+```chart
+{"chartType":"line","xKey":"round","series":[{"dataKey":"single","label":"当前轮输入 Token"},{"dataKey":"total","label":"累计输入 Token"}],"data":[{"round":"1","single":2000,"total":2000},{"round":"2","single":3000,"total":5000},{"round":"3","single":4000,"total":9000},{"round":"4","single":5000,"total":14000},{"round":"5","single":6000,"total":20000},{"round":"6","single":7000,"total":27000},{"round":"7","single":8000,"total":35000},{"round":"8","single":9000,"total":44000},{"round":"9","single":10000,"total":54000},{"round":"10","single":11000,"total":65000}]}
+```
+
 第10轮虽然只输入了11000 Token，但整个任务已经累计输入65000 Token。
 
 这解释了为什么企业 Agent 需要限制循环次数、控制工具返回内容、压缩上下文，以及合理利用缓存。
@@ -219,6 +291,51 @@ Time Per Output Token，用于描述首 Token 之后的生成速度。
 
 从任务开始到任务完成所经历的总时间。
 
+```svg
+<svg viewBox="0 0 340 205" width="100%">
+    <text x="15" y="17" font-size="11" font-weight="bold" fill="currentColor">单次模型流式请求</text>
+    <line x1="20" x2="320" y1="85" y2="85" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="20" x2="20" y1="35" y2="155" stroke="#94a3b8" stroke-dasharray="3 3"></line>
+      <text x="20" y="30" text-anchor="start" font-size="10" fill="currentColor">发送请求</text>
+
+      <line x1="110" x2="110" y1="35" y2="155" stroke="#94a3b8" stroke-dasharray="3 3"></line>
+      <text x="110" y="30" text-anchor="middle" font-size="10" fill="currentColor">首 Token</text>
+
+      <line x1="320" x2="320" y1="35" y2="155" stroke="#94a3b8" stroke-dasharray="3 3"></line>
+      <text x="320" y="30" text-anchor="end" font-size="10" fill="currentColor">最后 Token</text>
+
+    <rect x="20" y="65" width="90" height="20" rx="3" fill="#d97706" fill-opacity=".75"></rect>
+    <text x="65" y="59" text-anchor="middle" font-size="10" fill="#d97706">TTFT</text>
+
+      <circle cx="110" cy="85" r="4" fill="#2563eb"></circle>
+
+      <circle cx="133.3" cy="85" r="4" fill="#2563eb"></circle>
+
+      <circle cx="156.6" cy="85" r="4" fill="#2563eb"></circle>
+
+      <circle cx="179.9" cy="85" r="4" fill="#2563eb"></circle>
+
+      <circle cx="203.2" cy="85" r="4" fill="#2563eb"></circle>
+
+      <circle cx="226.5" cy="85" r="4" fill="#2563eb"></circle>
+
+      <circle cx="249.8" cy="85" r="4" fill="#2563eb"></circle>
+
+      <circle cx="273.1" cy="85" r="4" fill="#2563eb"></circle>
+
+      <circle cx="296.4" cy="85" r="4" fill="#2563eb"></circle>
+
+      <circle cx="319.70000000000005" cy="85" r="4" fill="#2563eb"></circle>
+
+    <path d="M110 102 V110 H133 V102" stroke="#2563eb" fill="none"></path>
+    <text x="122" y="124" text-anchor="middle" font-size="10" fill="#2563eb">Token 间隔</text>
+    <path d="M20 137 V145 H320 V137" stroke="#0d9488" stroke-width="1.5" fill="none"></path>
+    <text x="170" y="160" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">端到端延迟</text>
+    <text x="170" y="185" text-anchor="middle" font-size="10" fill="currentColor">排队 + 网络 + 输入处理 + 输出生成</text>
+  </svg>
+```
+
 根据 NVIDIA AIPerf 的官方指标文档，客户端测量的 TTFT 可能包含网络传输、服务端排队、Prompt 处理以及首 Token 生成等时间。实际测量还需要区分推理内容与最终可见回答。
 
 ### 6.4 延迟计算实验
@@ -263,6 +380,216 @@ $$
 但是，那5个等待20秒的用户可能已经关闭页面了。
 
 平均延迟掩盖的长尾问题
+
+```svg
+<svg viewBox="0 0 330 166" width="100%">
+
+      <rect x="15" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="30" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="45" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="60" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="75" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="90" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="105" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="120" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="135" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="150" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="165" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="180" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="195" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="210" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="225" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="240" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="255" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="270" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="285" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="300" y="10" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="15" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="30" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="45" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="60" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="75" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="90" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="105" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="120" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="135" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="150" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="165" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="180" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="195" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="210" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="225" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="240" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="255" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="270" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="285" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="300" y="30" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="15" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="30" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="45" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="60" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="75" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="90" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="105" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="120" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="135" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="150" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="165" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="180" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="195" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="210" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="225" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="240" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="255" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="270" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="285" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="300" y="50" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="15" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="30" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="45" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="60" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="75" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="90" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="105" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="120" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="135" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="150" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="165" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="180" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="195" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="210" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="225" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="240" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="255" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="270" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="285" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="300" y="70" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="15" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="30" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="45" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="60" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="75" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="90" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="105" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="120" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="135" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="150" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="165" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="180" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="195" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="210" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="225" y="90" width="11" height="15" rx="2" fill="#0d9488" fill-opacity=".85"></rect>
+
+      <rect x="240" y="90" width="11" height="15" rx="2" fill="#dc2626" fill-opacity=".85"></rect>
+
+      <rect x="255" y="90" width="11" height="15" rx="2" fill="#dc2626" fill-opacity=".85"></rect>
+
+      <rect x="270" y="90" width="11" height="15" rx="2" fill="#dc2626" fill-opacity=".85"></rect>
+
+      <rect x="285" y="90" width="11" height="15" rx="2" fill="#dc2626" fill-opacity=".85"></rect>
+
+      <rect x="300" y="90" width="11" height="15" rx="2" fill="#dc2626" fill-opacity=".85"></rect>
+
+    <rect x="15" y="125" width="10" height="10" rx="2" fill="#0d9488"></rect>
+    <text x="31" y="134" font-size="11" fill="currentColor">95个请求：1秒</text>
+    <rect x="170" y="125" width="10" height="10" rx="2" fill="#dc2626"></rect>
+    <text x="186" y="134" font-size="11" fill="currentColor">5个请求：20秒</text>
+  </svg>
+```
 
 平均延迟1.95 s
 P501 s
@@ -323,11 +650,53 @@ $$
 
 但增加并发并不一定能线性提高吞吐量。模型服务达到容量上限后，排队时间可能显著增加。
 
+```chart
+{"chartType":"line","xKey":"concurrency","series":[{"dataKey":"throughput","label":"任务吞吐量","valueSuffix":" req/s"}],"data":[{"concurrency":"1","throughput":0.5},{"concurrency":"5","throughput":2.5},{"concurrency":"10","throughput":5},{"concurrency":"20","throughput":8.5},{"concurrency":"40","throughput":10},{"concurrency":"80","throughput":10.2}]}
+```
+
+```chart
+{"chartType":"line","xKey":"concurrency","series":[{"dataKey":"latency","label":"平均端到端延迟","valueSuffix":" s"}],"data":[{"concurrency":"1","latency":2},{"concurrency":"5","latency":2},{"concurrency":"10","latency":2},{"concurrency":"20","latency":2.35},{"concurrency":"40","latency":4},{"concurrency":"80","latency":7.84}]}
+```
+
 以上为用于解释容量饱和现象的模拟数据，不是实际模型压测结果。
 
 ## 九、企业案例：设计大模型网关的成本管理模块
 
 结合你之前研究的大模型网关、Token 额度管理和 turnId 计费标识设计，我们可以把今天的知识直接应用到真实工程中。
+
+```svg
+<svg viewBox="0 0 340 370" width="100%">
+
+      <rect x="35" y="5" width="270" height="49" rx="6" stroke="#94a3b8" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="170" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">企业 Agent / 定时任务</text>
+      <text x="170" y="41" text-anchor="middle" font-size="10" fill="currentColor">task_id · turn_id</text>
+      <path d="M170 54 V70 l-4 -4 m4 4 l4 -4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="35" y="70" width="270" height="49" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Model Gateway</text>
+      <text x="170" y="106" text-anchor="middle" font-size="10" fill="currentColor">身份认证 · 额度检查 · 模型路由</text>
+      <path d="M170 119 V135 l-4 -4 m4 4 l4 -4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="35" y="135" width="270" height="49" rx="6" stroke="#94a3b8" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="170" y="155" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">模型供应商</text>
+      <text x="170" y="171" text-anchor="middle" font-size="10" fill="currentColor">实际调用 · 返回 Usage</text>
+      <path d="M170 184 V200 l-4 -4 m4 4 l4 -4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="35" y="200" width="270" height="49" rx="6" stroke="#94a3b8" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="170" y="220" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Usage Accounting</text>
+      <text x="170" y="236" text-anchor="middle" font-size="10" fill="currentColor">幂等记录 · Token 归集 · 价格快照</text>
+
+    <path d="M170 249 V268 H85 V285 M170 268 H255 V285" stroke="#94a3b8" fill="none"></path>
+    <rect x="5" y="285" width="160" height="68" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="85" y="306" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Token 额度账本</text>
+    <text x="85" y="324" font-size="10" text-anchor="middle" fill="currentColor">按用户 / 租户 / 月份</text>
+    <text x="85" y="339" font-size="10" text-anchor="middle" fill="currentColor">聚合实际 Token 消耗</text>
+    <rect x="175" y="285" width="160" height="68" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="255" y="306" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">货币成本账本</text>
+    <text x="255" y="324" font-size="10" text-anchor="middle" fill="currentColor">按模型 / 价格 / 任务</text>
+    <text x="255" y="339" font-size="10" text-anchor="middle" fill="currentColor">聚合实际运营费用</text>
+  </svg>
+```
 
 这里有一个重要的架构设计：**Token 额度账本和货币成本账本应该在逻辑上分离。**
 

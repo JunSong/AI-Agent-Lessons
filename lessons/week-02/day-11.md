@@ -48,6 +48,34 @@ Tool Calling 是理解现代 AI Agent、MCP、Agent Harness 等技术的重要�
 
 解决这个问题的方式之一，就是让模型能够提出工具调用请求，由外部程序完成真实操作。
 
+```svg
+<svg viewBox="0 0 340 290" width="100%">
+    <rect x="90" y="8" width="160" height="35" rx="7" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="30" font-size="13" text-anchor="middle" fill="currentColor">用户提出业务需求</text>
+    <path d="M170 43 V65 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+    <rect x="70" y="65" width="200" height="56" rx="8" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="170" y="86" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">大语言模型</text>
+    <text x="170" y="105" font-size="11" text-anchor="middle" fill="currentColor">理解意图、选择工具、生成参数</text>
+    <path d="M135 121 V151 l-4 -5 m4 5 l4 -5 M205 151 V121 l-4 5 m4 -5 l4 5" stroke="#94a3b8" fill="none"></path>
+    <text x="127" y="140" font-size="9" text-anchor="end" fill="currentColor">调用请求</text>
+    <text x="213" y="140" font-size="9" fill="currentColor">执行结果</text>
+    <rect x="60" y="151" width="220" height="52" rx="8" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="172" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">应用程序 / 工具执行器</text>
+    <text x="170" y="189" font-size="11" text-anchor="middle" fill="currentColor">参数校验、权限检查、执行控制</text>
+    <path d="M170 203 V220 H55 V235 M170 220 V235 M170 220 H285 V235" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="235" width="100" height="40" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="55" y="259" font-size="12" text-anchor="middle" fill="currentColor">数据库</text>
+
+      <rect x="120" y="235" width="100" height="40" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="170" y="259" font-size="12" text-anchor="middle" fill="currentColor">业务 API</text>
+
+      <rect x="235" y="235" width="100" height="40" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="285" y="259" font-size="12" text-anchor="middle" fill="currentColor">本地函数</text>
+
+  </svg>
+```
+
 模型负责理解和决策，应用程序负责受控执行，外部系统提供真实数据与操作能力。
 
 ## 三、Tool Calling 的底层原理
@@ -677,6 +705,38 @@ if __name__ == "__main__":
 
 ## 九、理解工具调用循环
 
+```svg
+<svg viewBox="0 0 340 350" width="100%">
+
+      <rect x="95" y="8" width="150" height="33" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="29" font-size="12" text-anchor="middle" fill="currentColor">用户输入</text>
+      <path d="M170 41 v21 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="95" y="62" width="150" height="33" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="170" y="83" font-size="12" text-anchor="middle" fill="currentColor">调用大模型</text>
+      <path d="M170 95 v21 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+    <path d="M170 116 L240 149 L170 182 L100 149 Z" stroke="#d97706" fill="#d97706" fill-opacity=".08"></path>
+    <text x="170" y="153" font-size="11" text-anchor="middle" fill="currentColor">需要工具？</text>
+    <path d="M100 149 H48 V194" stroke="#94a3b8" fill="none"></path>
+    <text x="69" y="140" font-size="10" fill="currentColor">否</text>
+    <rect x="3" y="194" width="90" height="38" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="48" y="217" font-size="11" text-anchor="middle" fill="currentColor">最终回答</text>
+    <path d="M170 182 V202" stroke="#94a3b8"></path>
+    <text x="180" y="195" font-size="10" fill="currentColor">是</text>
+    <rect x="105" y="202" width="130" height="33" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="223" font-size="11" text-anchor="middle" fill="currentColor">校验并执行工具</text>
+    <path d="M170 235 V255" stroke="#94a3b8"></path>
+    <rect x="105" y="255" width="130" height="33" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="276" font-size="11" text-anchor="middle" fill="currentColor">回传执行结果</text>
+    <path d="M235 271 H300 V78 H245 l5 -4 m-5 4 l5 4" stroke="#7c3aed" stroke-dasharray="5 3" fill="none"></path>
+    <text x="291" y="175" font-size="10" text-anchor="middle" transform="rotate(-90 291 175)" fill="#7c3aed">继续下一轮</text>
+    <path d="M170 288 V310" stroke="#94a3b8" stroke-dasharray="4 3"></path>
+    <rect x="80" y="310" width="180" height="33" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+    <text x="170" y="331" font-size="11" text-anchor="middle" fill="#dc2626">达到调用上限则终止</text>
+  </svg>
+```
+
 这是一个非常简化的 Agent 执行循环。
 
 模型决定是否请求工具，程序负责执行，工具结果成为下一轮模型输入的一部分。
@@ -920,6 +980,38 @@ OK
 
 `call_id` 的作用类似于分布式系统中的请求关联标识，用来明确某个执行结果对应哪一次工具调用。
 
+```svg
+<svg viewBox="0 0 340 195" width="100%">
+    <text x="85" y="15" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">模型调用请求</text>
+    <text x="255" y="15" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">工具执行结果</text>
+
+      <rect x="5" y="28" width="130" height="42" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="70" y="44" font-size="10" text-anchor="middle" fill="currentColor">call_001</text>
+      <text x="70" y="60" font-size="11" text-anchor="middle" fill="currentColor">查询工单</text>
+      <path d="M135 49 H205" stroke="#2563eb" stroke-dasharray="4 3"></path>
+      <rect x="205" y="28" width="130" height="42" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="270" y="44" font-size="10" text-anchor="middle" fill="currentColor">call_001</text>
+      <text x="270" y="60" font-size="11" text-anchor="middle" fill="currentColor">工单状态</text>
+
+      <rect x="5" y="83" width="130" height="42" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="70" y="99" font-size="10" text-anchor="middle" fill="currentColor">call_002</text>
+      <text x="70" y="115" font-size="11" text-anchor="middle" fill="currentColor">计算金额</text>
+      <path d="M135 104 H205" stroke="#7c3aed" stroke-dasharray="4 3"></path>
+      <rect x="205" y="83" width="130" height="42" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="270" y="99" font-size="10" text-anchor="middle" fill="currentColor">call_002</text>
+      <text x="270" y="115" font-size="11" text-anchor="middle" fill="currentColor">计算结果</text>
+
+      <rect x="5" y="138" width="130" height="42" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="70" y="154" font-size="10" text-anchor="middle" fill="currentColor">call_003</text>
+      <text x="70" y="170" font-size="11" text-anchor="middle" fill="currentColor">查询天气</text>
+      <path d="M135 159 H205" stroke="#0d9488" stroke-dasharray="4 3"></path>
+      <rect x="205" y="138" width="130" height="42" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="270" y="154" font-size="10" text-anchor="middle" fill="currentColor">call_003</text>
+      <text x="270" y="170" font-size="11" text-anchor="middle" fill="currentColor">天气数据</text>
+
+  </svg>
+```
+
 当一次模型响应包含多个工具请求时，调用 ID 用于关联各自的执行结果。
 
 真实模型接入需要 API Key，并可能产生费用。
@@ -967,6 +1059,30 @@ OK
 因此，企业 Agent 系统需要考虑工具分组、按需暴露、调用预算和工具评测。
 
 ## 十四、Tool Calling、MCP 和 Agent 的关系
+
+```svg
+<svg viewBox="0 0 340 300" width="100%">
+    <rect x="8" y="5" width="324" height="285" rx="10" fill="#7c3aed" fill-opacity=".04" stroke="#7c3aed"></rect>
+    <text x="170" y="26" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">Agent 应用系统</text>
+    <rect x="23" y="40" width="294" height="48" rx="6" fill="#7c3aed" fill-opacity=".09"></rect>
+    <text x="170" y="59" font-size="12" text-anchor="middle" fill="currentColor">目标、状态、规划、控制循环</text>
+    <text x="170" y="76" font-size="10" text-anchor="middle" fill="currentColor">决定任务如何推进</text>
+    <path d="M170 88 V106" stroke="#94a3b8"></path>
+    <rect x="23" y="106" width="294" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="125" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Tool Calling</text>
+    <text x="170" y="142" font-size="10" text-anchor="middle" fill="currentColor">模型提出工具调用请求</text>
+    <path d="M170 154 V171 H93 V185 M170 171 H247 V185" stroke="#94a3b8" fill="none"></path>
+    <rect x="23" y="185" width="140" height="48" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="93" y="204" font-size="12" text-anchor="middle" fill="currentColor">本地工具适配器</text>
+    <text x="93" y="221" font-size="10" text-anchor="middle" fill="currentColor">Python / REST / RPC</text>
+    <rect x="177" y="185" width="140" height="48" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="247" y="204" font-size="12" text-anchor="middle" fill="currentColor">MCP Client</text>
+    <text x="247" y="221" font-size="10" text-anchor="middle" fill="currentColor">标准化工具连接</text>
+    <path d="M93 233 V249 M247 233 V249" stroke="#94a3b8"></path>
+    <text x="93" y="265" font-size="11" text-anchor="middle" fill="currentColor">企业业务系统</text>
+    <text x="247" y="265" font-size="11" text-anchor="middle" fill="currentColor">MCP Server</text>
+  </svg>
+```
 
 三者解决的问题不同。
 

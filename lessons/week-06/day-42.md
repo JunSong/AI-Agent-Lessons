@@ -195,6 +195,63 @@ Agent Runtime 必须独立记录每一步的实际执行状态。
 
 ## 五、系统技术架构
 
+```svg
+<svg viewBox="0 0 350 510" width="100%">
+    <rect x="100" y="8" width="150" height="38" rx="7" fill="#64748b15" stroke="#64748b"></rect>
+    <text x="175" y="32" font-size="13" text-anchor="middle" fill="currentColor">用户 / CLI / Web</text>
+    <rect x="85" y="68" width="180" height="44" rx="7" fill="#2563eb15" stroke="#2563eb"></rect>
+    <text x="175" y="86" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+    <text x="175" y="101" font-size="10" text-anchor="middle" fill="currentColor">统一控制循环</text>
+    <rect x="8" y="140" width="158" height="112" rx="7" stroke="#8b5cf6" fill="#8b5cf608"></rect>
+    <rect x="184" y="140" width="158" height="112" rx="7" stroke="#0891b2" fill="#0891b208"></rect>
+    <g fill="currentColor" text-anchor="middle">
+      <text x="87" y="160" font-size="12" font-weight="bold">认知与规划层</text>
+      <text x="263" y="160" font-size="12" font-weight="bold">状态与记忆层</text>
+
+        <rect x="18" y="170" width="138" height="20" rx="4" stroke="#8b5cf650" fill="#8b5cf610"></rect>
+        <text x="87" y="184" font-size="10">Context Builder</text>
+
+        <rect x="18" y="194" width="138" height="20" rx="4" stroke="#8b5cf650" fill="#8b5cf610"></rect>
+        <text x="87" y="208" font-size="10">Model Adapter</text>
+
+        <rect x="18" y="218" width="138" height="20" rx="4" stroke="#8b5cf650" fill="#8b5cf610"></rect>
+        <text x="87" y="232" font-size="10">Task Planner</text>
+
+        <rect x="194" y="170" width="138" height="20" rx="4" stroke="#0891b250" fill="#0891b210"></rect>
+        <text x="263" y="184" font-size="10">Conversation Store</text>
+
+        <rect x="194" y="194" width="138" height="20" rx="4" stroke="#0891b250" fill="#0891b210"></rect>
+        <text x="263" y="208" font-size="10">Memory Store</text>
+
+        <rect x="194" y="218" width="138" height="20" rx="4" stroke="#0891b250" fill="#0891b210"></rect>
+        <text x="263" y="232" font-size="10">Task State Store</text>
+
+    </g>
+    <rect x="85" y="280" width="180" height="42" rx="7" stroke="#d97706" fill="#d9770615"></rect>
+    <text x="175" y="298" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Policy &amp; Approval</text>
+    <text x="175" y="313" font-size="10" text-anchor="middle" fill="currentColor">权限、风险、人工确认</text>
+    <rect x="85" y="348" width="180" height="40" rx="7" stroke="#16a34a" fill="#16a34a15"></rect>
+    <text x="175" y="372" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Tool Executor</text>
+
+      <rect x="8" y="414" width="104" height="36" rx="5" stroke="#16a34a" fill="#16a34a08"></rect>
+      <text x="60" y="436" font-size="11" text-anchor="middle" fill="currentColor">知识库</text>
+
+      <rect x="123" y="414" width="104" height="36" rx="5" stroke="#16a34a" fill="#16a34a08"></rect>
+      <text x="175" y="436" font-size="11" text-anchor="middle" fill="currentColor">工单系统</text>
+
+      <rect x="238" y="414" width="104" height="36" rx="5" stroke="#16a34a" fill="#16a34a08"></rect>
+      <text x="290" y="436" font-size="11" text-anchor="middle" fill="currentColor">业务 API</text>
+
+    <rect x="8" y="475" width="334" height="27" rx="5" fill="#64748b15" stroke="#64748b"></rect>
+    <text x="175" y="492" font-size="11" text-anchor="middle" fill="currentColor">Observability · 日志 / Trace / Audit</text>
+    <g stroke="#94a3b8" fill="none" stroke-width="1.4">
+      <path d="M175 46 V68 M175 112 V126 H87 V140 M175 126 H263 V140"></path>
+      <path d="M87 252 V266 H175 V280 M263 252 V266 H175"></path>
+      <path d="M175 322 V348 M175 388 V400 H60 V414 M175 400 V414 M175 400 H290 V414"></path>
+    </g>
+  </svg>
+```
+
 ### 5.1 模块职责划分
 
 | 模块 | 核心职责 |
@@ -244,6 +301,46 @@ Agent Runtime 必须独立记录每一步的实际执行状态。
 这个过程会随着用户每次发送消息而重复，直到任务完成或者被终止。
 
 ### 6.2 状态机设计
+
+```svg
+<svg viewBox="0 0 350 350" width="100%">
+
+      <rect x="85" y="5" width="180" height="40" rx="6" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="175" y="21" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">COLLECTING</text>
+      <text x="175" y="36" font-size="10" text-anchor="middle" fill="currentColor">收集任务信息</text>
+
+      <rect x="85" y="70" width="180" height="40" rx="6" fill="#8b5cf612" stroke="#8b5cf6"></rect>
+      <text x="175" y="86" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">DIAGNOSING</text>
+      <text x="175" y="101" font-size="10" text-anchor="middle" fill="currentColor">查询知识与诊断</text>
+
+      <rect x="75" y="135" width="200" height="40" rx="6" fill="#d9770612" stroke="#d97706"></rect>
+      <text x="175" y="151" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">WAITING_APPROVAL</text>
+      <text x="175" y="166" font-size="10" text-anchor="middle" fill="currentColor">等待用户确认</text>
+
+      <rect x="5" y="210" width="110" height="40" rx="6" fill="#64748b12" stroke="#64748b"></rect>
+      <text x="60" y="226" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">CANCELLED</text>
+      <text x="60" y="241" font-size="10" text-anchor="middle" fill="currentColor">取消任务</text>
+
+      <rect x="130" y="210" width="125" height="40" rx="6" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="192.5" y="226" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">EXECUTING</text>
+      <text x="192.5" y="241" font-size="10" text-anchor="middle" fill="currentColor">执行业务操作</text>
+
+      <rect x="75" y="285" width="120" height="40" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+      <text x="135" y="301" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">SUCCEEDED</text>
+      <text x="135" y="316" font-size="10" text-anchor="middle" fill="currentColor">任务完成</text>
+
+      <rect x="220" y="285" width="120" height="40" rx="6" fill="#dc262612" stroke="#dc2626"></rect>
+      <text x="280" y="301" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">FAILED</text>
+      <text x="280" y="316" font-size="10" text-anchor="middle" fill="currentColor">执行失败</text>
+
+    <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+      <path d="M175 45 V70 M175 110 V135 M175 175 V190 H60 V210 M175 190 H192 V210 M192 250 V268 H135 V285 M192 268 H280 V285"></path>
+      <path d="M265 25 H320 V5 H265" stroke-dasharray="4 3"></path>
+    </g>
+    <text x="75" y="185" font-size="10" fill="currentColor">拒绝</text>
+    <text x="205" y="200" font-size="10" fill="currentColor">批准</text>
+  </svg>
+```
 
 在今天的简化实现中，诊断与模拟工单创建属于同步、短时间操作，因此不单独持久化 DIAGNOSING 和 EXECUTING 两个中间状态。
 
@@ -351,6 +448,62 @@ day42/
 ```
 
 ### 9.2 数据模型
+
+```svg
+<svg viewBox="0 0 350 330" width="100%">
+
+      <rect x="5" y="5" width="165" height="142" rx="6" stroke="#2563eb" fill="#2563eb08"></rect>
+      <rect x="5" y="5" width="165" height="28" rx="6" fill="#2563eb20"></rect>
+      <text x="87.5" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">tasks</text>
+
+        <text x="15" y="50" font-size="10" fill="currentColor">id · PK</text>
+
+        <text x="15" y="66" font-size="10" fill="currentColor">user_id</text>
+
+        <text x="15" y="82" font-size="10" fill="currentColor">status</text>
+
+        <text x="15" y="98" font-size="10" fill="currentColor">slots_json</text>
+
+        <text x="15" y="114" font-size="10" fill="currentColor">draft_json</text>
+
+        <text x="15" y="130" font-size="10" fill="currentColor">ticket_id</text>
+
+      <rect x="180" y="5" width="165" height="142" rx="6" stroke="#0891b2" fill="#0891b208"></rect>
+      <rect x="180" y="5" width="165" height="28" rx="6" fill="#0891b220"></rect>
+      <text x="262.5" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">messages</text>
+
+        <text x="190" y="50" font-size="10" fill="currentColor">id · PK</text>
+
+        <text x="190" y="66" font-size="10" fill="currentColor">task_id</text>
+
+        <text x="190" y="82" font-size="10" fill="currentColor">role</text>
+
+        <text x="190" y="98" font-size="10" fill="currentColor">content</text>
+
+      <rect x="5" y="180" width="165" height="120" rx="6" stroke="#8b5cf6" fill="#8b5cf608"></rect>
+      <rect x="5" y="180" width="165" height="28" rx="6" fill="#8b5cf620"></rect>
+      <text x="87.5" y="198" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">memories</text>
+
+        <text x="15" y="225" font-size="10" fill="currentColor">user_id · PK*</text>
+
+        <text x="15" y="241" font-size="10" fill="currentColor">key · PK*</text>
+
+        <text x="15" y="257" font-size="10" fill="currentColor">value</text>
+
+      <rect x="180" y="180" width="165" height="120" rx="6" stroke="#16a34a" fill="#16a34a08"></rect>
+      <rect x="180" y="180" width="165" height="28" rx="6" fill="#16a34a20"></rect>
+      <text x="262.5" y="198" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">tickets</text>
+
+        <text x="190" y="225" font-size="10" fill="currentColor">id · PK</text>
+
+        <text x="190" y="241" font-size="10" fill="currentColor">task_id · UNIQUE</text>
+
+        <text x="190" y="257" font-size="10" fill="currentColor">payload_json</text>
+
+    <g stroke="#94a3b8" stroke-dasharray="4 3" fill="none"><path d="M170 52 H180 M85 147 V180 M165 100 H175 V165 H263 V180"></path></g>
+    <text x="175" y="320" font-size="10" text-anchor="middle" fill="currentColor">* memories 使用 user_id + key 复合主键</text>
+  </svg>
+```
 
 ### 9.3 核心源码
 
@@ -1094,6 +1247,26 @@ assistant = Assistant(
 )
 ```
 
+```svg
+<svg viewBox="0 0 350 175" width="100%">
+    <rect x="85" y="5" width="180" height="35" rx="6" fill="#2563eb12" stroke="#2563eb"></rect>
+    <text x="175" y="27" font-size="12" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+    <rect x="85" y="65" width="180" height="35" rx="6" fill="#8b5cf612" stroke="#8b5cf6"></rect>
+    <text x="175" y="87" font-size="12" text-anchor="middle" fill="currentColor">Model Adapter Interface</text>
+
+      <rect x="5" y="130" width="104" height="35" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+      <text x="57" y="152" font-size="11" text-anchor="middle" fill="currentColor">Mock</text>
+
+      <rect x="123" y="130" width="104" height="35" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+      <text x="175" y="152" font-size="11" text-anchor="middle" fill="currentColor">云端模型</text>
+
+      <rect x="241" y="130" width="104" height="35" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+      <text x="293" y="152" font-size="11" text-anchor="middle" fill="currentColor">本地模型</text>
+
+    <path d="M175 40 V65 M175 100 V115 H57 V130 M175 115 V130 M175 115 H293 V130" stroke="#94a3b8" fill="none"></path>
+  </svg>
+```
+
 替换模型之后，状态机、任务持久化、工单确认和业务工具原则上不需要重新设计。
 
 不过，当前实现为了简化事务控制，将模型解析放在 SQLite 写事务内部。如果换成真正的远程模型 API，就不应直接沿用这一设计。
@@ -1165,14 +1338,34 @@ assistant = Assistant(
 ## 十七、前六周知识体系总览
 **大模型基础**
 LLM、Token、上下文、API
+
+```svg
+<svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg>
+```
 **模型交互与工具**
 Prompt、Few-shot、Tool Calling
+
+```svg
+<svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg>
+```
 **Agent 核心原理**
 控制循环、状态机、工具注册
+
+```svg
+<svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg>
+```
 **Agent 工程实现**
 API 服务、SDK、日志、测试
+
+```svg
+<svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg>
+```
 **企业知识库 RAG**
 Embedding、检索、引用溯源
+
+```svg
+<svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg>
+```
 **记忆与持续任务**
 记忆、状态、规划、人工审批
 

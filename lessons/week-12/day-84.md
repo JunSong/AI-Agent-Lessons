@@ -88,6 +88,33 @@ W12 · 企业 Agent 项目交付
 
 **Agent 是一个利用模型参与决策、根据环境反馈推进任务，并由应用程序约束其执行边界的软件系统。**
 
+```svg
+<svg viewBox="0 0 340 330" width="100%">
+    <rect x="90" y="5" width="160" height="36" rx="7" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+    <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">用户目标</text>
+    <path d="M170 41 V60" stroke="#94a3b8"></path>
+    <rect x="65" y="60" width="210" height="44" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="170" y="78" font-size="13" text-anchor="middle" fill="#2563eb" font-weight="bold">模型决策</text>
+    <text x="170" y="94" font-size="10" text-anchor="middle" fill="currentColor">下一步应该做什么？</text>
+    <path d="M170 104 V125" stroke="#94a3b8"></path>
+    <rect x="65" y="125" width="210" height="44" rx="7" fill="#d97706" fill-opacity=".1" stroke="#d97706"></rect>
+    <text x="170" y="143" font-size="13" text-anchor="middle" fill="#d97706" font-weight="bold">程序校验</text>
+    <text x="170" y="159" font-size="10" text-anchor="middle" fill="currentColor">是否允许执行？</text>
+    <path d="M170 169 V190" stroke="#94a3b8"></path>
+    <rect x="65" y="190" width="210" height="44" rx="7" fill="#059669" fill-opacity=".1" stroke="#059669"></rect>
+    <text x="170" y="208" font-size="13" text-anchor="middle" fill="#059669" font-weight="bold">工具执行</text>
+    <text x="170" y="224" font-size="10" text-anchor="middle" fill="currentColor">获取真实环境反馈</text>
+    <path d="M170 234 V255" stroke="#94a3b8"></path>
+    <path d="M170 255 L240 280 L170 305 L100 280 Z" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></path>
+    <text x="170" y="284" font-size="11" text-anchor="middle" fill="currentColor">任务完成？</text>
+    <path d="M240 280 H310 V82 H275" fill="none" stroke="#2563eb" stroke-dasharray="5 3"></path>
+    <text x="284" y="270" font-size="10" fill="#2563eb">否</text>
+    <path d="M100 280 H25 V315 H80" stroke="#059669" fill="none"></path>
+    <text x="75" y="271" font-size="10" fill="#059669">是</text>
+    <text x="87" y="319" font-size="11" fill="#059669">输出结果</text>
+  </svg>
+```
+
 图1：Agent 的核心控制循环。实际系统还必须具有超时、步数限制和异常终止机制。
 
 这里有一个必须牢牢记住的原则：**模型负责提出候选决策，程序负责控制执行权。**
@@ -105,6 +132,52 @@ W12 · 企业 Agent 项目交付
 如果你将这些职责全部交给大模型，那么即使系统表现得非常智能，也很难成为一个可靠的企业系统。
 
 ## 四、企业 Agent 完整技术架构
+
+```svg
+<svg viewBox="0 0 350 540" width="100%">
+
+      <rect x="15" y="5" width="320" height="45" rx="6" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="175" y="23" text-anchor="middle" font-size="13" font-weight="bold" fill="#64748b">应用接入层</text>
+      <text x="175" y="39" text-anchor="middle" font-size="10" fill="currentColor">Web / API / CLI / 企业应用</text>
+
+      <rect x="15" y="67" width="320" height="45" rx="6" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="175" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="#d97706">身份与访问控制层</text>
+      <text x="175" y="101" text-anchor="middle" font-size="10" fill="currentColor">Authentication / RBAC / Tenant</text>
+
+      <rect x="15" y="129" width="320" height="65" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="175" y="147" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">Agent Runtime</text>
+      <text x="175" y="163" text-anchor="middle" font-size="10" fill="currentColor">Planner · Executor · State · Loop</text>
+
+    <text x="175" y="181" text-anchor="middle" font-size="10" fill="#64748b">任务状态、检查点、终止条件</text>
+    <path d="M175 50 V67 M175 112 V129 M175 194 V208 H90 V220 M175 208 H260 V220" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="15" y="220" width="150" height="55" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="90" y="241" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3aed">Model Gateway</text>
+      <text x="90" y="259" text-anchor="middle" font-size="10" fill="currentColor">模型路由 / Token预算</text>
+
+      <rect x="185" y="220" width="150" height="55" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="260" y="241" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">Tool Gateway</text>
+      <text x="260" y="259" text-anchor="middle" font-size="10" fill="currentColor">权限 / 参数 / 审批</text>
+
+    <path d="M90 275 V292 M260 275 V292" stroke="#94a3b8"></path>
+    <rect x="15" y="292" width="150" height="60" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".06"></rect>
+    <text x="90" y="315" font-size="12" text-anchor="middle" fill="currentColor">LLM Providers</text>
+    <text x="90" y="334" font-size="10" text-anchor="middle" fill="#64748b">云端 / 私有化模型</text>
+    <rect x="185" y="292" width="150" height="60" rx="6" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+    <text x="260" y="315" font-size="12" text-anchor="middle" fill="currentColor">企业数据与服务</text>
+    <text x="260" y="334" font-size="10" text-anchor="middle" fill="#64748b">RAG / SQL / API / MCP</text>
+    <path d="M90 352 V367 H175 M260 352 V367 H175 V382" stroke="#94a3b8" fill="none"></path>
+    <rect x="15" y="382" width="320" height="45" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".07"></rect>
+    <text x="175" y="400" text-anchor="middle" font-size="12" fill="#d97706" font-weight="bold">输出校验与人工审核</text>
+    <text x="175" y="416" text-anchor="middle" font-size="10" fill="currentColor">事实、结构、敏感信息与业务规则</text>
+    <path d="M175 427 V445" stroke="#94a3b8"></path>
+    <rect x="15" y="445" width="320" height="34" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <text x="175" y="466" text-anchor="middle" font-size="12" fill="#059669">业务结果</text>
+    <rect x="15" y="493" width="320" height="40" rx="6" stroke="#64748b" stroke-dasharray="4 3" fill="#64748b" fill-opacity=".05"></rect>
+    <text x="175" y="509" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">贯穿各层的基础设施</text>
+    <text x="175" y="524" text-anchor="middle" font-size="10" fill="#64748b">Trace · Audit · Eval · Storage · Monitoring</text>
+  </svg>
+```
 
 图2：企业 Agent 参考逻辑架构，实际执行包含多次工具调用及反馈循环。
 
@@ -128,6 +201,40 @@ W12 · 企业 Agent 项目交付
 ## 五、什么时候不应该使用 Agent？
 
 经过这12周的学习，你应该具备一个重要的判断能力：不是所有 AI 需求都值得使用 Agent。
+
+```svg
+<svg viewBox="0 0 340 335" width="100%">
+    <rect x="65" y="5" width="210" height="35" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+    <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">企业业务需求</text>
+    <path d="M170 40 V55" stroke="#94a3b8"></path>
+    <path d="M170 55 L260 90 L170 125 L80 90 Z" stroke="#2563eb" fill="#2563eb" fill-opacity=".06"></path>
+    <text x="170" y="94" text-anchor="middle" font-size="11" fill="currentColor">规则完全确定？</text>
+    <path d="M80 90 H55 V145" stroke="#059669" fill="none"></path>
+    <text x="60" y="82" font-size="10" fill="#059669">是</text>
+    <rect x="5" y="145" width="100" height="45" rx="6" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+    <text x="55" y="164" text-anchor="middle" font-size="11" fill="currentColor">传统程序</text>
+    <text x="55" y="179" text-anchor="middle" font-size="10" fill="#64748b">规则 / SQL</text>
+    <path d="M170 125 V145" stroke="#94a3b8"></path>
+    <text x="180" y="137" font-size="10" fill="#64748b">否</text>
+    <path d="M220 145 L330 180 L220 215 L110 180 Z" stroke="#2563eb" fill="#2563eb" fill-opacity=".06"></path>
+    <path d="M170 145 H220" stroke="#94a3b8"></path>
+    <text x="220" y="184" text-anchor="middle" font-size="11" fill="currentColor">一次模型调用足够？</text>
+    <path d="M110 180 H85 V230" stroke="#059669" fill="none"></path>
+    <text x="95" y="211" font-size="10" fill="#059669">是</text>
+    <rect x="5" y="230" width="130" height="42" rx="6" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+    <text x="70" y="255" text-anchor="middle" font-size="11" fill="currentColor">LLM / RAG 应用</text>
+    <path d="M220 215 V230" stroke="#94a3b8"></path>
+    <text x="230" y="225" font-size="10" fill="#64748b">否</text>
+    <rect x="150" y="230" width="185" height="42" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="242" y="248" text-anchor="middle" font-size="11" fill="currentColor">多步骤任务</text>
+    <text x="242" y="262" text-anchor="middle" font-size="10" fill="#64748b">是否需要动态决策？</text>
+    <path d="M242 272 V284 H190 V295 M242 284 H290 V295" stroke="#94a3b8" fill="none"></path>
+    <rect x="145" y="295" width="90" height="32" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+    <text x="190" y="315" text-anchor="middle" font-size="10" fill="currentColor">否：Workflow</text>
+    <rect x="245" y="295" width="90" height="32" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+    <text x="290" y="315" text-anchor="middle" font-size="10" fill="currentColor">是：Agent</text>
+  </svg>
+```
 
 图3：从业务需求出发选择复杂度适当的技术方案。
 
@@ -437,6 +544,28 @@ $$
 ## 十二、毕业后的90天学习路线
 
 考虑到你已经有软件开发经验，后续不建议继续大量阅读入门概念，而应该以独立完成真实工程为主。
+
+```svg
+<svg viewBox="0 0 340 255" width="100%">
+
+      <rect x="8" y="8" width="324" height="65" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="20" y="26" font-size="11" font-weight="bold" fill="#2563eb">Day 1–30</text>
+      <text x="20" y="44" font-size="13" font-weight="bold" fill="currentColor">独立开发能力</text>
+      <text x="20" y="61" font-size="10.5" fill="#64748b">完成一个可运行的企业 Agent</text>
+
+      <rect x="8" y="90" width="324" height="65" rx="7" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="20" y="108" font-size="11" font-weight="bold" fill="#7c3aed">Day 31–60</text>
+      <text x="20" y="126" font-size="13" font-weight="bold" fill="currentColor">工程架构能力</text>
+      <text x="20" y="143" font-size="10.5" fill="#64748b">补齐安全、网关、评测与状态管理</text>
+
+      <rect x="8" y="172" width="324" height="65" rx="7" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="20" y="190" font-size="11" font-weight="bold" fill="#059669">Day 61–90</text>
+      <text x="20" y="208" font-size="13" font-weight="bold" fill="currentColor">企业交付能力</text>
+      <text x="20" y="225" font-size="10.5" fill="#64748b">授权环境部署、验收、灰度与价值验证</text>
+
+    <path d="M170 73 V90 M170 155 V172" stroke="#94a3b8" stroke-width="2"></path>
+  </svg>
+```
 
 ### 第一阶段：第1—30天
 

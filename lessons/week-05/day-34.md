@@ -112,6 +112,22 @@ Markdown + Python 实践源码 · 已实际通过7项测试
 
 一个企业 AI 系统生成的答案，需要从三个不同维度进行验证。
 
+```svg
+<svg viewBox="0 0 340 260" width="100%">
+    <circle cx="119" cy="99" r="83" fill="#2563eb20" stroke="#2563eb" stroke-width="1.5"></circle>
+    <circle cx="221" cy="99" r="83" fill="#16a34a20" stroke="#16a34a" stroke-width="1.5"></circle>
+    <circle cx="170" cy="177" r="76" fill="#9333ea20" stroke="#9333ea" stroke-width="1.5"></circle>
+    <text x="83" y="65" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">事实正确性</text>
+    <text x="83" y="83" text-anchor="middle" fill="currentColor" font-size="10">Correctness</text>
+    <text x="257" y="65" text-anchor="middle" fill="#16a34a" font-size="13" font-weight="bold">证据忠实度</text>
+    <text x="257" y="83" text-anchor="middle" fill="currentColor" font-size="10">Faithfulness</text>
+    <text x="170" y="218" text-anchor="middle" fill="#9333ea" font-size="13" font-weight="bold">引用合法性</text>
+    <text x="170" y="235" text-anchor="middle" fill="currentColor" font-size="10">Citation validity</text>
+    <rect x="127" y="117" width="86" height="30" rx="7" fill="#64748b"></rect>
+    <text x="170" y="136" text-anchor="middle" fill="white" font-size="12" font-weight="bold">可信答案</text>
+  </svg>
+```
+
 三个维度相互关联，但不能相互替代。
 
 | 维度 | 核心问题 |

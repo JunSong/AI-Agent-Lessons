@@ -41,6 +41,51 @@ license: CC-BY-NC-SA-4.0
 
 它还可能涉及工单编号生成、员工身份验证、部门权限检查、优先级计算、服务等级协议（SLA）、运维人员分配以及消息通知。
 
+```svg
+<svg viewBox="0 0 350 310" width="100%">
+    <text x="82" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">直接操作数据库</text>
+    <text x="260" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">通过业务 API</text>
+
+      <rect x="8" y="40" width="148" height="40" rx="6" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="82" y="65" text-anchor="middle" font-size="12" fill="currentColor">Agent</text>
+      <path d="M82 80 v35 l-4 -6 m4 6 l4 -6" stroke="#64748b" fill="none"></path>
+
+      <rect x="8" y="115" width="148" height="40" rx="6" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="82" y="140" text-anchor="middle" font-size="12" fill="currentColor">INSERT SQL</text>
+      <path d="M82 155 v35 l-4 -6 m4 6 l4 -6" stroke="#64748b" fill="none"></path>
+
+      <rect x="8" y="190" width="148" height="40" rx="6" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="82" y="215" text-anchor="middle" font-size="12" fill="currentColor">工单数据库</text>
+
+    <rect x="180" y="40" width="160" height="40" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+    <text x="260" y="65" font-size="12" text-anchor="middle" fill="currentColor">Agent</text>
+    <path d="M260 80 V100" stroke="#64748b"></path>
+    <rect x="180" y="100" width="160" height="145" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".06"></rect>
+    <text x="260" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">工单业务 API</text>
+
+      <rect x="190" y="130" width="140" height="18" rx="3" fill="#0d9488" fill-opacity=".12"></rect>
+      <text x="260" y="143" font-size="10" text-anchor="middle" fill="currentColor">身份与权限校验</text>
+
+      <rect x="190" y="151" width="140" height="18" rx="3" fill="#0d9488" fill-opacity=".12"></rect>
+      <text x="260" y="164" font-size="10" text-anchor="middle" fill="currentColor">工单业务规则</text>
+
+      <rect x="190" y="172" width="140" height="18" rx="3" fill="#0d9488" fill-opacity=".12"></rect>
+      <text x="260" y="185" font-size="10" text-anchor="middle" fill="currentColor">编号与 SLA 计算</text>
+
+      <rect x="190" y="193" width="140" height="18" rx="3" fill="#0d9488" fill-opacity=".12"></rect>
+      <text x="260" y="206" font-size="10" text-anchor="middle" fill="currentColor">数据持久化</text>
+
+      <rect x="190" y="214" width="140" height="18" rx="3" fill="#0d9488" fill-opacity=".12"></rect>
+      <text x="260" y="227" font-size="10" text-anchor="middle" fill="currentColor">通知与事件处理</text>
+
+    <path d="M260 245 V260" stroke="#64748b"></path>
+    <rect x="180" y="260" width="160" height="35" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="260" y="282" font-size="11" text-anchor="middle" fill="currentColor">工单创建成功</text>
+    <text x="82" y="255" text-anchor="middle" font-size="11" fill="#dc2626">可能绕过业务规则</text>
+    <text x="82" y="272" text-anchor="middle" font-size="10" fill="#dc2626">破坏业务数据一致性</text>
+  </svg>
+```
+
 图1：直接修改数据库与调用业务 API 的区别。
 
 企业 API 的重要价值，是将数据操作封装成具有明确业务语义的能力。
@@ -124,6 +169,36 @@ Authorization: Bearer <access_token>
 
 这是因为模型需要的是完成任务的业务能力，而不是控制底层系统的全部权限。
 
+```svg
+<svg viewBox="0 0 340 300" width="100%">
+
+      <rect x="30" y="5" width="280" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".07"></rect>
+      <text x="170" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">LLM</text>
+      <text x="170" y="39" font-size="10.5" text-anchor="middle" fill="currentColor">理解用户意图，选择工具</text>
+      <path d="M170 50 v15 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="30" y="65" width="280" height="45" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".07"></rect>
+      <text x="170" y="83" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Tool Definition</text>
+      <text x="170" y="99" font-size="10.5" text-anchor="middle" fill="currentColor">名称、描述、参数 Schema</text>
+      <path d="M170 110 v15 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="30" y="125" width="280" height="45" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".07"></rect>
+      <text x="170" y="143" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Tool Handler</text>
+      <text x="170" y="159" font-size="10.5" text-anchor="middle" fill="currentColor">校验、授权、参数转换</text>
+      <path d="M170 170 v15 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="30" y="185" width="280" height="45" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="170" y="203" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">API Client</text>
+      <text x="170" y="219" font-size="10.5" text-anchor="middle" fill="currentColor">认证、HTTP 请求、异常处理</text>
+      <path d="M170 230 v15 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="30" y="245" width="280" height="45" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="170" y="263" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Enterprise API</text>
+      <text x="170" y="279" font-size="10.5" text-anchor="middle" fill="currentColor">执行业务规则与数据操作</text>
+
+  </svg>
+```
+
 图2：Agent Tool 到企业业务 API 的分层关系。
 
 一个 Agent Tool 可以调用一个 API，也可以组合多个 API。反过来，一个业务 API 也可以被多个不同的 Agent Tool 使用。
@@ -160,6 +235,34 @@ Tool 是面向智能体的能力抽象，API 是面向软件系统的通信与�
 | 主要风险 | 成本失控 | 越权执行任务 | 非法服务访问 |
 
 Tool Gateway 是一种架构职责，不是所有企业都必须部署一个独立的网关产品。小型项目可以先在 Agent Runtime 内部实现工具注册、授权和执行控制，随着系统规模扩大再拆分。
+
+```svg
+<svg viewBox="0 0 350 355" width="100%">
+    <rect x="100" y="5" width="150" height="35" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="175" y="27" text-anchor="middle" font-size="12" fill="currentColor">用户 / 企业应用</text>
+    <path d="M175 40 V60" stroke="#64748b"></path>
+    <rect x="65" y="60" width="220" height="40" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".09"></rect>
+    <text x="175" y="85" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Agent Runtime</text>
+    <path d="M175 100 V120 H82 V140 M175 120 H268 V140" stroke="#64748b" fill="none"></path>
+    <rect x="5" y="140" width="155" height="65" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".09"></rect>
+    <text x="82" y="162" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Model Gateway</text>
+    <text x="82" y="180" text-anchor="middle" font-size="10" fill="currentColor">模型路由 / Token 额度</text>
+    <text x="82" y="193" text-anchor="middle" font-size="10" fill="currentColor">模型调用审计</text>
+    <rect x="190" y="140" width="155" height="65" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".09"></rect>
+    <text x="267" y="162" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Tool Gateway</text>
+    <text x="267" y="180" text-anchor="middle" font-size="10" fill="currentColor">工具授权 / 人工审批</text>
+    <text x="267" y="193" text-anchor="middle" font-size="10" fill="currentColor">执行预算 / 幂等控制</text>
+    <path d="M82 205 V225 M267 205 V225" stroke="#64748b"></path>
+    <rect x="5" y="225" width="155" height="40" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".07"></rect>
+    <text x="82" y="250" text-anchor="middle" font-size="12" fill="currentColor">LLM Providers</text>
+    <rect x="190" y="225" width="155" height="40" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+    <text x="267" y="250" text-anchor="middle" font-size="12" fill="currentColor">API Gateway</text>
+    <path d="M267 265 V285" stroke="#64748b"></path>
+    <rect x="190" y="285" width="155" height="60" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="267" y="307" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">企业业务系统</text>
+    <text x="267" y="325" text-anchor="middle" font-size="10" fill="currentColor">ERP / CRM / OA / ITSM</text>
+  </svg>
+```
 
 图3：模型网关、工具网关和传统 API 网关的协作架构。
 
@@ -205,6 +308,43 @@ except TimeoutError:
 对于创建工单，却可能产生两张完全相同的工单。
 
 原因在于客户端超时不等于服务端执行失败。
+
+```svg
+<svg viewBox="0 0 340 280" width="100%">
+
+      <rect x="5" y="5" width="100" height="32" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="55" y="25" text-anchor="middle" font-size="12" fill="currentColor">Agent</text>
+      <path d="M55 37 V270" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="120" y="5" width="100" height="32" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="25" text-anchor="middle" font-size="12" fill="currentColor">工单 API</text>
+      <path d="M170 37 V270" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="235" y="5" width="100" height="32" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="285" y="25" text-anchor="middle" font-size="12" fill="currentColor">数据库</text>
+      <path d="M285 37 V270" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <path d="M55 65 H170 l-5 -4 m5 4 l-5 4" stroke="#64748b" fill="none"></path>
+      <text x="112.5" y="58" text-anchor="middle" font-size="10" fill="currentColor">创建工单</text>
+
+      <path d="M170 100 H285 l-5 -4 m5 4 l-5 4" stroke="#64748b" fill="none"></path>
+      <text x="227.5" y="93" text-anchor="middle" font-size="10" fill="currentColor">INSERT</text>
+
+      <path d="M285 130 H170 l5 -4 m-5 4 l5 4" stroke="#64748b" fill="none"></path>
+      <text x="227.5" y="123" text-anchor="middle" font-size="10" fill="currentColor">提交成功</text>
+
+      <path d="M55 195 H170 l-5 -4 m5 4 l-5 4" stroke="#64748b" fill="none"></path>
+      <text x="112.5" y="188" text-anchor="middle" font-size="10" fill="currentColor">超时后重试</text>
+
+      <path d="M170 225 H285 l-5 -4 m5 4 l-5 4" stroke="#64748b" fill="none"></path>
+      <text x="227.5" y="218" text-anchor="middle" font-size="10" fill="currentColor">再次 INSERT</text>
+
+    <path d="M170 155 H55" stroke="#dc2626" stroke-dasharray="5 4"></path>
+    <text x="112" y="147" text-anchor="middle" font-size="10" fill="#dc2626">响应丢失</text>
+    <rect x="235" y="242" width="100" height="27" rx="4" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+    <text x="285" y="259" text-anchor="middle" font-size="10" fill="#dc2626">产生两张工单</text>
+  </svg>
+```
 
 图4：服务端已执行成功，但客户端没有收到响应，重试导致重复操作。
 
@@ -350,6 +490,44 @@ turn-001
 
 这种问题与安全领域中的 Confused Deputy（混淆代理）风险有关：具有较高权限的组件被低权限调用者利用，执行了调用者本身无权执行的操作。
 
+```svg
+<svg viewBox="0 0 340 250" width="100%">
+    <text x="80" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">危险设计</text>
+    <text x="260" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">受控设计</text>
+
+      <rect x="5" y="32" width="150" height="37" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="80" y="55" text-anchor="middle" font-size="11" fill="currentColor">普通员工</text>
+      <path d="M80 69 v18" stroke="#64748b"></path>
+
+      <rect x="5" y="87" width="150" height="37" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="80" y="110" text-anchor="middle" font-size="11" fill="currentColor">Agent</text>
+      <path d="M80 124 v18" stroke="#64748b"></path>
+
+      <rect x="5" y="142" width="150" height="37" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".07"></rect>
+      <text x="80" y="165" text-anchor="middle" font-size="11" fill="currentColor">管理员凭证</text>
+      <path d="M80 179 v18" stroke="#64748b"></path>
+
+      <rect x="5" y="197" width="150" height="37" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="80" y="220" text-anchor="middle" font-size="11" fill="currentColor">企业 API</text>
+
+      <rect x="180" y="32" width="155" height="37" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="257" y="55" text-anchor="middle" font-size="11" fill="currentColor">普通员工</text>
+      <path d="M257 69 v18" stroke="#64748b"></path>
+
+      <rect x="180" y="87" width="155" height="37" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="257" y="110" text-anchor="middle" font-size="11" fill="currentColor">Agent + 可信身份</text>
+      <path d="M257 124 v18" stroke="#64748b"></path>
+
+      <rect x="180" y="142" width="155" height="37" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="257" y="165" text-anchor="middle" font-size="11" fill="currentColor">受限委托 / 权限校验</text>
+      <path d="M257 179 v18" stroke="#64748b"></path>
+
+      <rect x="180" y="197" width="155" height="37" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="257" y="220" text-anchor="middle" font-size="11" fill="currentColor">企业 API 再次授权</text>
+
+  </svg>
+```
+
 图5：共享高权限凭证与受限身份委托的区别。
 
 企业可以采用用户授权令牌、受限服务账号、OAuth Token Exchange 或由可信服务执行的细粒度授权等方案。
@@ -376,6 +554,45 @@ turn-001
 | 自行获得管理员权限 | 禁止 |
 
 ### 执行流程
+
+```svg
+<svg viewBox="0 0 340 410" width="100%">
+
+      <rect x="70" y="5" width="200" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="170" y="27" text-anchor="middle" font-size="12" fill="currentColor">员工描述故障</text>
+      <path d="M170 40 v20" stroke="#64748b"></path>
+
+      <rect x="70" y="60" width="200" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="170" y="82" text-anchor="middle" font-size="12" fill="currentColor">模型生成工单草稿</text>
+      <path d="M170 95 v20" stroke="#64748b"></path>
+
+      <rect x="70" y="115" width="200" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="170" y="137" text-anchor="middle" font-size="12" fill="currentColor">工具参数与权限校验</text>
+      <path d="M170 150 v20" stroke="#64748b"></path>
+
+    <path d="M170 170 L250 205 L170 240 L90 205 Z" stroke="#d97706" fill="#d97706" fill-opacity=".08"></path>
+    <text x="170" y="202" text-anchor="middle" font-size="12" fill="currentColor">用户确认？</text>
+    <text x="170" y="217" text-anchor="middle" font-size="9" fill="currentColor">绑定具体工单内容</text>
+    <path d="M250 205 H290 V245" stroke="#64748b" fill="none"></path>
+    <text x="270" y="198" font-size="10" fill="#dc2626">否</text>
+    <rect x="250" y="245" width="85" height="32" rx="4" stroke="#dc2626" fill="#dc2626" fill-opacity=".06"></rect>
+    <text x="292" y="265" font-size="10" text-anchor="middle" fill="currentColor">取消执行</text>
+    <path d="M170 240 V260" stroke="#64748b"></path>
+    <text x="182" y="253" font-size="10" fill="#0d9488">是</text>
+
+      <rect x="60" y="260" width="220" height="35" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="170" y="282" text-anchor="middle" font-size="11.5" fill="currentColor">分配并持久化 Action ID</text>
+      <path d="M170 295 v20" stroke="#64748b"></path>
+
+      <rect x="60" y="315" width="220" height="35" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="170" y="337" text-anchor="middle" font-size="11.5" fill="currentColor">幂等调用企业工单 API</text>
+      <path d="M170 350 v20" stroke="#64748b"></path>
+
+      <rect x="60" y="370" width="220" height="35" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="170" y="392" text-anchor="middle" font-size="11.5" fill="currentColor">返回工单编号与执行结果</text>
+
+  </svg>
+```
 
 图6：具有人工确认和幂等控制的业务执行流程。
 
@@ -717,6 +934,32 @@ UNIQUE(tenant_id, user_id, action_id)
 
 如果程序先查询是否存在，再插入数据，却没有可靠的并发控制，两个请求都可能发现记录不存在。
 
+```svg
+<svg viewBox="0 0 340 220" width="100%">
+    <text x="85" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">请求 A</text>
+    <text x="255" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">请求 B</text>
+
+      <rect x="5" y="35" width="160" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <rect x="175" y="35" width="160" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="85" y="57" text-anchor="middle" font-size="11" fill="currentColor">查询 Action ID</text>
+      <text x="255" y="57" text-anchor="middle" font-size="11" fill="currentColor">查询 Action ID</text>
+      <path d="M85 70 v20 M255 70 v20" stroke="#64748b"></path>
+
+      <rect x="5" y="90" width="160" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <rect x="175" y="90" width="160" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="85" y="112" text-anchor="middle" font-size="11" fill="currentColor">发现不存在</text>
+      <text x="255" y="112" text-anchor="middle" font-size="11" fill="currentColor">发现不存在</text>
+      <path d="M85 125 v20 M255 125 v20" stroke="#64748b"></path>
+
+      <rect x="5" y="145" width="160" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <rect x="175" y="145" width="160" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="85" y="167" text-anchor="middle" font-size="11" fill="currentColor">插入工单</text>
+      <text x="255" y="167" text-anchor="middle" font-size="11" fill="currentColor">插入工单</text>
+
+    <text x="170" y="207" text-anchor="middle" font-size="11" fill="#dc2626">没有并发控制时可能产生重复记录</text>
+  </svg>
+```
+
 图7：先查询后插入可能出现的竞态条件。
 
 本例通过 SQLite 的 `BEGIN IMMEDIATE` 提前获取写事务，并使用数据库唯一约束作为额外保障。
@@ -959,6 +1202,47 @@ Content-Type: application/json
 
 对于企业业务写入工具，建议显式记录执行状态，而不是仅仅使用成功和失败两个布尔值。
 
+```svg
+<svg viewBox="0 0 340 365" width="100%">
+
+      <rect x="90" y="5" width="160" height="42" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".07"></rect>
+      <text x="170" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">PENDING</text>
+      <text x="170" y="37" text-anchor="middle" font-size="10" fill="currentColor">等待执行</text>
+      <path d="M170 47 v13" stroke="#64748b"></path>
+
+      <rect x="90" y="60" width="160" height="42" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".07"></rect>
+      <text x="170" y="77" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">APPROVED</text>
+      <text x="170" y="92" text-anchor="middle" font-size="10" fill="currentColor">已经获得授权确认</text>
+      <path d="M170 102 v13" stroke="#64748b"></path>
+
+      <rect x="90" y="115" width="160" height="42" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".07"></rect>
+      <text x="170" y="132" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">EXECUTING</text>
+      <text x="170" y="147" text-anchor="middle" font-size="10" fill="currentColor">正在调用业务系统</text>
+
+    <path d="M170 157 V180 H55 V200 M170 180 V200 M170 180 H285 V200" stroke="#64748b" fill="none"></path>
+
+      <rect x="3" y="200" width="104" height="45" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="55" y="218" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">SUCCEEDED</text>
+      <text x="55" y="233" font-size="10" text-anchor="middle" fill="currentColor">执行成功</text>
+
+      <rect x="118" y="200" width="104" height="45" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="170" y="218" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">UNKNOWN</text>
+      <text x="170" y="233" font-size="10" text-anchor="middle" fill="currentColor">结果未知</text>
+
+      <rect x="233" y="200" width="104" height="45" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+      <text x="285" y="218" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">FAILED</text>
+      <text x="285" y="233" font-size="10" text-anchor="middle" fill="currentColor">执行失败</text>
+
+    <path d="M170 245 V265" stroke="#d97706"></path>
+    <rect x="75" y="265" width="190" height="40" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="170" y="281" font-size="11" text-anchor="middle" fill="currentColor">查询远程执行状态</text>
+    <text x="170" y="296" font-size="10" text-anchor="middle" fill="currentColor">或安全地复用幂等键重试</text>
+    <path d="M170 305 V320" stroke="#64748b"></path>
+    <rect x="75" y="320" width="190" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="342" font-size="11" text-anchor="middle" fill="currentColor">确认最终结果 / 人工处理</text>
+  </svg>
+```
+
 图8：企业业务工具的简化执行状态机。
 
 其中 `UNKNOWN` 是特别重要的状态。
@@ -986,6 +1270,64 @@ Content-Type: application/json
 提交并查看答案
 
 ## 十七、本节知识结构
+
+```svg
+<svg viewBox="0 0 350 325" width="100%">
+    <rect x="65" y="5" width="220" height="38" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".09"></rect>
+    <text x="175" y="29" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Agent 企业业务 API 集成</text>
+    <path d="M175 43 V60 H85 V75 M175 60 H265 V75" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="75" width="165" height="110" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".05"></rect>
+      <text x="87.5" y="94" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">能力抽象</text>
+
+        <rect x="13" y="102" width="149" height="21" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="87.5" y="116" text-anchor="middle" font-size="10.5" fill="currentColor">业务 API</text>
+
+        <rect x="13" y="127" width="149" height="21" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="87.5" y="141" text-anchor="middle" font-size="10.5" fill="currentColor">Agent Tool</text>
+
+        <rect x="13" y="152" width="149" height="21" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="87.5" y="166" text-anchor="middle" font-size="10.5" fill="currentColor">Tool Gateway</text>
+
+      <rect x="180" y="75" width="165" height="110" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".05"></rect>
+      <text x="262.5" y="94" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">安全边界</text>
+
+        <rect x="188" y="102" width="149" height="21" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="262.5" y="116" text-anchor="middle" font-size="10.5" fill="currentColor">身份传递</text>
+
+        <rect x="188" y="127" width="149" height="21" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="262.5" y="141" text-anchor="middle" font-size="10.5" fill="currentColor">最小权限</text>
+
+        <rect x="188" y="152" width="149" height="21" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="262.5" y="166" text-anchor="middle" font-size="10.5" fill="currentColor">人工确认</text>
+
+      <rect x="5" y="200" width="165" height="110" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".05"></rect>
+      <text x="87.5" y="219" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">可靠执行</text>
+
+        <rect x="13" y="227" width="149" height="21" rx="4" fill="#0d9488" fill-opacity=".1"></rect>
+        <text x="87.5" y="241" text-anchor="middle" font-size="10.5" fill="currentColor">幂等键与 Action ID</text>
+
+        <rect x="13" y="252" width="149" height="21" rx="4" fill="#0d9488" fill-opacity=".1"></rect>
+        <text x="87.5" y="266" text-anchor="middle" font-size="10.5" fill="currentColor">有限重试与退避</text>
+
+        <rect x="13" y="277" width="149" height="21" rx="4" fill="#0d9488" fill-opacity=".1"></rect>
+        <text x="87.5" y="291" text-anchor="middle" font-size="10.5" fill="currentColor">未知执行状态</text>
+
+      <rect x="180" y="200" width="165" height="110" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".05"></rect>
+      <text x="262.5" y="219" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">工程保障</text>
+
+        <rect x="188" y="227" width="149" height="21" rx="4" fill="#8b5cf6" fill-opacity=".1"></rect>
+        <text x="262.5" y="241" text-anchor="middle" font-size="10.5" fill="currentColor">数据库事务</text>
+
+        <rect x="188" y="252" width="149" height="21" rx="4" fill="#8b5cf6" fill-opacity=".1"></rect>
+        <text x="262.5" y="266" text-anchor="middle" font-size="10.5" fill="currentColor">唯一约束</text>
+
+        <rect x="188" y="277" width="149" height="21" rx="4" fill="#8b5cf6" fill-opacity=".1"></rect>
+        <text x="262.5" y="291" text-anchor="middle" font-size="10.5" fill="currentColor">并发与恢复测试</text>
+
+    <path d="M85 185 V200 M265 185 V200" stroke="#64748b"></path>
+  </svg>
+```
 
 今天需要建立的核心认知是：**模型负责提出业务操作意图，可信程序负责决定该操作是否允许执行、如何执行，以及如何确保不会重复执行。**
 

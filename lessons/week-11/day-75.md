@@ -29,6 +29,43 @@ license: CC-BY-NC-SA-4.0
 
 ### 2.1 传统软件交付的问题
 
+```svg
+<svg viewBox="0 0 340 245" width="100%">
+
+      <rect x="5" y="5" width="100" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="55" y="24" font-size="11" text-anchor="middle" fill="currentColor">开发人员 A</text>
+      <text x="55" y="40" font-size="10" text-anchor="middle" fill="currentColor">修改业务代码</text>
+      <path d="M55 53 V70 H170 V85" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="120" y="5" width="100" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="24" font-size="11" text-anchor="middle" fill="currentColor">开发人员 B</text>
+      <text x="170" y="40" font-size="10" text-anchor="middle" fill="currentColor">调整 Prompt</text>
+      <path d="M170 53 V70 H170 V85" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="235" y="5" width="100" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="285" y="24" font-size="11" text-anchor="middle" fill="currentColor">开发人员 C</text>
+      <text x="285" y="40" font-size="10" text-anchor="middle" fill="currentColor">修改工具权限</text>
+      <path d="M285 53 V70 H170 V85" fill="none" stroke="#94a3b8"></path>
+
+    <rect x="95" y="85" width="150" height="33" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="106" font-size="12" text-anchor="middle" fill="currentColor">代码合并</text>
+    <path d="M170 118 V135" stroke="#94a3b8"></path>
+
+      <rect x="5" y="135" width="100" height="38" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="55" y="158" text-anchor="middle" font-size="12" fill="currentColor">人工测试</text>
+
+      <rect x="120" y="135" width="100" height="38" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="170" y="158" text-anchor="middle" font-size="12" fill="currentColor">人工打包</text>
+
+      <rect x="235" y="135" width="100" height="38" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="285" y="158" text-anchor="middle" font-size="12" fill="currentColor">人工部署</text>
+
+    <path d="M105 154 H120 M220 154 H235 M285 173 V190 H170 V202" stroke="#94a3b8" fill="none"></path>
+    <rect x="65" y="202" width="210" height="35" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".07"></rect>
+    <text x="170" y="224" text-anchor="middle" font-size="12" fill="#dc2626">生产环境：结果依赖人工操作</text>
+  </svg>
+```
+
 图1：传统人工交付模式。
 
 人工交付主要存在四类问题：
@@ -45,6 +82,36 @@ license: CC-BY-NC-SA-4.0
 ## 三、CI、CD 到底是什么？
 
 CI/CD 并不是某个特定的软件，而是一套软件工程实践。
+
+```svg
+<svg viewBox="0 0 340 260" width="100%">
+
+      <rect x="45" y="4" width="250" height="41" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="20" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">代码提交</text>
+      <text x="170" y="35" font-size="10" text-anchor="middle" fill="currentColor">Commit / Pull Request</text>
+      <path d="M170 45 V56 l-3 -4 m3 4 l3 -4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="45" y="56" width="250" height="41" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="170" y="72" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">持续集成 CI</text>
+      <text x="170" y="87" font-size="10" text-anchor="middle" fill="currentColor">自动测试、检查、构建</text>
+      <path d="M170 97 V108 l-3 -4 m3 4 l3 -4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="45" y="108" width="250" height="41" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="170" y="124" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">持续交付</text>
+      <text x="170" y="139" font-size="10" text-anchor="middle" fill="currentColor">生成经过验证的可发布制品</text>
+      <path d="M170 149 V160 l-3 -4 m3 4 l3 -4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="45" y="160" width="250" height="41" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="170" y="176" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">发布审批</text>
+      <text x="170" y="191" font-size="10" text-anchor="middle" fill="currentColor">人工确认或自动门禁</text>
+      <path d="M170 201 V212 l-3 -4 m3 4 l3 -4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="45" y="212" width="250" height="41" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="170" y="228" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">部署生产环境</text>
+      <text x="170" y="243" font-size="10" text-anchor="middle" fill="currentColor">Deployment</text>
+
+  </svg>
+```
 
 图2：从代码提交到生产部署的完整过程。
 
@@ -87,6 +154,44 @@ agent:1.3.0
 ## 四、CI/CD 的底层运行机制
 
 ### 4.1 GitHub Actions 是如何工作的？
+
+```svg
+<svg viewBox="0 0 340 250" width="100%">
+    <rect x="90" y="5" width="160" height="37" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+    <text x="170" y="28" text-anchor="middle" font-size="12" fill="currentColor">GitHub Repository</text>
+    <path d="M170 42 V67" stroke="#94a3b8"></path>
+    <text x="180" y="56" font-size="10" fill="currentColor">push / PR 事件</text>
+    <rect x="65" y="67" width="210" height="40" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="84" text-anchor="middle" font-size="12" fill="currentColor">Workflow 调度</text>
+    <text x="170" y="99" text-anchor="middle" font-size="10" fill="currentColor">.github/workflows/ci.yml</text>
+    <path d="M170 107 V125 H85 V140 M170 125 H255 V140" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="140" width="155" height="105" rx="6" stroke="#059669" fill="#059669" fill-opacity=".05"></rect>
+      <text x="82" y="159" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Job：测试</text>
+
+        <rect x="15" y="168" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="82" y="181" font-size="10" text-anchor="middle" fill="currentColor">Checkout</text>
+
+        <rect x="15" y="191" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="82" y="204" font-size="10" text-anchor="middle" fill="currentColor">运行单元测试</text>
+
+        <rect x="15" y="214" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="82" y="227" font-size="10" text-anchor="middle" fill="currentColor">运行 Agent 评测</text>
+
+      <rect x="180" y="140" width="155" height="105" rx="6" stroke="#059669" fill="#059669" fill-opacity=".05"></rect>
+      <text x="257" y="159" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Job：构建</text>
+
+        <rect x="190" y="168" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="257" y="181" font-size="10" text-anchor="middle" fill="currentColor">Checkout</text>
+
+        <rect x="190" y="191" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="257" y="204" font-size="10" text-anchor="middle" fill="currentColor">Docker Build</text>
+
+        <rect x="190" y="214" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="257" y="227" font-size="10" text-anchor="middle" fill="currentColor">镜像验证</text>
+
+  </svg>
+```
 
 图3：事件触发、工作流调度与任务执行。
 
@@ -145,6 +250,35 @@ GitHub Actions 的工作流语法还支持通过 `permissions` 控制任务令�
 这次修改没有改变任何 Python 代码，所有传统单元测试甚至可能全部通过。
 
 但 Agent 的行为边界可能已经发生变化。
+
+```svg
+<svg viewBox="0 0 340 225" width="100%">
+    <rect x="70" y="5" width="200" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">Agent Prompt / Model 变更</text>
+    <path d="M170 40 V60 H85 V75 M170 60 H255 V75" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="75" width="155" height="105" rx="6" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+      <text x="82" y="94" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">传统软件测试</text>
+
+        <text x="82" y="116" font-size="11" text-anchor="middle" fill="#059669">代码语法：通过</text>
+
+        <text x="82" y="139" font-size="11" text-anchor="middle" fill="#059669">接口测试：通过</text>
+
+        <text x="82" y="162" font-size="11" text-anchor="middle" fill="#059669">数据库测试：通过</text>
+
+      <rect x="180" y="75" width="155" height="105" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".06"></rect>
+      <text x="257" y="94" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Agent 行为评测</text>
+
+        <text x="257" y="116" font-size="11" text-anchor="middle" fill="#dc2626">退款权限：失败</text>
+
+        <text x="257" y="139" font-size="11" text-anchor="middle" fill="#dc2626">越权测试：失败</text>
+
+        <text x="257" y="162" font-size="11" text-anchor="middle" fill="#dc2626">业务边界：失败</text>
+
+    <path d="M82 180 V195 H257 V180" stroke="#94a3b8" fill="none"></path>
+    <text x="170" y="216" font-size="13" font-weight="bold" text-anchor="middle" fill="#dc2626">发布门禁：拒绝发布</text>
+  </svg>
+```
 
 图4：传统软件测试通过，不代表 Agent 行为符合业务要求。图中结果为假设场景。
 
@@ -210,6 +344,33 @@ P95 响应延迟**ms**
 
 正确的工程思想是：**构建一次，验证同一份制品，再将其逐级推广到不同环境。**
 
+```svg
+<svg viewBox="0 0 340 260" width="100%">
+    <rect x="95" y="5" width="150" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+    <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">Git Commit abc123</text>
+    <path d="M170 40 V60" stroke="#94a3b8"></path>
+    <rect x="65" y="60" width="210" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="79" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">构建并推送镜像</text>
+    <text x="170" y="96" font-size="10" text-anchor="middle" fill="currentColor">Registry / sha256:...</text>
+    <path d="M170 108 V128" stroke="#94a3b8"></path>
+
+      <rect x="65" y="128" width="210" height="35" rx="5" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+      <text x="170" y="142" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">测试环境</text>
+      <text x="170" y="156" font-size="10" text-anchor="middle" fill="currentColor">功能测试、Agent评测</text>
+      <path d="M170 163 V171" stroke="#94a3b8"></path>
+
+      <rect x="65" y="171" width="210" height="35" rx="5" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+      <text x="170" y="185" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">预生产环境</text>
+      <text x="170" y="199" font-size="10" text-anchor="middle" fill="currentColor">集成验证、发布审批</text>
+      <path d="M170 206 V214" stroke="#94a3b8"></path>
+
+      <rect x="65" y="214" width="210" height="35" rx="5" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+      <text x="170" y="228" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">生产环境</text>
+      <text x="170" y="242" font-size="10" text-anchor="middle" fill="currentColor">部署同一镜像 Digest</text>
+
+  </svg>
+```
+
 图5：使用同一不可变镜像标识逐级发布。
 
 ### 7.2 Tag 与 Digest 的区别
@@ -256,6 +417,52 @@ agent@sha256:...
 ## 八、企业真实案例：客服 Agent 的发布流程
 
 假设一家电商企业需要上线新版客服 Agent，新增订单查询、物流查询和退款政策解释能力。
+
+```svg
+<svg viewBox="0 0 340 365" width="100%">
+
+      <rect x="5" y="5" width="220" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="115" y="26" font-size="11" text-anchor="middle" fill="currentColor">开发人员提交 PR</text>
+      <path d="M115 39 V55" stroke="#94a3b8"></path>
+
+      <rect x="5" y="55" width="220" height="34" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="115" y="76" font-size="11" text-anchor="middle" fill="currentColor">CI：单元测试与接口测试</text>
+      <path d="M115 89 V105" stroke="#94a3b8"></path>
+
+      <rect x="5" y="105" width="220" height="34" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="115" y="126" font-size="11" text-anchor="middle" fill="currentColor">Agent 回归与安全评测</text>
+      <path d="M115 139 V155" stroke="#94a3b8"></path>
+
+      <rect x="5" y="155" width="220" height="34" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="115" y="176" font-size="11" text-anchor="middle" fill="currentColor">构建镜像并发布 Registry</text>
+      <path d="M115 189 V205" stroke="#94a3b8"></path>
+
+      <rect x="5" y="205" width="220" height="34" rx="5" stroke="#0891b2" fill="#0891b2" fill-opacity=".08"></rect>
+      <text x="115" y="226" font-size="11" text-anchor="middle" fill="currentColor">预生产环境验证</text>
+      <path d="M115 239 V255" stroke="#94a3b8"></path>
+
+      <rect x="5" y="255" width="220" height="34" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="115" y="276" font-size="11" text-anchor="middle" fill="currentColor">业务负责人审批</text>
+      <path d="M115 289 V305" stroke="#94a3b8"></path>
+
+      <rect x="5" y="305" width="220" height="34" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="115" y="326" font-size="11" text-anchor="middle" fill="currentColor">生产部署与健康检查</text>
+
+    <rect x="250" y="100" width="85" height="145" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".06"></rect>
+    <text x="292" y="154" font-size="12" text-anchor="middle" fill="#dc2626">停止发布</text>
+    <text x="292" y="175" font-size="11" text-anchor="middle" fill="currentColor">记录原因</text>
+    <text x="292" y="195" font-size="11" text-anchor="middle" fill="currentColor">修复重试</text>
+
+      <path d="M225 72 H240 V110 H250" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+
+      <path d="M225 122 H240 V122 H250" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+
+      <path d="M225 222 H240 V222 H250" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+
+    <path d="M225 322 H292 V245" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+    <text x="278" y="344" font-size="10" text-anchor="middle" fill="#dc2626">失败时回滚</text>
+  </svg>
+```
 
 图6：企业客服 Agent 的发布流程及失败处理路径。
 
@@ -733,6 +940,50 @@ deploy:
 
 但如果这次更新还修改了 Prompt、工具 Schema、知识库索引和数据库结构，仅回滚镜像可能无法恢复系统行为。
 
+```svg
+<svg viewBox="0 0 340 225" width="100%">
+
+      <rect x="5" y="5" width="150" height="175" rx="7" stroke="#059669" fill="#059669" fill-opacity=".04"></rect>
+      <text x="80" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#059669">稳定版本 V1</text>
+
+        <rect x="13" y="35" width="134" height="22" rx="4" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="80" y="50" text-anchor="middle" font-size="10" fill="currentColor">Image V1</text>
+
+        <rect x="13" y="62" width="134" height="22" rx="4" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="80" y="77" text-anchor="middle" font-size="10" fill="currentColor">Prompt V1</text>
+
+        <rect x="13" y="89" width="134" height="22" rx="4" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="80" y="104" text-anchor="middle" font-size="10" fill="currentColor">Tool Schema V1</text>
+
+        <rect x="13" y="116" width="134" height="22" rx="4" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="80" y="131" text-anchor="middle" font-size="10" fill="currentColor">Knowledge Index V1</text>
+
+        <rect x="13" y="143" width="134" height="22" rx="4" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="80" y="158" text-anchor="middle" font-size="10" fill="currentColor">DB Schema V1</text>
+
+      <rect x="185" y="5" width="150" height="175" rx="7" stroke="#dc2626" fill="#dc2626" fill-opacity=".04"></rect>
+      <text x="260" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#dc2626">故障版本 V2</text>
+
+        <rect x="193" y="35" width="134" height="22" rx="4" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="260" y="50" text-anchor="middle" font-size="10" fill="currentColor">Image V2</text>
+
+        <rect x="193" y="62" width="134" height="22" rx="4" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="260" y="77" text-anchor="middle" font-size="10" fill="currentColor">Prompt V2</text>
+
+        <rect x="193" y="89" width="134" height="22" rx="4" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="260" y="104" text-anchor="middle" font-size="10" fill="currentColor">Tool Schema V2</text>
+
+        <rect x="193" y="116" width="134" height="22" rx="4" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="260" y="131" text-anchor="middle" font-size="10" fill="currentColor">Knowledge Index V2</text>
+
+        <rect x="193" y="143" width="134" height="22" rx="4" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="260" y="158" text-anchor="middle" font-size="10" fill="currentColor">DB Schema V2</text>
+
+    <path d="M260 180 V195 H80 V180 l-4 5 m4 -5 l4 5" stroke="#059669" stroke-width="1.5" fill="none"></path>
+    <text x="170" y="216" text-anchor="middle" font-size="11" fill="currentColor">恢复兼容的完整发布组合</text>
+  </svg>
+```
+
 图7：Agent 的回滚需要考虑多个相互依赖的版本。
 
 数据库回滚尤其需要谨慎。如果新版数据库已经删除旧字段或者进行了不可逆的数据转换，直接启动旧版应用可能导致新的故障。
@@ -750,6 +1001,23 @@ Agent 灰度发布模拟器
 新版 Agent 流量比例
 
 **%**
+
+```svg
+<svg viewBox="0 0 320 160" width="100%">
+      <rect x="100" y="5" width="120" height="32" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="160" y="25" font-size="12" text-anchor="middle" fill="currentColor">1000 个请求</text>
+      <path d="M160 37 V60 H80 V90" stroke="#059669" stroke-width="" fill="none"></path>
+      <path d="M160 37 V60 H240 V90" stroke="#2563eb" stroke-width="" fill="none"></path>
+      <text x="75" y="80" text-anchor="end" font-size="11" fill="#059669">%</text>
+      <text x="245" y="80" font-size="11" fill="#2563eb">%</text>
+      <rect x="5" y="90" width="150" height="60" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="80" y="110" text-anchor="middle" font-size="12" fill="currentColor">稳定版本 V1</text>
+      <text x="80" y="136" text-anchor="middle" font-size="20" font-weight="bold" fill="#059669"></text>
+      <rect x="165" y="90" width="150" height="60" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="240" y="110" text-anchor="middle" font-size="12" fill="currentColor">新版本 V2</text>
+      <text x="240" y="136" text-anchor="middle" font-size="20" font-weight="bold" fill="#2563eb"></text>
+    </svg>
+```
 
 模拟回滚
 扩大灰度

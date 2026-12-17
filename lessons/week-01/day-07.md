@@ -81,6 +81,36 @@ messages = [
 
 因此，企业 LLM 应用不能只包含模型调用，还必须包含确定性的工程控制逻辑。
 
+```svg
+<svg viewBox="0 0 340 245" width="100%">
+    <text x="85" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">传统软件</text>
+    <text x="255" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">LLM 应用</text>
+
+      <rect x="10" y="35" width="150" height="35" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+      <text x="85" y="57" font-size="11" text-anchor="middle" fill="currentColor">用户输入</text>
+
+      <rect x="10" y="100" width="150" height="35" rx="6" fill="#2563eb" fill-opacity=".09" stroke="#2563eb"></rect>
+      <text x="85" y="122" font-size="11" text-anchor="middle" fill="currentColor">确定性业务规则</text>
+
+      <rect x="10" y="185" width="150" height="35" rx="6" fill="#0d9488" fill-opacity=".09" stroke="#0d9488"></rect>
+      <text x="85" y="207" font-size="11" text-anchor="middle" fill="currentColor">程序输出</text>
+
+      <rect x="180" y="35" width="150" height="35" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+      <text x="255" y="57" font-size="11" text-anchor="middle" fill="currentColor">用户输入</text>
+
+      <rect x="180" y="85" width="150" height="35" rx="6" fill="#2563eb" fill-opacity=".09" stroke="#2563eb"></rect>
+      <text x="255" y="107" font-size="11" text-anchor="middle" fill="currentColor">确定性控制逻辑</text>
+
+      <rect x="180" y="135" width="150" height="35" rx="6" fill="#7c3aed" fill-opacity=".09" stroke="#7c3aed"></rect>
+      <text x="255" y="157" font-size="11" text-anchor="middle" fill="currentColor">概率性模型推理</text>
+
+      <rect x="180" y="185" width="150" height="35" rx="6" fill="#0d9488" fill-opacity=".09" stroke="#0d9488"></rect>
+      <text x="255" y="207" font-size="11" text-anchor="middle" fill="currentColor">校验与程序输出</text>
+
+    <path d="M85 70 V100 M85 135 V185 M255 70 V85 M255 120 V135 M255 170 V185" stroke="#94a3b8" stroke-width="1.5"></path>
+  </svg>
+```
+
 LLM 应用不是用模型替代全部业务代码，而是将模型推理纳入软件系统。
 
 ### 3.2 哪些事情应该交给模型？
@@ -168,6 +198,43 @@ Token 与教学成本统计
 
 ## 五、系统技术架构
 
+```svg
+<svg viewBox="0 0 340 530" width="100%">
+    <rect x="65" y="5" width="210" height="38" rx="7" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="170" y="29" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">用户 / 命令行 CLI</text>
+    <path d="M170 43 V65" stroke="#94a3b8"></path>
+    <rect x="20" y="65" width="300" height="70" rx="8" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="170" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">应用控制层 Session</text>
+    <text x="170" y="108" text-anchor="middle" font-size="11" fill="currentColor">请求校验 · 调用流程 · 状态管理</text>
+    <text x="170" y="123" text-anchor="middle" font-size="10" fill="currentColor">确定性程序逻辑</text>
+    <path d="M170 135 V151 H85 V165 M170 151 H255 V165" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="10" y="165" width="150" height="60" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="85" y="188" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">上下文管理</text>
+      <text x="85" y="208" font-size="10" text-anchor="middle" fill="currentColor">历史裁剪与角色消息</text>
+
+      <rect x="180" y="165" width="150" height="60" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="255" y="188" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">成本管理</text>
+      <text x="255" y="208" font-size="10" text-anchor="middle" fill="currentColor">预算检查与费用计算</text>
+
+    <path d="M85 225 V240 H170 V255 M255 225 V240 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="30" y="255" width="280" height="45" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+    <text x="170" y="282" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">统一模型调用接口</text>
+    <path d="M170 300 V315 H85 V330 M170 315 H255 V330" stroke="#94a3b8" fill="none"></path>
+    <rect x="10" y="330" width="150" height="45" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+    <text x="85" y="357" text-anchor="middle" font-size="12" fill="currentColor">Mock Provider</text>
+    <rect x="180" y="330" width="150" height="45" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+    <text x="255" y="357" text-anchor="middle" font-size="12" fill="currentColor">OpenAI Provider</text>
+    <path d="M85 375 V390 H170 V405 M255 375 V390 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="30" y="405" width="280" height="43" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+    <text x="170" y="431" text-anchor="middle" font-size="12" fill="currentColor">结构化响应与用量记录</text>
+    <path d="M170 448 V470" stroke="#94a3b8"></path>
+    <rect x="30" y="470" width="280" height="48" rx="6" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="170" y="489" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">SQLite 持久化</text>
+    <text x="170" y="505" text-anchor="middle" font-size="10" fill="currentColor">历史问答 · 输入输出用量</text>
+  </svg>
+```
+
 这里采用的是分层设计思想。
 
 虽然为了方便学习，今天的代码仍集中在一个 Python 文件中，但各个函数已经具有独立职责。后续可以逐步将其拆分成不同模块，而不必重写整个系统。
@@ -244,6 +311,10 @@ Assistant
 
 假设每轮用户输入为 100 Token，模型回答为 200 Token，系统指令为 500 Token。
 
+```chart
+{"chartType":"line","xKey":"turn","series":[{"dataKey":"input","label":"当前请求输入 Token"},{"dataKey":"cumulative","label":"累计输入 Token"}],"data":[{"turn":"第1轮","input":600,"cumulative":600},{"turn":"第2轮","input":900,"cumulative":1500},{"turn":"第3轮","input":1200,"cumulative":2700},{"turn":"第4轮","input":1500,"cumulative":4200},{"turn":"第5轮","input":1800,"cumulative":6000},{"turn":"第6轮","input":2100,"cumulative":8100},{"turn":"第7轮","input":2400,"cumulative":10500},{"turn":"第8轮","input":2700,"cumulative":13200},{"turn":"第9轮","input":3000,"cumulative":16200},{"turn":"第10轮","input":3300,"cumulative":19500}]}
+```
+
 在不裁剪、不压缩历史的情况下，第十轮输入已经达到 3,300 Token，十轮累计输入达到 19,500 Token。
 
 这里还没有计入消息封装开销和缓存折扣。
@@ -317,6 +388,31 @@ $$
 如果每个业务模块都直接调用供应商 API，那么切换模型时就需要修改大量业务代码。
 
 更好的方式是让业务层依赖统一的调用约定。
+
+```svg
+<svg viewBox="0 0 340 200" width="100%">
+    <rect x="70" y="5" width="200" height="38" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="170" y="28" text-anchor="middle" font-size="12" fill="currentColor">企业业务逻辑</text>
+    <path d="M170 43 V65" stroke="#94a3b8"></path>
+    <rect x="35" y="65" width="270" height="45" rx="6" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed"></rect>
+    <text x="170" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3aed">统一调用约定</text>
+    <text x="170" y="99" text-anchor="middle" font-size="10" fill="currentColor">provider(messages, output)</text>
+    <path d="M170 110 V130 H55 V145 M170 130 V145 M170 130 H285 V145" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="145" width="100" height="45" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488" stroke-dasharray="none"></rect>
+      <text x="55" y="164" text-anchor="middle" font-size="11" fill="currentColor">Mock</text>
+      <text x="55" y="180" text-anchor="middle" font-size="10" fill="currentColor">本课实现</text>
+
+      <rect x="120" y="145" width="100" height="45" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488" stroke-dasharray="none"></rect>
+      <text x="170" y="164" text-anchor="middle" font-size="11" fill="currentColor">OpenAI</text>
+      <text x="170" y="180" text-anchor="middle" font-size="10" fill="currentColor">本课实现</text>
+
+      <rect x="235" y="145" width="100" height="45" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488" stroke-dasharray="4 3"></rect>
+      <text x="285" y="164" text-anchor="middle" font-size="11" fill="currentColor">其他模型</text>
+      <text x="285" y="180" text-anchor="middle" font-size="10" fill="currentColor">未来扩展</text>
+
+  </svg>
+```
 
 本课采用函数注入来实现这种设计：
 
@@ -407,6 +503,56 @@ INTEGER
 ## 十、企业案例：一次 IT 问答的完整执行过程
 
 假设员工询问：“公司 VPN 连接不上怎么办？”
+
+```svg
+<svg viewBox="0 0 340 470" width="100%">
+
+      <rect x="35" y="5" width="270" height="34" rx="6" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="170" y="26" font-size="12" text-anchor="middle" fill="currentColor">接收用户问题</text>
+
+      <rect x="35" y="55" width="270" height="34" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="76" font-size="12" text-anchor="middle" fill="currentColor">从 SQLite 读取历史</text>
+
+      <rect x="35" y="105" width="270" height="34" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="126" font-size="12" text-anchor="middle" fill="currentColor">构建角色消息并裁剪历史</text>
+
+      <rect x="35" y="155" width="270" height="34" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="176" font-size="12" text-anchor="middle" fill="currentColor">计算预计费用</text>
+
+      <rect x="35" y="265" width="270" height="34" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="170" y="286" font-size="12" text-anchor="middle" fill="currentColor">调用模型 Provider</text>
+
+      <rect x="35" y="315" width="270" height="34" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="170" y="336" font-size="12" text-anchor="middle" fill="currentColor">检查响应与实际用量</text>
+
+      <rect x="35" y="365" width="270" height="34" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="386" font-size="12" text-anchor="middle" fill="currentColor">保存完整问答</text>
+
+      <rect x="35" y="415" width="270" height="34" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="436" font-size="12" text-anchor="middle" fill="currentColor">输出 JSON 响应</text>
+
+      <path d="M170 39 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 89 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 139 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 299 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 349 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 399 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+    <path d="M170 189 V198" stroke="#94a3b8"></path>
+    <path d="M170 198 L240 222 L170 246 L100 222 Z" fill="#d97706" fill-opacity=".08" stroke="#d97706"></path>
+    <text x="170" y="226" font-size="11" text-anchor="middle" fill="currentColor">预算充足？</text>
+    <path d="M170 246 V265 M240 222 H260" stroke="#94a3b8" fill="none"></path>
+    <text x="180" y="258" font-size="10" fill="#0d9488">是</text>
+    <rect x="260" y="206" width="75" height="32" rx="5" fill="#dc2626" fill-opacity=".1" stroke="#dc2626"></rect>
+    <text x="297" y="226" text-anchor="middle" font-size="10" fill="#dc2626">拒绝调用</text>
+    <text x="247" y="216" font-size="9" fill="#dc2626">否</text>
+  </svg>
+```
 
 这套流程中，模型只负责生成建议。
 
@@ -880,6 +1026,43 @@ $
 
 今天完成的程序已经是一个基础 LLM 应用，但还不是具备自主任务执行能力的完整 Agent。
 
+```svg
+<svg viewBox="0 0 340 300" width="100%">
+
+      <rect x="10" y="5" width="320" height="44" rx="6" fill="#64748b" fill-opacity=".08" stroke="#64748b" stroke-dasharray="none"></rect>
+      <text x="22" y="22" font-size="12" font-weight="bold" fill="#64748b">LLM</text>
+      <text x="22" y="38" font-size="10" fill="currentColor">生成文字与语义推理</text>
+
+      <rect x="10" y="65" width="320" height="44" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488" stroke-dasharray="none"></rect>
+      <text x="22" y="82" font-size="12" font-weight="bold" fill="#0d9488">LLM 应用</text>
+      <text x="22" y="98" font-size="10" fill="currentColor">上下文、会话、成本管理</text>
+
+        <rect x="247" y="72" width="73" height="21" rx="4" fill="#0d9488"></rect>
+        <text x="283.5" y="86" font-size="10" text-anchor="middle" fill="#ffffff">当前位置</text>
+
+      <rect x="10" y="125" width="320" height="44" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb" stroke-dasharray="4 3"></rect>
+      <text x="22" y="142" font-size="12" font-weight="bold" fill="#2563eb">工具型 AI 助手</text>
+      <text x="22" y="158" font-size="10" fill="currentColor">选择工具、获取外部数据</text>
+
+      <rect x="10" y="185" width="320" height="44" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed" stroke-dasharray="4 3"></rect>
+      <text x="22" y="202" font-size="12" font-weight="bold" fill="#7c3aed">AI Agent</text>
+      <text x="22" y="218" font-size="10" fill="currentColor">任务规划、控制循环、执行反馈</text>
+
+      <rect x="10" y="245" width="320" height="44" rx="6" fill="#d97706" fill-opacity=".08" stroke="#d97706" stroke-dasharray="4 3"></rect>
+      <text x="22" y="262" font-size="12" font-weight="bold" fill="#d97706">企业 Agent 系统</text>
+      <text x="22" y="278" font-size="10" fill="currentColor">权限、安全、评测、部署与治理</text>
+
+      <path d="M170 49 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 109 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 169 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 229 v16 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+  </svg>
+```
+
 例如，用户问：
 
 > 帮我查询公司 VPN 服务是否发生故障。
@@ -968,6 +1151,43 @@ if q == "/stats":
 ---
 
 ## 二十、第一周学习总结
+
+```svg
+<svg viewBox="0 0 340 355" width="100%">
+    <rect x="55" y="5" width="230" height="40" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="170" y="29" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">大模型应用基础</text>
+    <path d="M170 45 V60 H85 V75 M170 60 H255 V75" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="75" width="160" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="85" y="93" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">AI 基础</text>
+      <text x="85" y="109" text-anchor="middle" font-size="10" fill="currentColor">能力与边界</text>
+
+      <rect x="175" y="75" width="160" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="255" y="93" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">生成原理</text>
+      <text x="255" y="109" text-anchor="middle" font-size="10" fill="currentColor">预测后续Token</text>
+
+      <rect x="5" y="140" width="160" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="85" y="158" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">上下文管理</text>
+      <text x="85" y="174" text-anchor="middle" font-size="10" fill="currentColor">Token与窗口</text>
+
+      <rect x="175" y="140" width="160" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="255" y="158" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Prompt</text>
+      <text x="255" y="174" text-anchor="middle" font-size="10" fill="currentColor">角色与指令</text>
+
+      <rect x="5" y="205" width="160" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="85" y="223" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">结构化输出</text>
+      <text x="85" y="239" text-anchor="middle" font-size="10" fill="currentColor">JSON与校验</text>
+
+      <rect x="175" y="205" width="160" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="255" y="223" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">模型 API</text>
+      <text x="255" y="239" text-anchor="middle" font-size="10" fill="currentColor">适配与成本</text>
+
+    <path d="M85 120 V140 M255 120 V140 M85 185 V205 M255 185 V205 M85 250 V275 H170 V295 M255 250 V275 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="20" y="295" width="300" height="50" rx="7" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="170" y="315" font-size="13" font-weight="bold" text-anchor="middle" fill="#0d9488">第一个完整 LLM 应用</text>
+    <text x="170" y="333" font-size="10" text-anchor="middle" fill="currentColor">会话 · 模型适配 · 预算 · 持久化 · 测试</text>
+  </svg>
+```
 W01
 
 大模型基础

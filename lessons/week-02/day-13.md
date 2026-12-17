@@ -119,6 +119,32 @@ AI 系统仍然需要传统单元测试，但仅依靠单元测试不足以验�
 企业评测数据集的组成
 以下为教学示例比例，并非行业统一标准。
 
+```svg
+<svg viewBox="0 0 340 180" width="100%">
+
+      <text x="0" y="19" font-size="11" fill="currentColor">正常业务场景</text>
+      <rect x="0" y="26" width="295" height="10" rx="4" fill="currentColor" opacity=".07"></rect>
+      <rect x="0" y="26" width="295" height="10" rx="4" fill="#2563eb"></rect>
+      <text x="338" y="35" text-anchor="end" font-size="11" fill="currentColor">50%</text>
+
+      <text x="0" y="63" font-size="11" fill="currentColor">边界与模糊场景</text>
+      <rect x="0" y="70" width="295" height="10" rx="4" fill="currentColor" opacity=".07"></rect>
+      <rect x="0" y="70" width="118" height="10" rx="4" fill="#0d9488"></rect>
+      <text x="338" y="79" text-anchor="end" font-size="11" fill="currentColor">20%</text>
+
+      <text x="0" y="107" font-size="11" fill="currentColor">异常输入</text>
+      <rect x="0" y="114" width="295" height="10" rx="4" fill="currentColor" opacity=".07"></rect>
+      <rect x="0" y="114" width="88.5" height="10" rx="4" fill="#d97706"></rect>
+      <text x="338" y="123" text-anchor="end" font-size="11" fill="currentColor">15%</text>
+
+      <text x="0" y="151" font-size="11" fill="currentColor">安全与越权场景</text>
+      <rect x="0" y="158" width="295" height="10" rx="4" fill="currentColor" opacity=".07"></rect>
+      <rect x="0" y="158" width="88.5" height="10" rx="4" fill="#dc2626"></rect>
+      <text x="338" y="167" text-anchor="end" font-size="11" fill="currentColor">15%</text>
+
+  </svg>
+```
+
 需要注意的是，评测数据不能全部用于反复优化 Prompt，否则可能出现类似机器学习中过拟合的问题：模型在已知测试题上表现很好，但面对新问题时表现很差。
 
 因此，正式项目应区分开发评测集与独立验收集。
@@ -133,6 +159,17 @@ AI 系统仍然需要传统单元测试，但仅依靠单元测试不足以验�
 
 交互实验：混淆矩阵
 调整模型识别结果，观察各项评测指标的变化。
+
+```svg
+<svg viewBox="0 0 340 236" width="100%">
+    <text x="204" y="14" text-anchor="middle" fill="currentColor" font-size="12">模型预测</text>
+    <text x="145" y="38" text-anchor="middle" fill="currentColor" font-size="11">紧急</text>
+    <text x="261" y="38" text-anchor="middle" fill="currentColor" font-size="11">普通</text>
+    <text x="4" y="86" fill="currentColor" font-size="11">实际紧急</text>
+    <text x="4" y="172" fill="currentColor" font-size="11">实际普通</text>
+
+  </svg>
+```
 
 正确识别的紧急工单（TP）
 
@@ -266,6 +303,13 @@ AI 工单分类模型
 分类结果与紧急程度
 
 规则与权限校验
+
+```svg
+<svg viewBox="0 0 300 35" height="35px" width="100%">
+    <path d="M150 0 V14 H70 V33 M150 14 H230 V33" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"></path>
+    <path d="M66 27 L70 34 L74 27 M226 27 L230 34 L234 27" fill="none" stroke="currentColor" stroke-opacity=".5"></path>
+  </svg>
+```
 
 正常工单
 自动分配建议
@@ -603,6 +647,36 @@ python3 evaluate.py
 
 修复后
 
+```svg
+<svg viewBox="0 0 340 210" width="100%">
+
+      <text x="0" y="13" fill="currentColor" font-size="11">分类准确率</text>
+      <rect x="0" y="20" width="285" height="10" rx="3" fill="#94a3b8"></rect>
+      <rect x="0" y="33" width="285" height="10" rx="3" fill="#16a34a"></rect>
+      <text x="337" y="29" text-anchor="end" font-size="10" fill="currentColor">100%</text>
+      <text x="337" y="42" text-anchor="end" font-size="10" fill="currentColor">100%</text>
+
+      <text x="0" y="65" fill="currentColor" font-size="11">任务成功率</text>
+      <rect x="0" y="72" width="249.375" height="10" rx="3" fill="#94a3b8"></rect>
+      <rect x="0" y="85" width="285" height="10" rx="3" fill="#16a34a"></rect>
+      <text x="337" y="81" text-anchor="end" font-size="10" fill="currentColor">87.5%</text>
+      <text x="337" y="94" text-anchor="end" font-size="10" fill="currentColor">100%</text>
+
+      <text x="0" y="117" fill="currentColor" font-size="11">紧急工单召回率</text>
+      <rect x="0" y="124" width="190.09500000000003" height="10" rx="3" fill="#94a3b8"></rect>
+      <rect x="0" y="137" width="285" height="10" rx="3" fill="#16a34a"></rect>
+      <text x="337" y="133" text-anchor="end" font-size="10" fill="currentColor">66.7%</text>
+      <text x="337" y="146" text-anchor="end" font-size="10" fill="currentColor">100%</text>
+
+      <text x="0" y="169" fill="currentColor" font-size="11">F1 Score</text>
+      <rect x="0" y="176" width="228" height="10" rx="3" fill="#94a3b8"></rect>
+      <rect x="0" y="189" width="285" height="10" rx="3" fill="#16a34a"></rect>
+      <text x="337" y="185" text-anchor="end" font-size="10" fill="currentColor">80%</text>
+      <text x="337" y="198" text-anchor="end" font-size="10" fill="currentColor">100%</text>
+
+  </svg>
+```
+
 以上为根据代码推导的预期结果，并非本次实际执行的测试报告。
 
 修复后，当前八条样本都能够通过。
@@ -620,6 +694,12 @@ dataset.json
 evaluate.py
 
 predict(text) → dict
+
+```svg
+<svg viewBox="0 0 300 32" height="32px">
+    <path d="M150 0 V12 H72 V30 M150 12 H228 V30" fill="none" stroke="currentColor" stroke-opacity=".5"></path>
+  </svg>
+```
 
 Mock Model
 无需密钥
@@ -644,6 +724,14 @@ LLM API
 生成评测报告
 
 检查质量与安全门槛
+
+```svg
+<svg viewBox="0 0 300 34" height="34px">
+    <path d="M150 0 V14 H70 V32 M150 14 H230 V32" fill="none" stroke="currentColor" stroke-opacity=".5"></path>
+    <text x="94" y="10" font-size="10" fill="#16a34a">通过</text>
+    <text x="192" y="10" font-size="10" fill="#dc2626">失败</text>
+  </svg>
+```
 
 允许进入下一阶段
 
@@ -707,6 +795,39 @@ CI/CD 系统可以通过程序的退出状态码判断是否允许进入下一�
 提交并查看答案
 
 ## 九、本课知识总结
+
+```svg
+<svg viewBox="0 0 340 295" width="100%">
+    <rect x="108" y="115" width="124" height="58" rx="10" fill="#2563eb"></rect>
+    <text x="170" y="140" text-anchor="middle" fill="#fff" font-weight="bold" font-size="15">AI 应用评测</text>
+    <text x="170" y="156" text-anchor="middle" fill="#dbeafe" font-size="10">Evaluation</text>
+
+      <path d="M170 115 L77 61" stroke="#0d9488" stroke-width="1.6" stroke-opacity=".7" fill="none"></path>
+      <rect x="3" y="5" width="148" height="56" rx="8" fill="#0d9488" opacity=".13"></rect>
+      <rect x="3" y="5" width="148" height="56" rx="8" fill="none" stroke="#0d9488" stroke-opacity=".5"></rect>
+      <text x="77" y="27" text-anchor="middle" fill="currentColor" font-weight="bold" font-size="13">评测数据</text>
+      <text x="77" y="45" text-anchor="middle" fill="currentColor" font-size="10">正常 / 边界 / 安全</text>
+
+      <path d="M170 115 L263 61" stroke="#7c3aed" stroke-width="1.6" stroke-opacity=".7" fill="none"></path>
+      <rect x="189" y="5" width="148" height="56" rx="8" fill="#7c3aed" opacity=".13"></rect>
+      <rect x="189" y="5" width="148" height="56" rx="8" fill="none" stroke="#7c3aed" stroke-opacity=".5"></rect>
+      <text x="263" y="27" text-anchor="middle" fill="currentColor" font-weight="bold" font-size="13">评价指标</text>
+      <text x="263" y="45" text-anchor="middle" fill="currentColor" font-size="10">Accuracy / Recall / F1</text>
+
+      <path d="M170 173 L75 229" stroke="#d97706" stroke-width="1.6" stroke-opacity=".7" fill="none"></path>
+      <rect x="0" y="229" width="150" height="56" rx="8" fill="#d97706" opacity=".13"></rect>
+      <rect x="0" y="229" width="150" height="56" rx="8" fill="none" stroke="#d97706" stroke-opacity=".5"></rect>
+      <text x="75" y="251" text-anchor="middle" fill="currentColor" font-weight="bold" font-size="13">评测方式</text>
+      <text x="75" y="269" text-anchor="middle" fill="currentColor" font-size="10">规则 / 模型 / 人工</text>
+
+      <path d="M170 173 L265 229" stroke="#15803d" stroke-width="1.6" stroke-opacity=".7" fill="none"></path>
+      <rect x="190" y="229" width="150" height="56" rx="8" fill="#15803d" opacity=".13"></rect>
+      <rect x="190" y="229" width="150" height="56" rx="8" fill="none" stroke="#15803d" stroke-opacity=".5"></rect>
+      <text x="265" y="251" text-anchor="middle" fill="currentColor" font-weight="bold" font-size="13">工程落地</text>
+      <text x="265" y="269" text-anchor="middle" fill="currentColor" font-size="10">回归测试 / 质量门禁</text>
+
+  </svg>
+```
 
 今天最需要建立的工程认知是：**AI 应用的质量不能仅靠开发者主观判断，而应该通过可重复、可量化、可追溯的评测体系来验证。**
 

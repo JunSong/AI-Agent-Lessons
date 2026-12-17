@@ -131,6 +131,60 @@ Agent Runtime
 
 ### 3.2 Agent 的八个潜在泄露位置
 
+```svg
+<svg viewBox="0 0 350 420" width="100%">
+    <defs>
+      <marker id="arr59" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
+    </defs>
+
+      <rect x="100" y="5" width="150" height="40" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="175" y="30" font-size="12" text-anchor="middle" fill="currentColor">① 用户输入</text>
+
+      <rect x="100" y="68" width="150" height="40" rx="7" stroke="#2563eb" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="175" y="93" font-size="12" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+
+      <rect x="5" y="135" width="150" height="40" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="80" y="160" font-size="12" text-anchor="middle" fill="currentColor">② RAG 检索</text>
+
+      <rect x="195" y="135" width="150" height="40" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="270" y="160" font-size="12" text-anchor="middle" fill="currentColor">③ 工具返回</text>
+
+      <rect x="100" y="203" width="150" height="40" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="175" y="228" font-size="12" text-anchor="middle" fill="currentColor">④ 模型请求</text>
+
+      <rect x="100" y="270" width="150" height="40" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="175" y="295" font-size="12" text-anchor="middle" fill="currentColor">⑤ 模型输出</text>
+
+      <rect x="100" y="368" width="150" height="40" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="175" y="393" font-size="12" text-anchor="middle" fill="currentColor">最终用户</text>
+
+    <g stroke="#94a3b8" fill="none" marker-end="url(#arr59)">
+      <path d="M175 45 V68"></path>
+      <path d="M130 108 L80 135"></path>
+      <path d="M220 108 L270 135"></path>
+      <path d="M80 175 L130 203"></path>
+      <path d="M270 175 L220 203"></path>
+      <path d="M175 243 V270"></path>
+      <path d="M175 310 V368"></path>
+    </g>
+
+      <rect x="3" y="325" width="110" height="28" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="58" y="343" font-size="10" text-anchor="middle" fill="currentColor">⑥ 日志 Trace</text>
+
+      <rect x="120" y="325" width="110" height="28" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="175" y="343" font-size="10" text-anchor="middle" fill="currentColor">⑦ 长期记忆</text>
+
+      <rect x="237" y="325" width="110" height="28" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="292" y="343" font-size="10" text-anchor="middle" fill="currentColor">⑧ 缓存备份</text>
+
+    <g stroke="#d97706" stroke-dasharray="4 3" fill="none">
+      <path d="M100 88 H0 V339 H3"></path>
+      <path d="M250 223 H349 V339 H347"></path>
+      <path d="M150 310 V325"></path>
+    </g>
+  </svg>
+```
+
 敏感数据可能在 Agent 的整个生命周期中被复制、传输和持久化。
 
 例如，你开发了一个企业知识库 Agent，并且对最终回答进行了手机号脱敏。
@@ -320,6 +374,78 @@ Agent 数据保护实验台
 ---
 
 ## 六、企业 Agent 数据保护架构
+
+```svg
+<svg viewBox="0 0 350 600" width="100%">
+    <defs>
+      <marker id="flow59" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
+    </defs>
+
+      <rect x="8" y="5" width="250" height="58" rx="8" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="133" y="28" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">用户请求</text>
+      <text x="133" y="48" font-size="10" text-anchor="middle" fill="currentColor">任务与身份</text>
+      <path d="M133 63 V80" stroke="#94a3b8" marker-end="url(#flow59)"></path>
+
+      <rect x="8" y="80" width="250" height="58" rx="8" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="133" y="103" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">身份与资源授权</text>
+      <text x="133" y="123" font-size="10" text-anchor="middle" fill="currentColor">RBAC / Tenant / Task Scope</text>
+      <path d="M133 138 V155" stroke="#94a3b8" marker-end="url(#flow59)"></path>
+
+      <rect x="8" y="155" width="250" height="58" rx="8" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="133" y="178" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">数据分类与检索</text>
+      <text x="133" y="198" font-size="10" text-anchor="middle" fill="currentColor">识别任务所需数据</text>
+      <path d="M133 213 V230" stroke="#94a3b8" marker-end="url(#flow59)"></path>
+
+      <rect x="8" y="230" width="250" height="58" rx="8" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+      <text x="133" y="253" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">输入数据保护层</text>
+      <text x="133" y="273" font-size="10" text-anchor="middle" fill="currentColor">字段白名单 / 脱敏 / 最小化</text>
+      <path d="M133 288 V305" stroke="#94a3b8" marker-end="url(#flow59)"></path>
+
+      <rect x="8" y="305" width="250" height="58" rx="8" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="133" y="328" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">LLM Gateway</text>
+      <text x="133" y="348" font-size="10" text-anchor="middle" fill="currentColor">模型路由 / 数据外发策略</text>
+      <path d="M133 363 V380" stroke="#94a3b8" marker-end="url(#flow59)"></path>
+
+      <rect x="8" y="380" width="250" height="58" rx="8" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="133" y="403" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">大语言模型</text>
+      <text x="133" y="423" font-size="10" text-anchor="middle" fill="currentColor">处理受控数据</text>
+      <path d="M133 438 V455" stroke="#94a3b8" marker-end="url(#flow59)"></path>
+
+      <rect x="8" y="455" width="250" height="58" rx="8" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+      <text x="133" y="478" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">输出数据保护层</text>
+      <text x="133" y="498" font-size="10" text-anchor="middle" fill="currentColor">Schema / 敏感信息 / 权限校验</text>
+      <path d="M133 513 V530" stroke="#94a3b8" marker-end="url(#flow59)"></path>
+
+      <rect x="8" y="530" width="250" height="58" rx="8" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="133" y="553" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">业务响应</text>
+      <text x="133" y="573" font-size="10" text-anchor="middle" fill="currentColor">返回授权接收者</text>
+
+    <rect x="280" y="155" width="60" height="358" rx="8" stroke="#d97706" fill="#d97706" fill-opacity=".07"></rect>
+
+      <text x="310" y="272" font-size="13" text-anchor="middle" fill="currentColor">数</text>
+
+      <text x="310" y="293" font-size="13" text-anchor="middle" fill="currentColor">据</text>
+
+      <text x="310" y="314" font-size="13" text-anchor="middle" fill="currentColor">保</text>
+
+      <text x="310" y="335" font-size="13" text-anchor="middle" fill="currentColor">护</text>
+
+      <text x="310" y="356" font-size="13" text-anchor="middle" fill="currentColor">审</text>
+
+      <text x="310" y="377" font-size="13" text-anchor="middle" fill="currentColor">计</text>
+
+      <path d="M258 184 H280" stroke="#d97706" stroke-dasharray="3 3"></path>
+
+      <path d="M258 259 H280" stroke="#d97706" stroke-dasharray="3 3"></path>
+
+      <path d="M258 334 H280" stroke="#d97706" stroke-dasharray="3 3"></path>
+
+      <path d="M258 409 H280" stroke="#d97706" stroke-dasharray="3 3"></path>
+
+      <path d="M258 484 H280" stroke="#d97706" stroke-dasharray="3 3"></path>
+
+  </svg>
+```
 
 企业 Agent 数据保护参考架构
 
@@ -579,6 +705,13 @@ python3 day59.py -v
 6 / 6 通过
 unittest：OK
 
+```svg
+<svg viewBox="0 0 80 80" size="76px">
+      <circle cx="40" cy="40" r="32" stroke="#16a34a" stroke-width="6" fill="none"></circle>
+      <text x="40" y="45" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">100%</text>
+    </svg>
+```
+
 ---
 
 字段白名单投影
@@ -695,6 +828,42 @@ logger.info({
 | 让模型自己判断能否泄露数据 | 应由独立的可信策略层控制 |
 
 ## 十二、本课知识结构
+
+```svg
+<svg viewBox="0 0 350 365" width="100%">
+    <g stroke="#94a3b8" stroke-width="1.2" fill="none">
+      <path d="M140 145 L80 65 M210 145 L270 65 M105 175 H100 M245 175 H250 M140 205 L80 290 M210 205 L270 290"></path>
+    </g>
+    <rect x="105" y="140" width="140" height="70" rx="10" stroke="#2563eb" fill="#2563eb" fill-opacity=".1"></rect>
+    <text x="175" y="169" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Agent 数据保护</text>
+    <text x="175" y="189" font-size="10" text-anchor="middle" fill="currentColor">Data Protection</text>
+
+      <rect x="5" y="5" width="145" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="77.5" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">数据分类</text>
+      <text x="77.5" y="48" text-anchor="middle" font-size="10" fill="currentColor">PII / 商业秘密</text>
+
+      <rect x="200" y="5" width="145" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="272.5" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">数据最小化</text>
+      <text x="272.5" y="48" text-anchor="middle" font-size="10" fill="currentColor">只发送必要字段</text>
+
+      <rect x="2" y="145" width="98" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="51" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">数据脱敏</text>
+      <text x="51" y="188" text-anchor="middle" font-size="10" fill="currentColor">遮盖与替换</text>
+
+      <rect x="250" y="145" width="98" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="299" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">假名化</text>
+      <text x="299" y="188" text-anchor="middle" font-size="10" fill="currentColor">受控身份关联</text>
+
+      <rect x="5" y="290" width="145" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="77.5" y="314" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">生命周期保护</text>
+      <text x="77.5" y="333" text-anchor="middle" font-size="10" fill="currentColor">日志 / 记忆 / 缓存</text>
+
+      <rect x="200" y="290" width="145" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="272.5" y="314" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">输入输出校验</text>
+      <text x="272.5" y="333" text-anchor="middle" font-size="10" fill="currentColor">独立安全边界</text>
+
+  </svg>
+```
 
 ## 十三、每日作业
 

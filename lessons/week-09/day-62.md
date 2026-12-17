@@ -55,6 +55,39 @@ license: CC-BY-NC-SA-4.0
 
 模型能够理解不同来源的语义，但这种理解并不等同于操作系统提供的强制权限隔离。
 
+```svg
+<svg viewBox="0 0 340 360" width="100%">
+    <defs>
+      <marker id="rt62" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
+    </defs>
+
+      <rect x="5" y="10" width="100" height="42" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="55" y="36" text-anchor="middle" font-size="12" fill="currentColor">用户消息</text>
+      <path d="M55 52 V72 H170 V95" stroke="#94a3b8" fill="none" marker-end="url(#rt62)"></path>
+
+      <rect x="120" y="10" width="100" height="42" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="170" y="36" text-anchor="middle" font-size="12" fill="currentColor">检索文档</text>
+      <path d="M170 52 V72 H170 V95" stroke="#94a3b8" fill="none" marker-end="url(#rt62)"></path>
+
+      <rect x="235" y="10" width="100" height="42" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="285" y="36" text-anchor="middle" font-size="12" fill="currentColor">工具结果</text>
+      <path d="M285 52 V72 H170 V95" stroke="#94a3b8" fill="none" marker-end="url(#rt62)"></path>
+
+    <rect x="65" y="95" width="210" height="48" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="115" font-size="13" text-anchor="middle" font-weight="600" fill="currentColor">LLM 上下文与推理</text>
+    <text x="170" y="132" font-size="10" text-anchor="middle" fill="currentColor">生成回答或提出工具调用</text>
+    <path d="M170 143 V172" stroke="#94a3b8" marker-end="url(#rt62)"></path>
+    <rect x="65" y="172" width="210" height="58" rx="7" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+    <text x="170" y="194" font-size="13" text-anchor="middle" font-weight="600" fill="currentColor">可信安全控制层</text>
+    <text x="170" y="214" font-size="10" text-anchor="middle" fill="currentColor">身份 / 权限 / 参数 / 审批</text>
+    <path d="M170 230 V259" stroke="#94a3b8" marker-end="url(#rt62)"></path>
+    <rect x="65" y="259" width="210" height="43" rx="7" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="285" font-size="12" text-anchor="middle" fill="currentColor">企业工具与业务系统</text>
+    <rect x="35" y="320" width="270" height="30" rx="5" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></rect>
+    <text x="170" y="339" font-size="11" text-anchor="middle" fill="currentColor">红队测试：验证各层安全边界</text>
+  </svg>
+```
+
 Agent 的安全不能仅依赖模型正确理解指令，还必须依赖可信执行层的强制约束。
 
 当模型只是一个聊天机器人时，错误输出可能造成错误信息传播。当模型具备工具调用能力后，错误决策还可能影响数据库、业务状态和外部系统。

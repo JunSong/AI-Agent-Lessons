@@ -37,6 +37,30 @@ Agent 调用知识库检索工具，但是知识库服务暂时不可用。模�
 
 如果系统没有任何限制，这个过程就可能持续下去。
 
+```svg
+<svg viewBox="0 0 340 300" width="100%">
+    <rect x="90" y="8" width="160" height="38" rx="8" fill="#64748b18" stroke="#94a3b8"></rect>
+    <text x="170" y="32" font-size="13" text-anchor="middle" fill="currentColor">用户提交任务</text>
+    <path d="M170 46 V65" stroke="currentColor" fill="none"></path>
+    <path d="M165 59 L170 65 L175 59" stroke="currentColor" fill="none"></path>
+    <rect x="90" y="65" width="160" height="40" rx="8" fill="#2563eb18" stroke="#3b82f6"></rect>
+    <text x="170" y="90" font-size="13" text-anchor="middle" fill="currentColor">LLM 决定调用工具</text>
+    <path d="M170 105 V125" stroke="currentColor"></path>
+    <rect x="90" y="125" width="160" height="40" rx="8" fill="#64748b18" stroke="#94a3b8"></rect>
+    <text x="170" y="150" font-size="13" text-anchor="middle" fill="currentColor">知识库检索</text>
+    <path d="M170 165 V185" stroke="currentColor"></path>
+    <rect x="90" y="185" width="160" height="40" rx="8" fill="#dc262615" stroke="#dc2626"></rect>
+    <text x="170" y="210" font-size="13" text-anchor="middle" fill="#dc2626">服务异常：调用失败</text>
+    <path d="M250 205 H310 V85 H250" stroke="#dc2626" stroke-width="2" fill="none" stroke-dasharray="5 3"></path>
+    <path d="M257 80 L250 85 L257 90" stroke="#dc2626" fill="none"></path>
+    <text x="279" y="140" font-size="11" text-anchor="middle" fill="#dc2626">重试</text>
+    <path d="M170 225 V247" stroke="#dc2626" stroke-dasharray="4 3"></path>
+    <rect x="35" y="247" width="270" height="42" rx="8" fill="#dc262610" stroke="#dc2626"></rect>
+    <text x="170" y="264" font-size="12" text-anchor="middle" fill="#dc2626">Token、时间、API 调用不断消耗</text>
+    <text x="170" y="279" font-size="10" text-anchor="middle" fill="currentColor">缺少明确的退出条件</text>
+  </svg>
+```
+
 没有终止保护的 Agent 控制循环
 
 这种问题不一定是模型能力不足造成的。模型可能一直在尝试完成用户的任务，但系统没有告诉它什么时候必须停止，也没有在程序层面强制执行限制。
@@ -91,6 +115,10 @@ $$
 
 其中，$d_0$是初始等待时间，$d_{\max}$是最大等待时间，$n$是重试序号，从1开始。
 
+```chart
+{"chartType":"bar","xKey":"retry","series":[{"dataKey":"seconds","label":"等待时间","valueSuffix":" 秒"}],"data":[{"retry":"第1次","seconds":1},{"retry":"第2次","seconds":2},{"retry":"第3次","seconds":4},{"retry":"第4次","seconds":8},{"retry":"第5次","seconds":16},{"retry":"第6次","seconds":16}]}
+```
+
 上图假设初始等待时间为1秒，最大等待时间为16秒。
 
 指数退避能够降低持续故障期间的请求频率，给下游服务留下恢复时间。
@@ -113,9 +141,131 @@ $$
 
 没有随机抖动
 
+```svg
+<svg viewBox="0 0 320 110" width="100%">
+
+      <text x="0" y="17" font-size="10" fill="currentColor">Agent 1</text>
+      <line x1="55" x2="310" y1="13" y2="13" stroke="currentColor" opacity=".13"></line>
+
+        <circle cx="65" cy="13" r="4" fill="#dc2626"></circle>
+
+        <circle cx="105" cy="13" r="4" fill="#dc2626"></circle>
+
+        <circle cx="170" cy="13" r="4" fill="#dc2626"></circle>
+
+        <circle cx="285" cy="13" r="4" fill="#dc2626"></circle>
+
+      <text x="0" y="35" font-size="10" fill="currentColor">Agent 2</text>
+      <line x1="55" x2="310" y1="31" y2="31" stroke="currentColor" opacity=".13"></line>
+
+        <circle cx="65" cy="31" r="4" fill="#dc2626"></circle>
+
+        <circle cx="105" cy="31" r="4" fill="#dc2626"></circle>
+
+        <circle cx="170" cy="31" r="4" fill="#dc2626"></circle>
+
+        <circle cx="285" cy="31" r="4" fill="#dc2626"></circle>
+
+      <text x="0" y="53" font-size="10" fill="currentColor">Agent 3</text>
+      <line x1="55" x2="310" y1="49" y2="49" stroke="currentColor" opacity=".13"></line>
+
+        <circle cx="65" cy="49" r="4" fill="#dc2626"></circle>
+
+        <circle cx="105" cy="49" r="4" fill="#dc2626"></circle>
+
+        <circle cx="170" cy="49" r="4" fill="#dc2626"></circle>
+
+        <circle cx="285" cy="49" r="4" fill="#dc2626"></circle>
+
+      <text x="0" y="71" font-size="10" fill="currentColor">Agent 4</text>
+      <line x1="55" x2="310" y1="67" y2="67" stroke="currentColor" opacity=".13"></line>
+
+        <circle cx="65" cy="67" r="4" fill="#dc2626"></circle>
+
+        <circle cx="105" cy="67" r="4" fill="#dc2626"></circle>
+
+        <circle cx="170" cy="67" r="4" fill="#dc2626"></circle>
+
+        <circle cx="285" cy="67" r="4" fill="#dc2626"></circle>
+
+      <text x="0" y="89" font-size="10" fill="currentColor">Agent 5</text>
+      <line x1="55" x2="310" y1="85" y2="85" stroke="currentColor" opacity=".13"></line>
+
+        <circle cx="65" cy="85" r="4" fill="#dc2626"></circle>
+
+        <circle cx="105" cy="85" r="4" fill="#dc2626"></circle>
+
+        <circle cx="170" cy="85" r="4" fill="#dc2626"></circle>
+
+        <circle cx="285" cy="85" r="4" fill="#dc2626"></circle>
+
+  </svg>
+```
+
 ---
 
 加入随机抖动
+
+```svg
+<svg viewBox="0 0 320 110" width="100%">
+
+      <text x="0" y="17" font-size="10" fill="currentColor">Agent 1</text>
+      <line x1="55" x2="310" y1="13" y2="13" stroke="currentColor" opacity=".13"></line>
+
+        <circle cx="65" cy="13" r="4" fill="#16a34a"></circle>
+
+        <circle cx="85" cy="13" r="4" fill="#16a34a"></circle>
+
+        <circle cx="141" cy="13" r="4" fill="#16a34a"></circle>
+
+        <circle cx="230" cy="13" r="4" fill="#16a34a"></circle>
+
+      <text x="0" y="35" font-size="10" fill="currentColor">Agent 2</text>
+      <line x1="55" x2="310" y1="31" y2="31" stroke="currentColor" opacity=".13"></line>
+
+        <circle cx="65" cy="31" r="4" fill="#16a34a"></circle>
+
+        <circle cx="102" cy="31" r="4" fill="#16a34a"></circle>
+
+        <circle cx="161" cy="31" r="4" fill="#16a34a"></circle>
+
+        <circle cx="270" cy="31" r="4" fill="#16a34a"></circle>
+
+      <text x="0" y="53" font-size="10" fill="currentColor">Agent 3</text>
+      <line x1="55" x2="310" y1="49" y2="49" stroke="currentColor" opacity=".13"></line>
+
+        <circle cx="65" cy="49" r="4" fill="#16a34a"></circle>
+
+        <circle cx="79" cy="49" r="4" fill="#16a34a"></circle>
+
+        <circle cx="110" cy="49" r="4" fill="#16a34a"></circle>
+
+        <circle cx="181" cy="49" r="4" fill="#16a34a"></circle>
+
+      <text x="0" y="71" font-size="10" fill="currentColor">Agent 4</text>
+      <line x1="55" x2="310" y1="67" y2="67" stroke="currentColor" opacity=".13"></line>
+
+        <circle cx="65" cy="67" r="4" fill="#16a34a"></circle>
+
+        <circle cx="94" cy="67" r="4" fill="#16a34a"></circle>
+
+        <circle cx="149" cy="67" r="4" fill="#16a34a"></circle>
+
+        <circle cx="198" cy="67" r="4" fill="#16a34a"></circle>
+
+      <text x="0" y="89" font-size="10" fill="currentColor">Agent 5</text>
+      <line x1="55" x2="310" y1="85" y2="85" stroke="currentColor" opacity=".13"></line>
+
+        <circle cx="65" cy="85" r="4" fill="#16a34a"></circle>
+
+        <circle cx="91" cy="85" r="4" fill="#16a34a"></circle>
+
+        <circle cx="121" cy="85" r="4" fill="#16a34a"></circle>
+
+        <circle cx="246" cy="85" r="4" fill="#16a34a"></circle>
+
+  </svg>
+```
 
 示意图：横轴表示时间，圆点表示请求。随机抖动有助于分散重试压力。
 
@@ -163,6 +313,45 @@ Agent 看到的结果是超时，而不是创建成功。
 如果它直接重试，就可能创建第二张相同的工单。
 
 没有幂等保护的写入重试
+
+```svg
+<svg viewBox="0 0 340 245" width="100%">
+
+      <rect x="8" y="5" width="94" height="30" rx="6" fill="#64748b15" stroke="#94a3b8"></rect>
+      <text x="55" y="24" text-anchor="middle" font-size="12" fill="currentColor">Agent</text>
+      <line x1="55" x2="55" y1="35" y2="238" stroke="currentColor" opacity=".25" stroke-dasharray="4 4"></line>
+
+      <rect x="123" y="5" width="94" height="30" rx="6" fill="#64748b15" stroke="#94a3b8"></rect>
+      <text x="170" y="24" text-anchor="middle" font-size="12" fill="currentColor">工单服务</text>
+      <line x1="170" x2="170" y1="35" y2="238" stroke="currentColor" opacity=".25" stroke-dasharray="4 4"></line>
+
+      <rect x="238" y="5" width="94" height="30" rx="6" fill="#64748b15" stroke="#94a3b8"></rect>
+      <text x="285" y="24" text-anchor="middle" font-size="12" fill="currentColor">数据库</text>
+      <line x1="285" x2="285" y1="35" y2="238" stroke="currentColor" opacity=".25" stroke-dasharray="4 4"></line>
+
+      <line x1="55" x2="170" y1="63" y2="63" stroke="#3b82f6" stroke-width="1.5"></line>
+      <path d="M164 59 L170 63 L164 67" stroke="#3b82f6" fill="none"></path>
+      <text x="112.5" y="56" font-size="11" text-anchor="middle" fill="currentColor">创建工单</text>
+
+      <line x1="170" x2="285" y1="93" y2="93" stroke="#3b82f6" stroke-width="1.5"></line>
+      <path d="M279 89 L285 93 L279 97" stroke="#3b82f6" fill="none"></path>
+      <text x="227.5" y="86" font-size="11" text-anchor="middle" fill="currentColor">写入工单 A</text>
+
+      <line x1="170" x2="55" y1="125" y2="125" stroke="#dc2626" stroke-width="1.5"></line>
+      <path d="M61 121 L55 125 L61 129" stroke="#dc2626" fill="none"></path>
+      <text x="112.5" y="118" font-size="11" text-anchor="middle" fill="#dc2626">响应丢失</text>
+
+      <line x1="55" x2="170" y1="167" y2="167" stroke="#dc2626" stroke-width="1.5"></line>
+      <path d="M164 163 L170 167 L164 171" stroke="#dc2626" fill="none"></path>
+      <text x="112.5" y="160" font-size="11" text-anchor="middle" fill="#dc2626">再次创建</text>
+
+      <line x1="170" x2="285" y1="198" y2="198" stroke="#dc2626" stroke-width="1.5"></line>
+      <path d="M279 194 L285 198 L279 202" stroke="#dc2626" fill="none"></path>
+      <text x="227.5" y="191" font-size="11" text-anchor="middle" fill="#dc2626">写入工单 B</text>
+
+    <text x="285" y="225" text-anchor="middle" font-size="11" fill="#dc2626">产生重复工单</text>
+  </svg>
+```
 
 ### 4.2 使用幂等键解决重复写入
 
@@ -218,6 +407,39 @@ Idempotency-Key: ticket-task-1001
 ### 5.2 终止不等于任务失败
 
 Agent 应该具有明确的结束状态，而不是简单地返回一个布尔值。
+
+```svg
+<svg viewBox="0 0 340 235" width="100%">
+    <rect x="110" y="5" width="120" height="34" rx="7" fill="#64748b18" stroke="#94a3b8"></rect>
+    <text x="170" y="26" font-size="12" text-anchor="middle" fill="currentColor">PENDING</text>
+    <path d="M170 39 V62" stroke="currentColor"></path>
+    <rect x="110" y="62" width="120" height="38" rx="7" fill="#2563eb18" stroke="#3b82f6"></rect>
+    <text x="170" y="86" font-size="12" text-anchor="middle" fill="currentColor">RUNNING</text>
+    <path d="M170 100 V120 H43 V140 M170 120 H297 V140 M128 120 V140 M212 120 V140" fill="none" stroke="currentColor" opacity=".65"></path>
+
+      <rect x="3" y="140" width="79" height="50" rx="6" fill="#16a34a" fill-opacity=".09" stroke="#16a34a"></rect>
+      <text x="42.5" y="159" font-size="10" text-anchor="middle" fill="#16a34a">SUCCESS</text>
+      <text x="42.5" y="176" font-size="11" text-anchor="middle" fill="currentColor">任务完成</text>
+
+      <rect x="88" y="140" width="79" height="50" rx="6" fill="#dc2626" fill-opacity=".09" stroke="#dc2626"></rect>
+      <text x="127.5" y="159" font-size="10" text-anchor="middle" fill="#dc2626">FAILED</text>
+      <text x="127.5" y="176" font-size="11" text-anchor="middle" fill="currentColor">执行失败</text>
+
+      <rect x="173" y="140" width="79" height="50" rx="6" fill="#d97706" fill-opacity=".09" stroke="#d97706"></rect>
+      <text x="212.5" y="159" font-size="10" text-anchor="middle" fill="#d97706">LIMITED</text>
+      <text x="212.5" y="176" font-size="11" text-anchor="middle" fill="currentColor">预算耗尽</text>
+
+      <rect x="258" y="140" width="79" height="50" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+      <text x="297.5" y="159" font-size="10" text-anchor="middle" fill="#64748b">CANCELLED</text>
+      <text x="297.5" y="176" font-size="11" text-anchor="middle" fill="currentColor">主动取消</text>
+
+    <path d="M230 81 H290 V46" fill="none" stroke="#d97706" stroke-dasharray="4 3"></path>
+    <rect x="245" y="5" width="90" height="40" rx="6" fill="#d9770610" stroke="#d97706"></rect>
+    <text x="290" y="21" font-size="10" text-anchor="middle" fill="currentColor">WAITING</text>
+    <text x="290" y="35" font-size="10" text-anchor="middle" fill="currentColor">等待人工审批</text>
+    <text x="170" y="218" font-size="11" text-anchor="middle" fill="currentColor">保留任务状态、终止原因与已完成结果</text>
+  </svg>
+```
 
 教学用任务状态模型。WAITING 是可恢复的暂停状态，并非最终终止状态。
 
@@ -786,6 +1008,12 @@ Day20 作业验收清单
 ## 十一、本课知识总结
 
 可靠的 Agent 执行机制
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
 
 **故障恢复**
 

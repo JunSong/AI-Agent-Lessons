@@ -38,6 +38,36 @@ license: CC-BY-NC-SA-4.0
 
 一个 Agent 可以拥有很多工具，也可以完成相当复杂的任务。
 
+```svg
+<svg viewBox="0 0 340 280" width="100%">
+    <rect x="95" y="5" width="150" height="32" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="25" text-anchor="middle" font-size="12" fill="currentColor">用户任务</text>
+    <path d="M170 37 V58" stroke="#64748b"></path>
+    <rect x="65" y="58" width="210" height="90" rx="8" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".09"></rect>
+    <text x="170" y="80" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">单 Agent</text>
+    <text x="170" y="101" text-anchor="middle" font-size="11" fill="currentColor">统一上下文 · 统一决策</text>
+    <text x="170" y="122" text-anchor="middle" font-size="11" fill="currentColor">规划 / 执行 / 分析 / 审核</text>
+
+      <path d="M170 148 V170 H43 V188" stroke="#64748b" fill="none"></path>
+      <rect x="4" y="188" width="78" height="34" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="43" y="209" font-size="10" text-anchor="middle" fill="currentColor">搜索工具</text>
+
+      <path d="M170 148 V170 H127 V188" stroke="#64748b" fill="none"></path>
+      <rect x="88" y="188" width="78" height="34" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="127" y="209" font-size="10" text-anchor="middle" fill="currentColor">SQL工具</text>
+
+      <path d="M170 148 V170 H211 V188" stroke="#64748b" fill="none"></path>
+      <rect x="172" y="188" width="78" height="34" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="211" y="209" font-size="10" text-anchor="middle" fill="currentColor">计算工具</text>
+
+      <path d="M170 148 V170 H295 V188" stroke="#64748b" fill="none"></path>
+      <rect x="256" y="188" width="78" height="34" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="295" y="209" font-size="10" text-anchor="middle" fill="currentColor">文件工具</text>
+
+    <text x="170" y="253" font-size="11" text-anchor="middle" fill="currentColor">一个决策主体管理所有工具和任务</text>
+  </svg>
+```
+
 图1：拥有多个工具的单 Agent 系统。
 
 随着任务复杂度增加，单 Agent 可能面临以下问题。
@@ -59,6 +89,38 @@ license: CC-BY-NC-SA-4.0
 ### 2.2 多 Agent 的基本思想
 
 多 Agent 的核心思想，是将复杂任务拆分给多个具有相对独立的任务上下文、决策能力和行动边界的执行单元。
+
+```svg
+<svg viewBox="0 0 340 295" width="100%">
+    <rect x="105" y="5" width="130" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="24" font-size="11" text-anchor="middle" fill="currentColor">用户任务</text>
+    <path d="M170 35 V52" stroke="#64748b"></path>
+    <rect x="85" y="52" width="170" height="50" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
+    <text x="170" y="72" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Supervisor</text>
+    <text x="170" y="89" font-size="10" text-anchor="middle" fill="currentColor">任务分配与协调</text>
+
+      <path d="M170 102 V120 H55 V140" stroke="#64748b" fill="none"></path>
+      <rect x="5" y="140" width="100" height="65" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="55" y="163" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">研究 Agent</text>
+      <text x="55" y="181" font-size="10" text-anchor="middle" fill="currentColor">检索与取证</text>
+      <path d="M55 205 V225 H170 V242" stroke="#64748b" fill="none"></path>
+
+      <path d="M170 102 V120 H170 V140" stroke="#64748b" fill="none"></path>
+      <rect x="120" y="140" width="100" height="65" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+      <text x="170" y="163" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">分析 Agent</text>
+      <text x="170" y="181" font-size="10" text-anchor="middle" fill="currentColor">计算与分析</text>
+      <path d="M170 205 V225 H170 V242" stroke="#64748b" fill="none"></path>
+
+      <path d="M170 102 V120 H285 V140" stroke="#64748b" fill="none"></path>
+      <rect x="235" y="140" width="100" height="65" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="285" y="163" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">审核 Agent</text>
+      <text x="285" y="181" font-size="10" text-anchor="middle" fill="currentColor">检查与纠错</text>
+      <path d="M285 205 V225 H170 V242" stroke="#64748b" fill="none"></path>
+
+    <rect x="95" y="242" width="150" height="35" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+    <text x="170" y="264" font-size="12" text-anchor="middle" fill="currentColor">汇总任务结果</text>
+  </svg>
+```
 
 图2：具有独立职责的多 Agent 协作系统。
 
@@ -86,13 +148,68 @@ review = llm("你是一名审核员")
 
 **第一种：单 Agent**
 
+```svg
+<svg viewBox="0 0 320 75" width="100%">
+    <rect x="5" y="12" width="65" height="48" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="37" y="40" font-size="11" text-anchor="middle" fill="currentColor">任务</text>
+    <path d="M70 36 H93 M227 36 H250" stroke="#64748b"></path>
+    <rect x="93" y="5" width="134" height="62" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+    <text x="160" y="29" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Agent</text>
+    <text x="160" y="47" font-size="10" text-anchor="middle" fill="currentColor">自主选择工具</text>
+    <rect x="250" y="12" width="65" height="48" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+    <text x="282" y="40" font-size="11" text-anchor="middle" fill="currentColor">结果</text>
+  </svg>
+```
+
 ---
 
 **第二种：多角色工作流**
 
+```svg
+<svg viewBox="0 0 320 85" width="100%">
+
+      <rect x="5" y="5" width="90" height="40" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="50" y="29" font-size="11" text-anchor="middle" fill="currentColor">研究角色</text>
+      <path d="M95 25 h20" stroke="#64748b"></path>
+
+      <rect x="115" y="5" width="90" height="40" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="160" y="29" font-size="11" text-anchor="middle" fill="currentColor">分析角色</text>
+      <path d="M205 25 h20" stroke="#64748b"></path>
+
+      <rect x="225" y="5" width="90" height="40" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="270" y="29" font-size="11" text-anchor="middle" fill="currentColor">审核角色</text>
+
+    <text x="160" y="67" font-size="11" text-anchor="middle" fill="currentColor">执行顺序由程序预先定义</text>
+  </svg>
+```
+
 ---
 
 **第三种：多 Agent 系统**
+
+```svg
+<svg viewBox="0 0 320 150" width="100%">
+    <rect x="110" y="5" width="100" height="35" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+    <text x="160" y="27" font-size="11" text-anchor="middle" fill="currentColor">协调 Agent</text>
+
+      <path d="M160 40 V54 H50 V70" stroke="#64748b" fill="none"></path>
+      <rect x="5" y="70" width="90" height="48" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+      <text x="50" y="90" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Agent A</text>
+      <text x="50" y="105" font-size="9" text-anchor="middle" fill="currentColor">独立决策与工具</text>
+
+      <path d="M160 40 V54 H160 V70" stroke="#64748b" fill="none"></path>
+      <rect x="115" y="70" width="90" height="48" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+      <text x="160" y="90" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Agent B</text>
+      <text x="160" y="105" font-size="9" text-anchor="middle" fill="currentColor">独立决策与工具</text>
+
+      <path d="M160 40 V54 H270 V70" stroke="#64748b" fill="none"></path>
+      <rect x="225" y="70" width="90" height="48" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+      <text x="270" y="90" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Agent C</text>
+      <text x="270" y="105" font-size="9" text-anchor="middle" fill="currentColor">独立决策与工具</text>
+
+    <text x="160" y="139" font-size="11" text-anchor="middle" fill="currentColor">根据任务状态动态协作</text>
+  </svg>
+```
 
 | 特征 | 单 Agent | 多角色工作流 | 多 Agent |
 |---|---|---|---|
@@ -113,6 +230,28 @@ review = llm("你是一名审核员")
 
 ### 4.1 顺序协作（Sequential）
 
+```svg
+<svg viewBox="0 0 340 80" width="100%">
+
+      <rect x="5" y="8" width="70" height="40" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="40" y="32" font-size="12" text-anchor="middle" fill="currentColor">研究</text>
+      <path d="M75 28 h15 l-4 -3 m4 3 l-4 3" stroke="#64748b" fill="none"></path>
+
+      <rect x="90" y="8" width="70" height="40" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="125" y="32" font-size="12" text-anchor="middle" fill="currentColor">分析</text>
+      <path d="M160 28 h15 l-4 -3 m4 3 l-4 3" stroke="#64748b" fill="none"></path>
+
+      <rect x="175" y="8" width="70" height="40" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="210" y="32" font-size="12" text-anchor="middle" fill="currentColor">审核</text>
+      <path d="M245 28 h15 l-4 -3 m4 3 l-4 3" stroke="#64748b" fill="none"></path>
+
+      <rect x="260" y="8" width="70" height="40" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="295" y="32" font-size="12" text-anchor="middle" fill="currentColor">输出</text>
+
+    <text x="170" y="69" font-size="10" text-anchor="middle" fill="currentColor">上一个阶段的输出作为下一阶段的输入</text>
+  </svg>
+```
+
 适合具有明确先后依赖关系的任务，例如合同分析、报告生成、文档翻译与校对。
 
 优点是容易调试和测试。缺点是整体延迟会随着执行阶段增加。
@@ -120,6 +259,31 @@ review = llm("你是一名审核员")
 如果每个步骤都是固定的，优先使用普通工作流即可，不必强行引入自主 Agent。
 
 ### 4.2 并行协作（Parallel）
+
+```svg
+<svg viewBox="0 0 340 180" width="100%">
+    <rect x="110" y="5" width="120" height="32" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="25" font-size="11" text-anchor="middle" fill="currentColor">市场研究任务</text>
+
+      <path d="M170 37 V49 H55 V65" stroke="#64748b" fill="none"></path>
+      <rect x="5" y="65" width="100" height="42" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="55" y="90" font-size="11" text-anchor="middle" fill="currentColor">竞品研究</text>
+      <path d="M55 107 V123 H170 V140" stroke="#64748b" fill="none"></path>
+
+      <path d="M170 37 V49 H170 V65" stroke="#64748b" fill="none"></path>
+      <rect x="120" y="65" width="100" height="42" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="170" y="90" font-size="11" text-anchor="middle" fill="currentColor">用户研究</text>
+      <path d="M170 107 V123 H170 V140" stroke="#64748b" fill="none"></path>
+
+      <path d="M170 37 V49 H285 V65" stroke="#64748b" fill="none"></path>
+      <rect x="235" y="65" width="100" height="42" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="285" y="90" font-size="11" text-anchor="middle" fill="currentColor">行业研究</text>
+      <path d="M285 107 V123 H170 V140" stroke="#64748b" fill="none"></path>
+
+    <rect x="110" y="140" width="120" height="32" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+    <text x="170" y="160" font-size="11" text-anchor="middle" fill="currentColor">汇总研究结果</text>
+  </svg>
+```
 
 适合彼此独立的子任务。
 
@@ -129,6 +293,34 @@ review = llm("你是一名审核员")
 
 ### 4.3 Supervisor-Worker（监督者与执行者）
 
+```svg
+<svg viewBox="0 0 340 205" width="100%">
+    <rect x="80" y="5" width="180" height="55" rx="7" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".09"></rect>
+    <text x="170" y="26" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Supervisor</text>
+    <text x="170" y="44" font-size="10" text-anchor="middle" fill="currentColor">选择执行者 / 判断是否完成</text>
+
+      <path d="M115 60 V80 H55 V110" stroke="#3b82f6" fill="none"></path>
+      <path d="M65 110 V92 H125 V60" stroke="#16a34a" stroke-dasharray="4 3" fill="none"></path>
+      <rect x="5" y="110" width="100" height="50" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="55" y="131" font-size="11" text-anchor="middle" fill="currentColor">Worker A</text>
+      <text x="55" y="146" font-size="10" text-anchor="middle" fill="currentColor">执行子任务</text>
+
+      <path d="M170 60 V80 H170 V110" stroke="#3b82f6" fill="none"></path>
+      <path d="M180 110 V92 H180 V60" stroke="#16a34a" stroke-dasharray="4 3" fill="none"></path>
+      <rect x="120" y="110" width="100" height="50" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="170" y="131" font-size="11" text-anchor="middle" fill="currentColor">Worker B</text>
+      <text x="170" y="146" font-size="10" text-anchor="middle" fill="currentColor">执行子任务</text>
+
+      <path d="M225 60 V80 H285 V110" stroke="#3b82f6" fill="none"></path>
+      <path d="M295 110 V92 H235 V60" stroke="#16a34a" stroke-dasharray="4 3" fill="none"></path>
+      <rect x="235" y="110" width="100" height="50" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="285" y="131" font-size="11" text-anchor="middle" fill="currentColor">Worker C</text>
+      <text x="285" y="146" font-size="10" text-anchor="middle" fill="currentColor">执行子任务</text>
+
+    <text x="170" y="184" font-size="11" text-anchor="middle" fill="currentColor">实线：任务分配　虚线：结果返回</text>
+  </svg>
+```
+
 Supervisor 的职责包括任务分解、选择 Worker、分配执行预算、收集结果和判断是否终止。
 
 Worker 则专注于完成授权范围内的任务。
@@ -137,6 +329,20 @@ Worker 则专注于完成授权范围内的任务。
 
 ### 4.4 Handoff（控制权交接）
 
+```svg
+<svg viewBox="0 0 340 120" width="100%">
+    <rect x="5" y="10" width="130" height="70" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+    <text x="70" y="34" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">客服 Agent</text>
+    <text x="70" y="54" font-size="10" text-anchor="middle" fill="currentColor">识别退款诉求</text>
+    <path d="M135 45 H205 l-6 -4 m6 4 l-6 4" stroke="#8b5cf6" stroke-width="2" fill="none"></path>
+    <text x="170" y="33" font-size="10" text-anchor="middle" fill="#8b5cf6">交接</text>
+    <rect x="205" y="10" width="130" height="70" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+    <text x="270" y="34" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">售后 Agent</text>
+    <text x="270" y="54" font-size="10" text-anchor="middle" fill="currentColor">接管售后任务</text>
+    <text x="170" y="103" font-size="10" text-anchor="middle" fill="currentColor">传递必要上下文及任务控制权</text>
+  </svg>
+```
+
 Handoff 不只是让一个 Agent 给另一个 Agent 发送消息，而是将后续任务的处理控制权交给另一个执行主体。
 
 例如，客服 Agent 识别到用户正在咨询售后问题，于是将任务交给售后 Agent。
@@ -144,6 +350,25 @@ Handoff 不只是让一个 Agent 给另一个 Agent 发送消息，而是将后�
 售后 Agent 可以继续与用户交互、查询授权数据，但交接本身不能自动赋予退款等敏感操作权限。
 
 ### 4.5 Evaluator-Optimizer（评估与优化）
+
+```svg
+<svg viewBox="0 0 340 180" width="100%">
+    <rect x="10" y="20" width="125" height="50" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+    <text x="72" y="40" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">生成 Agent</text>
+    <text x="72" y="56" font-size="10" text-anchor="middle" fill="currentColor">生成或修改结果</text>
+    <path d="M135 38 H205" stroke="#64748b"></path>
+    <text x="170" y="29" font-size="10" text-anchor="middle" fill="currentColor">草稿</text>
+    <rect x="205" y="20" width="125" height="50" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="267" y="40" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">评估 Agent</text>
+    <text x="267" y="56" font-size="10" text-anchor="middle" fill="currentColor">检查质量</text>
+    <path d="M267 70 V100 H72 V70" stroke="#d97706" fill="none"></path>
+    <text x="170" y="92" font-size="10" text-anchor="middle" fill="#d97706">未通过：反馈修改意见</text>
+    <path d="M300 70 V140 H230" stroke="#16a34a" fill="none"></path>
+    <rect x="110" y="124" width="120" height="32" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+    <text x="170" y="144" font-size="11" text-anchor="middle" fill="currentColor">通过：输出结果</text>
+    <text x="170" y="173" font-size="10" text-anchor="middle" fill="currentColor">必须设置最大迭代次数</text>
+  </svg>
+```
 
 适合代码审查、文档优化和报告质量检查。
 
@@ -220,6 +445,10 @@ Handoff 不只是让一个 Agent 给另一个 Agent 发送消息，而是将后�
 
 假设单 Agent 与多 Agent 完成同一个报告任务时，产生以下 Token 消耗。
 
+```chart
+{"chartType":"bar","xKey":"name","series":[{"dataKey":"input","label":"输入 Token"},{"dataKey":"output","label":"输出 Token"}],"data":[{"name":"单 Agent","input":3000,"output":500},{"name":"研究 Agent","input":2000,"output":300},{"name":"分析 Agent","input":2500,"output":500},{"name":"审核 Agent","input":1500,"output":200}]}
+```
+
 | 方案 | 输入 Token | 输出 Token | 合计 |
 |---|---|---|---|
 | 单 Agent | 3,000 | 500 | 3,500 |
@@ -266,6 +495,24 @@ Agent 数量
 
 串行与并行执行对比
 
+```svg
+<svg viewBox="0 0 340 145" width="100%">
+
+    <path d="M65 114 H313" stroke="#94a3b8"></path>
+
+      <text x="65" y="130" font-size="10" text-anchor="middle" fill="currentColor">0s</text>
+
+      <text x="120" y="130" font-size="10" text-anchor="middle" fill="currentColor">10s</text>
+
+      <text x="175" y="130" font-size="10" text-anchor="middle" fill="currentColor">20s</text>
+
+      <text x="230" y="130" font-size="10" text-anchor="middle" fill="currentColor">30s</text>
+
+      <text x="285" y="130" font-size="10" text-anchor="middle" fill="currentColor">40s</text>
+
+  </svg>
+```
+
 理想执行耗时
 秒
 
@@ -280,6 +527,40 @@ Agent 数量
 假设一家企业希望每天自动分析客服工单，生成运营报告。
 
 我们设计三个执行角色。
+
+```svg
+<svg viewBox="0 0 340 380" width="100%">
+    <rect x="75" y="5" width="190" height="35" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">客服运营分析任务</text>
+    <path d="M170 40 V55" stroke="#64748b"></path>
+
+      <rect x="65" y="55" width="210" height="52" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="170" y="76" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">研究角色</text>
+      <text x="170" y="94" font-size="10" text-anchor="middle" fill="currentColor">查询授权工单数据</text>
+      <path d="M170 107 v18" stroke="#64748b"></path>
+
+      <rect x="65" y="125" width="210" height="52" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="170" y="146" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">分析角色</text>
+      <text x="170" y="164" font-size="10" text-anchor="middle" fill="currentColor">统计与生成报告草稿</text>
+      <path d="M170 177 v18" stroke="#64748b"></path>
+
+      <rect x="65" y="195" width="210" height="52" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="170" y="216" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">审核角色</text>
+      <text x="170" y="234" font-size="10" text-anchor="middle" fill="currentColor">检查事实和证据引用</text>
+      <path d="M170 247 v18" stroke="#64748b"></path>
+
+    <path d="M170 265 L245 292 L170 319 L95 292 Z" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></path>
+    <text x="170" y="288" font-size="11" text-anchor="middle" fill="currentColor">程序校验</text>
+    <text x="170" y="302" font-size="10" text-anchor="middle" fill="currentColor">证据是否一致</text>
+    <path d="M95 292 H60 V338 M245 292 H280 V338" stroke="#64748b" fill="none"></path>
+    <text x="65" y="284" font-size="10" fill="#16a34a">通过</text>
+    <text x="260" y="284" font-size="10" fill="#dc2626">失败</text>
+    <rect x="5" y="338" width="110" height="34" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+    <text x="60" y="359" font-size="11" text-anchor="middle" fill="currentColor">待发布草稿</text>
+    <rect x="225" y="338" width="110" height="34" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="280" y="359" font-size="11" text-anchor="middle" fill="currentColor">转人工处理</text>
+  </svg>
+```
 
 | 执行角色 | 可以做什么 | 不可以做什么 |
 |---|---|---|
@@ -539,6 +820,34 @@ python day47.py
 | 跨业务领域的客服处理 | Handoff |
 | 涉及资金和审批的业务 | 受控工作流与人工审批 |
 
+```svg
+<svg viewBox="0 0 340 335" width="100%">
+    <rect x="90" y="5" width="160" height="33" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="26" font-size="12" text-anchor="middle" fill="currentColor">新的企业业务需求</text>
+    <path d="M170 38 V52" stroke="#64748b"></path>
+    <path d="M170 52 L260 85 L170 118 L80 85 Z" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".06"></path>
+    <text x="170" y="82" font-size="11" text-anchor="middle" fill="currentColor">执行路径</text>
+    <text x="170" y="96" font-size="11" text-anchor="middle" fill="currentColor">可以预先确定？</text>
+    <path d="M80 85 H55 V135 M170 118 V150" stroke="#64748b" fill="none"></path>
+    <text x="57" y="77" font-size="10" fill="currentColor">是</text>
+    <text x="181" y="135" font-size="10" fill="currentColor">否</text>
+    <rect x="5" y="135" width="100" height="38" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+    <text x="55" y="158" font-size="11" text-anchor="middle" fill="currentColor">普通工作流</text>
+    <path d="M170 150 L260 183 L170 216 L80 183 Z" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".06"></path>
+    <text x="170" y="180" font-size="11" text-anchor="middle" fill="currentColor">单 Agent</text>
+    <text x="170" y="194" font-size="11" text-anchor="middle" fill="currentColor">能满足需求？</text>
+    <path d="M80 183 H55 V235 M170 216 V242" stroke="#64748b" fill="none"></path>
+    <text x="58" y="196" font-size="10" fill="currentColor">是</text>
+    <text x="181" y="232" font-size="10" fill="currentColor">否</text>
+    <rect x="5" y="235" width="100" height="38" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+    <text x="55" y="258" font-size="11" text-anchor="middle" fill="currentColor">单 Agent</text>
+    <rect x="115" y="242" width="215" height="40" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+    <text x="222" y="258" font-size="11" text-anchor="middle" fill="currentColor">评估多 Agent 方案</text>
+    <text x="222" y="273" font-size="10" text-anchor="middle" fill="currentColor">验证质量、成本、延迟与权限</text>
+    <text x="170" y="312" font-size="11" text-anchor="middle" fill="currentColor">优先选择满足需求的最简单架构</text>
+  </svg>
+```
+
 多 Agent 架构选型的基本决策路径。
 
 建议先建立单 Agent 或普通工作流的基准版本，然后再通过评测判断多 Agent 是否值得引入。
@@ -562,6 +871,63 @@ python day47.py
 提交并查看答案
 
 ## 十二、本节知识总结
+
+```svg
+<svg viewBox="0 0 340 310" width="100%">
+    <rect x="70" y="5" width="200" height="35" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".09"></rect>
+    <text x="170" y="27" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Multi-Agent 多智能体</text>
+    <path d="M170 40 V53 H85 V65 M170 53 H255 V65" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="65" width="160" height="112" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".05"></rect>
+      <text x="85" y="84" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">核心能力</text>
+
+        <rect x="15" y="94" width="140" height="21" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="85" y="108" font-size="10" text-anchor="middle" fill="currentColor">独立任务上下文</text>
+
+        <rect x="15" y="119" width="140" height="21" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="85" y="133" font-size="10" text-anchor="middle" fill="currentColor">独立决策</text>
+
+        <rect x="15" y="144" width="140" height="21" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="85" y="158" font-size="10" text-anchor="middle" fill="currentColor">独立行动边界</text>
+
+      <rect x="175" y="65" width="160" height="112" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".05"></rect>
+      <text x="255" y="84" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">协作模式</text>
+
+        <rect x="185" y="94" width="140" height="21" rx="4" fill="#8b5cf6" fill-opacity=".1"></rect>
+        <text x="255" y="108" font-size="10" text-anchor="middle" fill="currentColor">Supervisor-Worker</text>
+
+        <rect x="185" y="119" width="140" height="21" rx="4" fill="#8b5cf6" fill-opacity=".1"></rect>
+        <text x="255" y="133" font-size="10" text-anchor="middle" fill="currentColor">Handoff</text>
+
+        <rect x="185" y="144" width="140" height="21" rx="4" fill="#8b5cf6" fill-opacity=".1"></rect>
+        <text x="255" y="158" font-size="10" text-anchor="middle" fill="currentColor">并行与评估优化</text>
+
+      <rect x="5" y="187" width="160" height="112" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".05"></rect>
+      <text x="85" y="206" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">工程保障</text>
+
+        <rect x="15" y="216" width="140" height="21" rx="4" fill="#16a34a" fill-opacity=".1"></rect>
+        <text x="85" y="230" font-size="10" text-anchor="middle" fill="currentColor">结构化通信</text>
+
+        <rect x="15" y="241" width="140" height="21" rx="4" fill="#16a34a" fill-opacity=".1"></rect>
+        <text x="85" y="255" font-size="10" text-anchor="middle" fill="currentColor">状态持久化</text>
+
+        <rect x="15" y="266" width="140" height="21" rx="4" fill="#16a34a" fill-opacity=".1"></rect>
+        <text x="85" y="280" font-size="10" text-anchor="middle" fill="currentColor">全局预算与终止</text>
+
+      <rect x="175" y="187" width="160" height="112" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".05"></rect>
+      <text x="255" y="206" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">主要代价</text>
+
+        <rect x="185" y="216" width="140" height="21" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="255" y="230" font-size="10" text-anchor="middle" fill="currentColor">Token 成本</text>
+
+        <rect x="185" y="241" width="140" height="21" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="255" y="255" font-size="10" text-anchor="middle" fill="currentColor">协调与通信开销</text>
+
+        <rect x="185" y="266" width="140" height="21" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="255" y="280" font-size="10" text-anchor="middle" fill="currentColor">错误传播</text>
+
+  </svg>
+```
 
 本节课最重要的认知是：多 Agent 的价值不在于增加智能体数量，而在于合理拆分决策、上下文、权限和任务职责。
 

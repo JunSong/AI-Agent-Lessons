@@ -37,6 +37,30 @@ license: CC-BY-NC-SA-4.0
 
 最初的需求非常简单：接收用户问题，查询知识库，调用大模型生成答案。
 
+```svg
+<svg viewBox="0 0 340 95" width="100%">
+
+      <rect x="3" y="23" width="76" height="40" rx="5" fill="#3b82f6" fill-opacity=".09" stroke="#3b82f6" stroke-opacity=".7"></rect>
+      <text x="41" y="47" font-size="10" text-anchor="middle" fill="currentColor">用户问题</text>
+
+        <path d="M79 43 H88 l-4 -3 m4 3 l-4 3" stroke="currentColor" fill="none"></path>
+
+      <rect x="89" y="23" width="76" height="40" rx="5" fill="#3b82f6" fill-opacity=".09" stroke="#3b82f6" stroke-opacity=".7"></rect>
+      <text x="127" y="47" font-size="10" text-anchor="middle" fill="currentColor">知识库检索</text>
+
+        <path d="M165 43 H174 l-4 -3 m4 3 l-4 3" stroke="currentColor" fill="none"></path>
+
+      <rect x="175" y="23" width="76" height="40" rx="5" fill="#3b82f6" fill-opacity=".09" stroke="#3b82f6" stroke-opacity=".7"></rect>
+      <text x="213" y="47" font-size="10" text-anchor="middle" fill="currentColor">LLM 生成</text>
+
+        <path d="M251 43 H260 l-4 -3 m4 3 l-4 3" stroke="currentColor" fill="none"></path>
+
+      <rect x="261" y="23" width="76" height="40" rx="5" fill="#3b82f6" fill-opacity=".09" stroke="#3b82f6" stroke-opacity=".7"></rect>
+      <text x="299" y="47" font-size="10" text-anchor="middle" fill="currentColor">返回答案</text>
+
+  </svg>
+```
+
 简单的线性工作流
 
 使用普通 Python 函数就能完成：
@@ -68,6 +92,49 @@ def agent(question):
 这就是 LangGraph 等编排框架存在的工程价值。
 
 ### 2.2 Agent 框架在系统中的位置
+
+```svg
+<svg viewBox="0 0 340 344" width="100%">
+
+      <rect x="10" y="5" width="320" height="46" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b" stroke-opacity=".7"></rect>
+      <text x="170" y="24" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">企业应用层</text>
+      <text x="170" y="40" font-size="10" text-anchor="middle" fill="currentColor">客服 / 工单 / 报表 / 审批</text>
+
+      <rect x="10" y="65" width="320" height="46" rx="6" fill="#8b5cf6" fill-opacity=".09" stroke="#8b5cf6" stroke-opacity=".7"></rect>
+      <text x="170" y="84" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">业务 Agent 层</text>
+      <text x="170" y="100" font-size="10" text-anchor="middle" fill="currentColor">业务规则 / Prompt / 任务策略</text>
+
+      <rect x="10" y="125" width="320" height="75" rx="6" fill="#2563eb" fill-opacity=".09" stroke="#2563eb" stroke-opacity=".7"></rect>
+      <text x="170" y="144" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Agent 编排与运行时</text>
+      <text x="170" y="160" font-size="10" text-anchor="middle" fill="currentColor">LangGraph 或自研执行引擎</text>
+
+      <rect x="10" y="214" width="320" height="50" rx="6" fill="#0891b2" fill-opacity=".09" stroke="#0891b2" stroke-opacity=".7"></rect>
+      <text x="170" y="233" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">能力与工具层</text>
+      <text x="170" y="249" font-size="10" text-anchor="middle" fill="currentColor">模型 API / RAG / SQL / MCP</text>
+
+      <rect x="10" y="278" width="320" height="50" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b" stroke-opacity=".7"></rect>
+      <text x="170" y="297" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">基础设施层</text>
+      <text x="170" y="313" font-size="10" text-anchor="middle" fill="currentColor">数据库 / 消息队列 / 容器</text>
+
+      <rect x="25" y="170" width="90" height="21" rx="4" fill="#2563eb" fill-opacity=".16"></rect>
+      <text x="70" y="184" font-size="10" text-anchor="middle" fill="currentColor">状态管理</text>
+
+      <rect x="125" y="170" width="90" height="21" rx="4" fill="#2563eb" fill-opacity=".16"></rect>
+      <text x="170" y="184" font-size="10" text-anchor="middle" fill="currentColor">任务调度</text>
+
+      <rect x="225" y="170" width="90" height="21" rx="4" fill="#2563eb" fill-opacity=".16"></rect>
+      <text x="270" y="184" font-size="10" text-anchor="middle" fill="currentColor">断点恢复</text>
+
+      <path d="M170 51 v12 l-4 -4 m4 4 l4 -4" stroke="currentColor" opacity=".5" fill="none"></path>
+
+      <path d="M170 111 v12 l-4 -4 m4 4 l4 -4" stroke="currentColor" opacity=".5" fill="none"></path>
+
+      <path d="M170 200 v12 l-4 -4 m4 4 l4 -4" stroke="currentColor" opacity=".5" fill="none"></path>
+
+      <path d="M170 264 v12 l-4 -4 m4 4 l4 -4" stroke="currentColor" opacity=".5" fill="none"></path>
+
+  </svg>
+```
 
 企业 Agent 系统概念分层：框架主要承担编排与运行时职责。
 
@@ -107,6 +174,40 @@ LangGraph 可以独立使用，并不要求你必须采用 LangChain 的高层 A
 
 LangGraph 的 Graph API 主要围绕 State、Node 和 Edge 构建。
 
+```svg
+<svg viewBox="0 0 340 280" width="100%">
+    <rect x="70" y="5" width="200" height="63" rx="7" fill="#8b5cf6" fill-opacity=".1" stroke="#8b5cf6"></rect>
+    <text x="170" y="25" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">State · 共享状态</text>
+    <text x="170" y="43" font-size="10" text-anchor="middle" fill="currentColor">question / documents / result</text>
+    <text x="170" y="57" font-size="10" text-anchor="middle" fill="currentColor">保存当前业务数据</text>
+
+      <path d="M60 103 V81 H170 V68" stroke="#8b5cf6" stroke-dasharray="4 3" fill="none"></path>
+      <rect x="10" y="103" width="100" height="54" rx="6" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
+      <text x="60" y="124" font-size="12" text-anchor="middle" fill="currentColor">检索节点</text>
+      <text x="60" y="142" font-size="10" text-anchor="middle" fill="currentColor">Node</text>
+
+        <path d="M110 130 h10 l-4 -3 m4 3 l-4 3" stroke="#64748b" fill="none"></path>
+
+      <path d="M170 103 V81 H170 V68" stroke="#8b5cf6" stroke-dasharray="4 3" fill="none"></path>
+      <rect x="120" y="103" width="100" height="54" rx="6" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
+      <text x="170" y="124" font-size="12" text-anchor="middle" fill="currentColor">分析节点</text>
+      <text x="170" y="142" font-size="10" text-anchor="middle" fill="currentColor">Node</text>
+
+        <path d="M220 130 h10 l-4 -3 m4 3 l-4 3" stroke="#64748b" fill="none"></path>
+
+      <path d="M280 103 V81 H170 V68" stroke="#8b5cf6" stroke-dasharray="4 3" fill="none"></path>
+      <rect x="230" y="103" width="100" height="54" rx="6" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
+      <text x="280" y="124" font-size="12" text-anchor="middle" fill="currentColor">生成节点</text>
+      <text x="280" y="142" font-size="10" text-anchor="middle" fill="currentColor">Node</text>
+
+    <text x="170" y="180" font-size="11" text-anchor="middle" fill="currentColor">Edge · 决定执行路径</text>
+    <rect x="10" y="200" width="320" height="65" rx="7" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
+    <text x="170" y="220" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Runtime · 运行时</text>
+    <text x="170" y="239" font-size="11" text-anchor="middle" fill="currentColor">调度节点 / 合并状态 / 管理执行</text>
+    <text x="170" y="253" font-size="10" text-anchor="middle" fill="currentColor">可配置持久化与恢复机制</text>
+  </svg>
+```
+
 | 核心概念 | 作用 | 类比传统开发 |
 |---|---|---|
 | State | 保存当前业务数据 | Context、DTO |
@@ -129,9 +230,50 @@ DAG 适合执行依赖关系明确、不会反复回到前置节点的任务。�
 
 **DAG 工作流**
 
+```svg
+<svg viewBox="0 0 160 210" width="100%">
+
+          <rect x="35" y="5" width="90" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
+          <text x="80" y="25" font-size="12" text-anchor="middle" fill="currentColor">开始</text>
+
+            <path d="M80 37 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
+
+          <rect x="35" y="58" width="90" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
+          <text x="80" y="78" font-size="12" text-anchor="middle" fill="currentColor">检索</text>
+
+            <path d="M80 90 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
+
+          <rect x="35" y="111" width="90" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
+          <text x="80" y="131" font-size="12" text-anchor="middle" fill="currentColor">生成</text>
+
+            <path d="M80 143 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
+
+          <rect x="35" y="164" width="90" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
+          <text x="80" y="184" font-size="12" text-anchor="middle" fill="currentColor">结束</text>
+
+      </svg>
+```
+
 不允许形成循环。
 
 **可循环状态图**
+
+```svg
+<svg viewBox="0 0 160 210" width="100%">
+        <rect x="30" y="5" width="85" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
+        <text x="72" y="25" font-size="12" text-anchor="middle" fill="currentColor">检索</text>
+        <path d="M72 37 V58" stroke="#64748b"></path>
+        <path d="M72 58 L119 91 L72 124 L25 91 Z" fill="#d97706" fill-opacity=".1" stroke="#d97706"></path>
+        <text x="72" y="88" font-size="10" text-anchor="middle" fill="currentColor">结果是否</text>
+        <text x="72" y="101" font-size="10" text-anchor="middle" fill="currentColor">充分？</text>
+        <path d="M119 91 H147 V21 H115 l5 -4 m-5 4 l5 4" stroke="#d97706" fill="none"></path>
+        <text x="130" y="82" font-size="10" fill="#d97706">否</text>
+        <path d="M72 124 V145" stroke="#16a34a"></path>
+        <text x="82" y="138" font-size="10" fill="#16a34a">是</text>
+        <rect x="30" y="145" width="85" height="35" rx="5" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
+        <text x="72" y="167" font-size="12" text-anchor="middle" fill="currentColor">生成答案</text>
+      </svg>
+```
 
 允许重新执行检索节点。
 
@@ -201,6 +343,23 @@ class State(TypedDict):
     ]
 ```
 
+```svg
+<svg viewBox="0 0 340 174" width="100%">
+    <rect x="5" y="5" width="155" height="48" rx="6" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
+    <rect x="180" y="5" width="155" height="48" rx="6" fill="#8b5cf6" fill-opacity=".1" stroke="#8b5cf6"></rect>
+    <text x="82" y="23" font-size="11" text-anchor="middle" fill="currentColor">知识库 A</text>
+    <text x="82" y="40" font-size="11" text-anchor="middle" fill="currentColor">["员工手册"]</text>
+    <text x="257" y="23" font-size="11" text-anchor="middle" fill="currentColor">知识库 B</text>
+    <text x="257" y="40" font-size="11" text-anchor="middle" fill="currentColor">["报销制度"]</text>
+    <path d="M82 53 V69 H257 V53 M170 69 V82" stroke="#64748b" fill="none"></path>
+    <rect x="100" y="82" width="140" height="32" rx="5" fill="#d97706" fill-opacity=".12" stroke="#d97706"></rect>
+    <text x="170" y="102" font-size="12" text-anchor="middle" fill="currentColor">Reducer · 列表拼接</text>
+    <path d="M170 114 V131" stroke="#64748b"></path>
+    <rect x="35" y="132" width="270" height="35" rx="5" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
+    <text x="170" y="154" font-size="12" text-anchor="middle" fill="currentColor">["员工手册", "报销制度"]</text>
+  </svg>
+```
+
 列表拼接只是最简单的合并策略。真实 RAG 系统还可能需要文档去重、相关性排序和 Token 数量控制。
 
 LangGraph 的状态字段可以分别定义更新策略，默认更新会替换旧值。
@@ -214,6 +373,44 @@ graph.invoke(initial_state)
 ```
 
 可以从概念上将运行过程理解为：
+
+```svg
+<svg viewBox="0 0 340 330" width="100%">
+
+      <rect x="45" y="5" width="240" height="43" rx="5" fill="#3b82f6" fill-opacity=".07" stroke="#3b82f6" stroke-opacity=".65"></rect>
+      <text x="165" y="22" font-size="12" text-anchor="middle" fill="currentColor">初始化 State</text>
+      <text x="165" y="37" font-size="10" text-anchor="middle" fill="currentColor">接收输入数据</text>
+      <path d="M165 48 v11" stroke="#64748b"></path>
+
+      <rect x="45" y="59" width="240" height="43" rx="5" fill="#3b82f6" fill-opacity=".07" stroke="#3b82f6" stroke-opacity=".65"></rect>
+      <text x="165" y="76" font-size="12" text-anchor="middle" fill="currentColor">确定当前可执行节点</text>
+      <text x="165" y="91" font-size="10" text-anchor="middle" fill="currentColor">依据图结构与执行状态</text>
+      <path d="M165 102 v11" stroke="#64748b"></path>
+
+      <rect x="45" y="113" width="240" height="43" rx="5" fill="#3b82f6" fill-opacity=".07" stroke="#3b82f6" stroke-opacity=".65"></rect>
+      <text x="165" y="130" font-size="12" text-anchor="middle" fill="currentColor">执行节点</text>
+      <text x="165" y="145" font-size="10" text-anchor="middle" fill="currentColor">业务函数 / 模型 / 工具</text>
+      <path d="M165 156 v11" stroke="#64748b"></path>
+
+      <rect x="45" y="167" width="240" height="43" rx="5" fill="#3b82f6" fill-opacity=".07" stroke="#3b82f6" stroke-opacity=".65"></rect>
+      <text x="165" y="184" font-size="12" text-anchor="middle" fill="currentColor">合并节点返回的状态更新</text>
+      <text x="165" y="199" font-size="10" text-anchor="middle" fill="currentColor">Reducer</text>
+      <path d="M165 210 v11" stroke="#64748b"></path>
+
+      <rect x="45" y="221" width="240" height="43" rx="5" fill="#3b82f6" fill-opacity=".07" stroke="#3b82f6" stroke-opacity=".65"></rect>
+      <text x="165" y="238" font-size="12" text-anchor="middle" fill="currentColor">保存执行状态（如已配置）</text>
+      <text x="165" y="253" font-size="10" text-anchor="middle" fill="currentColor">Checkpoint</text>
+      <path d="M165 264 v11" stroke="#64748b"></path>
+
+    <path d="M165 275 L220 296 L165 317 L110 296 Z" fill="#d97706" fill-opacity=".1" stroke="#d97706"></path>
+    <text x="165" y="300" font-size="11" text-anchor="middle" fill="currentColor">还有任务？</text>
+    <path d="M220 296 H322 V80 H285" stroke="#d97706" fill="none"></path>
+    <text x="303" y="286" font-size="10" fill="#d97706">是</text>
+    <path d="M110 296 H53" stroke="#16a34a"></path>
+    <text x="87" y="289" font-size="10" fill="#16a34a">否</text>
+    <text x="8" y="300" font-size="11" fill="currentColor">结束</text>
+  </svg>
+```
 
 教学简化图，并非 LangGraph 内部源码的逐行调用关系。
 
@@ -234,6 +431,32 @@ LangGraph 使用受 Pregel 计算模型启发的 super-step 执行方式。可�
 - 用户：我的快递什么时候到？
 
 - 用户：我要申请订单退款。
+
+```svg
+<svg viewBox="0 0 340 250" width="100%">
+    <rect x="100" y="5" width="140" height="32" rx="5" fill="#3b82f6" fill-opacity=".12" stroke="#3b82f6"></rect>
+    <text x="170" y="25" font-size="12" text-anchor="middle" fill="currentColor">接收工单</text>
+    <path d="M170 37 V54" stroke="#64748b"></path>
+    <rect x="100" y="54" width="140" height="36" rx="5" fill="#8b5cf6" fill-opacity=".1" stroke="#8b5cf6"></rect>
+    <text x="170" y="76" font-size="12" text-anchor="middle" fill="currentColor">风险分类</text>
+    <path d="M170 90 V110 H85 V141" stroke="" stroke-width="" opacity="" fill="none"></path>
+    <path d="M170 110 H255 V141" stroke="" stroke-width="" opacity="" fill="none"></path>
+    <text x="92" y="126" font-size="10" fill="currentColor">低风险</text>
+    <text x="213" y="126" font-size="10" fill="currentColor">高风险</text>
+    <g opacity="">
+      <rect x="10" y="142" width="150" height="45" rx="6" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
+      <text x="85" y="169" font-size="12" text-anchor="middle" fill="currentColor">生成回复草稿</text>
+      <path d="M85 187 V205 H170 V215" stroke="#16a34a" fill="none"></path>
+    </g>
+    <g opacity="">
+      <rect x="180" y="142" width="150" height="45" rx="6" fill="#d97706" fill-opacity=".1" stroke="#d97706"></rect>
+      <text x="255" y="169" font-size="12" text-anchor="middle" fill="currentColor">等待人工审批</text>
+      <path d="M255 187 V205 H170 V215" stroke="#d97706" fill="none"></path>
+    </g>
+    <rect x="105" y="215" width="130" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="234" font-size="11" text-anchor="middle" fill="currentColor">结束本次执行</text>
+  </svg>
+```
 
 ---
 
@@ -512,6 +735,27 @@ PASS
 
 假设一个 Agent 正在处理退款业务：
 
+```svg
+<svg viewBox="0 0 340 245" width="100%">
+    <rect x="95" y="5" width="150" height="33" rx="5" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
+    <text x="170" y="26" font-size="12" text-anchor="middle" fill="currentColor">人工审批通过</text>
+    <path d="M170 38 V55" stroke="#64748b"></path>
+    <rect x="95" y="55" width="150" height="33" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
+    <text x="170" y="76" font-size="12" text-anchor="middle" fill="currentColor">调用退款 API</text>
+    <path d="M170 88 V105" stroke="#64748b"></path>
+    <rect x="95" y="105" width="150" height="33" rx="5" fill="#dc2626" fill-opacity=".1" stroke="#dc2626"></rect>
+    <text x="170" y="126" font-size="12" text-anchor="middle" fill="#dc2626">保存状态前服务崩溃</text>
+    <path d="M170 138 V155" stroke="#64748b"></path>
+    <rect x="95" y="155" width="150" height="33" rx="5" fill="#d97706" fill-opacity=".1" stroke="#d97706"></rect>
+    <text x="170" y="176" font-size="12" text-anchor="middle" fill="currentColor">从旧状态恢复</text>
+    <path d="M245 171 H312 V71 H245 l5 -4 m-5 4 l5 4" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+    <text x="278" y="116" font-size="10" text-anchor="middle" fill="#dc2626">可能</text>
+    <text x="278" y="129" font-size="10" text-anchor="middle" fill="#dc2626">重复调用</text>
+    <rect x="40" y="205" width="260" height="30" rx="5" fill="#64748b" fill-opacity=".1"></rect>
+    <text x="170" y="224" font-size="11" text-anchor="middle" fill="currentColor">必须使用业务幂等键防止重复退款</text>
+  </svg>
+```
+
 退款 API 已经执行成功，但 Agent 尚未来得及保存最新执行状态，服务就发生了崩溃。
 
 恢复工作流时，退款节点可能重新执行。
@@ -546,6 +790,47 @@ Agent 框架选型辅助评估
 ## 八、企业级 Agent 的推荐架构
 
 无论最终选择 LangGraph 还是自主研发，都建议将核心业务能力与框架解耦。
+
+```svg
+<svg viewBox="0 0 340 385" width="100%">
+    <rect x="10" y="5" width="320" height="42" rx="6" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="170" y="22" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">应用接口层</text>
+    <text x="170" y="37" font-size="10" text-anchor="middle" fill="currentColor">FastAPI / Web / 企业应用</text>
+    <path d="M170 47 V60" stroke="#64748b"></path>
+    <rect x="10" y="60" width="320" height="42" rx="6" fill="#8b5cf6" fill-opacity=".1" stroke="#8b5cf6"></rect>
+    <text x="170" y="77" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">业务服务层</text>
+    <text x="170" y="92" font-size="10" text-anchor="middle" fill="currentColor">工单 / 客服 / 报表 / 审批规则</text>
+    <path d="M170 102 V115" stroke="#64748b"></path>
+    <rect x="10" y="115" width="320" height="92" rx="6" fill="#3b82f6" fill-opacity=".07" stroke="#3b82f6"></rect>
+    <text x="170" y="134" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">编排抽象层 · Workflow Interface</text>
+
+      <rect x="20" y="148" width="145" height="42" rx="5" fill="#3b82f6" fill-opacity=".12"></rect>
+      <text x="92" y="173" font-size="11" text-anchor="middle" fill="currentColor">LangGraph 适配器</text>
+
+      <rect x="175" y="148" width="145" height="42" rx="5" fill="#3b82f6" fill-opacity=".12"></rect>
+      <text x="247" y="173" font-size="11" text-anchor="middle" fill="currentColor">自研引擎适配器</text>
+
+    <path d="M170 207 V221" stroke="#64748b"></path>
+
+      <rect x="10" y="222" width="104" height="53" rx="5" fill="#0891b2" fill-opacity=".09" stroke="#0891b2"></rect>
+      <text x="62" y="242" font-size="11" text-anchor="middle" fill="currentColor">模型网关</text>
+      <text x="62" y="259" font-size="10" text-anchor="middle" fill="currentColor">LLM API</text>
+
+      <rect x="118" y="222" width="104" height="53" rx="5" fill="#0891b2" fill-opacity=".09" stroke="#0891b2"></rect>
+      <text x="170" y="242" font-size="11" text-anchor="middle" fill="currentColor">工具服务</text>
+      <text x="170" y="259" font-size="10" text-anchor="middle" fill="currentColor">Tool / MCP</text>
+
+      <rect x="226" y="222" width="104" height="53" rx="5" fill="#0891b2" fill-opacity=".09" stroke="#0891b2"></rect>
+      <text x="278" y="242" font-size="11" text-anchor="middle" fill="currentColor">状态服务</text>
+      <text x="278" y="259" font-size="10" text-anchor="middle" fill="currentColor">Checkpoint</text>
+
+    <rect x="10" y="290" width="320" height="40" rx="5" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="170" y="306" font-size="12" text-anchor="middle" fill="currentColor">横切治理能力</text>
+    <text x="170" y="320" font-size="10" text-anchor="middle" fill="currentColor">权限 / 限额 / 审计 / Trace / 安全</text>
+    <rect x="10" y="344" width="320" height="32" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="170" y="364" font-size="11" text-anchor="middle" fill="currentColor">PostgreSQL / Redis / Queue / Infrastructure</text>
+  </svg>
+```
 
 推荐的概念架构：业务能力、模型网关和安全治理不应完全依赖编排框架。
 
@@ -591,6 +876,48 @@ class WorkflowEngine(Protocol):
 提交并查看答案
 
 ## 十一、本节知识总结
+
+```svg
+<svg viewBox="0 0 340 305" width="100%">
+    <rect x="70" y="5" width="200" height="36" rx="6" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
+    <text x="170" y="27" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Agent 框架技术选型</text>
+    <path d="M170 41 V59 H85 V76 M170 59 H255 V76" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="76" width="160" height="160" rx="6" fill="#3b82f6" fill-opacity=".05" stroke="#3b82f6" stroke-opacity=".7"></rect>
+      <text x="85" y="98" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">框架提供的能力</text>
+
+        <rect x="15" y="110" width="140" height="23" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="85" y="125" font-size="11" text-anchor="middle" fill="currentColor">状态管理</text>
+
+        <rect x="15" y="139" width="140" height="23" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="85" y="154" font-size="11" text-anchor="middle" fill="currentColor">控制流与任务调度</text>
+
+        <rect x="15" y="168" width="140" height="23" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="85" y="183" font-size="11" text-anchor="middle" fill="currentColor">中断与恢复</text>
+
+        <rect x="15" y="197" width="140" height="23" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="85" y="212" font-size="11" text-anchor="middle" fill="currentColor">持久化机制</text>
+
+      <rect x="175" y="76" width="160" height="160" rx="6" fill="#d97706" fill-opacity=".05" stroke="#d97706" stroke-opacity=".7"></rect>
+      <text x="255" y="98" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">企业仍需实现</text>
+
+        <rect x="185" y="110" width="140" height="23" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="255" y="125" font-size="11" text-anchor="middle" fill="currentColor">业务规则</text>
+
+        <rect x="185" y="139" width="140" height="23" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="255" y="154" font-size="11" text-anchor="middle" fill="currentColor">身份认证与权限</text>
+
+        <rect x="185" y="168" width="140" height="23" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="255" y="183" font-size="11" text-anchor="middle" fill="currentColor">幂等与事务</text>
+
+        <rect x="185" y="197" width="140" height="23" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="255" y="212" font-size="11" text-anchor="middle" fill="currentColor">成本与安全治理</text>
+
+    <path d="M85 236 V253 H255 V236 M170 253 V268" stroke="#64748b" fill="none"></path>
+    <rect x="35" y="269" width="270" height="30" rx="6" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
+    <text x="170" y="288" font-size="12" text-anchor="middle" fill="currentColor">业务与框架解耦的企业 Agent</text>
+  </svg>
+```
 
 今天最重要的认知是：**Agent 框架解决的是通用工程问题，而不是企业特有的业务问题。**
 

@@ -43,6 +43,27 @@ function normText(s) {
   return restoreEntity(s).split('\n').map(l => l.replace(/^[ \t]+/, '')).join('\n');
 }
 
+// 顶层 <svg> 片段：先单独渲染成 HTML，再用占位符穿过 DIL AST，
+// 最终以 ```svg 代码块落到 Markdown，供静态页原样输出。
+function extractTopLevelSvgs(src) {
+  const out = [];
+  let i = 0;
+  while ((i = src.indexOf('<svg', i)) >= 0) {
+    let depth = 0, j = i;
+    while (j < src.length) {
+      if (src.startsWith('<svg', j)) { depth++; j += 4; continue; }
+      if (src.startsWith('</svg>', j)) {
+        depth--; j += 6;
+        if (depth === 0) { out.push(src.slice(i, j)); i = j; break; }
+        continue;
+      }
+      j++;
+    }
+    if (j >= src.length) break;
+  }
+  return out;
+}
+
 function render(list, scope) {
   let out = '';
   for (const n of list) {
@@ -102,6 +123,18 @@ function render(list, scope) {
           if (m) out += m[1];
           break;
         }
+        // DIL 数据图表：降级为 ```chart 代码块，保留配置供静态页还原成 SVG 图表。
+        // GitHub 上会显示为 JSON 代码；课程阅读器和静态页都可据此重建图形。
+        if (name === 'Chart') {
+          const m = /content=\{\{([\s\S]*)\}\}/.exec(n.raw || '');
+          if (m) {
+            try {
+              const cfg = JSON.parse('{' + m[1] + '}');
+              out += '\n\n```chart\n' + JSON.stringify(cfg) + '\n```\n\n';
+            } catch (e) {}
+          }
+          break;
+        }
         // 下载按钮：指向 ChatGPT 沙箱临时文件（sandbox:/mnt/data/...），
         // 在 GitHub 上必然失效，且降级后只剩一个孤立的"下载"字样。
         // 整块丢弃，由文案层改写为"源码见上文代码块"。
@@ -121,12 +154,31 @@ function render(list, scope) {
 
 let total = 0;
 for (const k of Object.keys(lessons)) {
-  const ast = DIL.parse(lessons[k]);
+  const svgs = extractTopLevelSvgs(lessons[k]);
+  const parts = [];
+  let last = 0;
+  svgs.forEach((svg, idx) => {
+    const at = lessons[k].indexOf(svg, last);
+    if (at < 0) return;
+    parts.push(lessons[k].slice(last, at));
+    parts.push('\n\n@@DILSVG' + idx + '@@\n\n');
+    last = at + svg.length;
+  });
+  parts.push(lessons[k].slice(last));
+  const ast = DIL.parse(parts.join(''));
   let md = render(ast, Object.create(null));
   md = md.replace(/\r/g, '')
          .replace(/[ \t]+\n/g, '\n')
          .replace(/\n{3,}/g, '\n\n')
          .trim() + '\n';
+  svgs.forEach((svg, idx) => {
+    let html = '';
+    try { html = DIL.renderLesson(svg).trim(); } catch (e) {}
+    // 占位符可能位于 {#each} 内而被重复，必须全局替换（split/join 避免 $ 被当作替换语法）
+    const marker = '@@DILSVG' + idx + '@@';
+    const block = html ? '\n\n```svg\n' + html + '\n```\n\n' : '';
+    md = md.split(marker).join(block);
+  });
   fs.writeFileSync(path.join(OUT, k + '.md'), md);
   total += md.length;
 }

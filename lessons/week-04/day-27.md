@@ -62,6 +62,12 @@ assert calculate_total(100, 3) == 300
 **相同的 Prompt**
 请解释什么是 API 网关
 
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M160 0 V15 H53 V35 M160 15 V35 M160 15 H267 V35" fill="none" stroke="currentColor" opacity=".5"></path>
+  </svg>
+```
+
 第1次调用
 API 网关是客户端访问后端服务的统一入口。
 语义基本正确
@@ -267,6 +273,12 @@ RealLLMClient
 **测试环境**
 MockLLMClient
 
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M80 0 V15 H240 V0 M160 15 V35 L155 29 M160 35 L165 29" stroke="currentColor" fill="none" opacity=".6"></path>
+  </svg>
+```
+
 **统一模型接口**
 decide(question)
 
@@ -329,6 +341,14 @@ LLM 生成工具决策
 
 **Agent 安全检查**
 工具白名单、参数校验、业务权限
+
+```svg
+<svg viewBox="0 0 320 40" width="100%">
+    <path d="M160 0 V15 H80 V40 M160 15 H240 V40" fill="none" stroke="currentColor" opacity=".5"></path>
+    <text x="65" y="30" text-anchor="end" font-size="11" fill="#16a34a">通过</text>
+    <text x="255" y="30" font-size="11" fill="#dc2626">拒绝</text>
+  </svg>
+```
 
 **执行只读查询**
 get_ticket
@@ -743,6 +763,21 @@ tool.get_ticket.side_effect = [
 
 企业 Agent 测试体系
 
+```svg
+<svg viewBox="0 0 340 240" width="100%">
+    <path d="M170 12 L215 74 H125 Z" fill="#9333ea25" stroke="#9333ea"></path>
+    <path d="M120 81 H220 L260 140 H80 Z" fill="#2563eb20" stroke="#2563eb"></path>
+    <path d="M75 147 H265 L317 221 H23 Z" fill="#0d948820" stroke="#0d9488"></path>
+    <g fill="currentColor" text-anchor="middle">
+      <text x="170" y="58" font-size="11" font-weight="600">端到端</text>
+      <text x="170" y="108" font-size="13" font-weight="600">集成测试</text>
+      <text x="170" y="125" font-size="10">模块协作与真实接口</text>
+      <text x="170" y="176" font-size="15" font-weight="600">单元测试</text>
+      <text x="170" y="195" font-size="11">快速、稳定、大量覆盖</text>
+    </g>
+  </svg>
+```
+
 **独立的模型评测体系**
 使用真实模型、评测数据集、任务成功率、语义判断与安全测试，验证模型能力。
 
@@ -799,6 +834,12 @@ tool.get_ticket.side_effect = [
 
 Agent 单元测试
 
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg>
+```
+
 **架构设计**
 
 依赖注入
@@ -826,6 +867,12 @@ Fake
 安全测试
 
 异常测试
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M53 0 V15 H267 V0 M160 15 V30" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg>
+```
 
 **可验证、可回归、可安全迭代的 Agent**
 

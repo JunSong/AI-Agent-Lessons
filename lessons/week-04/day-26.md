@@ -58,11 +58,23 @@ Agent 应用
 
 LLM 判断
 
+```svg
+<svg viewBox="0 0 150 25" width="100%">
+          <path d="M75 0 V12 H25 V25 M75 12 H125 V25 M75 12 V25" stroke="currentColor" fill="none" opacity=".6"></path>
+        </svg>
+```
+
 检索
 
 API
 
 计算
+
+```svg
+<svg viewBox="0 0 150 25" width="100%">
+          <path d="M25 0 V12 H125 V0 M75 0 V25" stroke="currentColor" fill="none" opacity=".6"></path>
+        </svg>
+```
 
 LLM 再次判断
 
@@ -97,6 +109,12 @@ LLM 再次判断
 ## 三、可观测性的三类核心信号
 
 Observability
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" fill="none" stroke="currentColor" opacity=".5"></path>
+  </svg>
+```
 
 **Logs**
 日志
@@ -158,6 +176,10 @@ Token 总消耗
 
 **请求延迟变化**
 
+```chart
+{"chartType":"line","xKey":"time","series":[{"dataKey":"latency","label":"P95 延迟","axisLabel":"秒","valueSuffix":"s"}],"data":[{"time":"08:00","latency":2.1},{"time":"09:00","latency":2.5},{"time":"10:00","latency":2.3},{"time":"11:00","latency":3.2},{"time":"12:00","latency":5.6},{"time":"13:00","latency":4.8},{"time":"14:00","latency":3.1},{"time":"15:00","latency":2.7}]}
+```
+
 P95 延迟表示约95%的请求耗时不超过该数值。
 
 指标适合发现系统整体是否出现异常，但通常无法单独解释某一次具体请求为什么失败。
@@ -193,6 +215,12 @@ Span 表示 Trace 中一个具有开始时间和结束时间的操作。
 **Trace：一次 Agent 请求**
 trace_id = T001
 
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M160 0 V15 H53 V35 M160 15 V35 M160 15 H267 V35" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg>
+```
+
 模型判断
 S002
 
@@ -201,6 +229,12 @@ S003
 
 模型生成
 S004
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V30" stroke="currentColor" opacity=".5"></path>
+  </svg>
+```
 
 文件读取
 S005
@@ -285,6 +319,30 @@ Agent Trace Playground
 s
 
 Trace 状态
+
+```svg
+<svg viewBox="0 0 340 160" width="100%">
+
+      <line x1="95" x2="95" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
+      <text x="95" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
+
+      <line x1="153" x2="153" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
+      <text x="153" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
+
+      <line x1="211" x2="211" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
+      <text x="211" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
+
+      <line x1="269" x2="269" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
+      <text x="269" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
+
+      <line x1="327" x2="327" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
+      <text x="327" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
+
+    <text x="3" y="17" font-size="11" fill="currentColor">Agent 请求</text>
+    <rect x="95" y="5" width="232" height="16" rx="3" fill=""></rect>
+
+  </svg>
+```
 
 **执行诊断**
 
@@ -609,6 +667,38 @@ if __name__ == "__main__":
 
 ### 9.4 理解父子 Span 的生命周期
 
+```svg
+<svg viewBox="0 0 340 280" width="100%">
+
+      <rect x="8" y="5" width="74" height="28" rx="5" fill="#64748b15" stroke="#64748b"></rect>
+      <text x="45" y="23" font-size="11" text-anchor="middle" fill="currentColor">调用方</text>
+      <line x1="45" x2="45" y1="33" y2="267" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"></line>
+
+      <rect x="128" y="5" width="74" height="28" rx="5" fill="#64748b15" stroke="#64748b"></rect>
+      <text x="165" y="23" font-size="11" text-anchor="middle" fill="currentColor">Agent</text>
+      <line x1="165" x2="165" y1="33" y2="267" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"></line>
+
+      <rect x="253" y="5" width="74" height="28" rx="5" fill="#64748b15" stroke="#64748b"></rect>
+      <text x="290" y="23" font-size="11" text-anchor="middle" fill="currentColor">工具</text>
+      <line x1="290" x2="290" y1="33" y2="267" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"></line>
+
+    <rect x="155" y="52" width="20" height="190" rx="3" fill="#2563eb20" stroke="#2563eb"></rect>
+    <rect x="280" y="112" width="20" height="55" rx="3" fill="#0d948820" stroke="#0d9488"></rect>
+    <path d="M45 52 H155 L149 48 M155 52 L149 56" stroke="currentColor" fill="none"></path>
+    <text x="100" y="46" text-anchor="middle" font-size="10" fill="currentColor">开始请求</text>
+    <text x="183" y="77" font-size="10" fill="#2563eb">根 Span 开始</text>
+    <path d="M175 112 H280 L274 108 M280 112 L274 116" stroke="currentColor" fill="none"></path>
+    <text x="226" y="104" text-anchor="middle" font-size="10" fill="currentColor">调用工具</text>
+    <text x="274" y="140" text-anchor="end" font-size="10" fill="#0d9488">子 Span</text>
+    <path d="M280 167 H175 L181 163 M175 167 L181 171" stroke="currentColor" stroke-dasharray="4 3" fill="none"></path>
+    <text x="226" y="160" text-anchor="middle" font-size="10" fill="currentColor">工具结果</text>
+    <text x="183" y="189" font-size="10" fill="#0d9488">子 Span 结束</text>
+    <text x="183" y="227" font-size="10" fill="#2563eb">根 Span 结束</text>
+    <path d="M155 242 H45 L51 238 M45 242 L51 246" stroke="currentColor" fill="none"></path>
+    <text x="100" y="234" text-anchor="middle" font-size="10" fill="currentColor">返回结果</text>
+  </svg>
+```
+
 简化时序图：根 Span 包含子 Span 的执行过程。
 
 在本课的实现中，Span 在操作结束时输出日志，所以子 Span 的日志通常先于根 Span 出现。
@@ -812,6 +902,12 @@ LLM调用
 **OpenTelemetry Collector**
 接收、处理、导出遥测数据
 
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M160 0 V15 H53 V35 M160 15 V35 M160 15 H267 V35" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg>
+```
+
 日志存储
 Loki / ELK
 
@@ -820,6 +916,12 @@ Prometheus
 
 链路存储
 Tempo / Jaeger
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M53 0 V15 H267 V0 M160 0 V30" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg>
+```
 
 **可视化、故障排查与告警**
 例如 Grafana
@@ -866,6 +968,12 @@ Tempo / Jaeger
 Agent 可观测性
 Observability
 
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg>
+```
+
 **日志**
 
 结构化JSON
@@ -895,6 +1003,12 @@ P95延迟
 Token消耗
 
 工具失败率
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M53 0 V15 H267 V0 M160 0 V30" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg>
+```
 
 **可定位、可度量、可治理的 Agent**
 企业级 Agent 工程基础

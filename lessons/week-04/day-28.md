@@ -61,6 +61,12 @@ Web 管理后台
 
 其他业务系统
 
+```svg
+<svg viewBox="0 0 320 40" width="100%">
+    <path d="M53 0 V18 H267 V0 M160 0 V40" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg>
+```
+
 **统一 Agent API 服务**
 HTTP / JSON
 
@@ -121,6 +127,12 @@ FastAPI
 权限判断
 
 终止条件
+
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M160 0 V15 H80 V35 M160 15 H240 V35" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg>
+```
 
 **L3 · 模型适配层**
 统一 Model 接口
@@ -214,6 +226,55 @@ HTTP API、请求参数校验
 ## 五、一次 Agent 请求是如何运行的？
 
 以用户输入“查询工单1001”为例。
+
+```svg
+<svg viewBox="0 0 360 440" width="100%">
+
+      <rect x="3" y="10" width="74" height="30" rx="5" fill="#64748b18" stroke="#64748b"></rect>
+      <text x="40" y="29" text-anchor="middle" font-size="11" fill="currentColor">客户端</text>
+      <path d="M40 40 V425" stroke="currentColor" stroke-dasharray="4 4" opacity=".25"></path>
+
+      <rect x="93" y="10" width="74" height="30" rx="5" fill="#64748b18" stroke="#64748b"></rect>
+      <text x="130" y="29" text-anchor="middle" font-size="11" fill="currentColor">API 层</text>
+      <path d="M130 40 V425" stroke="currentColor" stroke-dasharray="4 4" opacity=".25"></path>
+
+      <rect x="183" y="10" width="74" height="30" rx="5" fill="#64748b18" stroke="#64748b"></rect>
+      <text x="220" y="29" text-anchor="middle" font-size="11" fill="currentColor">Agent</text>
+      <path d="M220 40 V425" stroke="currentColor" stroke-dasharray="4 4" opacity=".25"></path>
+
+      <rect x="278" y="10" width="74" height="30" rx="5" fill="#64748b18" stroke="#64748b"></rect>
+      <text x="315" y="29" text-anchor="middle" font-size="11" fill="currentColor">模型/工具</text>
+      <path d="M315 40 V425" stroke="currentColor" stroke-dasharray="4 4" opacity=".25"></path>
+
+      <path d="M40 73 H130 l-6 -4 M130 73 l-6 4" stroke="currentColor" fill="none" opacity=".75"></path>
+      <text x="85" y="65" text-anchor="middle" font-size="10" fill="currentColor">① POST 请求</text>
+
+      <path d="M130 118 H220 l-6 -4 M220 118 l-6 4" stroke="currentColor" fill="none" opacity=".75"></path>
+      <text x="175" y="110" text-anchor="middle" font-size="10" fill="currentColor">② 传入可信身份</text>
+
+      <path d="M220 163 H315 l-6 -4 M315 163 l-6 4" stroke="currentColor" fill="none" opacity=".75"></path>
+      <text x="267.5" y="155" text-anchor="middle" font-size="10" fill="currentColor">③ 模型决策</text>
+
+      <path d="M315 208 H220 l6 -4 M220 208 l6 4" stroke="currentColor" fill="none" opacity=".75"></path>
+      <text x="267.5" y="200" text-anchor="middle" font-size="10" fill="currentColor">④ 工具建议</text>
+
+      <path d="M220 300 H315 l-6 -4 M315 300 l-6 4" stroke="currentColor" fill="none" opacity=".75"></path>
+      <text x="267.5" y="292" text-anchor="middle" font-size="10" fill="currentColor">⑥ 查询数据</text>
+
+      <path d="M315 340 H220 l6 -4 M220 340 l6 4" stroke="currentColor" fill="none" opacity=".75"></path>
+      <text x="267.5" y="332" text-anchor="middle" font-size="10" fill="currentColor">⑦ 工具结果</text>
+
+      <path d="M220 380 H130 l6 -4 M130 380 l6 4" stroke="currentColor" fill="none" opacity=".75"></path>
+      <text x="175" y="372" text-anchor="middle" font-size="10" fill="currentColor">⑧ 业务结果</text>
+
+      <path d="M130 420 H40 l6 -4 M40 420 l6 4" stroke="currentColor" fill="none" opacity=".75"></path>
+      <text x="85" y="412" text-anchor="middle" font-size="10" fill="currentColor">⑨ JSON 响应</text>
+
+    <rect x="169" y="225" width="102" height="48" rx="6" fill="#d9770618" stroke="#d97706"></rect>
+    <text x="220" y="244" text-anchor="middle" font-size="10" fill="currentColor">⑤ 安全检查</text>
+    <text x="220" y="259" text-anchor="middle" font-size="9" fill="currentColor">白名单 / 参数 / 权限</text>
+  </svg>
+```
 
 整个请求使用统一 Trace ID 进行关联。模型只能建议调用工具，实际执行由 Agent 控制器负责。
 
@@ -927,6 +988,51 @@ OK
 
 当前 Agent 服务没有复杂的多轮任务循环，但已经具有基本的状态转换关系。
 
+```svg
+<svg viewBox="0 0 340 390" width="100%">
+
+      <rect x="10" y="10" width="160" height="36" rx="7" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="90" y="33" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">RECEIVED</text>
+      <path d="M90 46 V75 l-4 -6 M90 75 l4 -6" stroke="currentColor" fill="none" opacity=".6"></path>
+
+      <rect x="10" y="75" width="160" height="36" rx="7" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="90" y="98" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">AUTHENTICATED</text>
+      <path d="M90 111 V140 l-4 -6 M90 140 l4 -6" stroke="currentColor" fill="none" opacity=".6"></path>
+
+      <rect x="10" y="140" width="160" height="36" rx="7" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="90" y="163" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">MODEL_DECIDED</text>
+      <path d="M90 176 V205 l-4 -6 M90 205 l4 -6" stroke="currentColor" fill="none" opacity=".6"></path>
+
+      <rect x="10" y="205" width="160" height="36" rx="7" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="90" y="228" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">TOOL_VALIDATED</text>
+      <path d="M90 241 V270 l-4 -6 M90 270 l4 -6" stroke="currentColor" fill="none" opacity=".6"></path>
+
+      <rect x="10" y="270" width="160" height="36" rx="7" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="90" y="293" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">TOOL_EXECUTED</text>
+      <path d="M90 306 V335 l-4 -6 M90 335 l4 -6" stroke="currentColor" fill="none" opacity=".6"></path>
+
+      <rect x="10" y="335" width="160" height="36" rx="7" fill="#16a34a18" stroke="#16a34a"></rect>
+      <text x="90" y="358" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">COMPLETED</text>
+
+      <path d="M90 60 H210" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+      <rect x="210" y="46" width="120" height="28" rx="5" fill="#dc262610" stroke="#dc262680"></rect>
+      <text x="270" y="64" font-size="10" text-anchor="middle" fill="currentColor">认证失败 → 终止</text>
+
+      <path d="M90 125 H210" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+      <rect x="210" y="111" width="120" height="28" rx="5" fill="#dc262610" stroke="#dc262680"></rect>
+      <text x="270" y="129" font-size="10" text-anchor="middle" fill="currentColor">模型异常 → 终止</text>
+
+      <path d="M90 190 H210" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+      <rect x="210" y="176" width="120" height="28" rx="5" fill="#dc262610" stroke="#dc262680"></rect>
+      <text x="270" y="194" font-size="10" text-anchor="middle" fill="currentColor">非法工具 → 终止</text>
+
+      <path d="M90 255 H210" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+      <rect x="210" y="241" width="120" height="28" rx="5" fill="#dc262610" stroke="#dc262680"></rect>
+      <text x="270" y="259" font-size="10" text-anchor="middle" fill="currentColor">工具异常 → 终止</text>
+
+  </svg>
+```
+
 这是逻辑状态示意图。当前源码使用顺序控制和提前返回实现，并未引入持久化状态机。
 
 未来我们可以在这个基础上增加：
@@ -984,21 +1090,41 @@ HTTP API 接口
 **基础 Agent API**
 接口、模型、工具、权限、测试
 
+```svg
+<svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
+```
+
 第5周
 **知识库 Agent**
 Embedding、向量检索、RAG
+
+```svg
+<svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
+```
 
 第6周
 **多轮任务 Agent**
 记忆、规划、会话状态
 
+```svg
+<svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
+```
+
 第7周
 **工作流 Agent**
 编排、并发、MCP
 
+```svg
+<svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
+```
+
 第8—9周
 **企业安全 Agent**
 认证、租户隔离、审计、安全防护
+
+```svg
+<svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
+```
 
 第10—12周
 **生产级 Agent 系统**

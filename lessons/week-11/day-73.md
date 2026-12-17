@@ -29,6 +29,45 @@ license: CC-BY-NC-SA-4.0
 
 当用户发起一次任务时，整个系统可能产生十几种不同的数据。
 
+```svg
+<svg viewBox="0 0 340 340" width="100%">
+    <rect x="100" y="5" width="140" height="36" rx="7" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+    <text x="170" y="27" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">企业 Agent Runtime</text>
+    <path d="M170 41 V55 M85 55 H255 M85 55 V70 M255 55 V70 M170 55 V302 M85 152 H255 M85 152 V165 M255 152 V165 M85 247 H255 M85 247 V260 M255 247 V260" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="70" width="150" height="76" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".06"></rect>
+      <text x="80" y="91" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">关系型数据库</text>
+      <text x="80" y="110" text-anchor="middle" font-size="10" fill="currentColor">任务 · 用户 · 审批</text>
+      <text x="80" y="129" text-anchor="middle" font-size="10" fill="#2563eb">PostgreSQL</text>
+
+      <rect x="185" y="70" width="150" height="76" rx="7" stroke="#dc2626" fill="#dc2626" fill-opacity=".06"></rect>
+      <text x="260" y="91" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">缓存系统</text>
+      <text x="260" y="110" text-anchor="middle" font-size="10" fill="currentColor">热点数据 · 限流</text>
+      <text x="260" y="129" text-anchor="middle" font-size="10" fill="#dc2626">Redis</text>
+
+      <rect x="5" y="165" width="150" height="76" rx="7" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".06"></rect>
+      <text x="80" y="186" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">向量检索系统</text>
+      <text x="80" y="205" text-anchor="middle" font-size="10" fill="currentColor">Embedding · 检索</text>
+      <text x="80" y="224" text-anchor="middle" font-size="10" fill="#7c3aed">pgvector / Milvus</text>
+
+      <rect x="185" y="165" width="150" height="76" rx="7" stroke="#d97706" fill="#d97706" fill-opacity=".06"></rect>
+      <text x="260" y="186" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">消息系统</text>
+      <text x="260" y="205" text-anchor="middle" font-size="10" fill="currentColor">任务 · 事件 · 通知</text>
+      <text x="260" y="224" text-anchor="middle" font-size="10" fill="#d97706">RabbitMQ / Kafka</text>
+
+      <rect x="5" y="260" width="150" height="76" rx="7" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+      <text x="80" y="281" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">对象存储</text>
+      <text x="80" y="300" text-anchor="middle" font-size="10" fill="currentColor">PDF · 图片 · 报告</text>
+      <text x="80" y="319" text-anchor="middle" font-size="10" fill="#059669">S3 / MinIO</text>
+
+      <rect x="185" y="260" width="150" height="76" rx="7" stroke="#0891b2" fill="#0891b2" fill-opacity=".06"></rect>
+      <text x="260" y="281" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">可观测性存储</text>
+      <text x="260" y="300" text-anchor="middle" font-size="10" fill="currentColor">日志 · Trace · 指标</text>
+      <text x="260" y="319" text-anchor="middle" font-size="10" fill="#0891b2">Loki / Tempo 等</text>
+
+  </svg>
+```
+
 图1：企业 Agent 系统的六类数据存储职责。并不意味着每个项目都必须部署六套组件。
 
 不同的存储系统之所以存在，本质上是因为不同的数据具有不同的访问模式、一致性要求、生命周期和性能要求。
@@ -100,6 +139,27 @@ Redis 主要通过内存数据结构提供低延迟的数据访问能力，也�
 
 在 Agent 系统中，适合承担热点缓存、限流计数、临时会话状态、短期协调数据等职责。
 
+```svg
+<svg viewBox="0 0 340 195" width="100%">
+
+      <rect x="5" y="15" width="100" height="38" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="55" y="38" text-anchor="middle" font-size="12" fill="currentColor">Agent API</text>
+
+      <rect x="125" y="15" width="100" height="38" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="175" y="38" text-anchor="middle" font-size="12" fill="currentColor">Redis 缓存</text>
+
+      <rect x="125" y="125" width="100" height="38" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="175" y="148" text-anchor="middle" font-size="12" fill="currentColor">PostgreSQL</text>
+
+    <path d="M105 28 H125 M125 43 H105 M175 53 V125 M195 125 V53" stroke="#64748b" fill="none"></path>
+    <text x="237" y="28" font-size="11" fill="#059669">缓存命中</text>
+    <text x="237" y="43" font-size="10" fill="currentColor">直接返回</text>
+    <text x="165" y="89" font-size="10" text-anchor="end" fill="currentColor">未命中</text>
+    <text x="205" y="89" font-size="10" fill="currentColor">回填缓存</text>
+    <text x="175" y="182" text-anchor="middle" font-size="11" fill="currentColor">数据库保存权威业务记录</text>
+  </svg>
+```
+
 图2：Cache Aside 缓存模式。
 
 例如，查询用户的模型配置时，优先读取 Redis，未命中时再查询数据库，并将结果写回缓存。
@@ -125,6 +185,40 @@ WHERE title = '员工报销制度';
 文档中未必出现完全相同的句子。
 
 向量检索系统通过比较文本 Embedding 的相似度，寻找语义上相关的内容。
+
+```svg
+<svg viewBox="0 0 340 210" width="100%">
+    <path d="M25 15 V185 H325" stroke="#94a3b8" fill="none"></path>
+    <ellipse cx="240" cy="55" rx="73" ry="42" fill="#2563eb" fill-opacity=".07" stroke="#2563eb" stroke-dasharray="4 3"></ellipse>
+    <ellipse cx="85" cy="135" rx="48" ry="35" fill="#059669" fill-opacity=".07" stroke="#059669" stroke-dasharray="4 3"></ellipse>
+    <ellipse cx="250" cy="150" rx="54" ry="27" fill="#d97706" fill-opacity=".07" stroke="#d97706" stroke-dasharray="4 3"></ellipse>
+
+      <circle cx="215" cy="39" r="4" fill="#64748b"></circle>
+      <text x="215" y="31" text-anchor="middle" font-size="10" fill="currentColor">差旅报销</text>
+
+      <circle cx="265" cy="72" r="4" fill="#64748b"></circle>
+      <text x="265" y="64" text-anchor="middle" font-size="10" fill="currentColor">住宿标准</text>
+
+      <circle cx="208" cy="78" r="4" fill="#64748b"></circle>
+      <text x="208" y="70" text-anchor="middle" font-size="10" fill="currentColor">酒店费用</text>
+
+      <circle cx="62" cy="120" r="4" fill="#64748b"></circle>
+      <text x="62" y="112" text-anchor="middle" font-size="10" fill="currentColor">年假制度</text>
+
+      <circle cx="102" cy="150" r="4" fill="#64748b"></circle>
+      <text x="102" y="142" text-anchor="middle" font-size="10" fill="currentColor">考勤管理</text>
+
+      <circle cx="225" cy="142" r="4" fill="#64748b"></circle>
+      <text x="225" y="134" text-anchor="middle" font-size="10" fill="currentColor">采购审批</text>
+
+      <circle cx="275" cy="164" r="4" fill="#64748b"></circle>
+      <text x="275" y="156" text-anchor="middle" font-size="10" fill="currentColor">供应商管理</text>
+
+    <circle cx="245" cy="45" r="6" fill="#dc2626"></circle>
+    <path d="M245 45 L215 39 M245 45 L265 72 M245 45 L208 78" stroke="#dc2626" stroke-dasharray="3 3"></path>
+    <text x="245" y="17" text-anchor="middle" font-size="11" fill="#dc2626">用户问题</text>
+  </svg>
+```
 
 图3：语义相似度的二维示意。真实 Embedding 通常具有更高维度。
 
@@ -154,6 +248,27 @@ Worker
 ---
 
 事件：通知多个服务某件事已经发生
+
+```svg
+<svg viewBox="0 0 330 125" width="100%">
+    <rect x="2" y="42" width="78" height="35" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="41" y="64" text-anchor="middle" font-size="11" fill="currentColor">Worker</text>
+    <path d="M80 59 H100" stroke="#64748b"></path>
+    <rect x="100" y="42" width="115" height="35" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="157" y="64" font-size="10" text-anchor="middle" fill="currentColor">ReportGenerated</text>
+    <path d="M215 59 H230 V20 H245 M230 59 H245 M230 59 V101 H245" stroke="#64748b" fill="none"></path>
+
+      <rect x="245" y="4" width="83" height="32" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="286" y="24" text-anchor="middle" font-size="11" fill="currentColor">通知服务</text>
+
+      <rect x="245" y="45" width="83" height="32" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="286" y="65" text-anchor="middle" font-size="11" fill="currentColor">审计服务</text>
+
+      <rect x="245" y="86" width="83" height="32" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="286" y="106" text-anchor="middle" font-size="11" fill="currentColor">统计服务</text>
+
+  </svg>
+```
 
 命令通常具有明确的执行目标，而事件可以被多个相互独立的服务消费。
 
@@ -218,6 +333,33 @@ def create_task(prompt):
 
 看起来没有问题，但实际上，这两个操作分别发生在不同的系统中。
 
+```svg
+<svg viewBox="0 0 340 220" width="100%">
+
+      <rect x="5" y="5" width="100" height="30" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="55" y="24" text-anchor="middle" font-size="10" fill="currentColor">API Server</text>
+      <path d="M55 35 V210" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="120" y="5" width="100" height="30" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="24" text-anchor="middle" font-size="10" fill="currentColor">Database</text>
+      <path d="M170 35 V210" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="235" y="5" width="100" height="30" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="285" y="24" text-anchor="middle" font-size="10" fill="currentColor">Message Queue</text>
+      <path d="M285 35 V210" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+    <path d="M55 65 H170 M170 95 H55" stroke="#059669" fill="none"></path>
+    <text x="112" y="58" text-anchor="middle" font-size="10" fill="currentColor">INSERT task</text>
+    <text x="112" y="88" text-anchor="middle" font-size="10" fill="#059669">COMMIT 成功</text>
+    <rect x="5" y="115" width="100" height="30" rx="4" stroke="#dc2626" fill="#dc2626" fill-opacity=".1"></rect>
+    <text x="55" y="134" font-size="11" text-anchor="middle" fill="#dc2626">进程崩溃</text>
+    <path d="M55 158 H285" stroke="#dc2626" stroke-dasharray="4 4"></path>
+    <text x="170" y="151" text-anchor="middle" font-size="10" fill="#dc2626">消息未发送</text>
+    <rect x="110" y="180" width="220" height="30" rx="4" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="220" y="199" font-size="11" text-anchor="middle" fill="currentColor">任务永久停留在 PENDING？</text>
+  </svg>
+```
+
 图4：数据库提交成功后、消息发送前发生故障。
 
 数据库中存在任务，但是消息队列没有收到任务，Worker 就可能永远不会执行它。
@@ -254,6 +396,33 @@ def create_task(prompt):
 既然无法简单地将数据库和消息队列放入同一个本地事务，那么我们可以改变设计：
 
 **不直接向消息队列发送消息，而是在创建业务记录的同时，将待发送事件写入同一个数据库。**
+
+```svg
+<svg viewBox="0 0 340 310" width="100%">
+    <rect x="105" y="5" width="130" height="33" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="26" font-size="12" text-anchor="middle" fill="currentColor">Agent API</text>
+    <path d="M170 38 V60" stroke="#64748b"></path>
+    <rect x="10" y="60" width="320" height="105" rx="8" stroke="#059669" fill="#059669" fill-opacity=".05"></rect>
+    <text x="170" y="79" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">同一个数据库事务</text>
+    <rect x="22" y="92" width="140" height="45" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <rect x="178" y="92" width="140" height="45" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <text x="92" y="110" text-anchor="middle" font-size="12" fill="currentColor">tasks 表</text>
+    <text x="92" y="126" text-anchor="middle" font-size="10" fill="currentColor">创建任务</text>
+    <text x="248" y="110" text-anchor="middle" font-size="12" fill="currentColor">outbox 表</text>
+    <text x="248" y="126" text-anchor="middle" font-size="10" fill="currentColor">保存待发送事件</text>
+    <text x="170" y="155" font-size="10" text-anchor="middle" fill="#059669">同时提交或同时回滚</text>
+    <path d="M248 165 V185" stroke="#64748b"></path>
+    <rect x="183" y="185" width="130" height="33" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="248" y="206" text-anchor="middle" font-size="11" fill="currentColor">Outbox Publisher</text>
+    <path d="M248 218 V237" stroke="#64748b"></path>
+    <rect x="183" y="237" width="130" height="32" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="248" y="257" text-anchor="middle" font-size="11" fill="currentColor">Message Broker</text>
+    <path d="M183 253 H145" stroke="#64748b"></path>
+    <rect x="15" y="237" width="130" height="32" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="80" y="257" text-anchor="middle" font-size="11" fill="currentColor">Agent Worker</text>
+    <text x="170" y="293" text-anchor="middle" font-size="11" fill="currentColor">异步投递 · 失败重试 · 消费幂等</text>
+  </svg>
+```
 
 图5：Transactional Outbox 架构。
 
@@ -301,6 +470,33 @@ Outbox 的重要价值是将一个难以恢复的双写问题，转换成一个�
 
 考虑另一种故障：
 
+```svg
+<svg viewBox="0 0 340 180" width="100%">
+
+      <rect x="5" y="5" width="100" height="30" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="55" y="24" text-anchor="middle" font-size="11" fill="currentColor">Publisher</text>
+      <path d="M55 35 V175" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="120" y="5" width="100" height="30" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="24" text-anchor="middle" font-size="11" fill="currentColor">Broker</text>
+      <path d="M170 35 V175" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="235" y="5" width="100" height="30" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="285" y="24" text-anchor="middle" font-size="11" fill="currentColor">Outbox DB</text>
+      <path d="M285 35 V175" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+    <path d="M55 55 H170 M170 80 H55" stroke="#059669"></path>
+    <text x="112" y="49" text-anchor="middle" font-size="10" fill="currentColor">发送 event-001</text>
+    <text x="112" y="74" text-anchor="middle" font-size="10" fill="#059669">发送成功</text>
+    <rect x="10" y="94" width="90" height="26" rx="4" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+    <text x="55" y="111" font-size="11" text-anchor="middle" fill="#dc2626">进程崩溃</text>
+    <path d="M55 133 H285" stroke="#dc2626" stroke-dasharray="4 4"></path>
+    <text x="170" y="127" text-anchor="middle" font-size="10" fill="#dc2626">未标记已发送</text>
+    <path d="M55 163 H170" stroke="#d97706"></path>
+    <text x="112" y="157" text-anchor="middle" font-size="10" fill="#d97706">恢复后重复发送</text>
+  </svg>
+```
+
 图6：消息已发送，但 Publisher 尚未更新 Outbox 状态时崩溃。
 
 这时，同一个事件可能被发送两次。
@@ -340,6 +536,45 @@ CREATE TABLE inbox (
 3,000
 
 模型网关需要更新用户的月度额度、记录消费账本、通知统计系统，并支持后续审计。
+
+```svg
+<svg viewBox="0 0 340 300" width="100%">
+
+      <rect x="85" y="5" width="170" height="32" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="170" y="25" font-size="12" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+
+      <rect x="85" y="53" width="170" height="32" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="170" y="73" font-size="12" text-anchor="middle" fill="currentColor">Model Gateway</text>
+
+      <rect x="85" y="101" width="170" height="32" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="170" y="121" font-size="12" text-anchor="middle" fill="currentColor">模型响应与 Usage</text>
+
+    <path d="M170 37 V53 M170 85 V101 M170 133 V150" stroke="#64748b"></path>
+    <rect x="5" y="150" width="330" height="76" rx="7" stroke="#059669" fill="#059669" fill-opacity=".05"></rect>
+    <text x="170" y="166" text-anchor="middle" font-size="11" fill="#059669">数据库事务</text>
+
+      <rect x="13" y="177" width="98" height="36" rx="4" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="62" y="199" text-anchor="middle" font-size="11" fill="currentColor">消费账本</text>
+
+      <rect x="121" y="177" width="98" height="36" rx="4" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="170" y="199" text-anchor="middle" font-size="11" fill="currentColor">额度更新</text>
+
+      <rect x="229" y="177" width="98" height="36" rx="4" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="278" y="199" text-anchor="middle" font-size="11" fill="currentColor">Outbox</text>
+
+    <path d="M278 226 V240 H55 V254 M170 240 V254 M285 240 V254" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="254" width="100" height="35" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="55" y="276" text-anchor="middle" font-size="11" fill="currentColor">用量统计</text>
+
+      <rect x="120" y="254" width="100" height="35" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="276" text-anchor="middle" font-size="11" fill="currentColor">成本分析</text>
+
+      <rect x="235" y="254" width="100" height="35" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="285" y="276" text-anchor="middle" font-size="11" fill="currentColor">告警通知</text>
+
+  </svg>
+```
 
 这里可以使用不同标识承担不同职责：
 

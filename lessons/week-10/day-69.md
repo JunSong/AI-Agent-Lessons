@@ -28,6 +28,37 @@ license: CC-BY-NC-SA-4.0
 
 ## 二、Agent 系统中有哪些缓存？
 
+```svg
+<svg viewBox="0 0 340 390" width="100%">
+    <rect x="85" y="8" width="170" height="38" rx="7" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+    <text x="170" y="32" font-size="13" text-anchor="middle" font-weight="bold" fill="currentColor">用户请求</text>
+    <path d="M170 46 V65 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+    <rect x="12" y="65" width="316" height="96" rx="8" fill="#2563eb" fill-opacity=".05" stroke="#2563eb"></rect>
+    <text x="25" y="85" font-size="11" fill="#2563eb" font-weight="bold">应用层缓存</text>
+    <rect x="25" y="96" width="140" height="48" rx="5" fill="#2563eb" fill-opacity=".12"></rect>
+    <rect x="175" y="96" width="140" height="48" rx="5" fill="#2563eb" fill-opacity=".12"></rect>
+    <text x="95" y="115" font-size="12" text-anchor="middle" fill="currentColor">精确响应缓存</text>
+    <text x="95" y="132" font-size="10" text-anchor="middle" fill="currentColor">相同请求</text>
+    <text x="245" y="115" font-size="12" text-anchor="middle" fill="currentColor">语义缓存</text>
+    <text x="245" y="132" font-size="10" text-anchor="middle" fill="currentColor">相似问题</text>
+    <path d="M170 161 V183 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+    <text x="181" y="176" font-size="9" fill="currentColor">未命中</text>
+    <rect x="12" y="183" width="316" height="75" rx="8" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+    <text x="25" y="203" font-size="11" font-weight="bold" fill="#0d9488">Agent 工具层</text>
+    <rect x="25" y="214" width="290" height="30" rx="5" fill="#0d9488" fill-opacity=".13"></rect>
+    <text x="170" y="233" font-size="12" text-anchor="middle" fill="currentColor">数据库 / RAG / 工具结果缓存</text>
+    <path d="M170 258 V280 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+    <rect x="12" y="280" width="316" height="100" rx="8" fill="#d97706" fill-opacity=".05" stroke="#d97706"></rect>
+    <text x="25" y="301" font-size="11" font-weight="bold" fill="#d97706">模型推理层</text>
+    <rect x="25" y="312" width="140" height="50" rx="5" fill="#d97706" fill-opacity=".13"></rect>
+    <rect x="175" y="312" width="140" height="50" rx="5" fill="#d97706" fill-opacity=".13"></rect>
+    <text x="95" y="332" font-size="12" text-anchor="middle" fill="currentColor">Prompt Cache</text>
+    <text x="95" y="348" font-size="10" text-anchor="middle" fill="currentColor">跨请求复用前缀</text>
+    <text x="245" y="332" font-size="12" text-anchor="middle" fill="currentColor">KV Cache</text>
+    <text x="245" y="348" font-size="10" text-anchor="middle" fill="currentColor">复用注意力状态</text>
+  </svg>
+```
+
 Agent 多层缓存概念架构。实际运行中，模型与工具调用可能交替发生，并非固定的单向流水线。
 
 首先建立一个重要的认知：**缓存不是一种技术，而是一类避免重复工作的设计思想。**
@@ -79,9 +110,25 @@ KV Cache 工作原理演示
 
 **没有 KV Cache**
 
+```svg
+<svg viewBox="0 0 330 105" width="100%">
+
+    <text x="165" y="78" font-size="12" text-anchor="middle" fill="#d97706">本步重新计算  个位置的 K、V</text>
+    <text x="165" y="96" font-size="10" text-anchor="middle" fill="currentColor">累计计算  个位置</text>
+  </svg>
+```
+
 ---
 
 **使用 KV Cache**
+
+```svg
+<svg viewBox="0 0 330 105" width="100%">
+
+    <text x="165" y="78" font-size="12" text-anchor="middle" fill="#0d9488">复用  个历史位置，只新增 1 个</text>
+    <text x="165" y="96" font-size="10" text-anchor="middle" fill="currentColor">累计计算  个位置</text>
+  </svg>
+```
 
 复用历史状态
 新计算
@@ -165,9 +212,85 @@ Prompt Cache 将可复用的前缀计算状态保留下来，使后续请求可�
 
 **正确设计：稳定内容在前，动态内容在后**
 
+```svg
+<svg viewBox="0 0 330 165" width="100%">
+
+      <text x="3" y="25" font-size="10" fill="currentColor">请求 A</text>
+      <rect x="47" y="8" width="85" height="30" rx="3" fill="#0d9488" fill-opacity=".18" stroke="#0d9488"></rect>
+      <rect x="135" y="8" width="70" height="30" rx="3" fill="#0d9488" fill-opacity=".18" stroke="#0d9488"></rect>
+      <rect x="208" y="8" width="64" height="30" rx="3" fill="#0d9488" fill-opacity=".18" stroke="#0d9488"></rect>
+      <rect x="275" y="8" width="52" height="30" rx="3" fill="#2563eb" fill-opacity=".14" stroke="#2563eb"></rect>
+      <text x="89" y="27" font-size="10" text-anchor="middle" fill="currentColor">系统规则</text>
+      <text x="170" y="27" font-size="10" text-anchor="middle" fill="currentColor">工具定义</text>
+      <text x="240" y="27" font-size="10" text-anchor="middle" fill="currentColor">业务规范</text>
+      <text x="301" y="27" font-size="10" text-anchor="middle" fill="currentColor">问题1</text>
+
+      <text x="3" y="68" font-size="10" fill="currentColor">请求 B</text>
+      <rect x="47" y="51" width="85" height="30" rx="3" fill="#0d9488" fill-opacity=".18" stroke="#0d9488"></rect>
+      <rect x="135" y="51" width="70" height="30" rx="3" fill="#0d9488" fill-opacity=".18" stroke="#0d9488"></rect>
+      <rect x="208" y="51" width="64" height="30" rx="3" fill="#0d9488" fill-opacity=".18" stroke="#0d9488"></rect>
+      <rect x="275" y="51" width="52" height="30" rx="3" fill="#2563eb" fill-opacity=".14" stroke="#2563eb"></rect>
+      <text x="89" y="70" font-size="10" text-anchor="middle" fill="currentColor">系统规则</text>
+      <text x="170" y="70" font-size="10" text-anchor="middle" fill="currentColor">工具定义</text>
+      <text x="240" y="70" font-size="10" text-anchor="middle" fill="currentColor">业务规范</text>
+      <text x="301" y="70" font-size="10" text-anchor="middle" fill="currentColor">问题2</text>
+
+      <text x="3" y="111" font-size="10" fill="currentColor">请求 C</text>
+      <rect x="47" y="94" width="85" height="30" rx="3" fill="#0d9488" fill-opacity=".18" stroke="#0d9488"></rect>
+      <rect x="135" y="94" width="70" height="30" rx="3" fill="#0d9488" fill-opacity=".18" stroke="#0d9488"></rect>
+      <rect x="208" y="94" width="64" height="30" rx="3" fill="#0d9488" fill-opacity=".18" stroke="#0d9488"></rect>
+      <rect x="275" y="94" width="52" height="30" rx="3" fill="#2563eb" fill-opacity=".14" stroke="#2563eb"></rect>
+      <text x="89" y="113" font-size="10" text-anchor="middle" fill="currentColor">系统规则</text>
+      <text x="170" y="113" font-size="10" text-anchor="middle" fill="currentColor">工具定义</text>
+      <text x="240" y="113" font-size="10" text-anchor="middle" fill="currentColor">业务规范</text>
+      <text x="301" y="113" font-size="10" text-anchor="middle" fill="currentColor">问题3</text>
+
+    <path d="M47 130 V138 H272 V130" stroke="#0d9488" fill="none"></path>
+    <text x="160" y="155" font-size="11" font-weight="bold" text-anchor="middle" fill="#0d9488">相同前缀，可复用计算</text>
+  </svg>
+```
+
 ---
 
 **低效设计：动态内容放在前缀中**
+
+```svg
+<svg viewBox="0 0 330 165" width="100%">
+
+      <text x="3" y="25" font-size="10" fill="currentColor">请求 A</text>
+      <rect x="47" y="8" width="65" height="30" rx="3" fill="#dc2626" fill-opacity=".12" stroke="#dc2626"></rect>
+      <rect x="115" y="8" width="72" height="30" rx="3" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+      <rect x="190" y="8" width="67" height="30" rx="3" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+      <rect x="260" y="8" width="67" height="30" rx="3" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+      <text x="79" y="27" font-size="10" text-anchor="middle" fill="currentColor">时间戳1</text>
+      <text x="151" y="27" font-size="10" text-anchor="middle" fill="currentColor">系统规则</text>
+      <text x="223" y="27" font-size="10" text-anchor="middle" fill="currentColor">工具定义</text>
+      <text x="293" y="27" font-size="10" text-anchor="middle" fill="currentColor">业务规范</text>
+
+      <text x="3" y="68" font-size="10" fill="currentColor">请求 B</text>
+      <rect x="47" y="51" width="65" height="30" rx="3" fill="#dc2626" fill-opacity=".12" stroke="#dc2626"></rect>
+      <rect x="115" y="51" width="72" height="30" rx="3" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+      <rect x="190" y="51" width="67" height="30" rx="3" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+      <rect x="260" y="51" width="67" height="30" rx="3" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+      <text x="79" y="70" font-size="10" text-anchor="middle" fill="currentColor">时间戳2</text>
+      <text x="151" y="70" font-size="10" text-anchor="middle" fill="currentColor">系统规则</text>
+      <text x="223" y="70" font-size="10" text-anchor="middle" fill="currentColor">工具定义</text>
+      <text x="293" y="70" font-size="10" text-anchor="middle" fill="currentColor">业务规范</text>
+
+      <text x="3" y="111" font-size="10" fill="currentColor">请求 C</text>
+      <rect x="47" y="94" width="65" height="30" rx="3" fill="#dc2626" fill-opacity=".12" stroke="#dc2626"></rect>
+      <rect x="115" y="94" width="72" height="30" rx="3" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+      <rect x="190" y="94" width="67" height="30" rx="3" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+      <rect x="260" y="94" width="67" height="30" rx="3" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+      <text x="79" y="113" font-size="10" text-anchor="middle" fill="currentColor">时间戳3</text>
+      <text x="151" y="113" font-size="10" text-anchor="middle" fill="currentColor">系统规则</text>
+      <text x="223" y="113" font-size="10" text-anchor="middle" fill="currentColor">工具定义</text>
+      <text x="293" y="113" font-size="10" text-anchor="middle" fill="currentColor">业务规范</text>
+
+    <path d="M47 130 V138 H327 V130" stroke="#dc2626" fill="none"></path>
+    <text x="187" y="155" font-size="11" text-anchor="middle" fill="#dc2626">前缀提前变化，后续内容难以复用</text>
+  </svg>
+```
 
 根据 OpenAI 当前官方文档，Prompt Cache 复用的是匹配前缀对应的 KV 状态，而不是之前生成的完整答案。模型、工具定义、工具顺序及上下文变化等因素，都可能影响缓存命中。
 
@@ -276,6 +399,30 @@ $$
 
 语义缓存则利用之前第5周学习的 Embedding 和向量相似度技术，寻找含义相近的历史问题。
 
+```svg
+<svg viewBox="0 0 330 310" width="100%">
+    <rect x="25" y="8" width="280" height="38" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="165" y="32" text-anchor="middle" font-size="12" fill="currentColor">新问题：如何提交年假申请？</text>
+    <path d="M165 46 V63 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+    <rect x="75" y="63" width="180" height="35" rx="6" fill="#64748b" fill-opacity=".1" stroke="#94a3b8"></rect>
+    <text x="165" y="85" text-anchor="middle" font-size="12" fill="currentColor">Embedding 向量化</text>
+    <path d="M165 98 V115 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+    <rect x="25" y="115" width="280" height="38" rx="6" fill="#64748b" fill-opacity=".1" stroke="#94a3b8"></rect>
+    <text x="165" y="138" text-anchor="middle" font-size="12" fill="currentColor">在授权范围内检索历史问题</text>
+    <path d="M165 153 V169" stroke="#94a3b8"></path>
+    <path d="M165 169 L280 208 L165 247 L50 208 Z" fill="#d97706" fill-opacity=".08" stroke="#d97706"></path>
+    <text x="165" y="203" font-size="11" text-anchor="middle" fill="currentColor">相似度、权限、版本</text>
+    <text x="165" y="218" font-size="11" text-anchor="middle" fill="currentColor">均符合复用条件？</text>
+    <path d="M50 208 H10 V260 H80 V270 M280 208 H320 V260 H250 V270" stroke="#94a3b8" fill="none"></path>
+    <text x="14" y="247" font-size="10" fill="#0d9488">是</text>
+    <text x="306" y="247" font-size="10" fill="#d97706">否</text>
+    <rect x="8" y="270" width="144" height="34" rx="6" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="80" y="291" text-anchor="middle" font-size="11" fill="currentColor">返回历史答案</text>
+    <rect x="178" y="270" width="144" height="34" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="250" y="291" text-anchor="middle" font-size="11" fill="currentColor">正常调用 Agent</text>
+  </svg>
+```
+
 ### 6.2 相似度越高，就一定可以复用吗？
 
 不一定。
@@ -352,6 +499,42 @@ TTL（Time To Live）用于限制缓存数据能够被复用的时间。
 
 这是传统后端开发中非常常见的缓存设计，也适用于 Agent 工具层。
 
+```svg
+<svg viewBox="0 0 340 250" width="100%">
+
+      <rect x="5" y="8" width="95" height="30" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".1"></rect>
+      <text x="52.5" y="27" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Agent</text>
+      <line x1="52.5" x2="52.5" y1="38" y2="242" stroke="#94a3b8" stroke-dasharray="4 4"></line>
+
+      <rect x="122" y="8" width="95" height="30" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".1"></rect>
+      <text x="169.5" y="27" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Cache</text>
+      <line x1="169.5" x2="169.5" y1="38" y2="242" stroke="#94a3b8" stroke-dasharray="4 4"></line>
+
+      <rect x="240" y="8" width="95" height="30" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".1"></rect>
+      <text x="287.5" y="27" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">业务系统</text>
+      <line x1="287.5" x2="287.5" y1="38" y2="242" stroke="#94a3b8" stroke-dasharray="4 4"></line>
+
+      <path d="M52 62 H169 l-5 -4 m5 4 l-5 4" fill="none" stroke="#2563eb" stroke-width="1.2"></path>
+      <text x="110.5" y="56" text-anchor="middle" font-size="10" fill="currentColor">1. 查询缓存</text>
+
+      <path d="M169 93 H52 l5 -4 m-5 4 l5 4" fill="none" stroke="#2563eb" stroke-width="1.2"></path>
+      <text x="110.5" y="87" text-anchor="middle" font-size="10" fill="currentColor">2. Cache Miss</text>
+
+      <path d="M52 124 H287 l-5 -4 m5 4 l-5 4" fill="none" stroke="#2563eb" stroke-width="1.2"></path>
+      <text x="169.5" y="118" text-anchor="middle" font-size="10" fill="currentColor">3. 查询真实数据</text>
+
+      <path d="M287 155 H52 l5 -4 m-5 4 l5 4" fill="none" stroke="#2563eb" stroke-width="1.2"></path>
+      <text x="169.5" y="149" text-anchor="middle" font-size="10" fill="currentColor">4. 返回数据</text>
+
+      <path d="M52 186 H169 l-5 -4 m5 4 l-5 4" fill="none" stroke="#2563eb" stroke-width="1.2"></path>
+      <text x="110.5" y="180" text-anchor="middle" font-size="10" fill="currentColor">5. 写入缓存</text>
+
+      <path d="M169 217 H52 l5 -4 m-5 4 l5 4" fill="none" stroke="#2563eb" stroke-width="1.2"></path>
+      <text x="110.5" y="211" text-anchor="middle" font-size="10" fill="currentColor">6. 写入成功</text>
+
+  </svg>
+```
+
 缓存未命中时的读取流程。命中且满足复用条件时，可直接返回缓存结果。
 
 当真实数据更新时，可以通过主动删除缓存、更新版本号、发布失效事件等方式减少旧数据被继续使用的风险。
@@ -379,6 +562,43 @@ refund_order(order_id="A001")
 ## 八、企业案例：大模型网关如何设计缓存模块？
 
 我们继续使用大模型网关作为工程案例。
+
+```svg
+<svg viewBox="0 0 340 410" width="100%">
+
+      <rect x="35" y="5" width="270" height="46" rx="6" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="170" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Agent / 企业应用</text>
+      <text x="170" y="39" font-size="10" text-anchor="middle" fill="currentColor">用户身份 · 租户 · 请求参数</text>
+      <path d="M170 51 V65" stroke="#94a3b8"></path>
+
+      <rect x="35" y="65" width="270" height="46" rx="6" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="170" y="83" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">身份认证与权限检查</text>
+      <text x="170" y="99" font-size="10" text-anchor="middle" fill="currentColor">验证当前请求是否有权访问</text>
+      <path d="M170 111 V125" stroke="#94a3b8"></path>
+
+      <rect x="35" y="125" width="270" height="46" rx="6" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="170" y="143" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">缓存策略模块</text>
+      <text x="170" y="159" font-size="10" text-anchor="middle" fill="currentColor">场景分类 · 版本 · 风险判断</text>
+      <path d="M170 171 V185" stroke="#94a3b8"></path>
+
+    <rect x="35" y="185" width="270" height="45" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="170" y="204" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">精确缓存 / 语义缓存</text>
+    <text x="170" y="219" font-size="10" text-anchor="middle" fill="currentColor">授权范围内查询</text>
+    <path d="M170 230 V246 H80 V263 M170 246 H260 V263" fill="none" stroke="#94a3b8"></path>
+    <text x="85" y="242" font-size="10" fill="#0d9488">命中</text>
+    <text x="228" y="242" font-size="10" fill="#d97706">未命中</text>
+    <rect x="8" y="263" width="145" height="50" rx="6" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="80" y="283" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">返回缓存结果</text>
+    <text x="80" y="299" font-size="10" text-anchor="middle" fill="currentColor">不调用生成模型</text>
+    <rect x="187" y="263" width="145" height="50" rx="6" fill="#d97706" fill-opacity=".1" stroke="#d97706"></rect>
+    <text x="260" y="283" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">调用模型供应商</text>
+    <text x="260" y="299" font-size="10" text-anchor="middle" fill="currentColor">可使用 Prompt Cache</text>
+    <path d="M80 313 V332 H170 V348 M260 313 V332 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="35" y="348" width="270" height="50" rx="6" fill="#64748b" fill-opacity=".1" stroke="#94a3b8"></rect>
+    <text x="170" y="368" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Usage Accounting</text>
+    <text x="170" y="385" font-size="10" text-anchor="middle" fill="currentColor">实际消耗 · 缓存命中 · 成本 · Trace</text>
+  </svg>
+```
 
 结合之前 SuperAgent 的统一 Token 额度设计，这里需要区分三个概念：
 
@@ -872,6 +1092,10 @@ python3 -m unittest -v
 | Unauthorized Cache Hits | 未授权缓存命中次数 |
 
 ### 11.2 不同缓存命中率的性能表现
+
+```chart
+{"chartType":"line","xKey":"hit","series":[{"dataKey":"cost","label":"每日模型费用","valuePrefix":"¥"}],"data":[{"hit":"0%","cost":500},{"hit":"20%","cost":400},{"hit":"40%","cost":300},{"hit":"60%","cost":200},{"hit":"80%","cost":100},{"hit":"95%","cost":25}]}
+```
 
 完整响应缓存的理想化成本模型：每日10000个请求，单次模型费用0.05元，不计缓存基础设施、检索及校验费用。
 

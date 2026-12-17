@@ -43,6 +43,40 @@ Markdown + Python 源码 + 单元测试
 
 这些回答可能具有参考价值，但它们不能证明你的企业今天究竟发生了什么。
 
+```svg
+<svg viewBox="0 0 340 285" width="100%">
+    <rect x="80" y="5" width="180" height="38" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+    <text x="170" y="28" font-size="12" text-anchor="middle" fill="currentColor">订单系统为什么连接超时？</text>
+    <path d="M170 43 V62 H80 V80 M170 62 H260 V80" stroke="#94a3b8" fill="none"></path>
+    <rect x="5" y="80" width="150" height="45" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="80" y="99" font-size="12" text-anchor="middle" font-weight="bold" fill="#d97706">普通 LLM</text>
+    <text x="80" y="115" font-size="10" text-anchor="middle" fill="currentColor">依赖已有知识与输入</text>
+    <rect x="185" y="80" width="150" height="45" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="260" y="99" font-size="12" text-anchor="middle" font-weight="bold" fill="#2563eb">企业 Agent</text>
+    <text x="260" y="115" font-size="10" text-anchor="middle" fill="currentColor">调用授权业务工具</text>
+    <path d="M80 125 V145 M260 125 V145" stroke="#94a3b8"></path>
+    <rect x="5" y="145" width="150" height="82" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".05"></rect>
+
+      <text x="80" y="167" font-size="11" text-anchor="middle" fill="currentColor">连接池可能耗尽</text>
+
+      <text x="80" y="188" font-size="11" text-anchor="middle" fill="currentColor">网络可能异常</text>
+
+      <text x="80" y="209" font-size="11" text-anchor="middle" fill="currentColor">数据库可能过载</text>
+
+    <rect x="185" y="145" width="150" height="82" rx="5" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+
+      <text x="260" y="167" font-size="11" text-anchor="middle" fill="currentColor">监控：连接池100%</text>
+
+      <text x="260" y="188" font-size="11" text-anchor="middle" fill="currentColor">工单：曾发生连接泄漏</text>
+
+      <text x="260" y="209" font-size="11" text-anchor="middle" fill="currentColor">知识库：检查连接释放</text>
+
+    <text x="80" y="251" font-size="12" text-anchor="middle" fill="#d97706">通用知识与可能性</text>
+    <text x="260" y="251" font-size="12" text-anchor="middle" fill="#059669">企业证据与分析</text>
+    <text x="170" y="278" font-size="10" text-anchor="middle" fill="currentColor">右侧数据均为教学模拟数据</text>
+  </svg>
+```
+
 图1：企业 Agent 的价值不仅来自模型能力，还来自获取真实业务信息的能力。
 
 大模型可以提供分析能力，但企业业务系统才是许多业务事实的权威来源。
@@ -50,6 +84,33 @@ Markdown + Python 源码 + 单元测试
 这也是为什么一个真正能够落地的企业 Agent，不能只是一个套着聊天界面的大模型 API。
 
 ### 2.2 企业 Agent 的能力组成
+
+```svg
+<svg viewBox="0 0 340 210" width="100%">
+
+      <rect x="4" y="8" width="104" height="65" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="56" y="34" font-size="12" font-weight="bold" text-anchor="middle" fill="#7c3aed">大语言模型</text>
+      <text x="56" y="53" font-size="11" text-anchor="middle" fill="currentColor">理解与推理</text>
+      <path d="M56 73 V93 H170 V112" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="118" y="8" width="104" height="65" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="170" y="34" font-size="12" font-weight="bold" text-anchor="middle" fill="#2563eb">企业数据</text>
+      <text x="170" y="53" font-size="11" text-anchor="middle" fill="currentColor">知识与事实</text>
+      <path d="M170 73 V93 H170 V112" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="232" y="8" width="104" height="65" rx="6" stroke="#0891b2" fill="#0891b2" fill-opacity=".08"></rect>
+      <text x="284" y="34" font-size="12" font-weight="bold" text-anchor="middle" fill="#0891b2">业务工具</text>
+      <text x="284" y="53" font-size="11" text-anchor="middle" fill="currentColor">查询与执行</text>
+      <path d="M284 73 V93 H170 V112" stroke="#94a3b8" fill="none"></path>
+
+    <rect x="35" y="112" width="270" height="45" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <text x="170" y="130" font-size="13" font-weight="bold" text-anchor="middle" fill="#059669">Agent 编排与控制层</text>
+    <text x="170" y="146" font-size="10" text-anchor="middle" fill="currentColor">任务状态、工具调度、权限、人工审核</text>
+    <path d="M170 157 V174" stroke="#94a3b8"></path>
+    <rect x="65" y="174" width="210" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="193" font-size="12" text-anchor="middle" fill="currentColor">完成具体企业业务任务</text>
+  </svg>
+```
 
 图2：企业 Agent 的核心能力组成。
 
@@ -68,6 +129,50 @@ Markdown + Python 源码 + 单元测试
 它们主要回答的是：**按照企业已有知识，这类问题通常应该怎么处理？**
 
 典型接入方式是 RAG。
+
+```svg
+<svg viewBox="0 0 340 220" width="100%">
+    <text x="8" y="15" font-size="11" font-weight="bold" fill="#2563eb">离线知识处理</text>
+
+      <rect x="5" y="30" width="75" height="40" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="42.5" y="54" font-size="10" text-anchor="middle" fill="currentColor">企业文档</text>
+      <path d="M80 50 h10" stroke="#94a3b8"></path>
+
+      <rect x="90" y="30" width="75" height="40" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="127.5" y="54" font-size="10" text-anchor="middle" fill="currentColor">文档分块</text>
+      <path d="M165 50 h10" stroke="#94a3b8"></path>
+
+      <rect x="175" y="30" width="75" height="40" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="212.5" y="54" font-size="10" text-anchor="middle" fill="currentColor">Embedding</text>
+      <path d="M250 50 h10" stroke="#94a3b8"></path>
+
+      <rect x="260" y="30" width="75" height="40" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="297.5" y="54" font-size="10" text-anchor="middle" fill="currentColor">向量索引</text>
+
+    <path d="M302 70 V110" stroke="#2563eb" stroke-dasharray="4 3"></path>
+    <text x="8" y="100" font-size="11" font-weight="bold" fill="#059669">在线查询</text>
+
+      <rect x="5" y="115" width="75" height="40" rx="4" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="42.5" y="139" font-size="10" text-anchor="middle" fill="currentColor">用户问题</text>
+      <path d="M80 135 h10" stroke="#94a3b8"></path>
+
+      <rect x="90" y="115" width="75" height="40" rx="4" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="127.5" y="139" font-size="10" text-anchor="middle" fill="currentColor">检索请求</text>
+      <path d="M165 135 h10" stroke="#94a3b8"></path>
+
+      <rect x="175" y="115" width="75" height="40" rx="4" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="212.5" y="139" font-size="10" text-anchor="middle" fill="currentColor">相关证据</text>
+      <path d="M250 135 h10" stroke="#94a3b8"></path>
+
+      <rect x="260" y="115" width="75" height="40" rx="4" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="297.5" y="139" font-size="10" text-anchor="middle" fill="currentColor">LLM生成</text>
+
+    <path d="M302 110 H212 V115" stroke="#2563eb" fill="none" stroke-dasharray="4 3"></path>
+    <path d="M302 155 V177 H170 V185" stroke="#94a3b8" fill="none"></path>
+    <rect x="85" y="185" width="170" height="30" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <text x="170" y="204" font-size="11" text-anchor="middle" fill="currentColor">带引用来源的回答</text>
+  </svg>
+```
 
 图3：典型向量检索式 RAG。实际 RAG 也可以使用关键词或混合检索。
 
@@ -144,6 +249,38 @@ Tool Calling
 
 工程师提交数据库连接超时工单，系统可以按以下方式收集信息。
 
+```svg
+<svg viewBox="0 0 340 340" width="100%">
+    <rect x="55" y="5" width="230" height="38" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="29" font-size="12" text-anchor="middle" fill="currentColor">分析数据库连接超时</text>
+    <path d="M170 43 V63" stroke="#94a3b8"></path>
+    <rect x="55" y="63" width="230" height="40" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="170" y="88" font-size="12" text-anchor="middle" fill="currentColor">Agent 生成查询计划</text>
+    <path d="M170 103 V125 H57 V143 M170 125 H283 V143 M170 125 V143" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="4" y="143" width="106" height="55" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="57" y="165" font-size="12" text-anchor="middle" fill="#7c3aed">知识库</text>
+      <text x="57" y="184" font-size="10" text-anchor="middle" fill="currentColor">处理指南</text>
+      <path d="M57 198 V218 H170 V235" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="117" y="143" width="106" height="55" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="165" font-size="12" text-anchor="middle" fill="#2563eb">历史工单</text>
+      <text x="170" y="184" font-size="10" text-anchor="middle" fill="currentColor">相似故障</text>
+      <path d="M170 198 V218 H170 V235" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="230" y="143" width="106" height="55" rx="5" stroke="#0891b2" fill="#0891b2" fill-opacity=".07"></rect>
+      <text x="283" y="165" font-size="12" text-anchor="middle" fill="#0891b2">监控系统</text>
+      <text x="283" y="184" font-size="10" text-anchor="middle" fill="currentColor">当前指标</text>
+      <path d="M283 198 V218 H170 V235" stroke="#94a3b8" fill="none"></path>
+
+    <rect x="45" y="235" width="250" height="40" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <text x="170" y="260" font-size="12" text-anchor="middle" fill="currentColor">统一证据集合 Evidence</text>
+    <path d="M170 275 V294" stroke="#94a3b8"></path>
+    <rect x="45" y="294" width="250" height="40" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="319" font-size="12" text-anchor="middle" fill="currentColor">模型综合分析 → 人工审核</text>
+  </svg>
+```
+
 图4：多数据源协同分析。图中省略了每次工具调用前的权限校验。
 
 这里需要特别注意：历史工单中曾发生连接泄漏，并不代表当前故障也是连接泄漏。
@@ -175,6 +312,59 @@ get_service_metrics(service_id)
 模型负责选择工具和提供业务参数，工具执行层负责验证权限、查询范围、参数合法性以及数据访问方式。
 
 ### 5.2 分层架构
+
+```svg
+<svg viewBox="0 0 340 400" width="100%">
+
+      <rect x="25" y="5" width="290" height="45" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="170" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="#64748b">Application Layer</text>
+      <text x="170" y="39" font-size="10" text-anchor="middle" fill="currentColor">工单 API / 用户身份认证</text>
+      <path d="M170 50 v15" stroke="#94a3b8"></path>
+
+      <rect x="25" y="65" width="290" height="45" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="170" y="83" font-size="12" font-weight="bold" text-anchor="middle" fill="#7c3aed">Agent Layer</text>
+      <text x="170" y="99" font-size="10" text-anchor="middle" fill="currentColor">模型推理 / 任务规划</text>
+      <path d="M170 110 v15" stroke="#94a3b8"></path>
+
+      <rect x="25" y="125" width="290" height="45" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="143" font-size="12" font-weight="bold" text-anchor="middle" fill="#2563eb">Tool Gateway</text>
+      <text x="170" y="159" font-size="10" text-anchor="middle" fill="currentColor">工具白名单 / 参数校验 / 审计</text>
+      <path d="M170 170 v15" stroke="#94a3b8"></path>
+
+      <rect x="25" y="185" width="290" height="45" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".07"></rect>
+      <text x="170" y="203" font-size="12" font-weight="bold" text-anchor="middle" fill="#d97706">Policy Layer</text>
+      <text x="170" y="219" font-size="10" text-anchor="middle" fill="currentColor">租户隔离 / 服务访问权限</text>
+      <path d="M170 230 v15" stroke="#94a3b8"></path>
+
+    <path d="M170 245 H57 V265 M170 245 H283 V265 M170 245 V265" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="4" y="265" width="106" height="48" rx="5" stroke="#0891b2" fill="#0891b2" fill-opacity=".08"></rect>
+      <text x="57" y="284" font-size="11" text-anchor="middle" font-weight="bold" fill="#0891b2">KB Adapter</text>
+      <text x="57" y="300" font-size="10" text-anchor="middle" fill="currentColor">知识检索</text>
+      <path d="M57 313 v18" stroke="#94a3b8"></path>
+
+      <rect x="117" y="265" width="106" height="48" rx="5" stroke="#0891b2" fill="#0891b2" fill-opacity=".08"></rect>
+      <text x="170" y="284" font-size="11" text-anchor="middle" font-weight="bold" fill="#0891b2">SQL Adapter</text>
+      <text x="170" y="300" font-size="10" text-anchor="middle" fill="currentColor">业务查询</text>
+      <path d="M170 313 v18" stroke="#94a3b8"></path>
+
+      <rect x="230" y="265" width="106" height="48" rx="5" stroke="#0891b2" fill="#0891b2" fill-opacity=".08"></rect>
+      <text x="283" y="284" font-size="11" text-anchor="middle" font-weight="bold" fill="#0891b2">API Adapter</text>
+      <text x="283" y="300" font-size="10" text-anchor="middle" fill="currentColor">监控接口</text>
+      <path d="M283 313 v18" stroke="#94a3b8"></path>
+
+      <rect x="4" y="331" width="106" height="36" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="57" y="353" font-size="11" text-anchor="middle" fill="currentColor">知识库</text>
+
+      <rect x="117" y="331" width="106" height="36" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="170" y="353" font-size="11" text-anchor="middle" fill="currentColor">业务数据库</text>
+
+      <rect x="230" y="331" width="106" height="36" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="283" y="353" font-size="11" text-anchor="middle" fill="currentColor">监控平台</text>
+
+    <text x="170" y="390" font-size="11" text-anchor="middle" fill="currentColor">数据源可以替换，安全边界必须保留</text>
+  </svg>
+```
 
 图5：OpsAgent 数据集成目标架构。
 
@@ -279,6 +469,33 @@ AND service = ?
 但这里还有一个更加重要的问题：`tenant` 应该由谁提供？
 
 答案是经过认证的服务端身份上下文，而不是大模型。
+
+```svg
+<svg viewBox="0 0 340 270" width="100%">
+    <rect x="15" y="5" width="145" height="38" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="87" y="28" font-size="12" text-anchor="middle" fill="currentColor">企业 A 用户</text>
+    <rect x="180" y="5" width="145" height="38" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="252" y="28" font-size="12" text-anchor="middle" fill="currentColor">企业 B 用户</text>
+    <path d="M87 43 V62 H170 V78 M252 43 V62 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="40" y="78" width="260" height="45" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="170" y="96" font-size="12" font-weight="bold" text-anchor="middle" fill="#d97706">认证与权限控制层</text>
+    <text x="170" y="112" font-size="10" text-anchor="middle" fill="currentColor">服务端绑定可信 tenant_id</text>
+    <path d="M170 123 V145 H87 V165 M170 145 H252 V165" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="10" y="165" width="150" height="65" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="85" y="190" font-size="12" text-anchor="middle" font-weight="bold" fill="#2563eb">租户 A 数据</text>
+      <text x="85" y="210" font-size="11" text-anchor="middle" fill="currentColor">独立授权查询范围</text>
+
+      <rect x="180" y="165" width="150" height="65" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="255" y="190" font-size="12" text-anchor="middle" font-weight="bold" fill="#7c3aed">租户 B 数据</text>
+      <text x="255" y="210" font-size="11" text-anchor="middle" fill="currentColor">独立授权查询范围</text>
+
+    <path d="M160 197 H180" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 3"></path>
+    <circle cx="170" cy="197" r="9" fill="#dc2626"></circle>
+    <path d="M165 202 L175 192" stroke="white" stroke-width="2"></path>
+    <text x="170" y="254" font-size="11" text-anchor="middle" fill="#dc2626">禁止未经授权的跨租户访问</text>
+  </svg>
+```
 
 图6：权限必须在数据检索之前确定。
 
@@ -700,6 +917,35 @@ PASS
 ## 十、数据源异常时，Agent 应该如何处理？
 
 传统软件中，一个接口调用失败可能直接导致整个请求失败。但 Agent 的任务往往涉及多个数据源，有些情况下可以保留部分结果。
+
+```svg
+<svg viewBox="0 0 340 260" width="100%">
+
+      <rect x="4" y="5" width="106" height="55" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="57" y="27" font-size="12" text-anchor="middle" fill="currentColor">知识库</text>
+      <text x="57" y="45" font-size="11" text-anchor="middle" fill="#059669">成功</text>
+      <path d="M57 60 V82 H170 V100" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="117" y="5" width="106" height="55" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">历史工单</text>
+      <text x="170" y="45" font-size="11" text-anchor="middle" fill="#059669">成功</text>
+      <path d="M170 60 V82 H170 V100" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="230" y="5" width="106" height="55" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+      <text x="283" y="27" font-size="12" text-anchor="middle" fill="currentColor">监控系统</text>
+      <text x="283" y="45" font-size="11" text-anchor="middle" fill="#dc2626">超时</text>
+      <path d="M283 60 V82 H170 V100" stroke="#94a3b8" fill="none"></path>
+
+    <rect x="35" y="100" width="270" height="50" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="170" y="119" font-size="12" font-weight="bold" text-anchor="middle" fill="#d97706">部分成功 Partial Result</text>
+    <text x="170" y="137" font-size="10" text-anchor="middle" fill="currentColor">保留2条证据 + 监控不可用标记</text>
+    <path d="M170 150 V170" stroke="#94a3b8"></path>
+    <rect x="35" y="170" width="270" height="50" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="190" font-size="12" text-anchor="middle" fill="currentColor">生成受限分析报告</text>
+    <text x="170" y="207" font-size="10" text-anchor="middle" fill="currentColor">披露缺失证据，必要时转人工</text>
+    <text x="170" y="248" font-size="11" text-anchor="middle" fill="#dc2626">不可用 ≠ 0 ≠ 正常</text>
+  </svg>
+```
 
 图7：数据源部分失败时的降级处理。
 

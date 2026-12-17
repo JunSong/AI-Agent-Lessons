@@ -86,6 +86,68 @@ license: CC-BY-NC-SA-4.0
 
 ## 三、企业 Agent 的整体架构
 
+```svg
+<svg viewBox="0 0 350 570" width="100%">
+    <defs>
+      <marker id="a56" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
+    </defs>
+
+      <rect x="8" y="8" width="222" height="55" rx="8" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+      <text x="119" y="29" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">用户交互层</text>
+      <text x="119" y="48" font-size="10" text-anchor="middle" fill="currentColor">Web / 企业 IM / CLI</text>
+      <path d="M119 63 V83" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a56)"></path>
+
+      <rect x="8" y="85" width="222" height="55" rx="8" fill="#16a34a" fill-opacity=".09" stroke="#16a34a"></rect>
+      <text x="119" y="106" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">身份认证层</text>
+      <text x="119" y="125" font-size="10" text-anchor="middle" fill="currentColor">User ID · Tenant ID · Role</text>
+      <path d="M119 140 V160" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a56)"></path>
+
+      <rect x="8" y="162" width="222" height="55" rx="8" fill="#2563eb" fill-opacity=".09" stroke="#2563eb"></rect>
+      <text x="119" y="183" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+      <text x="119" y="202" font-size="10" text-anchor="middle" fill="currentColor">LLM · 意图理解 · 工具选择</text>
+      <path d="M119 217 V237" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a56)"></path>
+
+      <rect x="8" y="239" width="222" height="55" rx="8" fill="#d97706" fill-opacity=".09" stroke="#d97706"></rect>
+      <text x="119" y="260" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">安全控制层</text>
+      <text x="119" y="279" font-size="10" text-anchor="middle" fill="currentColor">RBAC · 参数校验 · 租户隔离</text>
+      <path d="M119 294 V314" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a56)"></path>
+
+      <rect x="8" y="316" width="222" height="55" rx="8" fill="#2563eb" fill-opacity=".09" stroke="#2563eb"></rect>
+      <text x="119" y="337" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">工具执行层</text>
+      <text x="119" y="356" font-size="10" text-anchor="middle" fill="currentColor">受控工具 · 固定查询模板</text>
+      <path d="M119 371 V391" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a56)"></path>
+
+      <rect x="8" y="393" width="222" height="55" rx="8" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+      <text x="119" y="414" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">企业业务 API</text>
+      <text x="119" y="433" font-size="10" text-anchor="middle" fill="currentColor">订单 · 库存 · 销售</text>
+      <path d="M119 448 V468" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a56)"></path>
+
+      <rect x="8" y="470" width="222" height="55" rx="8" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+      <text x="119" y="491" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">业务数据层</text>
+      <text x="119" y="510" font-size="10" text-anchor="middle" fill="currentColor">只读权限 · SQL 参数绑定</text>
+
+    <rect x="256" y="170" width="88" height="260" rx="8" fill="#16a34a" fill-opacity=".07" stroke="#16a34a"></rect>
+    <g fill="currentColor" text-anchor="middle" font-size="11">
+      <text x="300" y="194" font-weight="600">审计与监控</text>
+      <text x="300" y="235">授权记录</text>
+      <text x="300" y="280">工具调用</text>
+      <text x="300" y="325">执行结果</text>
+      <text x="300" y="370">异常告警</text>
+      <text x="300" y="410">链路追踪</text>
+    </g>
+
+      <path d="M230 189 H256" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4 3"></path>
+
+      <path d="M230 266 H256" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4 3"></path>
+
+      <path d="M230 343 H256" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4 3"></path>
+
+      <path d="M230 420 H256" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4 3"></path>
+
+    <text x="175" y="553" font-size="11" text-anchor="middle" fill="currentColor">模型负责提出操作，可信程序负责授权和执行</text>
+  </svg>
+```
+
 目标生产架构。本课代码实现其中的核心控制链路，不包含完整网络服务和监控平台。
 
 ### 3.1 七层架构分别解决什么问题？
@@ -199,6 +261,12 @@ tool: sales.read
 tenant: B
 非法额外参数
 
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M80 0 V17 H160 M240 0 V17 H160 M160 17 V35" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+  </svg>
+```
+
 **安全控制层**
 拒绝不符合工具 Schema 的调用
 不允许模型覆盖可信租户信息
@@ -228,6 +296,31 @@ $$
 本课是只读 Agent，因此修改订单、退款等操作直接拒绝，不开放审批后执行的能力。
 
 但将来如果需要扩展为可执行写操作的 Agent，审批链应该位于工具执行之前。
+
+```svg
+<svg viewBox="0 0 340 300" width="100%">
+    <rect x="110" y="5" width="120" height="38" rx="7" stroke="#94a3b8" fill="none"></rect>
+    <text x="170" y="29" text-anchor="middle" font-size="12" fill="currentColor">模型提出操作</text>
+    <path d="M170 43 V60" stroke="#94a3b8"></path>
+    <path d="M170 60 L240 100 L170 140 L100 100 Z" fill="#d97706" fill-opacity=".08" stroke="#d97706"></path>
+    <text x="170" y="104" text-anchor="middle" font-size="12" fill="currentColor">权限检查</text>
+    <path d="M100 100 H50 V165 M240 100 H285 V165 M170 140 V165" stroke="#94a3b8" fill="none"></path>
+    <g font-size="10" fill="currentColor" text-anchor="middle">
+      <text x="58" y="91">未授权</text>
+      <text x="282" y="91">高风险</text>
+      <text x="189" y="155">只读</text>
+    </g>
+    <rect x="5" y="165" width="90" height="42" rx="6" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"></rect>
+    <text x="50" y="190" font-size="12" text-anchor="middle" fill="currentColor">拒绝执行</text>
+    <rect x="125" y="165" width="90" height="42" rx="6" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
+    <text x="170" y="190" font-size="12" text-anchor="middle" fill="currentColor">受控查询</text>
+    <rect x="240" y="165" width="90" height="42" rx="6" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="285" y="190" font-size="12" text-anchor="middle" fill="currentColor">人工审批*</text>
+    <path d="M50 207 V230 H170 M285 207 V230 H170 M170 207 V252" stroke="#94a3b8" fill="none"></path>
+    <rect x="110" y="252" width="120" height="40" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+    <text x="170" y="277" text-anchor="middle" font-size="12" fill="currentColor">记录审计事件</text>
+  </svg>
+```
 
 * 人工审批属于未来写操作扩展，本课不实现；审批通过后仍需重新校验授权与操作参数。
 
@@ -474,6 +567,45 @@ log("execution", "success")
 
 ### 6.7 完整运行时序
 
+```svg
+<svg viewBox="0 0 350 390" width="100%">
+
+      <text x="30" y="20" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">用户</text>
+      <path d="M30 32 V380" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <text x="112" y="20" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">模型</text>
+      <path d="M112 32 V380" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <text x="205" y="20" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">执行器</text>
+      <path d="M205 32 V380" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <text x="310" y="20" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">数据库</text>
+      <path d="M310 32 V380" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+    <g stroke="#2563eb" stroke-width="1.3" fill="none">
+      <path d="M30 60 H205 L199 56 M205 60 L199 64"></path>
+      <path d="M205 100 H112 L118 96 M112 100 L118 104"></path>
+      <path d="M112 140 H205 L199 136 M205 140 L199 144"></path>
+      <path d="M205 235 H310 L304 231 M310 235 L304 239"></path>
+      <path d="M310 275 H205 L211 271 M205 275 L211 279"></path>
+      <path d="M205 355 H30 L36 351 M30 355 L36 359"></path>
+    </g>
+    <g fill="currentColor" font-size="10" text-anchor="middle">
+      <text x="118" y="51">查询销售额 + 可信身份</text>
+      <text x="159" y="91">理解请求</text>
+      <text x="159" y="131">sales.read</text>
+      <text x="258" y="226">固定 SQL + tenant A</text>
+      <text x="258" y="266">12500 分</text>
+      <text x="118" y="346">返回销售额</text>
+    </g>
+    <rect x="153" y="160" width="104" height="50" rx="6" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="205" y="178" font-size="10" text-anchor="middle" fill="currentColor">权限及参数校验</text>
+    <text x="205" y="195" font-size="10" text-anchor="middle" fill="currentColor">记录授权事件</text>
+    <rect x="153" y="294" width="104" height="35" rx="6" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
+    <text x="205" y="316" font-size="10" text-anchor="middle" fill="currentColor">记录执行结果</text>
+  </svg>
+```
+
 ### 6.8 启动与测试
 
 按上文步骤创建代码文件后，在终端执行：
@@ -491,6 +623,13 @@ python3 day56.py -v
 实际自动化测试结果
 8 / 8 通过
 Python 3.13.5 · 耗时 0.004 秒
+
+```svg
+<svg viewBox="0 0 90 90" size="80px">
+      <circle cx="45" cy="45" r="36" stroke="#16a34a" stroke-width="7" fill="none"></circle>
+      <text x="45" y="49" text-anchor="middle" font-size="19" font-weight="600" fill="currentColor">100%</text>
+    </svg>
+```
 
 ---
 
@@ -587,6 +726,42 @@ enterprise-agent/
 本课选择使用单文件、标准库实现，是为了让你看清核心控制链路。它不是可以直接上线的企业产品，也没有声称完整实现前六课的全部生产能力。
 
 ## 八、第八周知识总结
+
+```svg
+<svg viewBox="0 0 350 310" width="100%">
+    <g stroke="#94a3b8" stroke-width="1.4" fill="none">
+      <path d="M135 126 L65 59 M215 126 L285 59 M110 155 H103 M240 155 H247 M135 184 L65 251 M215 184 L285 251"></path>
+    </g>
+    <rect x="110" y="125" width="130" height="60" rx="9" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+    <text x="175" y="149" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">企业运营 Agent</text>
+    <text x="175" y="168" text-anchor="middle" font-size="11" fill="currentColor">W8 综合实践</text>
+
+      <rect x="5" y="5" width="120" height="50" rx="7" fill="#64748b" fill-opacity=".07" stroke="#94a3b8"></rect>
+      <text x="65" y="24" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Day50 · SQL</text>
+      <text x="65" y="41" font-size="10" text-anchor="middle" fill="currentColor">受控数据访问</text>
+
+      <rect x="225" y="5" width="120" height="50" rx="7" fill="#64748b" fill-opacity=".07" stroke="#94a3b8"></rect>
+      <text x="285" y="24" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Day51 · API</text>
+      <text x="285" y="41" font-size="10" text-anchor="middle" fill="currentColor">封装业务能力</text>
+
+      <rect x="3" y="130" width="100" height="50" rx="7" fill="#64748b" fill-opacity=".07" stroke="#94a3b8"></rect>
+      <text x="53" y="149" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Day52 · RBAC</text>
+      <text x="53" y="166" font-size="10" text-anchor="middle" fill="currentColor">控制操作权限</text>
+
+      <rect x="247" y="130" width="100" height="50" rx="7" fill="#64748b" fill-opacity=".07" stroke="#94a3b8"></rect>
+      <text x="297" y="149" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Day53 · 租户</text>
+      <text x="297" y="166" font-size="10" text-anchor="middle" fill="currentColor">控制数据范围</text>
+
+      <rect x="5" y="251" width="120" height="50" rx="7" fill="#64748b" fill-opacity=".07" stroke="#94a3b8"></rect>
+      <text x="65" y="270" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Day54 · 审批</text>
+      <text x="65" y="287" font-size="10" text-anchor="middle" fill="currentColor">人在环路</text>
+
+      <rect x="225" y="251" width="120" height="50" rx="7" fill="#64748b" fill-opacity=".07" stroke="#94a3b8"></rect>
+      <text x="285" y="270" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Day55 · 审计</text>
+      <text x="285" y="287" font-size="10" text-anchor="middle" fill="currentColor">操作可追溯</text>
+
+  </svg>
+```
 
 | 课程 | 解决的问题 |
 |---|---|

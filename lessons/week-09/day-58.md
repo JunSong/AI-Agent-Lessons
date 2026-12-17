@@ -236,6 +236,20 @@ RBAC 解决的是：
 
 假设一个财务人员拥有五种工具权限，但是当前任务只是查询订单。
 
+```svg
+<svg viewBox="0 0 340 245" width="100%">
+    <rect x="10" y="10" width="320" height="225" rx="13" fill="#64748b" fill-opacity=".05" stroke="#94a3b8"></rect>
+    <text x="170" y="32" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">系统已注册能力</text>
+    <rect x="32" y="48" width="276" height="165" rx="10" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+    <text x="170" y="69" text-anchor="middle" font-size="12" fill="currentColor">当前角色拥有的权限</text>
+    <text x="170" y="91" text-anchor="middle" font-size="10" fill="currentColor">查询订单、报表、退款等</text>
+    <rect x="62" y="108" width="216" height="83" rx="9" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
+    <text x="170" y="133" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">当前任务授权范围</text>
+    <rect x="103" y="145" width="134" height="30" rx="5" fill="#16a34a" fill-opacity=".17"></rect>
+    <text x="170" y="165" text-anchor="middle" font-size="12" fill="currentColor">order.read</text>
+  </svg>
+```
+
 示例：任务授权进一步缩小角色已有的权限范围。
 
 这种设计符合最小权限原则（Principle of Least Privilege）。
@@ -267,6 +281,70 @@ $$
 获得有效工具权限之后，还需要检查资源归属、参数合法性以及相关业务策略。
 
 ## 四、企业 Agent 的多层权限架构
+
+```svg
+<svg viewBox="0 0 350 530" width="100%">
+    <defs>
+      <marker id="arrow58" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
+    </defs>
+
+      <rect x="15" y="5" width="260" height="57" rx="8" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="145" y="27" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">用户请求</text>
+      <text x="145" y="46" font-size="10" text-anchor="middle" fill="currentColor">业务任务</text>
+      <path d="M145 62 V80" stroke="#94a3b8" marker-end="url(#arrow58)"></path>
+
+      <rect x="15" y="80" width="260" height="57" rx="8" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="145" y="102" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">身份认证层</text>
+      <text x="145" y="121" font-size="10" text-anchor="middle" fill="currentColor">user_id / role / tenant_id</text>
+      <path d="M145 137 V155" stroke="#94a3b8" marker-end="url(#arrow58)"></path>
+
+      <rect x="15" y="155" width="260" height="57" rx="8" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="145" y="177" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+      <text x="145" y="196" font-size="10" text-anchor="middle" fill="currentColor">任务范围 / 工具筛选 / 模型决策</text>
+      <path d="M145 212 V230" stroke="#94a3b8" marker-end="url(#arrow58)"></path>
+
+      <rect x="15" y="230" width="260" height="57" rx="8" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+      <text x="145" y="252" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">工具授权网关</text>
+      <text x="145" y="271" font-size="10" text-anchor="middle" fill="currentColor">白名单 / 参数 / 资源 / 审批</text>
+      <path d="M145 287 V305" stroke="#94a3b8" marker-end="url(#arrow58)"></path>
+
+      <rect x="15" y="305" width="260" height="57" rx="8" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="145" y="327" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">工具执行服务</text>
+      <text x="145" y="346" font-size="10" text-anchor="middle" fill="currentColor">独立服务身份 / 低权限凭据</text>
+      <path d="M145 362 V380" stroke="#94a3b8" marker-end="url(#arrow58)"></path>
+
+      <rect x="15" y="380" width="260" height="57" rx="8" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="145" y="402" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">企业业务系统</text>
+      <text x="145" y="421" font-size="10" text-anchor="middle" fill="currentColor">订单 / CRM / ERP / 数据库</text>
+
+    <rect x="295" y="80" width="45" height="357" rx="8" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+
+      <text x="317" y="210" text-anchor="middle" font-size="13" fill="currentColor">审</text>
+
+      <text x="317" y="230" text-anchor="middle" font-size="13" fill="currentColor">计</text>
+
+      <text x="317" y="250" text-anchor="middle" font-size="13" fill="currentColor">与</text>
+
+      <text x="317" y="270" text-anchor="middle" font-size="13" fill="currentColor">监</text>
+
+      <text x="317" y="290" text-anchor="middle" font-size="13" fill="currentColor">控</text>
+
+      <path d="M275 108 H295" stroke="#94a3b8" stroke-dasharray="3 3"></path>
+
+      <path d="M275 183 H295" stroke="#94a3b8" stroke-dasharray="3 3"></path>
+
+      <path d="M275 258 H295" stroke="#94a3b8" stroke-dasharray="3 3"></path>
+
+      <path d="M275 333 H295" stroke="#94a3b8" stroke-dasharray="3 3"></path>
+
+      <path d="M275 408 H295" stroke="#94a3b8" stroke-dasharray="3 3"></path>
+
+    <path d="M145 437 V465" stroke="#94a3b8" marker-end="url(#arrow58)"></path>
+    <rect x="15" y="465" width="260" height="55" rx="8" stroke="#16a34a" fill="#16a34a" fill-opacity=".06"></rect>
+    <text x="145" y="487" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">结果返回与输出校验</text>
+    <text x="145" y="506" text-anchor="middle" font-size="10" fill="currentColor">字段过滤 / 敏感信息控制</text>
+  </svg>
+```
 
 企业 Agent 工具授权参考架构
 
@@ -573,6 +651,13 @@ python3 day58.py -v
 7 / 7 通过
 运行状态：OK
 
+```svg
+<svg viewBox="0 0 80 80" size="80px">
+      <circle cx="40" cy="40" r="32" fill="none" stroke="#16a34a" stroke-width="6"></circle>
+      <text x="40" y="45" font-size="17" font-weight="600" text-anchor="middle" fill="currentColor">100%</text>
+    </svg>
+```
+
 ---
 
 正常订单查询
@@ -668,6 +753,42 @@ Agent
 这些问题在快速搭建 Agent Demo 时很容易被忽略，但在企业生产环境中必须认真处理。
 
 ## 十、本课知识结构
+
+```svg
+<svg viewBox="0 0 350 345" width="100%">
+    <g stroke="#94a3b8" stroke-width="1.2" fill="none">
+      <path d="M140 145 L75 65 M210 145 L275 65 M108 175 H100 M242 175 H250 M140 205 L75 280 M210 205 L275 280"></path>
+    </g>
+    <rect x="108" y="140" width="134" height="70" rx="10" stroke="#2563eb" fill="#2563eb" fill-opacity=".1"></rect>
+    <text x="175" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">工具与权限隔离</text>
+    <text x="175" y="189" text-anchor="middle" font-size="10" fill="currentColor">Tool Authorization</text>
+
+      <rect x="5" y="5" width="140" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="75" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">工具注册中心</text>
+      <text x="75" y="48" text-anchor="middle" font-size="10" fill="currentColor">管理系统能力</text>
+
+      <rect x="205" y="5" width="140" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="275" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">参数 Schema</text>
+      <text x="275" y="48" text-anchor="middle" font-size="10" fill="currentColor">约束调用格式</text>
+
+      <rect x="3" y="145" width="97" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="51.5" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">RBAC</text>
+      <text x="51.5" y="188" text-anchor="middle" font-size="10" fill="currentColor">角色权限</text>
+
+      <rect x="250" y="145" width="97" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="298.5" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Task Scope</text>
+      <text x="298.5" y="188" text-anchor="middle" font-size="10" fill="currentColor">任务授权</text>
+
+      <rect x="5" y="280" width="140" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="75" y="304" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Resource Scope</text>
+      <text x="75" y="323" text-anchor="middle" font-size="10" fill="currentColor">资源与租户隔离</text>
+
+      <rect x="205" y="280" width="140" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="275" y="304" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">基础设施隔离</text>
+      <text x="275" y="323" text-anchor="middle" font-size="10" fill="currentColor">独立低权限凭据</text>
+
+  </svg>
+```
 
 ## 十一、每日作业
 

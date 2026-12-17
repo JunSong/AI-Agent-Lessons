@@ -101,6 +101,48 @@ $$
 \|A\|=\sqrt{3^2+4^2}=5
 $$
 
+```svg
+<svg viewBox="0 0 340 260" width="100%">
+
+      <path d="M45 220 H300 M45 20 V220" stroke="currentColor" opacity=".08"></path>
+      <text x="45" y="238" font-size="11" text-anchor="middle" fill="currentColor">0</text>
+
+      <path d="M45 182 H300 M83 20 V220" stroke="currentColor" opacity=".08"></path>
+      <text x="83" y="238" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+      <text x="30" y="186" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+
+      <path d="M45 144 H300 M121 20 V220" stroke="currentColor" opacity=".08"></path>
+      <text x="121" y="238" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+      <text x="30" y="148" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+
+      <path d="M45 106 H300 M159 20 V220" stroke="currentColor" opacity=".08"></path>
+      <text x="159" y="238" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+      <text x="30" y="110" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+
+      <path d="M45 68 H300 M197 20 V220" stroke="currentColor" opacity=".08"></path>
+      <text x="197" y="238" font-size="11" text-anchor="middle" fill="currentColor">4</text>
+      <text x="30" y="72" font-size="11" text-anchor="middle" fill="currentColor">4</text>
+
+      <path d="M45 30 H300 M235 20 V220" stroke="currentColor" opacity=".08"></path>
+      <text x="235" y="238" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+      <text x="30" y="34" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+
+    <path d="M45 15 V220 H310" stroke="currentColor" fill="none"></path>
+    <path d="M45 220 L159 220 L159 68" stroke="#94a3b8" stroke-dasharray="5 4" fill="none"></path>
+    <path d="M45 220 L159 68" stroke="#2563eb" stroke-width="3.5"></path>
+    <path d="M146 74 L159 68 L156 82" stroke="#2563eb" stroke-width="3" fill="none"></path>
+    <circle cx="159" cy="68" r="4" fill="#2563eb"></circle>
+    <text x="170" y="60" font-size="13" fill="#2563eb">A = (3, 4)</text>
+    <text x="85" y="125" font-size="13" fill="#2563eb" transform="rotate(-53 85 125)">长度 = 5</text>
+    <text x="100" y="213" font-size="12" fill="currentColor">3</text>
+    <text x="169" y="150" font-size="12" fill="currentColor">4</text>
+    <path d="M85 220 Q85 200 69 188" stroke="#d97706" stroke-width="2" fill="none"></path>
+    <text x="90" y="199" font-size="13" fill="#d97706">θ</text>
+    <text x="315" y="224" font-size="12" fill="currentColor">x</text>
+    <text x="40" y="12" font-size="12" fill="currentColor">y</text>
+  </svg>
+```
+
 向量具有方向和长度。不同度量算法对这两个属性的关注程度不同。
 
 对于真实的 Embedding 模型，向量可能有768维、1536维甚至更多维度。虽然人类无法直接绘制高维空间，但这些数学计算仍然适用。
@@ -124,6 +166,34 @@ $$
 $$
 d(A,B)=\sqrt{\sum_{i=1}^{n}(a_i-b_i)^2}
 $$
+
+```svg
+<svg viewBox="0 0 340 220" width="100%">
+
+      <path d="M35 190 H310 M35 20 V190" stroke="currentColor" opacity=".08"></path>
+
+      <path d="M35 158 H310 M80 20 V190" stroke="currentColor" opacity=".08"></path>
+
+      <path d="M35 126 H310 M125 20 V190" stroke="currentColor" opacity=".08"></path>
+
+      <path d="M35 94 H310 M170 20 V190" stroke="currentColor" opacity=".08"></path>
+
+      <path d="M35 62 H310 M215 20 V190" stroke="currentColor" opacity=".08"></path>
+
+      <path d="M35 30 H310 M260 20 V190" stroke="currentColor" opacity=".08"></path>
+
+    <path d="M35 15 V190 H320" stroke="currentColor" fill="none"></path>
+    <circle cx="80" cy="158" r="6" fill="#2563eb"></circle>
+    <circle cx="215" cy="62" r="6" fill="#16a34a"></circle>
+    <path d="M80 158 H215 V62" stroke="#94a3b8" stroke-dasharray="4 4" fill="none"></path>
+    <path d="M80 158 L215 62" stroke="#d97706" stroke-width="3"></path>
+    <text x="45" y="145" font-size="12" fill="#2563eb">A (1,1)</text>
+    <text x="225" y="57" font-size="12" fill="#16a34a">B (4,4)</text>
+    <text x="130" y="95" font-size="13" fill="#d97706">距离 4.24</text>
+    <text x="140" y="176" font-size="12" fill="currentColor">Δx = 3</text>
+    <text x="224" y="120" font-size="12" fill="currentColor">Δy = 3</text>
+  </svg>
+```
 
 欧氏距离的特点是距离越小，两个向量在空间中的位置越接近。完全相同的向量距离为0，距离没有固定上限。
 
@@ -167,6 +237,21 @@ $$
 
 为什么点积可能偏好较长的向量？
 
+```svg
+<svg viewBox="0 0 340 220" width="100%">
+    <path d="M35 190 H320 M35 190 V15" stroke="currentColor" opacity=".5" fill="none"></path>
+    <path d="M35 190 L115 110" stroke="#2563eb" stroke-width="5"></path>
+    <path d="M35 190 L285 35" stroke="#d97706" stroke-width="3"></path>
+    <path d="M35 190 L155 70" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"></path>
+    <circle cx="115" cy="110" r="5" fill="#2563eb"></circle>
+    <circle cx="155" cy="70" r="5" fill="#16a34a"></circle>
+    <circle cx="285" cy="35" r="5" fill="#d97706"></circle>
+    <text x="62" y="101" font-size="12" fill="#2563eb">查询 Q</text>
+    <text x="110" y="58" font-size="12" fill="#16a34a">文档 A</text>
+    <text x="245" y="23" font-size="12" fill="#d97706">文档 B</text>
+  </svg>
+```
+
 虽然 A 与查询方向一致，但 B 的长度更大，仍可能获得更高的点积分数。
 
 在深度学习中，点积是一种非常基础的运算。神经网络中的矩阵乘法、Transformer 的注意力分数计算，以及许多检索系统都涉及点积。
@@ -184,11 +269,50 @@ $$
 
 它通过除以两个向量的长度，消除了向量长度对计算结果的直接影响。
 
+```svg
+<svg viewBox="0 0 110 105" width="100%">
+          <path d="M5 55 H105 M55 5 V100" stroke="currentColor" opacity=".15"></path>
+          <path d="M55 55 H99" stroke="#2563eb" stroke-width="5"></path>
+          <g transform="">
+            <path d="M55 55 H89" stroke="#16a34a" stroke-width="2.5"></path>
+            <path d="M82 51 L89 55 L82 59" fill="#16a34a"></path>
+          </g>
+          <circle cx="55" cy="55" r="3" fill="currentColor"></circle>
+          <text x="55" y="97" font-size="12" text-anchor="middle" fill="currentColor">°</text>
+        </svg>
+```
+
 1
 方向相同
 
+```svg
+<svg viewBox="0 0 110 105" width="100%">
+          <path d="M5 55 H105 M55 5 V100" stroke="currentColor" opacity=".15"></path>
+          <path d="M55 55 H99" stroke="#2563eb" stroke-width="5"></path>
+          <g transform="">
+            <path d="M55 55 H89" stroke="#16a34a" stroke-width="2.5"></path>
+            <path d="M82 51 L89 55 L82 59" fill="#16a34a"></path>
+          </g>
+          <circle cx="55" cy="55" r="3" fill="currentColor"></circle>
+          <text x="55" y="97" font-size="12" text-anchor="middle" fill="currentColor">°</text>
+        </svg>
+```
+
 0
 相互正交
+
+```svg
+<svg viewBox="0 0 110 105" width="100%">
+          <path d="M5 55 H105 M55 5 V100" stroke="currentColor" opacity=".15"></path>
+          <path d="M55 55 H99" stroke="#2563eb" stroke-width="5"></path>
+          <g transform="">
+            <path d="M55 55 H89" stroke="#16a34a" stroke-width="2.5"></path>
+            <path d="M82 51 L89 55 L82 59" fill="#16a34a"></path>
+          </g>
+          <circle cx="55" cy="55" r="3" fill="currentColor"></circle>
+          <text x="55" y="97" font-size="12" text-anchor="middle" fill="currentColor">°</text>
+        </svg>
+```
 
 -1
 方向相反
@@ -209,6 +333,44 @@ $$
 
 向量 A = (2, 0)
 向量 B
+
+```svg
+<svg viewBox="0 0 340 250" width="100%">
+
+      <path d="M62 10 V240 M45 17 H295" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M89 10 V240 M45 44 H295" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M116 10 V240 M45 71 H295" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M143 10 V240 M45 98 H295" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M170 10 V240 M45 125 H295" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M197 10 V240 M45 152 H295" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M224 10 V240 M45 179 H295" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M251 10 V240 M45 206 H295" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M278 10 V240 M45 233 H295" stroke="currentColor" opacity=".07"></path>
+
+    <path d="M20 125 H320 M170 10 V240" stroke="currentColor" opacity=".35"></path>
+    <path d="M170 125 H224" stroke="#2563eb" stroke-width="4"></path>
+    <path d="M216 120 L224 125 L216 130" fill="#2563eb"></path>
+    <path d="" stroke="#16a34a" stroke-width="3.5"></path>
+    <g transform="">
+      <path d="M-8 -5 L0 0 L-8 5" fill="#16a34a"></path>
+    </g>
+    <path d="" stroke="#d97706" stroke-dasharray="5 4" stroke-width="1.8"></path>
+
+    <text x="232" y="140" font-size="12" fill="#2563eb">A</text>
+    <text x="" y="" font-size="12" fill="#16a34a">B</text>
+    <text x="175" y="141" font-size="10" fill="currentColor">O</text>
+    <text x="315" y="118" font-size="10" fill="currentColor">x</text>
+    <text x="177" y="14" font-size="10" fill="currentColor">y</text>
+  </svg>
+```
 
 向量夹角**°**
 
@@ -260,7 +422,29 @@ $$
 
 **归一化前**
 
+```svg
+<svg viewBox="0 0 160 170" width="100%">
+          <path d="M20 150 H150 M20 150 V10" stroke="currentColor" opacity=".4"></path>
+          <path d="M20 150 L110 30" stroke="#2563eb" stroke-width="3"></path>
+          <path d="M100 35 L110 30 L108 42" fill="#2563eb"></path>
+          <path d="M20 150 L110 150 L110 30" stroke="currentColor" opacity=".2" stroke-dasharray="4 4" fill="none"></path>
+          <text x="80" y="18" font-size="12" fill="#2563eb">(3, 4)</text>
+          <text x="38" y="85" font-size="12" fill="#2563eb">长度 5</text>
+        </svg>
+```
+
 **归一化后**
+
+```svg
+<svg viewBox="0 0 160 170" width="100%">
+          <path d="M20 150 H150 M20 150 V10" stroke="currentColor" opacity=".4"></path>
+          <path d="M20 150 L110 30" stroke="currentColor" opacity=".15" stroke-dasharray="4 4"></path>
+          <path d="M20 150 L38 126" stroke="#16a34a" stroke-width="3"></path>
+          <circle cx="20" cy="150" r="30" stroke="#16a34a" stroke-dasharray="3 3" fill="none" opacity=".5"></circle>
+          <text x="45" y="117" font-size="12" fill="#16a34a">(0.6, 0.8)</text>
+          <text x="45" y="135" font-size="11" fill="#16a34a">长度 1</text>
+        </svg>
+```
 
 使用相同坐标比例绘制。归一化改变向量长度，不改变方向。
 

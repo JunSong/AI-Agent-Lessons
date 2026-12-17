@@ -10,6 +10,7 @@
 """
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -66,6 +67,144 @@ def inline(text):
     s = re.sub(r'\x00IM(\d+)\x00', _im_restore, s)
     return s
 
+# ---------------------------------------------------------------- 数据图表渲染
+
+CHART_COLORS = ('#2563eb', '#d97706', '#7c3aed', '#0a7d33')
+
+def _chart_fmt(v, series):
+    """按 series 的 valueFormat / 前缀后缀格式化数据标签与表格。"""
+    if isinstance(v, str): return v
+    try: x = float(v)
+    except (TypeError, ValueError): return str(v)
+    fmt = series.get('valueFormat', '')
+    if fmt == 'compact':
+        for unit, div in (('亿', 1e8), ('万', 1e4)):
+            if abs(x) >= div:
+                y = x / div
+                return f'{y:.1f}'.rstrip('0').rstrip('.') + unit
+        return f'{x:g}'
+    if fmt == 'integer' or x == int(x):
+        body = f'{int(round(x)):,}'
+    else:
+        body = f'{x:g}'
+    return str(series.get('valuePrefix', '')) + body + str(series.get('valueSuffix', ''))
+
+def _chart_tick(v):
+    x = float(v)
+    if abs(x) >= 1e8: return f'{x/1e8:g}亿'
+    if abs(x) >= 1e4: return f'{x/1e4:g}万'
+    if abs(x) >= 1 and x == int(x): return f'{int(x):,}'
+    return f'{x:g}'
+
+def render_chart(cfg):
+    """把 DIL <Chart> 配置渲染为离线 SVG 图表 + 可索引数据表。"""
+    try:
+        data = cfg.get('data') or []
+        series = cfg.get('series') or []
+        xkey = cfg.get('xKey') or 'x'
+        typ = str(cfg.get('chartType') or 'bar').lower()
+        if not data or not series: return ''
+        n, m = len(data), len(series)
+        cats = [str(row.get(xkey, '')) for row in data]
+        W, H = 720, 300
+        left, right, top, bottom = 62, 18, 48, 58
+        pw, ph = W - left - right, H - top - bottom
+        vals = []
+        for s in series:
+            dk = s.get('dataKey')
+            for row in data:
+                try: vals.append(float(row.get(dk, 0) or 0))
+                except (TypeError, ValueError): pass
+        ymin = float(cfg.get('yAxisMin', 0) or 0)
+        ymax = cfg.get('yAxisMax')
+        if ymax is None:
+            target = max(vals + [1]) * 1.02
+            raw = max(target - ymin, 1) / 4
+            mag = 10 ** math.floor(math.log10(raw))
+            step = next((mul * mag for mul in (1, 2, 2.5, 5, 10)
+                         if mul * mag >= raw), mag * 10)
+            ymax = ymin + step * 4
+        else:
+            ymax = float(ymax)
+        if ymax <= ymin: ymax = ymin + 1
+        def ypos(v): return top + ph - (float(v) - ymin) / (ymax - ymin) * ph
+        esc = lambda x: html.escape(str(x), quote=True)
+        parts = []
+        # 网格与刻度
+        for i in range(5):
+            y = top + ph * i / 4
+            val = ymax - (ymax - ymin) * i / 4
+            parts.append(f'<line class="chart-grid" x1="{left}" y1="{y:.1f}" x2="{W-right}" y2="{y:.1f}"/>')
+            parts.append(f'<text class="chart-label" x="{left-8}" y="{y+4:.1f}" '
+                         f'text-anchor="end">{esc(_chart_tick(val))}</text>')
+        parts.append(f'<line class="chart-axis" x1="{left}" y1="{top}" x2="{left}" y2="{top+ph}"/>')
+        parts.append(f'<line class="chart-axis" x1="{left}" y1="{top+ph}" x2="{W-right}" y2="{top+ph}"/>')
+        # 图例
+        lx = left
+        labels = []
+        for j, s in enumerate(series):
+            label = str(s.get('label') or s.get('dataKey') or f'系列{j+1}')
+            labels.append(label)
+            cls = f'chart-s{j % 4}'
+            parts.append(f'<rect class="{cls}" x="{lx}" y="12" width="11" height="11" rx="2"/>')
+            parts.append(f'<text class="chart-legend-text" x="{lx+16}" y="22">{esc(label)}</text>')
+            lx += 16 + len(label) * 12 + 20
+        if typ == 'line':
+            for j, s in enumerate(series):
+                dk = s.get('dataKey')
+                pts = []
+                for i, row in enumerate(data):
+                    x = left + (pw * i / (n-1) if n > 1 else pw/2)
+                    try: y = ypos(float(row.get(dk, 0) or 0))
+                    except (TypeError, ValueError): y = ypos(0)
+                    pts.append((x, y))
+                polyline = ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts)
+                cls = f'chart-s{j % 4}'
+                parts.append(f'<polyline class="{cls}" style="fill:none;stroke-width:2.5" points="{polyline}"/>')
+                for i, (x, y) in enumerate(pts):
+                    parts.append(f'<circle class="{cls}" cx="{x:.1f}" cy="{y:.1f}" r="3.6" stroke="var(--panel)" stroke-width="1.4"/>')
+                    if n <= 6 or i == n-1:
+                        val = _chart_fmt(data[i].get(dk, 0), s)
+                        anchor = 'end' if i == n-1 and x > W-right-40 else 'middle'
+                        parts.append(f'<text class="chart-value" x="{x:.1f}" y="{y-9:.1f}" text-anchor="{anchor}">{esc(val)}</text>')
+        else:
+            group = pw / n
+            slot = min(32, group * 0.68)
+            bw = slot / m
+            for i, row in enumerate(data):
+                cx = left + group * i + group/2
+                for j, s in enumerate(series):
+                    dk = s.get('dataKey')
+                    try: val = float(row.get(dk, 0) or 0)
+                    except (TypeError, ValueError): val = 0
+                    y = ypos(val)
+                    bx = cx - slot/2 + bw*j
+                    cls = f'chart-s{j % 4}'
+                    parts.append(f'<rect class="{cls}" x="{bx:.1f}" y="{y:.1f}" width="{bw-2:.1f}" height="{max(0, top+ph-y):.1f}" rx="2"/>')
+                    if n <= 8:
+                        txt = _chart_fmt(row.get(dk, 0), s)
+                        parts.append(f'<text class="chart-value" x="{bx+(bw-2)/2:.1f}" y="{y-5:.1f}" text-anchor="middle">{esc(txt)}</text>')
+        # X 轴分类标签
+        for i, cat in enumerate(cats):
+            x = left + (pw * i / (n-1) if typ == 'line' and n > 1 else pw * (i+0.5) / n)
+            label = cat if len(cat) <= 10 else cat[:9] + '…'
+            parts.append(f'<text class="chart-label" x="{x:.1f}" y="{H-28}" text-anchor="middle">{esc(label)}</text>')
+        aria = esc(f'{typ} 图：' + '、'.join(str(s.get('label') or s.get('dataKey') or '') for s in series))
+        svg = (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{aria}">'
+               f'<title>{aria}</title>' + ''.join(parts) + '</svg>')
+        # 可索引的数据表：SEO/GEO 友好，无 JS 也能看到具体数值
+        head = ''.join(f'<th>{esc(xkey)}</th>' for _ in [0]) + ''.join(
+            f'<th>{esc(s.get("label") or s.get("dataKey"))}</th>' for s in series)
+        rows = []
+        for row in data:
+            cells = f'<td>{esc(row.get(xkey, ""))}</td>'
+            cells += ''.join(f'<td>{esc(_chart_fmt(row.get(s.get("dataKey"), 0), s))}</td>' for s in series)
+            rows.append('<tr>' + cells + '</tr>')
+        table = f'<details class="chart-data"><summary>查看图表数据</summary><div class="table-wrap"><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></details>'
+        return f'<figure class="chart-card">{svg}{table}</figure>'
+    except Exception:
+        return ''
+
 def render_md(md):
     """一个够用的 Markdown 子集渲染器，覆盖语料中实际出现的块类型。"""
     lines = md.split('\n')
@@ -82,6 +221,16 @@ def render_md(md):
             while i < n and not lines[i].strip().startswith('```'):
                 buf.append(lines[i]); i += 1
             i += 1
+            if lang == 'svg':
+                out.append('<figure class="diagram">' + '\n'.join(buf) + '</figure>')
+                continue
+            if lang == 'chart':
+                try:
+                    out.append(render_chart(json.loads('\n'.join(buf))))
+                except Exception:
+                    out.append('<pre><code class="language-chart">'
+                               + html.escape('\n'.join(buf)) + '</code></pre>')
+                continue
             cls = f' class="language-{html.escape(lang)}"' if lang else ''
             out.append(f'<pre><code{cls}>{html.escape(chr(10).join(buf))}</code></pre>')
             continue
@@ -288,6 +437,19 @@ blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:6px 16px;co
 .math-inline{color:var(--t1)}
 .mermaid{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin:16px 0;overflow-x:auto;text-align:center}
 .mermaid svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.chart-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px 6px;margin:16px 0}
+.chart-card svg{display:block;width:100%;height:auto}
+.chart-grid{stroke:var(--border);stroke-width:1}
+.chart-axis{stroke:var(--t3);stroke-width:1}
+.chart-label{fill:var(--t2);font-size:11px}
+.chart-value{fill:var(--t1);font-size:10px}
+.chart-legend-text{fill:var(--t2);font-size:11px}
+.chart-s0{fill:#2563eb;stroke:#2563eb}.chart-s1{fill:#d97706;stroke:#d97706}.chart-s2{fill:#7c3aed;stroke:#7c3aed}.chart-s3{fill:#0a7d33;stroke:#0a7d33}
+.chart-data{margin:8px 0 10px;font-size:12px;color:var(--t3)}
+.chart-data summary{cursor:pointer;color:var(--accent)}
+.chart-data .table-wrap{margin-top:8px}
+.diagram{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin:16px 0;overflow-x:auto}
+.diagram svg{display:block;width:100%;max-width:680px;height:auto;margin:0 auto}
 .quiz{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:28px 0}
 .quiz h2{margin-top:0}
 .qa{border-top:1px solid var(--border);padding:14px 0 4px}
@@ -297,7 +459,7 @@ blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:6px 16px;co
 .qa .ans b{color:var(--t1)}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:13px}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:12px;color:var(--t3)}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#171a21;--t1:#e6e8ee;--t2:#b6bcc9;--t3:#8b93a3;--accent:#6ea8fe;--border:#2a2f3a;--code:#0b0d12}.qa .ans{color:#a5d6a7}}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#171a21;--t1:#e6e8ee;--t2:#b6bcc9;--t3:#8b93a3;--accent:#6ea8fe;--border:#2a2f3a;--code:#0b0d12}.qa .ans{color:#a5d6a7}.chart-s0{fill:#6ea8fe;stroke:#6ea8fe}.chart-s1{fill:#ffb454;stroke:#ffb454}.chart-s2{fill:#c792ea;stroke:#c792ea}.chart-s3{fill:#7ee0a1;stroke:#7ee0a1}}
 """
 
 PAGE = '''<!DOCTYPE html>

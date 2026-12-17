@@ -106,6 +106,58 @@ Embedding 通常翻译为**嵌入**或**向量嵌入**。
 
 语义向量空间
 
+```svg
+<svg viewBox="0 0 340 290" width="100%">
+
+      <path d="M35 50 H320 M65 20 V250" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M35 90 H320 M105 20 V250" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M35 130 H320 M145 20 V250" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M35 170 H320 M185 20 V250" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M35 210 H320 M225 20 V250" stroke="currentColor" opacity=".07"></path>
+
+      <path d="M35 250 H320 M265 20 V250" stroke="currentColor" opacity=".07"></path>
+
+    <path d="M35 20 V250 H325 M31 27 L35 20 L39 27 M318 246 L325 250 L318 254" stroke="currentColor" stroke-width="1.3" fill="none"></path>
+    <ellipse cx="105" cy="75" rx="64" ry="49" fill="#16a34a0d" stroke="#16a34a" stroke-dasharray="4 4"></ellipse>
+    <ellipse cx="249" cy="181" rx="65" ry="50" fill="#2563eb0d" stroke="#2563eb" stroke-dasharray="4 4"></ellipse>
+    <ellipse cx="105" cy="203" rx="55" ry="40" fill="#d977060d" stroke="#d97706" stroke-dasharray="4 4"></ellipse>
+
+      <circle cx="75" cy="58" r="4.5" fill="#16a34a"></circle>
+      <text x="83" y="51" font-size="11" fill="currentColor">苹果</text>
+
+      <circle cx="124" cy="83" r="4.5" fill="#16a34a"></circle>
+      <text x="132" y="76" font-size="11" fill="currentColor">香蕉</text>
+
+      <circle cx="92" cy="106" r="4.5" fill="#16a34a"></circle>
+      <text x="100" y="99" font-size="11" fill="currentColor">橘子</text>
+
+      <circle cx="230" cy="158" r="4.5" fill="#2563eb"></circle>
+      <text x="238" y="151" font-size="11" fill="currentColor">汽车</text>
+
+      <circle cx="266" cy="192" r="4.5" fill="#2563eb"></circle>
+      <text x="274" y="185" font-size="11" fill="currentColor">卡车</text>
+
+      <circle cx="224" cy="214" r="4.5" fill="#2563eb"></circle>
+      <text x="232" y="207" font-size="11" fill="currentColor">公交车</text>
+
+      <circle cx="77" cy="190" r="4.5" fill="#d97706"></circle>
+      <text x="85" y="183" font-size="11" fill="currentColor">电脑</text>
+
+      <circle cx="115" cy="217" r="4.5" fill="#d97706"></circle>
+      <text x="123" y="210" font-size="11" fill="currentColor">键盘</text>
+
+    <text x="105" y="17" font-size="12" fill="#16a34a" text-anchor="middle">水果</text>
+    <text x="250" y="122" font-size="12" fill="#2563eb" text-anchor="middle">交通工具</text>
+    <text x="105" y="155" font-size="12" fill="#d97706" text-anchor="middle">电子设备</text>
+    <text x="318" y="270" font-size="10" fill="currentColor" text-anchor="end">维度 1</text>
+    <text x="24" y="15" font-size="10" fill="currentColor">维度 2</text>
+  </svg>
+```
+
 人为构造的二维语义空间示意图，并非真实模型输出或降维实验结果。
 
 如果模型训练得当，语义相关的文本通常会在向量空间中具有较高的相似度。
@@ -245,6 +297,18 @@ Transformer 的注意力机制允许一个 Token 的内部表示结合其他 Tok
 
 苹果
 
+```svg
+<svg viewBox="0 0 300 45" width="100%">
+
+          <path d="" stroke="" stroke-width="1.5" fill="none" opacity=".7"></path>
+
+          <path d="" stroke="" stroke-width="1.5" fill="none" opacity=".7"></path>
+
+          <path d="" stroke="" stroke-width="1.5" fill="none" opacity=".7"></path>
+
+      </svg>
+```
+
 Transformer 上下文编码
 
 **水果相关表示**
@@ -255,6 +319,18 @@ Transformer 上下文编码
 发布
 
 手机
+
+```svg
+<svg viewBox="0 0 300 45" width="100%">
+
+          <path d="" stroke="" stroke-width="1.5" fill="none" opacity=".7"></path>
+
+          <path d="" stroke="" stroke-width="1.5" fill="none" opacity=".7"></path>
+
+          <path d="" stroke="" stroke-width="1.5" fill="none" opacity=".7"></path>
+
+      </svg>
+```
 
 Transformer 上下文编码
 
@@ -463,6 +539,28 @@ Token 3
 让查询向量与正样本向量更加接近，同时降低查询向量与负样本向量的相似度。
 
 对比学习的目标
+
+```svg
+<svg viewBox="0 0 340 220" width="100%">
+    <defs>
+      <marker id="arr29" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#16a34a"></path></marker>
+      <marker id="neg29" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#dc2626"></path></marker>
+    </defs>
+    <circle cx="170" cy="106" r="17" fill="#2563eb"></circle>
+    <text x="170" y="79" text-anchor="middle" font-size="11" fill="currentColor">查询 Query</text>
+    <circle cx="65" cy="44" r="12" fill="#16a34a"></circle>
+    <text x="65" y="22" text-anchor="middle" font-size="11" fill="currentColor">正样本</text>
+    <path d="M78 52 L149 94" stroke="#16a34a" stroke-width="2" marker-end="url(#arr29)"></path>
+    <text x="105" y="58" font-size="11" fill="#16a34a">拉近</text>
+    <circle cx="265" cy="47" r="12" fill="#dc2626"></circle>
+    <text x="265" y="25" text-anchor="middle" font-size="11" fill="currentColor">负样本</text>
+    <path d="M187 94 L251 55" stroke="#dc2626" stroke-width="2" marker-end="url(#neg29)"></path>
+    <text x="232" y="90" font-size="11" fill="#dc2626">推远</text>
+    <circle cx="222" cy="169" r="12" fill="#d97706"></circle>
+    <path d="M183 122 L211 155" stroke="#dc2626" stroke-width="2" marker-end="url(#neg29)"></path>
+    <text x="222" y="195" text-anchor="middle" font-size="11" fill="currentColor">困难负样本</text>
+  </svg>
+```
 
 拉近和推远是对训练目标的直观描述。实际训练通过损失函数、反向传播和参数更新实现。
 

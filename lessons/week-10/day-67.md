@@ -36,6 +36,41 @@ Agent 返回：
 
 但从开发者的角度来看，失败可能发生在多个环节。
 
+```svg
+<svg viewBox="0 0 340 365" width="100%">
+
+      <rect x="35" y="5" width="270" height="46" rx="6" fill="#64748b" fill-opacity=".07" stroke="#64748b"></rect>
+      <text x="170" y="23" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">用户请求</text>
+      <text x="170" y="39" text-anchor="middle" font-size="10" fill="currentColor">查询 VPN 工单</text>
+      <path d="M170 51 V63 l-4 -4 m4 4 l4 -4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="35" y="65" width="270" height="46" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="170" y="83" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">LLM 理解与规划</text>
+      <text x="170" y="99" text-anchor="middle" font-size="10" fill="currentColor">可能错误理解用户意图</text>
+      <path d="M170 111 V123 l-4 -4 m4 4 l4 -4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="35" y="125" width="270" height="46" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="170" y="143" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">工具选择与参数生成</text>
+      <text x="170" y="159" text-anchor="middle" font-size="10" fill="currentColor">可能选择错误的工具</text>
+      <path d="M170 171 V183 l-4 -4 m4 4 l4 -4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="35" y="185" width="270" height="46" rx="6" fill="#d97706" fill-opacity=".07" stroke="#d97706"></rect>
+      <text x="170" y="203" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">权限校验</text>
+      <text x="170" y="219" text-anchor="middle" font-size="10" fill="currentColor">可能缺少访问权限</text>
+      <path d="M170 231 V243 l-4 -4 m4 4 l4 -4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="35" y="245" width="270" height="46" rx="6" fill="#dc2626" fill-opacity=".07" stroke="#dc2626"></rect>
+      <text x="170" y="263" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">数据库查询</text>
+      <text x="170" y="279" text-anchor="middle" font-size="10" fill="currentColor">可能超时或连接失败</text>
+      <path d="M170 291 V303 l-4 -4 m4 4 l4 -4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="35" y="305" width="270" height="46" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="170" y="323" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">LLM 生成最终回答</text>
+      <text x="170" y="339" text-anchor="middle" font-size="10" fill="currentColor">可能错误解释查询结果</text>
+
+  </svg>
+```
+
 一次简单的 Agent 请求，可能涉及多个独立的故障点。
 
 如果系统只记录用户输入和最终输出，我们就很难判断问题发生在哪里。
@@ -56,6 +91,41 @@ Agent 返回：
 例如，监控告诉你 Agent 的任务成功率从95%下降到了70%；可观测性帮助你发现，下降是因为知识库服务升级后出现大量检索超时。
 
 ## 三、可观测性的三类核心信号
+
+```svg
+<svg viewBox="0 0 330 205" width="100%">
+    <rect x="95" y="5" width="140" height="40" rx="7" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="165" y="30" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">Agent 系统</text>
+    <path d="M165 45 V65 H55 V85 M165 65 V85 M165 65 H275 V85" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="85" width="100" height="105" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="55" y="107" font-size="13" font-weight="600" text-anchor="middle" fill="#2563eb">Logs</text>
+      <text x="55" y="124" font-size="11" text-anchor="middle" fill="currentColor">日志</text>
+
+        <rect x="20" y="139" width="70" height="4" rx="2" fill="#2563eb" opacity=".5"></rect><rect x="20" y="149" width="52" height="4" rx="2" fill="#2563eb" opacity=".5"></rect><rect x="20" y="159" width="70" height="4" rx="2" fill="#2563eb" opacity=".5"></rect><rect x="20" y="169" width="52" height="4" rx="2" fill="#2563eb" opacity=".5"></rect>
+
+        <path d="M17 174 l15 -20 14 8 14 -25 13 16 19 -20" stroke="#2563eb" stroke-width="2" fill="none"></path>
+
+      <rect x="115" y="85" width="100" height="105" rx="7" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="165" y="107" font-size="13" font-weight="600" text-anchor="middle" fill="#0d9488">Metrics</text>
+      <text x="165" y="124" font-size="11" text-anchor="middle" fill="currentColor">指标</text>
+
+        <rect x="125" y="137" width="80" height="7" rx="2" fill="#0d9488"></rect>
+        <rect x="133" y="149" width="30" height="7" rx="2" fill="#0d9488" opacity=".65"></rect>
+        <rect x="158" y="161" width="40" height="7" rx="2" fill="#0d9488" opacity=".65"></rect>
+        <rect x="170" y="173" width="22" height="7" rx="2" fill="#0d9488" opacity=".4"></rect>
+
+      <rect x="225" y="85" width="100" height="105" rx="7" stroke="#9333ea" fill="#9333ea" fill-opacity=".07"></rect>
+      <text x="275" y="107" font-size="13" font-weight="600" text-anchor="middle" fill="#9333ea">Traces</text>
+      <text x="275" y="124" font-size="11" text-anchor="middle" fill="currentColor">追踪</text>
+
+        <rect x="235" y="137" width="80" height="7" rx="2" fill="#9333ea"></rect>
+        <rect x="243" y="149" width="30" height="7" rx="2" fill="#9333ea" opacity=".65"></rect>
+        <rect x="268" y="161" width="40" height="7" rx="2" fill="#9333ea" opacity=".65"></rect>
+        <rect x="280" y="173" width="22" height="7" rx="2" fill="#9333ea" opacity=".4"></rect>
+
+  </svg>
+```
 
 发生了什么？
 整体表现如何？
@@ -137,6 +207,46 @@ Trace 用于记录一次请求在系统内部的执行过程及各操作之间�
 Agent 请求调用链
 模拟 Trace · 总耗时 2,000 ms
 
+```svg
+<svg viewBox="0 0 350 250" width="100%">
+
+      <line x1="125" x2="125" y1="22" y2="226" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="125" y="13" font-size="9" text-anchor="middle" fill="currentColor">0</text>
+
+      <line x1="177" x2="177" y1="22" y2="226" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="177" y="13" font-size="9" text-anchor="middle" fill="currentColor">500</text>
+
+      <line x1="229" x2="229" y1="22" y2="226" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="229" y="13" font-size="9" text-anchor="middle" fill="currentColor">1000</text>
+
+      <line x1="281" x2="281" y1="22" y2="226" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="281" y="13" font-size="9" text-anchor="middle" fill="currentColor">1500</text>
+
+      <line x1="333" x2="333" y1="22" y2="226" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="333" y="13" font-size="9" text-anchor="middle" fill="currentColor">2000</text>
+
+      <text x="4" y="45" font-size="10" fill="currentColor">Agent 请求</text>
+      <rect x="125" y="31" width="208" height="18" rx="3" fill="#64748b" opacity=".85"></rect>
+
+      <text x="14" y="77" font-size="10" fill="currentColor">模型规划</text>
+      <rect x="125" y="63" width="52" height="18" rx="3" fill="#2563eb" opacity=".85"></rect>
+
+      <text x="14" y="109" font-size="10" fill="currentColor">权限校验</text>
+      <rect x="177" y="95" width="5.2" height="18" rx="3" fill="#0d9488" opacity=".85"></rect>
+
+      <text x="14" y="141" font-size="10" fill="currentColor">工具调用</text>
+      <rect x="182.2" y="127" width="104" height="18" rx="3" fill="#d97706" opacity=".85"></rect>
+
+      <text x="24" y="173" font-size="10" fill="currentColor">数据库查询</text>
+      <rect x="187.4" y="159" width="93.6" height="18" rx="3" fill="#dc2626" opacity=".85"></rect>
+
+      <text x="14" y="205" font-size="10" fill="currentColor">生成回答</text>
+      <rect x="286.2" y="191" width="46.8" height="18" rx="3" fill="#2563eb" opacity=".85"></rect>
+
+    <text x="333" y="244" text-anchor="end" font-size="9" fill="currentColor">ms</text>
+  </svg>
+```
+
 通过瀑布图可以发现，数据库查询是本次请求中耗时较长的操作。
 
 这种图称为 Trace Waterfall，即调用链瀑布图。
@@ -160,6 +270,38 @@ Span 表示追踪过程中的一个具体操作。
 例如调用大模型、检索知识库、执行 SQL、调用工具或生成最终回答，都可以分别创建 Span。
 
 一个 Trace 通常包含多个 Span。
+
+```svg
+<svg viewBox="0 0 340 285" width="100%">
+    <rect x="5" y="5" width="330" height="275" rx="9" stroke="#94a3b8" stroke-dasharray="5 4" fill="none"></rect>
+    <text x="18" y="25" font-size="11" fill="currentColor">Trace ID: abc123</text>
+    <rect x="85" y="40" width="170" height="48" rx="6" fill="#2563eb" fill-opacity=".09" stroke="#2563eb"></rect>
+    <text x="170" y="59" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Agent 请求</text>
+    <text x="170" y="76" text-anchor="middle" font-size="10" fill="currentColor">Span ID: S1</text>
+    <path d="M170 88 V110 H60 V130 M170 110 V130 M170 110 H280 V130" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="12" y="130" width="96" height="65" rx="6" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="60" y="148" text-anchor="middle" font-size="11" fill="currentColor">模型规划</text>
+      <text x="60" y="165" text-anchor="middle" font-size="10" fill="currentColor">ID: S2</text>
+      <text x="60" y="181" text-anchor="middle" font-size="9" fill="currentColor">Parent: S1</text>
+
+      <rect x="122" y="130" width="96" height="65" rx="6" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="170" y="148" text-anchor="middle" font-size="11" fill="currentColor">权限校验</text>
+      <text x="170" y="165" text-anchor="middle" font-size="10" fill="currentColor">ID: S3</text>
+      <text x="170" y="181" text-anchor="middle" font-size="9" fill="currentColor">Parent: S1</text>
+
+      <rect x="232" y="130" width="96" height="65" rx="6" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="280" y="148" text-anchor="middle" font-size="11" fill="currentColor">工具调用</text>
+      <text x="280" y="165" text-anchor="middle" font-size="10" fill="currentColor">ID: S4</text>
+      <text x="280" y="181" text-anchor="middle" font-size="9" fill="currentColor">Parent: S1</text>
+
+    <path d="M280 195 V215" stroke="#94a3b8"></path>
+    <rect x="232" y="215" width="96" height="54" rx="6" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="280" y="231" font-size="11" text-anchor="middle" fill="currentColor">数据库查询</text>
+    <text x="280" y="246" font-size="10" text-anchor="middle" fill="currentColor">ID: S5</text>
+    <text x="280" y="260" font-size="9" text-anchor="middle" fill="currentColor">Parent: S4</text>
+  </svg>
+```
 
 | 字段 | 作用 |
 |---|---|
@@ -443,6 +585,33 @@ agent
 
 串行与并行调用耗时实验
 
+```svg
+<svg viewBox="0 0 320 140" width="100%">
+
+      <line x1="80" x2="80" y1="22" y2="122" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="80" y="13" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+
+      <line x1="135" x2="135" y1="22" y2="122" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="135" y="13" font-size="10" text-anchor="middle" fill="currentColor">50</text>
+
+      <line x1="190" x2="190" y1="22" y2="122" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="190" y="13" font-size="10" text-anchor="middle" fill="currentColor">100</text>
+
+      <line x1="245" x2="245" y1="22" y2="122" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="245" y="13" font-size="10" text-anchor="middle" fill="currentColor">150</text>
+
+      <line x1="300" x2="300" y1="22" y2="122" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="300" y="13" font-size="10" text-anchor="middle" fill="currentColor">200</text>
+
+    <text x="5" y="44" font-size="11" fill="currentColor">根任务</text>
+    <rect x="80" y="29" width="" height="22" rx="4" fill="#64748b"></rect>
+    <text x="5" y="79" font-size="11" fill="currentColor">工具 A</text>
+    <rect x="80" y="64" width="110" height="22" rx="4" fill="#2563eb"></rect>
+    <text x="5" y="114" font-size="11" fill="currentColor">工具 B</text>
+    <rect x="" y="99" width="110" height="22" rx="4" fill="#0d9488"></rect>
+  </svg>
+```
+
 子操作耗时之和200 ms
 理想端到端耗时ms
 
@@ -457,6 +626,45 @@ agent
 当 Agent 系统逐渐复杂之后，我们不应该继续自行维护整套追踪基础设施。
 
 可以考虑使用 OpenTelemetry 等标准化方案。
+
+```svg
+<svg viewBox="0 0 340 330" width="100%">
+
+      <rect x="5" y="8" width="102" height="48" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="56" y="27" font-size="11" text-anchor="middle" fill="currentColor">Agent 服务</text>
+      <text x="56" y="43" font-size="9" text-anchor="middle" fill="currentColor">Instrumentation</text>
+
+      <rect x="119" y="8" width="102" height="48" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="27" font-size="11" text-anchor="middle" fill="currentColor">模型网关</text>
+      <text x="170" y="43" font-size="9" text-anchor="middle" fill="currentColor">Instrumentation</text>
+
+      <rect x="233" y="8" width="102" height="48" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="284" y="27" font-size="11" text-anchor="middle" fill="currentColor">工具服务</text>
+      <text x="284" y="43" font-size="9" text-anchor="middle" fill="currentColor">Instrumentation</text>
+
+    <path d="M56 56 V77 H170 V95 M170 56 V95 M284 56 V77 H170" fill="none" stroke="#94a3b8"></path>
+    <rect x="50" y="95" width="240" height="60" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="170" y="119" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">OpenTelemetry Collector</text>
+    <text x="170" y="138" font-size="10" text-anchor="middle" fill="currentColor">接收 · 处理 · 采样 · 导出</text>
+    <path d="M170 155 V177 H56 V195 M170 177 V195 M170 177 H284 V195" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="5" y="195" width="102" height="52" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="56" y="215" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Loki</text>
+      <text x="56" y="232" font-size="10" text-anchor="middle" fill="currentColor">日志存储</text>
+
+      <rect x="119" y="195" width="102" height="52" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="170" y="215" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Prometheus</text>
+      <text x="170" y="232" font-size="10" text-anchor="middle" fill="currentColor">指标存储</text>
+
+      <rect x="233" y="195" width="102" height="52" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="284" y="215" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Tempo</text>
+      <text x="284" y="232" font-size="10" text-anchor="middle" fill="currentColor">追踪存储</text>
+
+    <path d="M56 247 V262 H170 V280 M170 247 V280 M284 247 V262 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="70" y="280" width="200" height="40" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="170" y="305" font-size="12" text-anchor="middle" fill="currentColor">Grafana 可视化与分析</text>
+  </svg>
+```
 
 一种可选的生产级架构示例，具体接入方式取决于组件版本和部署配置。
 

@@ -45,6 +45,12 @@ license: CC-BY-NC-SA-4.0
 复杂任务
 分析客户投诉并提出建议
 
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M160 0 V15 H40 V35 M160 15 H120 V35 M160 15 H200 V35 M160 15 H280 V35" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
+
 获取工单
 
 统计分类
@@ -84,6 +90,30 @@ license: CC-BY-NC-SA-4.0
 并不是所有子任务都必须按照固定顺序执行。
 
 例如，获取工单之后，统计投诉类型和识别高风险工单可以分别执行。生成最终报告则必须等待这两个任务完成。
+
+```svg
+<svg viewBox="0 0 340 280" width="100%">
+
+      <rect x="100" y="5" width="140" height="36" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="170" y="28" font-size="12" text-anchor="middle" fill="currentColor">获取工单数据</text>
+
+      <rect x="10" y="90" width="145" height="36" rx="7" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+      <text x="82.5" y="113" font-size="12" text-anchor="middle" fill="currentColor">统计投诉类型</text>
+
+      <rect x="185" y="90" width="145" height="36" rx="7" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+      <text x="257.5" y="113" font-size="12" text-anchor="middle" fill="currentColor">识别高风险工单</text>
+
+      <rect x="100" y="175" width="140" height="36" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="170" y="198" font-size="12" text-anchor="middle" fill="currentColor">汇总分析报告</text>
+
+      <rect x="100" y="240" width="140" height="36" rx="7" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+      <text x="170" y="263" font-size="12" text-anchor="middle" fill="currentColor">验证并返回结果</text>
+
+    <path d="M170 41 V62 H82 V90 M170 62 H257 V90 M82 126 V149 H170 V175 M257 126 V149 H170 M170 211 V240" stroke="currentColor" opacity=".65" stroke-width="1.5" fill="none"></path>
+    <text x="170" y="80" font-size="10" text-anchor="middle" fill="currentColor">可并行</text>
+    <text x="170" y="165" font-size="10" text-anchor="middle" fill="currentColor">等待依赖完成</text>
+  </svg>
+```
 
 工单分析任务依赖图（DAG）
 
@@ -147,6 +177,24 @@ license: CC-BY-NC-SA-4.0
 
 **方式二：ReAct 风格的迭代执行**
 
+```svg
+<svg viewBox="0 0 320 105" width="100%">
+
+        <rect x="5" y="8" width="90" height="36" rx="6" fill="#2563eb12" stroke="#648bc8"></rect>
+        <text x="50" y="30" text-anchor="middle" font-size="13" fill="currentColor">决策</text>
+
+        <rect x="115" y="8" width="90" height="36" rx="6" fill="#2563eb12" stroke="#648bc8"></rect>
+        <text x="160" y="30" text-anchor="middle" font-size="13" fill="currentColor">行动</text>
+
+        <rect x="225" y="8" width="90" height="36" rx="6" fill="#2563eb12" stroke="#648bc8"></rect>
+        <text x="270" y="30" text-anchor="middle" font-size="13" fill="currentColor">观察</text>
+
+      <path d="M95 26 H115 M205 26 H225 M270 44 V75 H50 V44" stroke="currentColor" fill="none"></path>
+      <path d="M109 22 L115 26 L109 30 M219 22 L225 26 L219 30 M46 50 L50 44 L54 50" stroke="currentColor" fill="none"></path>
+      <text x="160" y="91" font-size="11" text-anchor="middle" fill="currentColor">根据观察结果继续决策</text>
+    </svg>
+```
+
 适合探索性任务，例如故障排查、资料研究。灵活性更高，但模型调用次数和执行路径更难预测。
 
 **方式三：Plan-and-Replan（规划与动态调整）**
@@ -186,6 +234,10 @@ Agent 需要自动完成统计与风险识别。
 ---
 
 投诉类型分布
+
+```chart
+{"chartType":"bar","xKey":"category","series":[{"dataKey":"count","label":"工单数量","axisLabel":"工单数量","valueSuffix":" 条"}],"yAxisMin":0,"yAxisMax":4,"data":[{"category":"物流","count":3},{"category":"退款","count":2},{"category":"商品质量","count":1}]}
+```
 
 教学模拟数据，并非真实企业运营数据。
 
@@ -917,6 +969,12 @@ OK
 **LLM Planner**
 动态生成计划
 
+```svg
+<svg viewBox="0 0 320 38" width="100%">
+    <path d="M80 0 V15 H160 V38 M240 0 V15 H160" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg>
+```
+
 **统一任务计划结构**
 list[Task]
 
@@ -990,6 +1048,12 @@ class LLMPlanner:
 
 Agent 核心原理
 W3 · Day15—Day21
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
 
 **认知基础**
 

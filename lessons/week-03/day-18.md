@@ -46,6 +46,38 @@ license: CC-BY-NC-SA-4.0
 
 一个订单从创建到完成，通常会经历多个状态。
 
+```svg
+<svg viewBox="0 0 340 245" width="100%">
+    <defs><marker id="order18" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="5" y="10" width="90" height="48" rx="8" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+      <text x="50" y="39" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">待支付</text>
+
+      <rect x="125" y="10" width="90" height="48" rx="8" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+      <text x="170" y="39" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">已支付</text>
+
+      <rect x="245" y="10" width="90" height="48" rx="8" fill="#7c3aed" fill-opacity=".12" stroke="#7c3aed"></rect>
+      <text x="290" y="39" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">已发货</text>
+
+      <rect x="245" y="130" width="90" height="48" rx="8" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"></rect>
+      <text x="290" y="159" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">已完成</text>
+
+      <rect x="5" y="130" width="90" height="48" rx="8" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+      <text x="50" y="159" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">已取消</text>
+
+    <path d="M95 34 H122 M215 34 H242 M290 58 V127 M50 58 V127" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#order18)"></path>
+    <text x="110" y="25" font-size="10" text-anchor="middle" fill="currentColor">支付</text>
+    <text x="230" y="25" font-size="10" text-anchor="middle" fill="currentColor">发货</text>
+    <text x="283" y="95" font-size="11" text-anchor="end" fill="currentColor">确认收货</text>
+    <text x="60" y="95" font-size="11" fill="currentColor">取消</text>
+    <path d="M245 154 H99" stroke="#dc2626" stroke-dasharray="5 4"></path>
+    <circle cx="170" cy="154" r="10" fill="#dc2626"></circle>
+    <path d="M165 149 L175 159 M175 149 L165 159" stroke="white" stroke-width="2"></path>
+    <text x="170" y="193" text-anchor="middle" fill="#dc2626" font-size="12">禁止已完成订单直接变成已取消</text>
+    <text x="170" y="222" text-anchor="middle" font-size="11" fill="currentColor">退款等其他业务流程需要独立定义</text>
+  </svg>
+```
+
 简化的订单状态机：不是任意两个状态之间都允许转换。
 
 我们不会允许一个尚未支付的订单直接变成已发货，也不会允许一个已经完成的订单随意回到待支付状态。
@@ -141,11 +173,67 @@ task.status = "completed"
 
 假设系统存在三个模块：
 
+```svg
+<svg viewBox="0 0 340 240" width="100%">
+
+      <rect x="5" y="8" width="100" height="40" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+      <text x="55" y="33" text-anchor="middle" font-size="12" fill="currentColor">API 服务</text>
+
+      <rect x="120" y="8" width="100" height="40" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+      <text x="170" y="33" text-anchor="middle" font-size="12" fill="currentColor">Worker</text>
+
+      <rect x="235" y="8" width="100" height="40" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+      <text x="285" y="33" text-anchor="middle" font-size="12" fill="currentColor">审批服务</text>
+
+    <path d="M55 48 V80 L170 110 M170 48 V110 M285 48 V80 L170 110" stroke="#dc2626" stroke-width="1.5" fill="none"></path>
+    <rect x="80" y="110" width="180" height="60" rx="9" fill="#dc2626" fill-opacity=".1" stroke="#dc2626"></rect>
+    <text x="170" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">task.status</text>
+    <text x="170" y="153" text-anchor="middle" font-size="12" fill="currentColor">各模块直接修改</text>
+    <text x="170" y="195" text-anchor="middle" fill="#dc2626" font-size="12">非法转换 · 并发覆盖 · 状态不一致</text>
+    <text x="170" y="219" text-anchor="middle" fill="currentColor" font-size="11">没有统一的业务约束入口</text>
+  </svg>
+```
+
 例如，用户已经取消任务，但 Worker 在稍后完成工具调用，并将任务状态修改为 `completed`。
 
 最终数据库中的状态取决于哪个模块最后写入，而不是业务规则。
 
 正确的设计应该是：
+
+```svg
+<svg viewBox="0 0 340 265" width="100%">
+    <defs><marker id="fsm18" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="5" y="5" width="100" height="35" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+      <text x="55" y="27" text-anchor="middle" font-size="12" fill="currentColor">API 服务</text>
+
+      <rect x="120" y="5" width="100" height="35" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+      <text x="170" y="27" text-anchor="middle" font-size="12" fill="currentColor">Worker</text>
+
+      <rect x="235" y="5" width="100" height="35" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+      <text x="285" y="27" text-anchor="middle" font-size="12" fill="currentColor">审批服务</text>
+
+    <path d="M55 40 V60 H170 V76 M170 40 V76 M285 40 V60 H170" stroke="#94a3b8" fill="none" marker-end="url(#fsm18)"></path>
+    <rect x="20" y="78" width="300" height="112" rx="9" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+    <text x="170" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">状态机服务</text>
+
+      <rect x="30" y="110" width="135" height="29" rx="5" fill="#2563eb" fill-opacity=".13"></rect>
+      <text x="97.5" y="129" text-anchor="middle" font-size="11" fill="currentColor">检查当前状态</text>
+
+      <rect x="175" y="110" width="135" height="29" rx="5" fill="#2563eb" fill-opacity=".13"></rect>
+      <text x="242.5" y="129" text-anchor="middle" font-size="11" fill="currentColor">验证事件与权限</text>
+
+      <rect x="30" y="146" width="135" height="29" rx="5" fill="#2563eb" fill-opacity=".13"></rect>
+      <text x="97.5" y="165" text-anchor="middle" font-size="11" fill="currentColor">执行合法转换</text>
+
+      <rect x="175" y="146" width="135" height="29" rx="5" fill="#2563eb" fill-opacity=".13"></rect>
+      <text x="242.5" y="165" text-anchor="middle" font-size="11" fill="currentColor">记录状态历史</text>
+
+    <path d="M170 190 V211" stroke="#94a3b8" marker-end="url(#fsm18)"></path>
+    <rect x="80" y="213" width="180" height="42" rx="7" fill="#0d9488"></rect>
+    <text x="170" y="239" text-anchor="middle" font-size="13" fill="white">数据库 · 原子状态更新</text>
+  </svg>
+```
 
 所有模块不再直接决定新的状态，而是提交事件，由统一的状态机检查并执行转换。
 
@@ -170,6 +258,50 @@ task.status = "completed"
 终态意味着当前任务的生命周期已经结束。如果需要重新执行，可以创建新的任务实例，而不是随意修改原任务状态。
 
 ### 4.2 完整状态转换图
+
+```svg
+<svg viewBox="0 0 340 365" width="100%">
+    <defs><marker id="life18" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="110" y="5" width="120" height="48" rx="7" fill="#64748b" fill-opacity=".13" stroke="#64748b"></rect>
+      <text x="170" y="24" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">PENDING</text>
+      <text x="170" y="41" font-size="11" text-anchor="middle" fill="currentColor">待启动</text>
+
+      <rect x="110" y="85" width="120" height="48" rx="7" fill="#2563eb" fill-opacity=".13" stroke="#2563eb"></rect>
+      <text x="170" y="104" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">RUNNING</text>
+      <text x="170" y="121" font-size="11" text-anchor="middle" fill="currentColor">运行中</text>
+
+      <rect x="3" y="175" width="140" height="48" rx="7" fill="#d97706" fill-opacity=".13" stroke="#d97706"></rect>
+      <text x="73" y="194" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">WAITING_APPROVAL</text>
+      <text x="73" y="211" font-size="11" text-anchor="middle" fill="currentColor">等待审批</text>
+
+      <rect x="215" y="175" width="120" height="48" rx="7" fill="#7c3aed" fill-opacity=".13" stroke="#7c3aed"></rect>
+      <text x="275" y="194" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">PAUSED</text>
+      <text x="275" y="211" font-size="11" text-anchor="middle" fill="currentColor">已暂停</text>
+
+      <rect x="3" y="305" width="106" height="48" rx="7" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+      <text x="56" y="324" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">COMPLETED</text>
+      <text x="56" y="341" font-size="11" text-anchor="middle" fill="currentColor">已完成</text>
+
+      <rect x="117" y="305" width="106" height="48" rx="7" fill="#dc2626" fill-opacity=".13" stroke="#dc2626"></rect>
+      <text x="170" y="324" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">FAILED</text>
+      <text x="170" y="341" font-size="11" text-anchor="middle" fill="currentColor">已失败</text>
+
+      <rect x="231" y="305" width="106" height="48" rx="7" fill="#64748b" fill-opacity=".13" stroke="#64748b"></rect>
+      <text x="284" y="324" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">CANCELLED</text>
+      <text x="284" y="341" font-size="11" text-anchor="middle" fill="currentColor">已取消</text>
+
+    <path d="M170 53 V82 M125 133 L65 172 M92 175 L150 136 M215 133 L270 172 M294 175 L228 136 M170 133 V302 M110 109 H17 V278 H56 V302 M230 109 H327 V278 H284 V302" fill="none" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#life18)"></path>
+    <text x="180" y="71" font-size="10" fill="currentColor">START</text>
+    <text x="64" y="144" font-size="10" fill="currentColor">REQUEST</text>
+    <text x="112" y="164" font-size="10" fill="currentColor">APPROVE</text>
+    <text x="261" y="144" font-size="10" fill="currentColor">PAUSE</text>
+    <text x="280" y="165" font-size="10" fill="currentColor">RESUME</text>
+    <text x="24" y="265" font-size="10" fill="currentColor">COMPLETE</text>
+    <text x="180" y="265" font-size="10" fill="currentColor">FAIL</text>
+    <text x="273" y="265" font-size="10" fill="currentColor">CANCEL</text>
+  </svg>
+```
 
 主要转换示意。为保持图示清晰，部分取消、失败和拒绝审批分支未绘制，完整规则以下表为准。
 
@@ -240,6 +372,50 @@ Agent 生命周期实验台
 这是本课最重要的架构知识。
 
 Agent Loop 解决的是任务如何持续推进，状态机解决的是任务在什么情况下允许推进。
+
+```svg
+<svg viewBox="0 0 340 385" width="100%">
+    <defs><marker id="arch18" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+    <rect x="85" y="5" width="170" height="34" rx="6" fill="#64748b"></rect>
+    <text x="170" y="26" font-size="12" fill="white" text-anchor="middle">用户任务 / 外部事件</text>
+    <path d="M170 39 V56" stroke="#94a3b8" marker-end="url(#arch18)"></path>
+    <rect x="15" y="58" width="310" height="80" rx="8" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="170" y="79" text-anchor="middle" fill="#2563eb" font-size="14" font-weight="bold">任务状态机</text>
+
+      <rect x="25" y="91" width="94" height="29" rx="5" fill="#2563eb" fill-opacity=".16"></rect>
+      <text x="72" y="110" text-anchor="middle" font-size="11" fill="currentColor">状态检查</text>
+
+      <rect x="123" y="91" width="94" height="29" rx="5" fill="#2563eb" fill-opacity=".16"></rect>
+      <text x="170" y="110" text-anchor="middle" font-size="11" fill="currentColor">事件校验</text>
+
+      <rect x="221" y="91" width="94" height="29" rx="5" fill="#2563eb" fill-opacity=".16"></rect>
+      <text x="268" y="110" text-anchor="middle" font-size="11" fill="currentColor">权限检查</text>
+
+    <path d="M170 138 V159" stroke="#94a3b8" marker-end="url(#arch18)"></path>
+    <text x="181" y="152" font-size="10" fill="currentColor">允许运行</text>
+    <rect x="15" y="160" width="310" height="130" rx="8" fill="#7c3aed" fill-opacity=".06" stroke="#7c3aed"></rect>
+    <text x="170" y="181" text-anchor="middle" fill="#7c3aed" font-size="14" font-weight="bold">Agent Loop</text>
+
+      <rect x="28" y="195" width="128" height="30" rx="5" fill="#7c3aed"></rect>
+      <text x="92" y="214" text-anchor="middle" font-size="12" fill="white">Observe</text>
+
+      <rect x="183" y="195" width="128" height="30" rx="5" fill="#7c3aed"></rect>
+      <text x="247" y="214" text-anchor="middle" font-size="12" fill="white">Decide</text>
+
+      <rect x="28" y="237" width="128" height="30" rx="5" fill="#7c3aed"></rect>
+      <text x="92" y="256" text-anchor="middle" font-size="12" fill="white">Act</text>
+
+      <rect x="183" y="237" width="128" height="30" rx="5" fill="#7c3aed"></rect>
+      <text x="247" y="256" text-anchor="middle" font-size="12" fill="white">Update</text>
+
+    <path d="M156 210 H180 M247 225 V235 M183 252 H159 M92 237 V228" stroke="#94a3b8" fill="none" marker-end="url(#arch18)"></path>
+    <path d="M325 225 H335 V98 H327" stroke="#d97706" stroke-width="1.5" fill="none" marker-end="url(#arch18)"></path>
+    <path d="M170 290 V313" stroke="#94a3b8" marker-end="url(#arch18)"></path>
+    <rect x="15" y="315" width="310" height="58" rx="8" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="170" y="337" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">持久化存储</text>
+    <text x="170" y="356" text-anchor="middle" font-size="11" fill="currentColor">任务状态 · Checkpoint · Trace</text>
+  </svg>
+```
 
 假设 Agent 正在处理任务，每次进入下一轮循环之前，都应该检查任务状态。
 
@@ -668,6 +844,45 @@ class TaskStore:
 
 Worker A 和 Worker B 同时读取到了这个状态。
 
+```svg
+<svg viewBox="0 0 340 320" width="100%">
+    <defs><marker id="cas18" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="6" y="5" width="98" height="30" rx="6" fill="#64748b" fill-opacity=".14" stroke="#64748b"></rect>
+      <text x="55" y="24" text-anchor="middle" font-size="12" fill="currentColor">Worker A</text>
+      <path d="M55 35 V310" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="121" y="5" width="98" height="30" rx="6" fill="#64748b" fill-opacity=".14" stroke="#64748b"></rect>
+      <text x="170" y="24" text-anchor="middle" font-size="12" fill="currentColor">数据库</text>
+      <path d="M170 35 V310" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="236" y="5" width="98" height="30" rx="6" fill="#64748b" fill-opacity=".14" stroke="#64748b"></rect>
+      <text x="285" y="24" text-anchor="middle" font-size="12" fill="currentColor">Worker B</text>
+      <path d="M285 35 V310" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <text x="112.5" y="57" font-size="10" text-anchor="middle" fill="#64748b">RUNNING · v1</text>
+      <path d="M170 65 H55" stroke="#64748b" stroke-width="1.4" marker-end="url(#cas18)"></path>
+
+      <text x="227.5" y="92" font-size="10" text-anchor="middle" fill="#64748b">RUNNING · v1</text>
+      <path d="M170 100 H285" stroke="#64748b" stroke-width="1.4" marker-end="url(#cas18)"></path>
+
+      <text x="112.5" y="137" font-size="10" text-anchor="middle" fill="#2563eb">CANCEL · v1</text>
+      <path d="M55 145 H170" stroke="#2563eb" stroke-width="1.4" marker-end="url(#cas18)"></path>
+
+      <text x="112.5" y="172" font-size="10" text-anchor="middle" fill="#0d9488">成功 · v2</text>
+      <path d="M170 180 H55" stroke="#0d9488" stroke-width="1.4" marker-end="url(#cas18)"></path>
+
+      <text x="227.5" y="217" font-size="10" text-anchor="middle" fill="#2563eb">COMPLETE · v1</text>
+      <path d="M285 225 H170" stroke="#2563eb" stroke-width="1.4" marker-end="url(#cas18)"></path>
+
+      <text x="227.5" y="252" font-size="10" text-anchor="middle" fill="#dc2626">版本冲突</text>
+      <path d="M170 260 H285" stroke="#dc2626" stroke-width="1.4" marker-end="url(#cas18)"></path>
+
+    <rect x="90" y="286" width="160" height="27" rx="5" fill="#0d9488" fill-opacity=".12"></rect>
+    <text x="170" y="304" font-size="11" text-anchor="middle" fill="currentColor">最终状态 CANCELLED · v2</text>
+  </svg>
+```
+
 Worker A 先取消任务，数据库状态变成 `CANCELLED`，版本变成 2。
 
 Worker B 仍然试图使用版本 1 完成任务，系统发现版本不匹配，因此拒绝修改。
@@ -989,9 +1204,47 @@ python -m unittest -v
 
 **状态持久化**
 
+```svg
+<svg viewBox="0 0 150 125" width="100%">
+        <rect x="10" y="10" width="130" height="100" rx="7" fill="#2563eb" fill-opacity=".09" stroke="#2563eb"></rect>
+
+          <rect x="20" y="20" width="110" height="23" rx="4" fill="#2563eb" fill-opacity=".15"></rect>
+          <text x="75" y="35" text-anchor="middle" font-size="11" fill="currentColor">Task ID</text>
+
+          <rect x="20" y="49" width="110" height="23" rx="4" fill="#2563eb" fill-opacity=".15"></rect>
+          <text x="75" y="64" text-anchor="middle" font-size="11" fill="currentColor">State</text>
+
+          <rect x="20" y="78" width="110" height="23" rx="4" fill="#2563eb" fill-opacity=".15"></rect>
+          <text x="75" y="93" text-anchor="middle" font-size="11" fill="currentColor">Version</text>
+
+      </svg>
+```
+
 回答：任务目前处于什么状态？
 
 **Checkpoint**
+
+```svg
+<svg viewBox="0 0 150 125" width="100%">
+        <rect x="10" y="5" width="130" height="115" rx="7" fill="#0d9488" fill-opacity=".09" stroke="#0d9488"></rect>
+
+          <rect x="20" y="12" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
+          <text x="75" y="24" text-anchor="middle" font-size="10" fill="currentColor">执行步骤</text>
+
+          <rect x="20" y="33" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
+          <text x="75" y="45" text-anchor="middle" font-size="10" fill="currentColor">消息上下文</text>
+
+          <rect x="20" y="54" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
+          <text x="75" y="66" text-anchor="middle" font-size="10" fill="currentColor">工具调用记录</text>
+
+          <rect x="20" y="75" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
+          <text x="75" y="87" text-anchor="middle" font-size="10" fill="currentColor">中间结果</text>
+
+          <rect x="20" y="96" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
+          <text x="75" y="108" text-anchor="middle" font-size="10" fill="currentColor">待执行操作</text>
+
+      </svg>
+```
 
 回答：任务应该从哪里继续执行？
 
@@ -1023,6 +1276,27 @@ python -m unittest -v
 
 更完善的设计可以增加一个 `CANCELLING` 状态：
 
+```svg
+<svg viewBox="0 0 340 115" width="100%">
+
+      <rect x="3" y="12" width="100" height="55" rx="7" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+      <text x="53" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">RUNNING</text>
+      <text x="53" y="52" text-anchor="middle" font-size="11" fill="currentColor">执行中</text>
+
+      <rect x="120" y="12" width="100" height="55" rx="7" fill="#d97706" fill-opacity=".12" stroke="#d97706"></rect>
+      <text x="170" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">CANCELLING</text>
+      <text x="170" y="52" text-anchor="middle" font-size="11" fill="currentColor">正在取消</text>
+
+      <rect x="237" y="12" width="100" height="55" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+      <text x="287" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">CANCELLED</text>
+      <text x="287" y="52" text-anchor="middle" font-size="11" fill="currentColor">已取消</text>
+
+    <path d="M103 39 H117 M220 39 H234" stroke="#94a3b8" stroke-width="1.5"></path>
+    <path d="M112 35 L117 39 L112 43 M229 35 L234 39 L229 43" stroke="#94a3b8" fill="none"></path>
+    <text x="170" y="92" text-anchor="middle" font-size="11" fill="currentColor">发出取消信号 → 等待执行者确认停止</text>
+  </svg>
+```
+
 这样，系统就不会在工具仍然执行的情况下，过早向用户宣称任务已经停止。
 
 ---
@@ -1036,6 +1310,52 @@ python -m unittest -v
 不要只增加一个枚举值就认为功能已经完成。还需要修改转换表，并增加相应的测试用例。
 
 ## 十五、本课知识总结
+
+```svg
+<svg viewBox="0 0 340 310" width="100%">
+    <rect x="85" y="5" width="170" height="42" rx="8" fill="#7c3aed"></rect>
+    <text x="170" y="23" font-size="14" font-weight="bold" fill="white" text-anchor="middle">Agent 状态机</text>
+    <text x="170" y="39" font-size="10" fill="white" text-anchor="middle">生命周期控制</text>
+    <path d="M170 47 V65 H82 V78 M170 65 H258 V78" fill="none" stroke="#94a3b8"></path>
+    <rect x="8" y="78" width="148" height="32" rx="6" fill="#2563eb"></rect>
+    <rect x="184" y="78" width="148" height="32" rx="6" fill="#0d9488"></rect>
+    <text x="82" y="98" text-anchor="middle" font-size="12" fill="white">核心模型</text>
+    <text x="258" y="98" text-anchor="middle" font-size="12" fill="white">工程保障</text>
+
+      <rect x="8" y="122" width="148" height="25" rx="5" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="82" y="138" font-size="11" text-anchor="middle" fill="currentColor">State 状态</text>
+
+      <rect x="8" y="153" width="148" height="25" rx="5" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="82" y="169" font-size="11" text-anchor="middle" fill="currentColor">Event 事件</text>
+
+      <rect x="8" y="184" width="148" height="25" rx="5" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="82" y="200" font-size="11" text-anchor="middle" fill="currentColor">Transition 转换</text>
+
+      <rect x="8" y="215" width="148" height="25" rx="5" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="82" y="231" font-size="11" text-anchor="middle" fill="currentColor">Guard 守卫条件</text>
+
+      <rect x="8" y="246" width="148" height="25" rx="5" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="82" y="262" font-size="11" text-anchor="middle" fill="currentColor">Action 副作用</text>
+
+      <rect x="184" y="122" width="148" height="25" rx="5" fill="#0d9488" fill-opacity=".1"></rect>
+      <text x="258" y="138" font-size="11" text-anchor="middle" fill="currentColor">统一转换入口</text>
+
+      <rect x="184" y="153" width="148" height="25" rx="5" fill="#0d9488" fill-opacity=".1"></rect>
+      <text x="258" y="169" font-size="11" text-anchor="middle" fill="currentColor">权限校验</text>
+
+      <rect x="184" y="184" width="148" height="25" rx="5" fill="#0d9488" fill-opacity=".1"></rect>
+      <text x="258" y="200" font-size="11" text-anchor="middle" fill="currentColor">事务与版本控制</text>
+
+      <rect x="184" y="215" width="148" height="25" rx="5" fill="#0d9488" fill-opacity=".1"></rect>
+      <text x="258" y="231" font-size="11" text-anchor="middle" fill="currentColor">持久化与恢复</text>
+
+      <rect x="184" y="246" width="148" height="25" rx="5" fill="#0d9488" fill-opacity=".1"></rect>
+      <text x="258" y="262" font-size="11" text-anchor="middle" fill="currentColor">历史与审计</text>
+
+    <rect x="8" y="285" width="324" height="22" rx="5" fill="#d97706" fill-opacity=".13"></rect>
+    <text x="170" y="300" font-size="11" text-anchor="middle" fill="currentColor">模型可以提出行动，但不能绕过状态机</text>
+  </svg>
+```
 
 请记住这三个区别：
 

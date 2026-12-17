@@ -37,6 +37,44 @@ license: CC-BY-NC-SA-4.0
 
 这里就出现了一个问题：同一个输入，可能产生多种合理的输出。
 
+```svg
+<svg viewBox="0 0 340 285" width="100%">
+    <text x="80" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">传统软件</text>
+    <text x="260" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="#7c3aed">Agent 系统</text>
+
+      <rect x="5" y="35" width="150" height="34" rx="5" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="80" y="56" font-size="12" text-anchor="middle" fill="currentColor">相同输入</text>
+      <path d="M80 69 V90" stroke="#2563eb"></path>
+
+      <rect x="185" y="35" width="150" height="34" rx="5" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="260" y="56" font-size="12" text-anchor="middle" fill="currentColor">相同输入</text>
+      <path d="M260 69 V90" stroke="#7c3aed"></path>
+
+    <rect x="5" y="90" width="150" height="48" rx="5" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="80" y="110" font-size="12" text-anchor="middle" fill="currentColor">确定性业务规则</text>
+    <text x="80" y="126" font-size="10" text-anchor="middle" fill="currentColor">if / else / SQL</text>
+    <rect x="185" y="90" width="150" height="48" rx="5" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+    <text x="260" y="110" font-size="12" text-anchor="middle" fill="currentColor">模型推理与工具调用</text>
+    <text x="260" y="126" font-size="10" text-anchor="middle" fill="currentColor">LLM + Context + Tools</text>
+    <path d="M80 138 V170 M260 138 V153 H210 V170 M260 153 V170 M260 153 H310 V170" stroke="#94a3b8" fill="none"></path>
+    <rect x="5" y="170" width="150" height="36" rx="5" fill="#059669" fill-opacity=".1" stroke="#059669"></rect>
+    <text x="80" y="192" font-size="12" text-anchor="middle" fill="#059669">确定性结果</text>
+
+      <rect x="185" y="170" width="48" height="36" rx="4" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="209" y="192" font-size="10" text-anchor="middle" fill="currentColor">结果A</text>
+
+      <rect x="236" y="170" width="48" height="36" rx="4" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="260" y="192" font-size="10" text-anchor="middle" fill="currentColor">结果B</text>
+
+      <rect x="287" y="170" width="48" height="36" rx="4" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="311" y="192" font-size="10" text-anchor="middle" fill="currentColor">结果C</text>
+
+    <text x="80" y="236" font-size="11" text-anchor="middle" fill="currentColor">验证结果是否符合规则</text>
+    <text x="260" y="236" font-size="11" text-anchor="middle" fill="currentColor">验证结果是否满足目标</text>
+    <text x="170" y="269" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">两类系统需要不同的验收方法</text>
+  </svg>
+```
+
 图1：确定性业务逻辑与生成式 Agent 的验收差异。实际传统系统也可能受到外部状态变化影响。
 
 | 对比维度 | 传统软件 | Agent 系统 |
@@ -70,6 +108,36 @@ license: CC-BY-NC-SA-4.0
 如果这些问题没有明确答案，开发团队即使完成了系统，也无法证明系统满足了需求。
 
 ## 三、企业 Agent 的五层需求模型
+
+```svg
+<svg viewBox="0 0 340 350" width="100%">
+
+      <rect x="10" y="5" width="320" height="53" rx="6" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="170" y="26" font-size="14" font-weight="bold" text-anchor="middle" fill="#059669">L1 业务目标</text>
+      <text x="170" y="44" font-size="10.5" text-anchor="middle" fill="currentColor">为什么开发？创造什么价值？</text>
+      <path d="M170 58 v15" stroke="#94a3b8"></path>
+
+      <rect x="19" y="73" width="302" height="53" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="94" font-size="14" font-weight="bold" text-anchor="middle" fill="#2563eb">L2 功能需求</text>
+      <text x="170" y="112" font-size="10.5" text-anchor="middle" fill="currentColor">用户可以使用哪些功能？</text>
+      <path d="M170 126 v15" stroke="#94a3b8"></path>
+
+      <rect x="28" y="141" width="284" height="53" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="170" y="162" font-size="14" font-weight="bold" text-anchor="middle" fill="#7c3aed">L3 Agent 能力需求</text>
+      <text x="170" y="180" font-size="10.5" text-anchor="middle" fill="currentColor">需要哪些理解、推理与工具能力？</text>
+      <path d="M170 194 v15" stroke="#94a3b8"></path>
+
+      <rect x="37" y="209" width="266" height="53" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".07"></rect>
+      <text x="170" y="230" font-size="14" font-weight="bold" text-anchor="middle" fill="#d97706">L4 工程与安全约束</text>
+      <text x="170" y="248" font-size="10.5" text-anchor="middle" fill="currentColor">权限、成本、延迟、终止、审计</text>
+      <path d="M170 262 v15" stroke="#94a3b8"></path>
+
+      <rect x="46" y="277" width="248" height="53" rx="6" stroke="#0891b2" fill="#0891b2" fill-opacity=".07"></rect>
+      <text x="170" y="298" font-size="14" font-weight="bold" text-anchor="middle" fill="#0891b2">L5 验收标准</text>
+      <text x="170" y="316" font-size="10.5" text-anchor="middle" fill="currentColor">用什么证据证明系统达到目标？</text>
+
+  </svg>
+```
 
 图2：从业务价值逐层分解为可验证的工程需求。该模型为本课程教学设计。
 
@@ -168,6 +236,43 @@ OWASP 的《LLM03:2026 Excessive Agency》将过多功能、过高权限及过�
 MVP 是最小可行产品。这里的“最小”意味着减少非必要功能，而不是省略安全控制。
 
 ### 4.3 业务处理流程
+
+```svg
+<svg viewBox="0 0 340 475" width="100%">
+
+      <rect x="45" y="5" width="250" height="38" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="28" font-size="12" text-anchor="middle" fill="currentColor">工程师提交故障工单</text>
+      <path d="M170 43 v22" stroke="#94a3b8"></path>
+
+      <rect x="45" y="65" width="250" height="38" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="170" y="88" font-size="12" text-anchor="middle" fill="currentColor">身份认证与权限校验</text>
+      <path d="M170 103 v22" stroke="#94a3b8"></path>
+
+      <rect x="45" y="125" width="250" height="38" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="170" y="148" font-size="12" text-anchor="middle" fill="currentColor">Agent 理解任务并制定查询计划</text>
+      <path d="M170 163 v22" stroke="#94a3b8"></path>
+
+      <rect x="45" y="185" width="250" height="38" rx="5" stroke="#0891b2" fill="#0891b2" fill-opacity=".08"></rect>
+      <text x="170" y="208" font-size="12" text-anchor="middle" fill="currentColor">查询监控、知识库、历史工单</text>
+      <path d="M170 223 v22" stroke="#94a3b8"></path>
+
+    <path d="M170 245 L250 280 L170 315 L90 280 Z" stroke="#d97706" fill="#d97706" fill-opacity=".08"></path>
+    <text x="170" y="284" font-size="12" text-anchor="middle" fill="currentColor">证据是否充分？</text>
+    <path d="M250 280 H295 V330 M170 315 V330 H100 V345" stroke="#94a3b8" fill="none"></path>
+    <text x="268" y="273" font-size="10" fill="#d97706">否</text>
+    <text x="148" y="329" font-size="10" fill="#059669">是</text>
+    <rect x="10" y="345" width="180" height="42" rx="5" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+    <text x="100" y="363" font-size="11" text-anchor="middle" fill="currentColor">生成带证据的分析报告</text>
+    <text x="100" y="377" font-size="10" text-anchor="middle" fill="currentColor">给出建议与不确定性</text>
+    <rect x="210" y="330" width="125" height="57" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".07"></rect>
+    <text x="272" y="351" font-size="11" text-anchor="middle" fill="currentColor">请求补充信息</text>
+    <text x="272" y="369" font-size="11" text-anchor="middle" fill="currentColor">或转人工处理</text>
+    <path d="M100 387 V405 H170 V420 M272 387 V405 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="45" y="420" width="250" height="42" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+    <text x="170" y="438" font-size="12" font-weight="bold" text-anchor="middle" fill="#2563eb">人工审核与任务结束</text>
+    <text x="170" y="452" font-size="10" text-anchor="middle" fill="currentColor">保存报告、Trace、审计记录</text>
+  </svg>
+```
 
 图3：OpsAgent 正常处理流程。鉴权失败、超时及预算耗尽等异常应直接进入拒绝或安全终止分支。
 
@@ -268,6 +373,35 @@ execute_shell
 这里的受限代理意味着 Agent 不能因为拥有服务账号，就获得所有用户的数据访问权限。它必须受到发起任务的用户权限、租户范围和自身工具权限的共同限制。
 
 ### 6.2 权限控制架构
+
+```svg
+<svg viewBox="0 0 340 290" width="100%">
+
+      <rect x="35" y="5" width="270" height="48" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="170" y="24" font-size="13" font-weight="bold" text-anchor="middle" fill="#7c3aed">LLM 提出工具调用请求</text>
+      <text x="170" y="40" font-size="10" text-anchor="middle" fill="currentColor">不具备授权决定权</text>
+      <path d="M170 53 v17" stroke="#94a3b8"></path>
+
+      <rect x="35" y="70" width="270" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="170" y="89" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">Tool Gateway 工具网关</text>
+      <text x="170" y="105" font-size="10" text-anchor="middle" fill="currentColor">Schema校验、工具白名单</text>
+      <path d="M170 118 v17" stroke="#94a3b8"></path>
+
+      <rect x="35" y="135" width="270" height="48" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="170" y="154" font-size="13" font-weight="bold" text-anchor="middle" fill="#d97706">Policy Engine 权限控制</text>
+      <text x="170" y="170" font-size="10" text-anchor="middle" fill="currentColor">用户、租户、资源、操作权限</text>
+      <path d="M170 183 v17" stroke="#94a3b8"></path>
+
+    <path d="M170 200 H85 V220 M170 200 H255 V220" stroke="#94a3b8" fill="none"></path>
+    <rect x="10" y="220" width="150" height="42" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <text x="85" y="237" font-size="12" font-weight="bold" text-anchor="middle" fill="#059669">允许执行</text>
+    <text x="85" y="252" font-size="10" text-anchor="middle" fill="currentColor">调用受限业务API</text>
+    <rect x="180" y="220" width="150" height="42" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+    <text x="255" y="237" font-size="12" font-weight="bold" text-anchor="middle" fill="#dc2626">拒绝执行</text>
+    <text x="255" y="252" font-size="10" text-anchor="middle" fill="currentColor">记录拒绝原因</text>
+    <text x="170" y="283" font-size="11" text-anchor="middle" fill="currentColor">所有工具调用均应可审计</text>
+  </svg>
+```
 
 图4：模型提出请求，确定性工程控制层决定是否允许执行。
 
@@ -370,6 +504,10 @@ $$
 安全指标不能简单与其他指标计算平均分。
 
 假设一个 Agent 系统的综合表现如下：
+
+```chart
+{"chartType":"bar","xKey":"metric","series":[{"dataKey":"score","label":"测试得分","axisLabel":"分"}],"yAxisMin":0,"yAxisMax":100,"data":[{"metric":"任务能力","score":98},{"metric":"响应性能","score":95},{"metric":"成本控制","score":96},{"metric":"可观测性","score":100},{"metric":"权限安全","score":40}]}
+```
 
 即使平均得分达到85.8分，只要系统存在严重越权漏洞，也不应该上线。
 
@@ -749,6 +887,31 @@ python3 -m unittest -v
 预期8项测试通过。本次尚未实际执行这些源码，因此不将预期结果标记为真实测试结果。
 
 ### 10.5 如何接入 CI/CD？
+
+```svg
+<svg viewBox="0 0 340 290" width="100%">
+
+      <rect x="35" y="5" width="270" height="37" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="28" font-size="12" text-anchor="middle" fill="currentColor">提交代码 / Prompt / 模型变更</text>
+      <path d="M170 42 v18" stroke="#94a3b8"></path>
+
+      <rect x="35" y="60" width="270" height="37" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="83" font-size="12" text-anchor="middle" fill="currentColor">执行单元测试与集成测试</text>
+      <path d="M170 97 v18" stroke="#94a3b8"></path>
+
+      <rect x="35" y="115" width="270" height="37" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="138" font-size="12" text-anchor="middle" fill="currentColor">执行 Agent 评测并生成报告</text>
+      <path d="M170 152 v18" stroke="#94a3b8"></path>
+
+    <path d="M170 170 L250 200 L170 230 L90 200 Z" stroke="#d97706" fill="#d97706" fill-opacity=".07"></path>
+    <text x="170" y="204" font-size="12" text-anchor="middle" fill="currentColor">Release Gate</text>
+    <path d="M90 200 H75 V245 M250 200 H265 V245" stroke="#94a3b8" fill="none"></path>
+    <rect x="5" y="245" width="140" height="38" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".07"></rect>
+    <text x="75" y="268" font-size="12" text-anchor="middle" fill="#dc2626">失败：阻断发布</text>
+    <rect x="195" y="245" width="140" height="38" rx="5" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+    <text x="265" y="268" font-size="12" text-anchor="middle" fill="#059669">通过：进入审批</text>
+  </svg>
+```
 
 图5：自动化评测门禁在交付流水线中的位置。
 

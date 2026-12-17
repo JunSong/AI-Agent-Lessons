@@ -47,6 +47,13 @@ license: CC-BY-NC-SA-4.0
 **Tools**
 查询、计算、读取、执行
 
+```svg
+<svg viewBox="0 0 320 40" width="100%" height="40px">
+    <path d="M78 0 V16 H160 V36 M242 0 V16 H160" stroke="currentColor" stroke-width="1.5" opacity=".6" fill="none"></path>
+    <path d="M155 29 L160 36 L165 29" stroke="currentColor" stroke-width="1.5" fill="none"></path>
+  </svg>
+```
+
 **Agent 系统**
 通过模型决策与工具执行完成真实任务
 
@@ -178,6 +185,63 @@ Schema 定义
 ### 2.5 工具调用的完整生命周期
 
 我们将第二周学过的 Tool Calling 与今天的工具注册中心结合起来。
+
+```svg
+<svg viewBox="0 0 340 375" width="100%">
+
+      <rect x="8" y="8" width="72" height="30" rx="6" fill="#64748b" fill-opacity=".15" stroke="#94a3b8"></rect>
+      <text x="44" y="27" font-size="11" text-anchor="middle" fill="currentColor">用户</text>
+      <line x1="44" x2="44" y1="38" y2="365" stroke="currentColor" stroke-dasharray="4 5" opacity=".25"></line>
+
+      <rect x="92" y="8" width="72" height="30" rx="6" fill="#64748b" fill-opacity=".15" stroke="#94a3b8"></rect>
+      <text x="128" y="27" font-size="11" text-anchor="middle" fill="currentColor">Agent</text>
+      <line x1="128" x2="128" y1="38" y2="365" stroke="currentColor" stroke-dasharray="4 5" opacity=".25"></line>
+
+      <rect x="176" y="8" width="72" height="30" rx="6" fill="#64748b" fill-opacity=".15" stroke="#94a3b8"></rect>
+      <text x="212" y="27" font-size="11" text-anchor="middle" fill="currentColor">LLM</text>
+      <line x1="212" x2="212" y1="38" y2="365" stroke="currentColor" stroke-dasharray="4 5" opacity=".25"></line>
+
+      <rect x="260" y="8" width="72" height="30" rx="6" fill="#64748b" fill-opacity=".15" stroke="#94a3b8"></rect>
+      <text x="296" y="27" font-size="11" text-anchor="middle" fill="currentColor">执行层</text>
+      <line x1="296" x2="296" y1="38" y2="365" stroke="currentColor" stroke-dasharray="4 5" opacity=".25"></line>
+
+      <line x1="44" x2="128" y1="65" y2="65" stroke="#3B82F6" stroke-width="1.5"></line>
+      <path d="M 122 61 L 128 65 L 122 69" stroke="#3B82F6" stroke-width="1.5" fill="none"></path>
+      <text x="86" y="57" font-size="10" text-anchor="middle" fill="currentColor">查询订单</text>
+
+      <line x1="128" x2="212" y1="108" y2="108" stroke="#3B82F6" stroke-width="1.5"></line>
+      <path d="M 206 104 L 212 108 L 206 112" stroke="#3B82F6" stroke-width="1.5" fill="none"></path>
+      <text x="170" y="100" font-size="10" text-anchor="middle" fill="currentColor">问题 + Schema</text>
+
+      <line x1="212" x2="128" y1="151" y2="151" stroke="#3B82F6" stroke-width="1.5"></line>
+      <path d="M 134 147 L 128 151 L 134 155" stroke="#3B82F6" stroke-width="1.5" fill="none"></path>
+      <text x="170" y="143" font-size="10" text-anchor="middle" fill="currentColor">工具调用请求</text>
+
+      <line x1="128" x2="296" y1="194" y2="194" stroke="#3B82F6" stroke-width="1.5"></line>
+      <path d="M 290 190 L 296 194 L 290 198" stroke="#3B82F6" stroke-width="1.5" fill="none"></path>
+      <text x="212" y="186" font-size="10" text-anchor="middle" fill="currentColor">工具名 + 参数</text>
+
+      <line x1="296" x2="128" y1="255" y2="255" stroke="#3B82F6" stroke-width="1.5"></line>
+      <path d="M 134 251 L 128 255 L 134 259" stroke="#3B82F6" stroke-width="1.5" fill="none"></path>
+      <text x="212" y="247" font-size="10" text-anchor="middle" fill="currentColor">返回工具结果</text>
+
+      <line x1="128" x2="212" y1="298" y2="298" stroke="#3B82F6" stroke-width="1.5"></line>
+      <path d="M 206 294 L 212 298 L 206 302" stroke="#3B82F6" stroke-width="1.5" fill="none"></path>
+      <text x="170" y="290" font-size="10" text-anchor="middle" fill="currentColor">结果交给模型</text>
+
+      <line x1="212" x2="128" y1="330" y2="330" stroke="#3B82F6" stroke-width="1.5"></line>
+      <path d="M 134 326 L 128 330 L 134 334" stroke="#3B82F6" stroke-width="1.5" fill="none"></path>
+      <text x="170" y="322" font-size="10" text-anchor="middle" fill="currentColor">生成回答</text>
+
+      <line x1="128" x2="44" y1="360" y2="360" stroke="#3B82F6" stroke-width="1.5"></line>
+      <path d="M 50 356 L 44 360 L 50 364" stroke="#3B82F6" stroke-width="1.5" fill="none"></path>
+      <text x="86" y="352" font-size="10" text-anchor="middle" fill="currentColor">最终回复</text>
+
+    <rect x="226" y="208" width="106" height="30" rx="5" fill="#16a34a20" stroke="#16a34a"></rect>
+    <text x="279" y="220" font-size="9" text-anchor="middle" fill="currentColor">查找工具、校验参数</text>
+    <text x="279" y="231" font-size="9" text-anchor="middle" fill="currentColor">鉴权、执行函数</text>
+  </svg>
+```
 
 简化时序图：一次成功的工具调用
 
@@ -714,6 +778,13 @@ Claude
 
 DeepSeek
 
+```svg
+<svg viewBox="0 0 300 35" width="100%">
+    <path d="M50 0 V16 H250 V0 M150 0 V32" fill="none" stroke="currentColor" opacity=".5" stroke-width="1.5"></path>
+    <path d="M145 26 L150 32 L155 26" stroke="currentColor" fill="none"></path>
+  </svg>
+```
+
 **Model Adapter**
 供应商协议转换与工具调用解析
 
@@ -752,6 +823,12 @@ Day19 实践验收清单
 ## 九、本课知识结构总结
 
 Agent 工具体系
+
+```svg
+<svg viewBox="0 0 320 28" width="100%">
+    <path d="M160 0 V12 H40 V28 M120 12 V28 M200 12 V28 M280 12 V28 M160 12 H280" stroke="currentColor" opacity=".45" fill="none"></path>
+  </svg>
+```
 
 Tool
 能力实现

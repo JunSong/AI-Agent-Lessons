@@ -40,6 +40,28 @@ AI（Artificial Intelligence）是一类让计算机具备某些类似人类智�
 
 AI 并不是某一个具体的软件框架，也不是某一种算法，而是一个广泛的技术领域。
 
+```svg
+<svg viewBox="0 0 340 340" width="100%">
+    <rect x="5" y="5" width="330" height="330" rx="14" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+    <text x="20" y="29" font-size="15" font-weight="bold" fill="currentColor">人工智能 AI</text>
+    <text x="20" y="49" font-size="10" fill="currentColor">规则系统、搜索、规划等</text>
+    <rect x="25" y="65" width="290" height="252" rx="12" fill="#3b82f6" fill-opacity=".10" stroke="#3b82f6"></rect>
+    <text x="40" y="87" font-size="14" font-weight="bold" fill="#3b82f6">机器学习 ML</text>
+    <text x="40" y="105" font-size="10" fill="currentColor">决策树、线性回归等</text>
+    <rect x="45" y="119" width="250" height="180" rx="10" fill="#8b5cf6" fill-opacity=".11" stroke="#8b5cf6"></rect>
+    <text x="60" y="141" font-size="14" font-weight="bold" fill="#8b5cf6">深度学习 DL</text>
+    <text x="60" y="159" font-size="10" fill="currentColor">多层神经网络</text>
+    <rect x="65" y="173" width="210" height="108" rx="9" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+    <text x="80" y="194" font-size="13" font-weight="bold" fill="#0d9488">现代生成式 AI</text>
+    <rect x="82" y="209" width="90" height="55" rx="6" fill="#0d9488" fill-opacity=".16" stroke="#0d9488"></rect>
+    <text x="127" y="232" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">LLM</text>
+    <text x="127" y="249" font-size="10" text-anchor="middle" fill="currentColor">大语言模型</text>
+    <rect x="181" y="209" width="80" height="55" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+    <text x="221" y="232" font-size="11" text-anchor="middle" fill="currentColor">其他模型</text>
+    <text x="221" y="249" font-size="10" text-anchor="middle" fill="currentColor">图像、音频等</text>
+  </svg>
+```
+
 主流现代 AI 技术关系简化图。生成式 AI 并不严格局限于深度学习，部分早期生成模型也使用其他方法。
 
 | 概念 | 英文简称 | 主要作用 |
@@ -71,9 +93,41 @@ def is_spam(email):
 
 **传统编程**
 
+```svg
+<svg viewBox="0 0 320 142" width="100%">
+    <rect x="8" y="4" width="140" height="34" rx="6" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+    <rect x="172" y="4" width="140" height="34" rx="6" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+    <text x="78" y="25" font-size="12" fill="currentColor" text-anchor="middle">输入数据</text>
+    <text x="242" y="25" font-size="12" fill="currentColor" text-anchor="middle">人工编写规则</text>
+    <path d="M78 38 V48 H160 V59 M242 38 V48 H160" stroke="#64748b" fill="none"></path>
+    <path d="M155 54 L160 60 L165 54" fill="none" stroke="#64748b"></path>
+    <rect x="90" y="60" width="140" height="30" rx="6" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+    <text x="160" y="79" font-size="12" fill="currentColor" text-anchor="middle">程序执行</text>
+    <path d="M160 90 V104 M155 99 L160 105 L165 99" stroke="#64748b" fill="none"></path>
+    <rect x="90" y="106" width="140" height="30" rx="6" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
+    <text x="160" y="125" font-size="12" fill="currentColor" text-anchor="middle">输出结果</text>
+  </svg>
+```
+
 ---
 
 **机器学习：训练阶段**
+
+```svg
+<svg viewBox="0 0 320 142" width="100%">
+    <rect x="8" y="4" width="140" height="34" rx="6" fill="#3b82f6" fill-opacity=".10" stroke="#3b82f6"></rect>
+    <rect x="172" y="4" width="140" height="34" rx="6" fill="#3b82f6" fill-opacity=".10" stroke="#3b82f6"></rect>
+    <text x="78" y="25" font-size="12" fill="currentColor" text-anchor="middle">训练数据</text>
+    <text x="242" y="25" font-size="12" fill="currentColor" text-anchor="middle">已知正确标签</text>
+    <path d="M78 38 V48 H160 V59 M242 38 V48 H160" stroke="#3b82f6" fill="none"></path>
+    <path d="M155 54 L160 60 L165 54" fill="none" stroke="#3b82f6"></path>
+    <rect x="90" y="60" width="140" height="30" rx="6" fill="#3b82f6" fill-opacity=".10" stroke="#3b82f6"></rect>
+    <text x="160" y="79" font-size="12" fill="currentColor" text-anchor="middle">训练算法</text>
+    <path d="M160 90 V104 M155 99 L160 105 L165 99" stroke="#3b82f6" fill="none"></path>
+    <rect x="90" y="106" width="140" height="30" rx="6" fill="#3b82f6" fill-opacity=".16" stroke="#3b82f6"></rect>
+    <text x="160" y="125" font-size="12" fill="currentColor" text-anchor="middle">训练好的模型</text>
+  </svg>
+```
 
 **机器学习：推理阶段**
 
@@ -98,6 +152,110 @@ def is_spam(email):
 深度学习是机器学习的一个分支，主要使用具有多层结构的神经网络。
 
 神经网络可以通过多层计算，对输入数据进行逐步变换，从而学习复杂的特征。
+
+```svg
+<svg viewBox="0 0 340 220" width="100%">
+
+      <line x1="35" y1="65" x2="125" y2="43" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="35" y1="65" x2="125" y2="87" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="35" y1="65" x2="125" y2="131" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="35" y1="65" x2="125" y2="175" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="35" y1="110" x2="125" y2="43" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="35" y1="110" x2="125" y2="87" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="35" y1="110" x2="125" y2="131" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="35" y1="110" x2="125" y2="175" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="35" y1="155" x2="125" y2="43" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="35" y1="155" x2="125" y2="87" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="35" y1="155" x2="125" y2="131" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="35" y1="155" x2="125" y2="175" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="43" x2="215" y2="43" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="43" x2="215" y2="87" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="43" x2="215" y2="131" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="43" x2="215" y2="175" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="87" x2="215" y2="43" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="87" x2="215" y2="87" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="87" x2="215" y2="131" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="87" x2="215" y2="175" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="131" x2="215" y2="43" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="131" x2="215" y2="87" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="131" x2="215" y2="131" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="131" x2="215" y2="175" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="175" x2="215" y2="43" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="175" x2="215" y2="87" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="175" x2="215" y2="131" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="125" y1="175" x2="215" y2="175" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="215" y1="43" x2="305" y2="82" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="215" y1="43" x2="305" y2="137" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="215" y1="87" x2="305" y2="82" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="215" y1="87" x2="305" y2="137" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="215" y1="131" x2="305" y2="82" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="215" y1="131" x2="305" y2="137" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="215" y1="175" x2="305" y2="82" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <line x1="215" y1="175" x2="305" y2="137" stroke="#94a3b8" stroke-opacity=".45"></line>
+
+      <circle cx="35" cy="65" r="12" fill="#3b82f6" stroke="#2563eb"></circle>
+
+      <circle cx="35" cy="110" r="12" fill="#3b82f6" stroke="#2563eb"></circle>
+
+      <circle cx="35" cy="155" r="12" fill="#3b82f6" stroke="#2563eb"></circle>
+
+      <circle cx="125" cy="43" r="12" fill="#8b5cf6" stroke="#7c3aed"></circle>
+      <circle cx="215" cy="43" r="12" fill="#8b5cf6" stroke="#7c3aed"></circle>
+
+      <circle cx="125" cy="87" r="12" fill="#8b5cf6" stroke="#7c3aed"></circle>
+      <circle cx="215" cy="87" r="12" fill="#8b5cf6" stroke="#7c3aed"></circle>
+
+      <circle cx="125" cy="131" r="12" fill="#8b5cf6" stroke="#7c3aed"></circle>
+      <circle cx="215" cy="131" r="12" fill="#8b5cf6" stroke="#7c3aed"></circle>
+
+      <circle cx="125" cy="175" r="12" fill="#8b5cf6" stroke="#7c3aed"></circle>
+      <circle cx="215" cy="175" r="12" fill="#8b5cf6" stroke="#7c3aed"></circle>
+
+      <circle cx="305" cy="82" r="12" fill="#0d9488" stroke="#0f766e"></circle>
+
+      <circle cx="305" cy="137" r="12" fill="#0d9488" stroke="#0f766e"></circle>
+
+    <text x="35" y="204" text-anchor="middle" font-size="12" fill="currentColor">输入层</text>
+    <text x="125" y="204" text-anchor="middle" font-size="12" fill="currentColor">隐藏层 1</text>
+    <text x="215" y="204" text-anchor="middle" font-size="12" fill="currentColor">隐藏层 2</text>
+    <text x="305" y="204" text-anchor="middle" font-size="12" fill="currentColor">输出层</text>
+  </svg>
+```
 
 简化的多层神经网络示意图。真实大语言模型的结构比这个复杂得多。
 
@@ -150,6 +308,25 @@ LLM 生成回答
 
 具备工具的 AI Agent
 用户提出业务目标
+
+```svg
+<svg viewBox="0 0 320 205" width="100%">
+    <rect x="65" y="5" width="190" height="42" rx="8" fill="#3b82f6" fill-opacity=".13" stroke="#3b82f6"></rect>
+    <text x="160" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">LLM 决策</text>
+    <text x="160" y="37" text-anchor="middle" font-size="10" fill="currentColor">决定下一步操作</text>
+    <path d="M160 47 V64 M155 59 L160 65 L165 59" stroke="#64748b" fill="none"></path>
+    <rect x="65" y="65" width="190" height="42" rx="8" fill="#8b5cf6" fill-opacity=".12" stroke="#8b5cf6"></rect>
+    <text x="160" y="82" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">权限检查与工具执行</text>
+    <text x="160" y="97" text-anchor="middle" font-size="10" fill="currentColor">查询 SQL / API / 知识库</text>
+    <path d="M160 107 V124 M155 119 L160 125 L165 119" stroke="#64748b" fill="none"></path>
+    <rect x="65" y="125" width="190" height="35" rx="8" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"></rect>
+    <text x="160" y="147" text-anchor="middle" font-size="12" fill="currentColor">观察结果、判断任务进度</text>
+    <path d="M255 142 H301 V26 H255 M261 21 L255 26 L261 31" fill="none" stroke="#3b82f6" stroke-width="1.5"></path>
+    <text x="293" y="85" font-size="10" fill="#3b82f6" text-anchor="middle" transform="rotate(-90 293 85)">需要时继续执行</text>
+    <path d="M160 160 V181 M155 176 L160 182 L165 176" stroke="#64748b" fill="none"></path>
+    <text x="160" y="198" text-anchor="middle" font-size="11" fill="currentColor">完成 / 失败 / 请求人工协助</text>
+  </svg>
+```
 
 返回有数据依据的报告
 
@@ -467,6 +644,40 @@ ai-agent-course/
 ---
 
 ## 九、今日知识总结
+
+```svg
+<svg viewBox="0 0 320 325" width="100%">
+
+      <rect x="30" y="5" width="260" height="48" rx="8" fill="#64748b" fill-opacity=".10" stroke="#64748b"></rect>
+      <text x="160" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#64748b">AI 人工智能</text>
+      <text x="160" y="41" text-anchor="middle" font-size="11" fill="currentColor">让机器具备智能行为</text>
+
+      <rect x="30" y="70" width="260" height="48" rx="8" fill="#3b82f6" fill-opacity=".10" stroke="#3b82f6"></rect>
+      <text x="160" y="89" text-anchor="middle" font-size="13" font-weight="bold" fill="#3b82f6">ML 机器学习</text>
+      <text x="160" y="106" text-anchor="middle" font-size="11" fill="currentColor">从数据中学习规律</text>
+
+      <rect x="30" y="135" width="260" height="48" rx="8" fill="#8b5cf6" fill-opacity=".10" stroke="#8b5cf6"></rect>
+      <text x="160" y="154" text-anchor="middle" font-size="13" font-weight="bold" fill="#8b5cf6">DL 深度学习</text>
+      <text x="160" y="171" text-anchor="middle" font-size="11" fill="currentColor">使用多层神经网络</text>
+
+      <rect x="30" y="200" width="260" height="48" rx="8" fill="#0d9488" fill-opacity=".10" stroke="#0d9488"></rect>
+      <text x="160" y="219" text-anchor="middle" font-size="13" font-weight="bold" fill="#0d9488">LLM 大语言模型</text>
+      <text x="160" y="236" text-anchor="middle" font-size="11" fill="currentColor">理解与生成语言内容</text>
+
+      <rect x="30" y="270" width="260" height="48" rx="8" fill="#d97706" fill-opacity=".10" stroke="#d97706"></rect>
+      <text x="160" y="289" text-anchor="middle" font-size="13" font-weight="bold" fill="#d97706">AI Agent 智能体系统</text>
+      <text x="160" y="306" text-anchor="middle" font-size="11" fill="currentColor">结合模型、工具、状态与控制逻辑</text>
+
+      <path d="M160 53 V69 M155 64 L160 69 L165 64" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M160 118 V134 M155 129 L160 134 L165 129" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M160 183 V199 M155 194 L160 199 L165 194" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M160 248 V264 M155 259 L160 264 L165 259" stroke="#94a3b8" fill="none"></path>
+
+  </svg>
+```
 
 从基础 AI 技术到 LLM Agent 应用的学习路径，并非严格的技术包含关系。
 

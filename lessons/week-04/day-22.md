@@ -34,6 +34,12 @@ license: CC-BY-NC-SA-4.0
 Agent 工程开发
 从原理验证走向可调用的服务
 
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
+
 **服务基础**
 
 Python 工程环境
@@ -96,6 +102,12 @@ Agent 服务化之后
 企业应用
 
 管理平台
+
+```svg
+<svg viewBox="0 0 320 40" width="100%">
+    <path d="M53 0 V15 H160 V40 M160 0 V15 M267 0 V15 H160" stroke="currentColor" opacity=".6" fill="none"></path>
+  </svg>
+```
 
 **Agent HTTP API**
 统一调用入口
@@ -164,6 +176,12 @@ Agent 返回结构化结果，调用方再根据结果完成自己的业务逻�
 
 项目 ASDK 1.x
 项目 BSDK 2.x
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M80 0 V12 H160 V30 M240 0 V12 H160" stroke="#dc2626" fill="none"></path>
+  </svg>
+```
 
 **共享 Python 依赖环境**
 可能发生依赖版本冲突
@@ -317,6 +335,57 @@ class AgentRequest(BaseModel):
 
 ## 六、一次 Agent API 请求是如何运行的？
 
+```svg
+<svg viewBox="0 0 340 350" width="100%">
+
+      <rect x="4" y="5" width="72" height="30" rx="5" fill="#2563eb15" stroke="#648bc8"></rect>
+      <text x="40" y="24" font-size="11" text-anchor="middle" fill="currentColor">Client</text>
+      <path d="M40 35 V335" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="4 4"></path>
+
+      <rect x="89" y="5" width="72" height="30" rx="5" fill="#2563eb15" stroke="#648bc8"></rect>
+      <text x="125" y="24" font-size="11" text-anchor="middle" fill="currentColor">FastAPI</text>
+      <path d="M125 35 V335" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="4 4"></path>
+
+      <rect x="179" y="5" width="72" height="30" rx="5" fill="#2563eb15" stroke="#648bc8"></rect>
+      <text x="215" y="24" font-size="11" text-anchor="middle" fill="currentColor">Service</text>
+      <path d="M215 35 V335" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="4 4"></path>
+
+      <rect x="264" y="5" width="72" height="30" rx="5" fill="#2563eb15" stroke="#648bc8"></rect>
+      <text x="300" y="24" font-size="11" text-anchor="middle" fill="currentColor">Tools</text>
+      <path d="M300 35 V335" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="4 4"></path>
+
+      <path d="M40 65 H125" stroke="currentColor" fill="none"></path>
+      <path d="M119 61 L125 65 L119 69" stroke="currentColor" fill="none"></path>
+      <text x="82.5" y="58" text-anchor="middle" font-size="10" fill="currentColor">POST /runs</text>
+
+      <path d="M125 145 H215" stroke="currentColor" fill="none"></path>
+      <path d="M209 141 L215 145 L209 149" stroke="currentColor" fill="none"></path>
+      <text x="170" y="138" text-anchor="middle" font-size="10" fill="currentColor">调用业务服务</text>
+
+      <path d="M215 190 H300" stroke="currentColor" fill="none"></path>
+      <path d="M294 186 L300 190 L294 194" stroke="currentColor" fill="none"></path>
+      <text x="257.5" y="183" text-anchor="middle" font-size="10" fill="currentColor">查询 / 统计</text>
+
+      <path d="M300 230 H215" stroke="currentColor" fill="none"></path>
+      <path d="M221 226 L215 230 L221 234" stroke="currentColor" fill="none"></path>
+      <text x="257.5" y="223" text-anchor="middle" font-size="10" fill="currentColor">返回数据</text>
+
+      <path d="M215 265 H125" stroke="currentColor" fill="none"></path>
+      <path d="M131 261 L125 265 L131 269" stroke="currentColor" fill="none"></path>
+      <text x="170" y="258" text-anchor="middle" font-size="10" fill="currentColor">返回业务结果</text>
+
+      <path d="M125 325 H40" stroke="currentColor" fill="none"></path>
+      <path d="M46 321 L40 325 L46 329" stroke="currentColor" fill="none"></path>
+      <text x="82.5" y="318" text-anchor="middle" font-size="10" fill="currentColor">HTTP 200 + JSON</text>
+
+    <rect x="85" y="83" width="80" height="36" rx="5" fill="#d9770618" stroke="#d97706"></rect>
+    <text x="125" y="98" font-size="10" text-anchor="middle" fill="currentColor">请求解析</text>
+    <text x="125" y="111" font-size="10" text-anchor="middle" fill="currentColor">Schema 校验</text>
+    <rect x="85" y="278" width="80" height="28" rx="5" fill="#0d948815" stroke="#0d9488"></rect>
+    <text x="125" y="296" font-size="10" text-anchor="middle" fill="currentColor">响应校验</text>
+  </svg>
+```
+
 Agent API 请求生命周期（简化时序图）
 
 整个过程可以划分为六个阶段：
@@ -353,6 +422,10 @@ Agent API 请求生命周期（简化时序图）
 2
 
 风险占比
+```chart
+{"chartType":"bar","xKey":"category","series":[{"dataKey":"count","label":"工单数量","valueSuffix":" 条"}],"yAxisMin":0,"yAxisMax":4,"data":[{"category":"物流","count":3},{"category":"退款","count":2},{"category":"商品质量","count":1}]}
+```
+
 **处理建议**
 
 优先安排人工客服处理高风险物流与退款工单。
@@ -713,7 +786,51 @@ async def example():
 
 阻塞式串行执行示意
 
+```svg
+<svg viewBox="0 0 320 115" width="100%">
+
+      <text x="0" y="24" font-size="10" fill="currentColor">请求 1</text>
+      <rect x="47" y="10" width="18" height="20" rx="3" fill="#2563eb"></rect>
+      <rect x="65" y="10" width="48" height="20" rx="3" fill="#d9770645"></rect>
+      <rect x="113" y="10" width="18" height="20" rx="3" fill="#0d9488"></rect>
+
+      <text x="0" y="55" font-size="10" fill="currentColor">请求 2</text>
+      <rect x="132" y="41" width="18" height="20" rx="3" fill="#2563eb"></rect>
+      <rect x="150" y="41" width="48" height="20" rx="3" fill="#d9770645"></rect>
+      <rect x="198" y="41" width="18" height="20" rx="3" fill="#0d9488"></rect>
+
+      <text x="0" y="86" font-size="10" fill="currentColor">请求 3</text>
+      <rect x="217" y="72" width="18" height="20" rx="3" fill="#2563eb"></rect>
+      <rect x="235" y="72" width="48" height="20" rx="3" fill="#d9770645"></rect>
+      <rect x="283" y="72" width="18" height="20" rx="3" fill="#0d9488"></rect>
+
+    <path d="M45 106 H315" stroke="currentColor" opacity=".5"></path>
+  </svg>
+```
+
 异步 I/O 交错执行示意
+
+```svg
+<svg viewBox="0 0 320 115" width="100%">
+
+      <text x="0" y="24" font-size="10" fill="currentColor">请求 1</text>
+      <rect x="47" y="10" width="18" height="20" rx="3" fill="#2563eb"></rect>
+      <rect x="65" y="10" width="135" height="20" rx="3" fill="#d9770645"></rect>
+      <rect x="200" y="10" width="18" height="20" rx="3" fill="#0d9488"></rect>
+
+      <text x="0" y="55" font-size="10" fill="currentColor">请求 2</text>
+      <rect x="71" y="41" width="18" height="20" rx="3" fill="#2563eb"></rect>
+      <rect x="89" y="41" width="135" height="20" rx="3" fill="#d9770645"></rect>
+      <rect x="224" y="41" width="18" height="20" rx="3" fill="#0d9488"></rect>
+
+      <text x="0" y="86" font-size="10" fill="currentColor">请求 3</text>
+      <rect x="95" y="72" width="18" height="20" rx="3" fill="#2563eb"></rect>
+      <rect x="113" y="72" width="135" height="20" rx="3" fill="#d9770645"></rect>
+      <rect x="248" y="72" width="18" height="20" rx="3" fill="#0d9488"></rect>
+
+    <path d="M45 106 H315" stroke="currentColor" opacity=".5"></path>
+  </svg>
+```
 
 发起操作
 等待 I/O
@@ -981,6 +1098,12 @@ Model Gateway / Tools / MCP
 ## 十八、本课核心知识总结
 
 Agent API 服务化
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
 
 **工程环境**
 

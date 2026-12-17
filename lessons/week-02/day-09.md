@@ -133,6 +133,31 @@ license: CC-BY-NC-SA-4.0
 
 In-context Learning，简称 ICL，即上下文学习，是指模型通过当前输入上下文中的信息和示例，表现出完成特定任务的能力，而不需要在本次推理中更新模型权重。
 
+```svg
+<svg viewBox="0 0 340 360" width="100%">
+    <rect x="20" y="8" width="300" height="35" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="170" y="30" text-anchor="middle" font-size="13" fill="currentColor">任务指令</text>
+
+      <rect x="20" y="53" width="300" height="35" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="75" text-anchor="middle" font-size="12" fill="currentColor">示例 1：输入 A → 输出 A</text>
+
+      <rect x="20" y="98" width="300" height="35" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="120" text-anchor="middle" font-size="12" fill="currentColor">示例 2：输入 B → 输出 B</text>
+
+      <rect x="20" y="143" width="300" height="35" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="165" text-anchor="middle" font-size="12" fill="currentColor">当前输入：C → ？</text>
+
+    <path d="M170 178 V205 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+    <rect x="20" y="205" width="300" height="72" rx="8" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+    <text x="170" y="226" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">预训练 Transformer</text>
+    <text x="170" y="246" text-anchor="middle" font-size="11" fill="currentColor">利用上下文计算隐藏状态</text>
+    <text x="170" y="263" text-anchor="middle" font-size="11" fill="#7c3aed">模型权重保持不变</text>
+    <path d="M170 277 V300 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+    <rect x="65" y="300" width="210" height="40" rx="7" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="170" y="325" text-anchor="middle" font-size="13" fill="currentColor">生成符合任务模式的输出</text>
+  </svg>
+```
+
 假设模型参数为 $\theta$，任务指令为 $I$，示例集合为 $D$，当前输入为 $x$。
 
 Zero-shot 的生成过程可以简化表示为：
@@ -186,6 +211,50 @@ $$
 ---
 
 ## 五、Few-shot 与微调有什么区别？
+
+```svg
+<svg viewBox="0 0 340 245" width="100%">
+    <text x="83" y="17" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">Few-shot</text>
+    <text x="257" y="17" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">Fine-tuning</text>
+
+        <rect x="8" y="30" width="150" height="36" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+        <text x="83" y="52" text-anchor="middle" font-size="11" fill="currentColor">少量示例</text>
+
+          <path d="M83 66 v17 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+        <rect x="8" y="83" width="150" height="36" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+        <text x="83" y="105" text-anchor="middle" font-size="11" fill="currentColor">放入 Prompt</text>
+
+          <path d="M83 119 v17 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+        <rect x="8" y="136" width="150" height="36" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+        <text x="83" y="158" text-anchor="middle" font-size="11" fill="currentColor">模型推理</text>
+
+          <path d="M83 172 v17 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+        <rect x="8" y="189" width="150" height="36" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+        <text x="83" y="211" text-anchor="middle" font-size="11" fill="currentColor">权重不变</text>
+
+        <rect x="182" y="30" width="150" height="36" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+        <text x="257" y="52" text-anchor="middle" font-size="11" fill="currentColor">训练数据</text>
+
+          <path d="M257 66 v17 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+        <rect x="182" y="83" width="150" height="36" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+        <text x="257" y="105" text-anchor="middle" font-size="11" fill="currentColor">训练过程</text>
+
+          <path d="M257 119 v17 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+        <rect x="182" y="136" width="150" height="36" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+        <text x="257" y="158" text-anchor="middle" font-size="11" fill="currentColor">更新模型或适配器</text>
+
+          <path d="M257 172 v17 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+        <rect x="182" y="189" width="150" height="36" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+        <text x="257" y="211" text-anchor="middle" font-size="11" fill="currentColor">使用新参数推理</text>
+
+  </svg>
+```
 
 | 维度 | Few-shot Prompting | Fine-tuning |
 |---|---|---|
@@ -291,6 +360,30 @@ Lu 等人在 2022 年 ACL 论文中发现，即使示例内容完全相同，仅
 企业应用应当通过开发集选择示例及顺序，再使用独立测试集评估最终效果。
 
 ### 7.3 示例不能和测试数据混用
+
+```svg
+<svg viewBox="0 0 340 235" width="100%">
+    <rect x="60" y="5" width="220" height="35" rx="6" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="170" y="27" text-anchor="middle" font-size="13" fill="currentColor">已标注企业工单数据</text>
+    <path d="M170 40 V58 H57 V77 M170 58 V77 M170 58 H283 V77" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="5" y="77" width="104" height="55" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="57" y="98" text-anchor="middle" font-size="13" fill="currentColor">示例池</text>
+      <text x="57" y="116" text-anchor="middle" font-size="10" fill="currentColor">构建 Prompt</text>
+
+      <rect x="118" y="77" width="104" height="55" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="170" y="98" text-anchor="middle" font-size="13" fill="currentColor">开发集</text>
+      <text x="170" y="116" text-anchor="middle" font-size="10" fill="currentColor">优化示例</text>
+
+      <rect x="231" y="77" width="104" height="55" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="283" y="98" text-anchor="middle" font-size="13" fill="currentColor">测试集</text>
+      <text x="283" y="116" text-anchor="middle" font-size="10" fill="currentColor">最终验收</text>
+
+    <path d="M57 132 V158 H170 V132 M170 158 V180 H283 V132" fill="none" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+    <rect x="15" y="190" width="310" height="36" rx="6" fill="#dc2626" fill-opacity=".06" stroke="#dc2626"></rect>
+    <text x="170" y="212" text-anchor="middle" font-size="12" fill="#dc2626">禁止把最终测试样本放进示例池</text>
+  </svg>
+```
 
 如果测试题已经出现在 Prompt 的示例中，那么模型答对测试题，并不能充分证明它具备处理新工单的能力。
 
@@ -860,6 +953,43 @@ Few-shot 的主要价值是帮助模型理解任务模式，而不是替代数�
 ---
 
 ## 十五、今日知识结构图
+
+```svg
+<svg viewBox="0 0 340 345" width="100%">
+    <rect x="55" y="5" width="230" height="38" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="170" y="29" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">Few-shot Prompting</text>
+    <path d="M170 43 V62 H85 V80 M170 62 H255 V80" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="5" y="80" width="160" height="48" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="85" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">底层机制</text>
+      <text x="85" y="116" text-anchor="middle" font-size="10" fill="currentColor">上下文学习 ICL</text>
+
+      <rect x="175" y="80" width="160" height="48" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="255" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">示例设计</text>
+      <text x="255" y="116" text-anchor="middle" font-size="10" fill="currentColor">数量 · 质量 · 覆盖</text>
+
+      <rect x="5" y="147" width="160" height="48" rx="6" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="85" y="166" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">能力边界</text>
+      <text x="85" y="183" text-anchor="middle" font-size="10" fill="currentColor">不更新模型权重</text>
+
+      <rect x="175" y="147" width="160" height="48" rx="6" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="255" y="166" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">示例管理</text>
+      <text x="255" y="183" text-anchor="middle" font-size="10" fill="currentColor">顺序 · 版本 · 脱敏</text>
+
+      <rect x="5" y="214" width="160" height="48" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="85" y="233" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">独立评测</text>
+      <text x="85" y="250" text-anchor="middle" font-size="10" fill="currentColor">防止数据泄漏</text>
+
+      <rect x="175" y="214" width="160" height="48" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="255" y="233" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">成本控制</text>
+      <text x="255" y="250" text-anchor="middle" font-size="10" fill="currentColor">Token · 延迟 · 效果</text>
+
+    <path d="M85 128 V147 M255 128 V147 M85 195 V214 M255 195 V214 M85 262 V278 H170 V294 M255 262 V278 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="20" y="294" width="300" height="43" rx="7" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="170" y="311" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">可评测的企业任务示例组件</text>
+    <text x="170" y="327" text-anchor="middle" font-size="10" fill="currentColor">用数据验证，而不是凭感觉优化</text>
+  </svg>
+```
 
 ## 十六、课后作业
 

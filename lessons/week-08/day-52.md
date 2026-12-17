@@ -42,9 +42,61 @@ license: CC-BY-NC-SA-4.0
 
 错误的架构
 
+```svg
+<svg viewBox="0 0 340 180" width="100%">
+    <rect x="90" y="5" width="160" height="36" rx="7" fill="#64748b" fill-opacity=".13" stroke="#94a3b8"></rect>
+    <text x="170" y="28" text-anchor="middle" font-size="12" fill="currentColor">普通员工</text>
+    <path d="M170 41 V62" stroke="#94a3b8" stroke-width="1.5"></path>
+    <path d="M165 57 L170 63 L175 57" fill="none" stroke="#94a3b8"></path>
+    <rect x="75" y="64" width="190" height="40" rx="7" fill="#dc2626" fill-opacity=".09" stroke="#dc2626"></rect>
+    <text x="170" y="81" text-anchor="middle" font-size="12" fill="currentColor">Agent</text>
+    <text x="170" y="96" text-anchor="middle" font-size="10" fill="#dc2626">持有管理员密钥</text>
+    <path d="M170 104 V130" stroke="#dc2626" stroke-width="1.5"></path>
+    <path d="M165 125 L170 131 L175 125" fill="none" stroke="#dc2626"></path>
+    <rect x="65" y="132" width="210" height="38" rx="7" fill="#dc2626" fill-opacity=".09" stroke="#dc2626"></rect>
+    <text x="170" y="155" text-anchor="middle" font-size="12" fill="currentColor">薪资系统：全部员工数据</text>
+  </svg>
+```
+
 ---
 
 正确的架构
+
+```svg
+<svg viewBox="0 0 340 285" width="100%">
+
+      <rect x="65" y="5" width="210" height="43" rx="7" fill="#64748b" fill-opacity=".10" stroke="#94a3b8"></rect>
+      <text x="170" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">普通员工</text>
+      <text x="170" y="37" text-anchor="middle" font-size="10" fill="currentColor">发起自然语言请求</text>
+
+        <path d="M170 48 V58" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="65" y="60" width="210" height="43" rx="7" fill="#64748b" fill-opacity=".10" stroke="#94a3b8"></rect>
+      <text x="170" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">身份认证</text>
+      <text x="170" y="92" text-anchor="middle" font-size="10" fill="currentColor">确定当前用户是谁</text>
+
+        <path d="M170 103 V113" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="65" y="115" width="210" height="43" rx="7" fill="#64748b" fill-opacity=".10" stroke="#94a3b8"></rect>
+      <text x="170" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Agent / LLM</text>
+      <text x="170" y="147" text-anchor="middle" font-size="10" fill="currentColor">生成工具调用意图</text>
+
+        <path d="M170 158 V168" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="65" y="170" width="210" height="43" rx="7" fill="#16a34a" fill-opacity=".10" stroke="#16a34a"></rect>
+      <text x="170" y="187" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">权限执行层</text>
+      <text x="170" y="202" text-anchor="middle" font-size="10" fill="currentColor">检查角色、权限、数据范围</text>
+
+        <path d="M170 213 V233" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="65" y="235" width="210" height="43" rx="7" fill="#64748b" fill-opacity=".10" stroke="#94a3b8"></rect>
+      <text x="170" y="252" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">企业业务 API</text>
+      <text x="170" y="267" text-anchor="middle" font-size="10" fill="currentColor">仅返回授权范围内的数据</text>
+
+    <path d="M275 191 H310 V219" stroke="#dc2626" fill="none" stroke-dasharray="4 3"></path>
+    <text x="307" y="230" font-size="10" text-anchor="middle" fill="#dc2626">拒绝越权</text>
+  </svg>
+```
 
 企业 Agent 必须遵守一个基本原则：**模型负责理解任务和提出操作建议，确定性的程序负责判断该操作是否被允许。**
 
@@ -71,6 +123,66 @@ RBAC 的全称是 Role-Based Access Control，即基于角色的访问控制。
 假设一家企业有 1000 名员工、50 个业务接口。如果逐个为员工配置接口权限，权限管理将变得非常复杂。
 
 RBAC 在用户和权限之间引入了角色这一层。
+
+```svg
+<svg viewBox="0 0 350 255" width="100%">
+    <text x="49" y="20" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">用户 User</text>
+    <text x="166" y="20" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">角色 Role</text>
+    <text x="291" y="20" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">权限 Permission</text>
+
+      <path d="M90 65 L120 65" stroke="#94a3b8" stroke-width="1.3" fill="none"></path>
+
+      <path d="M90 125 L120 65" stroke="#94a3b8" stroke-width="1.3" fill="none"></path>
+
+      <path d="M90 185 L120 125" stroke="#94a3b8" stroke-width="1.3" fill="none"></path>
+
+      <path d="M90 185 L120 185" stroke="#94a3b8" stroke-width="1.3" fill="none"></path>
+
+      <path d="M212 65 L240 45" stroke="#94a3b8" stroke-width="1.3" fill="none"></path>
+
+      <path d="M212 65 L240 95" stroke="#94a3b8" stroke-width="1.3" fill="none"></path>
+
+      <path d="M212 125 L240 145" stroke="#94a3b8" stroke-width="1.3" fill="none"></path>
+
+      <path d="M212 185 L240 45" stroke="#94a3b8" stroke-width="1.3" fill="none"></path>
+
+      <path d="M212 185 L240 95" stroke="#94a3b8" stroke-width="1.3" fill="none"></path>
+
+      <path d="M212 185 L240 195" stroke="#94a3b8" stroke-width="1.3" fill="none"></path>
+
+      <rect x="8" y="46" width="82" height="38" rx="6" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+      <text x="49" y="70" text-anchor="middle" font-size="12" fill="currentColor">张三</text>
+
+      <rect x="8" y="106" width="82" height="38" rx="6" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+      <text x="49" y="130" text-anchor="middle" font-size="12" fill="currentColor">李四</text>
+
+      <rect x="8" y="166" width="82" height="38" rx="6" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+      <text x="49" y="190" text-anchor="middle" font-size="12" fill="currentColor">王五</text>
+
+      <rect x="120" y="46" width="92" height="38" rx="6" fill="#2563eb" fill-opacity=".10" stroke="#3b82f6"></rect>
+      <text x="166" y="70" text-anchor="middle" font-size="12" fill="currentColor">普通员工</text>
+
+      <rect x="120" y="106" width="92" height="38" rx="6" fill="#2563eb" fill-opacity=".10" stroke="#3b82f6"></rect>
+      <text x="166" y="130" text-anchor="middle" font-size="12" fill="currentColor">人事专员</text>
+
+      <rect x="120" y="166" width="92" height="38" rx="6" fill="#2563eb" fill-opacity=".10" stroke="#3b82f6"></rect>
+      <text x="166" y="190" text-anchor="middle" font-size="12" fill="currentColor">财务人员</text>
+
+      <rect x="240" y="28" width="105" height="34" rx="6" fill="#16a34a" fill-opacity=".10" stroke="#16a34a"></rect>
+      <text x="292" y="49" text-anchor="middle" font-size="11" fill="currentColor">个人信息查询</text>
+
+      <rect x="240" y="78" width="105" height="34" rx="6" fill="#16a34a" fill-opacity=".10" stroke="#16a34a"></rect>
+      <text x="292" y="99" text-anchor="middle" font-size="11" fill="currentColor">个人薪资查询</text>
+
+      <rect x="240" y="128" width="105" height="34" rx="6" fill="#16a34a" fill-opacity=".10" stroke="#16a34a"></rect>
+      <text x="292" y="149" text-anchor="middle" font-size="11" fill="currentColor">员工信息查询</text>
+
+      <rect x="240" y="178" width="105" height="34" rx="6" fill="#16a34a" fill-opacity=".10" stroke="#16a34a"></rect>
+      <text x="292" y="199" text-anchor="middle" font-size="11" fill="currentColor">薪资报表查询</text>
+
+    <text x="175" y="244" font-size="11" text-anchor="middle" fill="currentColor">用户 → 角色 → 权限 → 资源操作</text>
+  </svg>
+```
 
 在数据库设计中，可以将其拆分成五张核心表。
 
@@ -149,6 +261,45 @@ $$
 本期 Agent 只提供只读能力，不提供薪资修改工具。
 
 ### 3.2 请求执行流程
+
+```svg
+<svg viewBox="0 0 340 340" width="100%">
+
+      <rect x="65" y="5" width="210" height="31" rx="6" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="170" y="25" font-size="12" text-anchor="middle" fill="currentColor">用户请求查询工资</text>
+
+        <path d="M170 36 V49" stroke="#94a3b8"></path>
+
+      <rect x="65" y="50" width="210" height="31" rx="6" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="170" y="70" font-size="12" text-anchor="middle" fill="currentColor">服务端认证用户身份</text>
+
+        <path d="M170 81 V94" stroke="#94a3b8"></path>
+
+      <rect x="65" y="95" width="210" height="31" rx="6" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="170" y="115" font-size="12" text-anchor="middle" fill="currentColor">LLM 生成工具调用参数</text>
+
+        <path d="M170 126 V139" stroke="#94a3b8"></path>
+
+      <rect x="65" y="140" width="210" height="31" rx="6" fill="#2563eb" fill-opacity=".09" stroke="#3b82f6"></rect>
+      <text x="170" y="160" font-size="12" text-anchor="middle" fill="currentColor">检查工具权限</text>
+
+        <path d="M170 171 V184" stroke="#94a3b8"></path>
+
+      <rect x="65" y="185" width="210" height="31" rx="6" fill="#2563eb" fill-opacity=".09" stroke="#3b82f6"></rect>
+      <text x="170" y="205" font-size="12" text-anchor="middle" fill="currentColor">检查目标员工的数据归属</text>
+
+    <path d="M170 216 V232 H82 V250 M170 232 H258 V250" stroke="#94a3b8" fill="none"></path>
+    <text x="90" y="243" font-size="10" fill="#16a34a">通过</text>
+    <text x="263" y="243" font-size="10" fill="#dc2626">拒绝</text>
+    <rect x="8" y="251" width="148" height="35" rx="6" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
+    <rect x="184" y="251" width="148" height="35" rx="6" fill="#dc2626" fill-opacity=".1" stroke="#dc2626"></rect>
+    <text x="82" y="273" font-size="12" text-anchor="middle" fill="currentColor">调用只读业务接口</text>
+    <text x="258" y="273" font-size="12" text-anchor="middle" fill="currentColor">403 Forbidden</text>
+    <path d="M82 286 V299 H170 V309 M258 286 V299 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="85" y="310" width="170" height="26" rx="6" fill="#64748b" fill-opacity=".1" stroke="#94a3b8"></rect>
+    <text x="170" y="327" text-anchor="middle" font-size="11" fill="currentColor">记录安全审计事件</text>
+  </svg>
+```
 
 ### 3.3 交互实验：模拟不同角色的权限
 
@@ -529,5 +680,34 @@ PEP 是策略执行点，负责拦截请求并落实授权结果；PDP 是策略
 上述资料为参考阅读入口，本次未进行在线逐页核验。
 
 ## 九、本课知识总结
+
+```svg
+<svg viewBox="0 0 340 240" width="100%">
+    <rect x="92" y="94" width="156" height="49" rx="9" fill="#2563eb" fill-opacity=".12" stroke="#3b82f6"></rect>
+    <text x="170" y="114" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">企业 Agent</text>
+    <text x="170" y="131" font-size="12" text-anchor="middle" fill="currentColor">身份与权限控制</text>
+
+      <path d="M110 52 L140 94" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+      <rect x="5" y="8" width="116" height="44" rx="7" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="63" y="25" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">身份认证</text>
+      <text x="63" y="41" font-size="10" text-anchor="middle" fill="currentColor">确定用户是谁</text>
+
+      <path d="M230 52 L200 94" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+      <rect x="219" y="8" width="116" height="44" rx="7" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="277" y="25" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">RBAC</text>
+      <text x="277" y="41" font-size="10" text-anchor="middle" fill="currentColor">角色关联权限</text>
+
+      <path d="M140 143 L110 188" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+      <rect x="5" y="188" width="116" height="44" rx="7" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="63" y="205" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">资源授权</text>
+      <text x="63" y="221" font-size="10" text-anchor="middle" fill="currentColor">限制数据范围</text>
+
+      <path d="M200 143 L230 188" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+      <rect x="219" y="188" width="116" height="44" rx="7" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="277" y="205" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">最小权限</text>
+      <text x="277" y="221" font-size="10" text-anchor="middle" fill="currentColor">限制执行能力</text>
+
+  </svg>
+```
 
 今天最需要记住的一句话是：**大模型可以决定想调用什么工具，但绝不能由大模型决定自己是否有权调用该工具。**

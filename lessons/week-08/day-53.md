@@ -39,6 +39,13 @@ license: CC-BY-NC-SA-4.0
 **C 公司**
 员工 / 业务数据
 
+```svg
+<svg viewBox="0 0 330 32" width="100%">
+    <path d="M55 0 V12 H275 V0 M165 0 V30" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+    <path d="M160 24 L165 30 L170 24" stroke="#94a3b8" fill="none"></path>
+  </svg>
+```
+
 **共享企业 Agent 平台**
 模型网关 · Agent Runtime · 工具执行层
 
@@ -85,6 +92,46 @@ $$
 传统业务系统通常拥有相对固定的执行路径。例如，用户点击查询按钮，后端调用指定的查询接口。
 
 Agent 则可以根据自然语言动态决定调用哪些工具、传递什么参数、检索哪些知识库，以及如何组织多轮操作。
+
+```svg
+<svg viewBox="0 0 340 310" width="100%">
+    <rect x="90" y="5" width="160" height="38" rx="7" fill="#64748b" fill-opacity=".12" stroke="#94a3b8"></rect>
+    <text x="170" y="29" text-anchor="middle" font-size="12" fill="currentColor">A 公司用户</text>
+    <path d="M170 43 V63" stroke="#94a3b8"></path>
+    <rect x="70" y="64" width="200" height="48" rx="7" fill="#2563eb" fill-opacity=".10" stroke="#2563eb"></rect>
+    <text x="170" y="83" text-anchor="middle" font-size="13" fill="currentColor">Agent Runtime</text>
+    <text x="170" y="100" text-anchor="middle" font-size="10" fill="currentColor">动态选择工具与参数</text>
+    <path d="M170 112 V132 H43 V151 M170 132 H297 V151 M128 132 V151 M212 132 V151" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="4" y="152" width="78" height="40" rx="6" fill="#64748b" fill-opacity=".10" stroke="#94a3b8"></rect>
+      <text x="43" y="177" text-anchor="middle" font-size="12" fill="currentColor">SQL</text>
+      <path d="M43 192 V214" stroke="#94a3b8"></path>
+      <rect x="4" y="215" width="78" height="34" rx="5" fill="#dc2626" fill-opacity=".10" stroke="#dc2626"></rect>
+      <text x="43" y="236" text-anchor="middle" font-size="10" fill="#dc2626">隔离遗漏</text>
+
+      <rect x="89" y="152" width="78" height="40" rx="6" fill="#64748b" fill-opacity=".10" stroke="#94a3b8"></rect>
+      <text x="128" y="177" text-anchor="middle" font-size="12" fill="currentColor">RAG</text>
+      <path d="M128 192 V214" stroke="#94a3b8"></path>
+      <rect x="89" y="215" width="78" height="34" rx="5" fill="#dc2626" fill-opacity=".10" stroke="#dc2626"></rect>
+      <text x="128" y="236" text-anchor="middle" font-size="10" fill="#dc2626">隔离遗漏</text>
+
+      <rect x="174" y="152" width="78" height="40" rx="6" fill="#64748b" fill-opacity=".10" stroke="#94a3b8"></rect>
+      <text x="213" y="177" text-anchor="middle" font-size="12" fill="currentColor">记忆</text>
+      <path d="M213 192 V214" stroke="#94a3b8"></path>
+      <rect x="174" y="215" width="78" height="34" rx="5" fill="#dc2626" fill-opacity=".10" stroke="#dc2626"></rect>
+      <text x="213" y="236" text-anchor="middle" font-size="10" fill="#dc2626">隔离遗漏</text>
+
+      <rect x="259" y="152" width="78" height="40" rx="6" fill="#64748b" fill-opacity=".10" stroke="#94a3b8"></rect>
+      <text x="298" y="177" text-anchor="middle" font-size="12" fill="currentColor">缓存</text>
+      <path d="M298 192 V214" stroke="#94a3b8"></path>
+      <rect x="259" y="215" width="78" height="34" rx="5" fill="#dc2626" fill-opacity=".10" stroke="#dc2626"></rect>
+      <text x="298" y="236" text-anchor="middle" font-size="10" fill="#dc2626">隔离遗漏</text>
+
+    <path d="M43 249 V263 H297 V249 M170 263 V276" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+    <rect x="76" y="277" width="188" height="29" rx="6" fill="#dc2626" fill-opacity=".10" stroke="#dc2626"></rect>
+    <text x="170" y="296" text-anchor="middle" font-size="12" fill="#dc2626">可能造成跨租户数据泄露</text>
+  </svg>
+```
 
 Agent 增加了数据访问路径的数量，但并没有改变基本的安全原则：所有访问路径都必须执行授权。
 
@@ -733,6 +780,45 @@ SQLite 不提供 PostgreSQL 这种原生 RLS 机制，因此本节实践仅在�
 本节采用稳定的 Python 标准库接口及 PostgreSQL 17 作为指定参考版本，不声称它是当前最新版本。上述官方资料本次未进行在线逐页核验。
 
 ## 十一、本课知识总结
+
+```svg
+<svg viewBox="0 0 340 295" width="100%">
+    <rect x="103" y="117" width="134" height="53" rx="9" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+    <text x="170" y="139" font-size="14" font-weight="600" text-anchor="middle" fill="currentColor">租户隔离</text>
+    <text x="170" y="156" font-size="11" text-anchor="middle" fill="currentColor">Tenant Isolation</text>
+
+      <path d="M110 53 L140 117" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+      <rect x="5" y="5" width="116" height="48" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="63" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">可信身份</text>
+      <text x="63" y="40" text-anchor="middle" font-size="10" fill="currentColor">服务端确定租户</text>
+
+      <path d="M230 53 L200 117" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+      <rect x="219" y="5" width="116" height="48" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="277" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">数据隔离</text>
+      <text x="277" y="40" text-anchor="middle" font-size="10" fill="currentColor">DB / Schema / 行</text>
+
+      <path d="M96 143 H103" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+      <rect x="5" y="119" width="91" height="48" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="50.5" y="138" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">工具授权</text>
+      <text x="50.5" y="154" text-anchor="middle" font-size="10" fill="currentColor">限制资源范围</text>
+
+      <path d="M237 143 H244" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+      <rect x="244" y="119" width="91" height="48" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="289.5" y="138" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">RAG 检索</text>
+      <text x="289.5" y="154" text-anchor="middle" font-size="10" fill="currentColor">租户过滤</text>
+
+      <path d="M140 170 L110 239" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+      <rect x="5" y="239" width="116" height="48" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="63" y="258" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">记忆与缓存</text>
+      <text x="63" y="274" text-anchor="middle" font-size="10" fill="currentColor">命名空间隔离</text>
+
+      <path d="M200 170 L230 239" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+      <rect x="219" y="239" width="116" height="48" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="277" y="258" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">网关与计费</text>
+      <text x="277" y="274" text-anchor="middle" font-size="10" fill="currentColor">额度与费用归属</text>
+
+  </svg>
+```
 
 今天最需要记住的是：
 

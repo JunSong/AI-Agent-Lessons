@@ -47,6 +47,58 @@ RAG 是目前企业 AI 应用中非常重要的一种技术架构。无论是企
 
 普通 LLM 与企业私有知识之间的断层
 
+```svg
+<svg viewBox="0 0 340 250" width="100%">
+    <rect x="10" y="12" width="320" height="40" rx="7" fill="#64748b15" stroke="#94a3b8"></rect>
+    <text x="170" y="36" font-size="12" text-anchor="middle" fill="currentColor">员工：住宿报销上限是多少？</text>
+    <path d="M170 52 V82" stroke="currentColor" stroke-width="1.5"></path>
+    <path d="M165 76 L170 83 L175 76" fill="none" stroke="currentColor"></path>
+    <rect x="10" y="87" width="150" height="95" rx="8" fill="#2563eb12" stroke="#2563eb"></rect>
+    <text x="85" y="110" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">大语言模型</text>
+
+      <circle cx="38" cy="128" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="61" cy="128" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="84" cy="128" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="107" cy="128" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="130" cy="128" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="38" cy="145" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="61" cy="145" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="84" cy="145" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="107" cy="145" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="130" cy="145" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="38" cy="162" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="61" cy="162" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="84" cy="162" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="107" cy="162" r="4" fill="#2563eb" opacity=".6"></circle>
+
+      <circle cx="130" cy="162" r="4" fill="#2563eb" opacity=".6"></circle>
+
+    <rect x="204" y="87" width="126" height="95" rx="8" fill="#16a34a12" stroke="#16a34a"></rect>
+    <text x="267" y="110" font-size="12" fill="#16a34a" font-weight="bold" text-anchor="middle">企业最新制度</text>
+    <text x="267" y="135" font-size="11" fill="currentColor" text-anchor="middle">住宿报销上限</text>
+    <text x="267" y="160" font-size="20" fill="#16a34a" font-weight="bold" text-anchor="middle">400元</text>
+    <path d="M160 135 H204" stroke="#dc2626" stroke-dasharray="4 4" stroke-width="2"></path>
+    <circle cx="182" cy="135" r="10" fill="#dc2626"></circle>
+    <path d="M178 131 L186 139 M186 131 L178 139" stroke="#fff" stroke-width="2"></path>
+    <path d="M85 182 V202" stroke="currentColor" opacity=".6"></path>
+    <rect x="10" y="204" width="320" height="35" rx="6" fill="#dc262610" stroke="#dc262650"></rect>
+    <text x="170" y="226" font-size="12" fill="#dc2626" text-anchor="middle">缺少业务证据，无法保证答案正确</text>
+  </svg>
+```
+
 这暴露出普通 LLM 在企业应用中的几个问题。
 
 | 问题 | 具体表现 |
@@ -200,20 +252,140 @@ Retriever
 Chunk 001
 **考勤时间**
 
+```svg
+<svg viewBox="0 0 120 25" width="100%">
+
+              <rect x="0" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="10" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="20" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="30" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="40" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="50" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="60" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="70" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="80" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="90" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="100" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="110" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+          </svg>
+```
+
 Embedding 向量
 
 Chunk 002
 **年假申请**
+
+```svg
+<svg viewBox="0 0 120 25" width="100%">
+
+              <rect x="0" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="10" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="20" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="30" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="40" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="50" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="60" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="70" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="80" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="90" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="100" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="110" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+          </svg>
+```
 
 Embedding 向量
 
 Chunk 003
 **住宿报销**
 
+```svg
+<svg viewBox="0 0 120 25" width="100%">
+
+              <rect x="0" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="10" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="20" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="30" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="40" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="50" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="60" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="70" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="80" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="90" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="100" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="110" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+          </svg>
+```
+
 Embedding 向量
 
 Chunk 004
 **绩效评定**
+
+```svg
+<svg viewBox="0 0 120 25" width="100%">
+
+              <rect x="0" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="10" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="20" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="30" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="40" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="50" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="60" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="70" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="80" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="90" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="100" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+              <rect x="110" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+
+          </svg>
+```
 
 Embedding 向量
 
@@ -296,6 +468,71 @@ Top-5 检索结果
 系统可以根据业务规则进行过滤，并在需要时引入 Reranker（重排序模型），进一步判断候选文档与问题之间的相关性。
 
 两阶段检索
+
+```svg
+<svg viewBox="0 0 340 220" width="100%">
+    <rect x="20" y="10" width="300" height="42" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
+    <text x="170" y="27" font-size="12" fill="#2563eb" font-weight="bold" text-anchor="middle">Retriever：快速召回</text>
+    <text x="170" y="43" font-size="10" fill="currentColor" text-anchor="middle">从大量文档中找到候选集合</text>
+
+      <rect x="25" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.25"></rect>
+
+      <rect x="39.7" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.4"></rect>
+
+      <rect x="54.4" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.55"></rect>
+
+      <rect x="69.1" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.7"></rect>
+
+      <rect x="83.8" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.25"></rect>
+
+      <rect x="98.5" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.4"></rect>
+
+      <rect x="113.19999999999999" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.55"></rect>
+
+      <rect x="127.89999999999999" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.7"></rect>
+
+      <rect x="142.6" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.25"></rect>
+
+      <rect x="157.29999999999998" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.4"></rect>
+
+      <rect x="172" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.55"></rect>
+
+      <rect x="186.7" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.7"></rect>
+
+      <rect x="201.39999999999998" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.25"></rect>
+
+      <rect x="216.1" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.4"></rect>
+
+      <rect x="230.79999999999998" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.55"></rect>
+
+      <rect x="245.5" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.7"></rect>
+
+      <rect x="260.2" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.25"></rect>
+
+      <rect x="274.9" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.4"></rect>
+
+      <rect x="289.59999999999997" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.55"></rect>
+
+      <rect x="304.3" y="67" width="10" height="17" rx="2" fill="#2563eb" opacity="0.7"></rect>
+
+    <path d="M25 92 H315 L230 132 H110 Z" fill="#9333ea13" stroke="#9333ea"></path>
+    <text x="170" y="113" font-size="12" text-anchor="middle" fill="#9333ea">Reranker</text>
+
+      <rect x="112" y="143" width="20" height="23" rx="3" fill="#16a34a" opacity="1"></rect>
+
+      <rect x="136" y="143" width="20" height="23" rx="3" fill="#16a34a" opacity="0.87"></rect>
+
+      <rect x="160" y="143" width="20" height="23" rx="3" fill="#16a34a" opacity="0.74"></rect>
+
+      <rect x="184" y="143" width="20" height="23" rx="3" fill="#16a34a" opacity="0.61"></rect>
+
+      <rect x="208" y="143" width="20" height="23" rx="3" fill="#16a34a" opacity="0.48"></rect>
+
+    <path d="M170 171 V185" stroke="currentColor"></path>
+    <rect x="65" y="186" width="210" height="27" rx="5" fill="#16a34a15" stroke="#16a34a"></rect>
+    <text x="170" y="204" font-size="11" text-anchor="middle" fill="#16a34a">筛选后的高相关证据</text>
+  </svg>
+```
 
 候选数量仅用于说明两阶段检索思想，不是固定生产参数。
 
@@ -396,7 +633,35 @@ Top-K****
 
 **RAG：补充外部知识**
 
+```svg
+<svg viewBox="0 0 150 180" width="100%">
+        <rect x="12" y="8" width="126" height="34" rx="6" fill="#16a34a15" stroke="#16a34a"></rect>
+        <text x="75" y="29" font-size="11" text-anchor="middle" fill="#16a34a">企业知识库</text>
+        <path d="M75 42 V64" stroke="currentColor" stroke-dasharray="4 3"></path>
+        <rect x="12" y="66" width="126" height="35" rx="5" fill="#d9770615" stroke="#d97706"></rect>
+        <text x="75" y="87" font-size="11" text-anchor="middle" fill="currentColor">检索知识上下文</text>
+        <path d="M75 101 V120" stroke="currentColor"></path>
+        <rect x="12" y="122" width="126" height="47" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
+        <text x="75" y="141" font-size="11" text-anchor="middle" fill="#2563eb">LLM</text>
+        <text x="75" y="157" font-size="10" text-anchor="middle" fill="currentColor">参数保持不变</text>
+      </svg>
+```
+
 **微调：调整模型行为**
+
+```svg
+<svg viewBox="0 0 150 180" width="100%">
+        <rect x="12" y="8" width="126" height="34" rx="6" fill="#9333ea15" stroke="#9333ea"></rect>
+        <text x="75" y="29" font-size="11" text-anchor="middle" fill="#9333ea">训练样本</text>
+        <path d="M75 42 V64" stroke="currentColor"></path>
+        <rect x="12" y="66" width="126" height="35" rx="5" fill="#d9770615" stroke="#d97706"></rect>
+        <text x="75" y="87" font-size="11" text-anchor="middle" fill="currentColor">训练与参数更新</text>
+        <path d="M75 101 V120" stroke="currentColor"></path>
+        <rect x="12" y="122" width="126" height="47" rx="6" fill="#9333ea15" stroke="#9333ea"></rect>
+        <text x="75" y="141" font-size="11" text-anchor="middle" fill="#9333ea">适配后的模型</text>
+        <text x="75" y="157" font-size="10" text-anchor="middle" fill="currentColor">参数或适配器变化</text>
+      </svg>
+```
 
 | 对比维度 | RAG | 微调 |
 |---|---|---|

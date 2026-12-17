@@ -46,6 +46,45 @@ license: CC-BY-NC-SA-4.0
 
 最简单的实现方式，是将这八项要求全部写进一个 Prompt。
 
+```svg
+<svg viewBox="0 0 340 330" width="100%">
+    <rect x="65" y="8" width="210" height="36" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="170" y="31" text-anchor="middle" font-size="13" fill="currentColor">员工提交工单</text>
+    <path d="M170 44 V66 l-4 -5 m4 5 l4 -5" fill="none" stroke="#94a3b8"></path>
+    <rect x="10" y="66" width="320" height="174" rx="9" fill="#7c3aed" fill-opacity=".06" stroke="#7c3aed"></rect>
+    <text x="170" y="88" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">一个复杂 Prompt</text>
+
+      <rect x="22" y="101" width="145" height="26" rx="4" fill="#7c3aed" fill-opacity=".09"></rect>
+      <text x="94" y="118" font-size="11" text-anchor="middle" fill="currentColor">信息提取</text>
+
+      <rect x="173" y="101" width="145" height="26" rx="4" fill="#7c3aed" fill-opacity=".09"></rect>
+      <text x="245" y="118" font-size="11" text-anchor="middle" fill="currentColor">故障分类</text>
+
+      <rect x="22" y="133" width="145" height="26" rx="4" fill="#7c3aed" fill-opacity=".09"></rect>
+      <text x="94" y="150" font-size="11" text-anchor="middle" fill="currentColor">影响评估</text>
+
+      <rect x="173" y="133" width="145" height="26" rx="4" fill="#7c3aed" fill-opacity=".09"></rect>
+      <text x="245" y="150" font-size="11" text-anchor="middle" fill="currentColor">优先级判断</text>
+
+      <rect x="22" y="165" width="145" height="26" rx="4" fill="#7c3aed" fill-opacity=".09"></rect>
+      <text x="94" y="182" font-size="11" text-anchor="middle" fill="currentColor">部门路由</text>
+
+      <rect x="173" y="165" width="145" height="26" rx="4" fill="#7c3aed" fill-opacity=".09"></rect>
+      <text x="245" y="182" font-size="11" text-anchor="middle" fill="currentColor">处理建议</text>
+
+      <rect x="22" y="197" width="145" height="26" rx="4" fill="#7c3aed" fill-opacity=".09"></rect>
+      <text x="94" y="214" font-size="11" text-anchor="middle" fill="currentColor">审批判断</text>
+
+      <rect x="173" y="197" width="145" height="26" rx="4" fill="#7c3aed" fill-opacity=".09"></rect>
+      <text x="245" y="214" font-size="11" text-anchor="middle" fill="currentColor">工单生成</text>
+
+    <path d="M170 240 V262 l-4 -5 m4 5 l4 -5" fill="none" stroke="#94a3b8"></path>
+    <rect x="65" y="262" width="210" height="35" rx="7" fill="#dc2626" fill-opacity=".07" stroke="#dc2626"></rect>
+    <text x="170" y="284" font-size="13" text-anchor="middle" fill="currentColor">最终工单</text>
+    <text x="170" y="319" text-anchor="middle" font-size="11" fill="#dc2626">中间步骤缺少独立校验</text>
+  </svg>
+```
+
 这种方式并非一定不可行。对于简单、低风险、容易验证的任务，单次调用甚至可能更加高效。
 
 但随着任务复杂度增加，会出现几个工程问题。
@@ -118,6 +157,44 @@ def process_ticket(ticket):
 
 Prompt Chaining 是一种将任务分解为多个模型调用，并将前一阶段结果作为后一阶段输入的实现方式。
 
+```svg
+<svg viewBox="0 0 340 405" width="100%">
+
+      <rect x="25" y="8" width="235" height="51" rx="7" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="142" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">原始工单</text>
+      <text x="142" y="45" text-anchor="middle" font-size="10" fill="currentColor">非结构化自然语言</text>
+
+        <path d="M142 59 v24 m-4 -5 l4 5 l4 -5" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="25" y="83" width="235" height="51" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="142" y="103" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Prompt A：信息提取</text>
+      <text x="142" y="120" text-anchor="middle" font-size="10" fill="currentColor">生成结构化事实</text>
+
+        <path d="M142 134 v24 m-4 -5 l4 5 l4 -5" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="25" y="158" width="235" height="51" rx="7" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="142" y="178" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">阶段校验</text>
+      <text x="142" y="195" text-anchor="middle" font-size="10" fill="currentColor">检查字段与数据类型</text>
+
+        <path d="M142 209 v24 m-4 -5 l4 5 l4 -5" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="25" y="233" width="235" height="51" rx="7" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="142" y="253" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Prompt B：故障分类</text>
+      <text x="142" y="270" text-anchor="middle" font-size="10" fill="currentColor">生成分类建议</text>
+
+        <path d="M142 284 v24 m-4 -5 l4 5 l4 -5" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="25" y="308" width="235" height="51" rx="7" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="142" y="328" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">业务规则与最终输出</text>
+      <text x="142" y="345" text-anchor="middle" font-size="10" fill="currentColor">程序计算优先级和审批要求</text>
+
+    <path d="M260 183 H299 V220" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+    <rect x="270" y="220" width="65" height="35" rx="5" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"></rect>
+    <text x="302" y="241" font-size="11" text-anchor="middle" fill="#dc2626">失败中断</text>
+    <text x="142" y="390" text-anchor="middle" font-size="11" fill="#0d9488">每个阶段都具有独立的输入输出契约</text>
+  </svg>
+```
+
 如果用数学形式简化表示，单次模型调用为：
 
 $$
@@ -183,6 +260,42 @@ $$
 端到端任务成功率
 %
 
+```svg
+<svg viewBox="0 0 340 195" width="100%">
+
+      <line x1="35" y1="160" x2="325" y2="160" stroke="currentColor" opacity=".1"></line>
+      <text x="28" y="164" font-size="9" text-anchor="end" fill="currentColor">0%</text>
+
+      <line x1="35" y1="125" x2="325" y2="125" stroke="currentColor" opacity=".1"></line>
+      <text x="28" y="129" font-size="9" text-anchor="end" fill="currentColor">25%</text>
+
+      <line x1="35" y1="90" x2="325" y2="90" stroke="currentColor" opacity=".1"></line>
+      <text x="28" y="94" font-size="9" text-anchor="end" fill="currentColor">50%</text>
+
+      <line x1="35" y1="55" x2="325" y2="55" stroke="currentColor" opacity=".1"></line>
+      <text x="28" y="59" font-size="9" text-anchor="end" fill="currentColor">75%</text>
+
+      <line x1="35" y1="20" x2="325" y2="20" stroke="currentColor" opacity=".1"></line>
+      <text x="28" y="24" font-size="9" text-anchor="end" fill="currentColor">100%</text>
+
+    <path d="" stroke="#2563eb" stroke-width="2.5" fill="none"></path>
+    <line x1="" x2="" y1="20" y2="160" stroke="#94a3b8" stroke-dasharray="4 4"></line>
+    <circle cx="" cy="" r="5" fill="#2563eb"></circle>
+
+      <text x="35" y="176" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+
+      <text x="95.8" y="176" font-size="10" text-anchor="middle" fill="currentColor">5</text>
+
+      <text x="171.79999999999998" y="176" font-size="10" text-anchor="middle" fill="currentColor">10</text>
+
+      <text x="247.79999999999998" y="176" font-size="10" text-anchor="middle" fill="currentColor">15</text>
+
+      <text x="323.8" y="176" font-size="10" text-anchor="middle" fill="currentColor">20</text>
+
+    <text x="180" y="192" font-size="10" text-anchor="middle" fill="currentColor">任务阶段数量</text>
+  </svg>
+```
+
 教学模型：假设各阶段在此前阶段成功的条件下具有相同成功率，且所有阶段都必须成功。不是实际模型测量数据。
 
 任务拆分的价值不是单纯增加步骤，而是使每个步骤更容易完成、验证、修复和控制。
@@ -193,11 +306,45 @@ $$
 
 **1. 顺序执行（Sequential）**
 
+```svg
+<svg viewBox="0 0 340 65" width="100%">
+
+      <rect x="5" y="12" width="98" height="38" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="54" y="35" text-anchor="middle" font-size="12" fill="currentColor">信息提取</text>
+      <path d="M103 31 h18 l-5 -4 m5 4 l-5 4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="121" y="12" width="98" height="38" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="35" text-anchor="middle" font-size="12" fill="currentColor">故障分类</text>
+      <path d="M219 31 h18 l-5 -4 m5 4 l-5 4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="237" y="12" width="98" height="38" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="286" y="35" text-anchor="middle" font-size="12" fill="currentColor">工单生成</text>
+
+  </svg>
+```
+
 后一个任务依赖前一个任务的结果。
 
 ---
 
 **2. 并行执行（Parallel）**
+
+```svg
+<svg viewBox="0 0 340 125" width="100%">
+    <rect x="110" y="2" width="120" height="30" rx="5" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+    <text x="170" y="21" font-size="11" text-anchor="middle" fill="currentColor">原始工单</text>
+    <path d="M170 32 V43 H85 V53 M170 43 H255 V53" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="25" y="53" width="120" height="30" rx="5" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="85" y="72" font-size="11" text-anchor="middle" fill="currentColor">故障分类</text>
+
+      <rect x="195" y="53" width="120" height="30" rx="5" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="255" y="72" font-size="11" text-anchor="middle" fill="currentColor">情绪分析</text>
+
+    <path d="M85 83 V93 H170 V103 M255 83 V93 H170" stroke="#94a3b8" fill="none"></path>
+    <text x="170" y="119" font-size="12" text-anchor="middle" fill="currentColor">合并结果</text>
+  </svg>
+```
 
 相互独立的任务可以同时执行。
 
@@ -205,11 +352,40 @@ $$
 
 **3. 条件分支（Conditional）**
 
+```svg
+<svg viewBox="0 0 340 125" width="100%">
+    <path d="M170 2 L245 35 L170 68 L95 35 Z" fill="#d97706" fill-opacity=".08" stroke="#d97706"></path>
+    <text x="170" y="39" font-size="12" text-anchor="middle" fill="currentColor">高风险操作？</text>
+    <path d="M95 35 H80 V86 M245 35 H260 V86" fill="none" stroke="#94a3b8"></path>
+    <text x="65" y="59" font-size="11" fill="#dc2626">是</text>
+    <text x="266" y="59" font-size="11" fill="#0d9488">否</text>
+    <rect x="15" y="86" width="130" height="32" rx="5" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"></rect>
+    <rect x="195" y="86" width="130" height="32" rx="5" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+    <text x="80" y="106" font-size="12" text-anchor="middle" fill="currentColor">等待人工审批</text>
+    <text x="260" y="106" font-size="12" text-anchor="middle" fill="currentColor">继续处理</text>
+  </svg>
+```
+
 根据业务条件选择不同的执行路径。
 
 ---
 
 **4. 迭代执行（Iterative）**
+
+```svg
+<svg viewBox="0 0 340 100" width="100%">
+    <rect x="5" y="10" width="95" height="34" rx="5" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="52" y="31" font-size="12" text-anchor="middle" fill="currentColor">生成结果</text>
+    <path d="M100 27 H125" stroke="#94a3b8"></path>
+    <rect x="125" y="10" width="90" height="34" rx="5" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="170" y="31" font-size="12" text-anchor="middle" fill="currentColor">结果校验</text>
+    <path d="M215 27 H240" stroke="#94a3b8"></path>
+    <rect x="240" y="10" width="95" height="34" rx="5" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+    <text x="287" y="31" font-size="12" text-anchor="middle" fill="currentColor">通过验收</text>
+    <path d="M170 44 V76 H52 V44 l-4 5 m4 -5 l4 5" fill="none" stroke="#dc2626" stroke-dasharray="4 3"></path>
+    <text x="110" y="92" font-size="10" text-anchor="middle" fill="#dc2626">失败修正（限制次数）</text>
+  </svg>
+```
 
 根据校验结果进行有限次数的重新生成或修正。
 
@@ -959,6 +1135,53 @@ M
 ## 十四、今天实现的是 Agent 吗？
 
 严格来说，今天实现的是一个包含 LLM 处理节点的固定工作流，而不是具有自主任务规划能力的完整 Agent。
+
+```svg
+<svg viewBox="0 0 340 245" width="100%">
+    <text x="83" y="16" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">今天的工作流</text>
+    <text x="257" y="16" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">后续的 Agent</text>
+
+        <rect x="8" y="30" width="150" height="34" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+        <text x="83" y="51" font-size="11" text-anchor="middle" fill="currentColor">接收任务</text>
+
+          <path d="M83 64 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+        <rect x="8" y="82" width="150" height="34" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+        <text x="83" y="103" font-size="11" text-anchor="middle" fill="currentColor">固定步骤 A</text>
+
+          <path d="M83 116 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+        <rect x="8" y="134" width="150" height="34" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+        <text x="83" y="155" font-size="11" text-anchor="middle" fill="currentColor">固定步骤 B</text>
+
+          <path d="M83 168 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+        <rect x="8" y="186" width="150" height="34" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+        <text x="83" y="207" font-size="11" text-anchor="middle" fill="currentColor">输出结果</text>
+
+        <rect x="182" y="30" width="150" height="34" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+        <text x="257" y="51" font-size="11" text-anchor="middle" fill="currentColor">接收目标</text>
+
+          <path d="M257 64 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+        <rect x="182" y="82" width="150" height="34" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+        <text x="257" y="103" font-size="11" text-anchor="middle" fill="currentColor">观察当前状态</text>
+
+          <path d="M257 116 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+        <rect x="182" y="134" width="150" height="34" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+        <text x="257" y="155" font-size="11" text-anchor="middle" fill="currentColor">选择下一步行动</text>
+
+          <path d="M257 168 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+        <rect x="182" y="186" width="150" height="34" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+        <text x="257" y="207" font-size="11" text-anchor="middle" fill="currentColor">检查目标是否完成</text>
+
+    <path d="M332 203 H338 V99 H332" fill="none" stroke="#7c3aed" stroke-dasharray="4 3"></path>
+    <text x="83" y="238" text-anchor="middle" font-size="10" fill="currentColor">程序决定执行路径</text>
+    <text x="257" y="238" text-anchor="middle" font-size="10" fill="currentColor">模型参与行动决策</text>
+  </svg>
+```
 
 工作流与 Agent 并不是互相排斥的技术。
 

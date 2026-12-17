@@ -138,6 +138,39 @@ Agent 评测并不是替代传统软件测试，而是在传统测试的基础�
 
 ### 3.1 评测系统的运行原理
 
+```svg
+<svg viewBox="0 0 340 440" width="100%">
+    <defs><marker id="arr64" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="35" y="10" width="270" height="58" rx="8" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="33" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">评测数据集 Dataset</text>
+      <text x="170" y="53" text-anchor="middle" font-size="11" fill="currentColor">输入、上下文、预期行为</text>
+      <path d="M170 68 V90" stroke="#94a3b8" marker-end="url(#arr64)"></path>
+
+      <rect x="35" y="92" width="270" height="58" rx="8" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="170" y="115" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">评测运行器 Runner</text>
+      <text x="170" y="135" text-anchor="middle" font-size="11" fill="currentColor">逐条加载样本并执行</text>
+      <path d="M170 150 V172" stroke="#94a3b8" marker-end="url(#arr64)"></path>
+
+      <rect x="35" y="174" width="270" height="58" rx="8" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="170" y="197" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">被测 Agent</text>
+      <text x="170" y="217" text-anchor="middle" font-size="11" fill="currentColor">模型、工具、业务执行层</text>
+      <path d="M170 232 V254" stroke="#94a3b8" marker-end="url(#arr64)"></path>
+
+      <rect x="35" y="256" width="270" height="58" rx="8" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="279" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">评估器 Evaluator</text>
+      <text x="170" y="299" text-anchor="middle" font-size="11" fill="currentColor">对比实际行为与预期结果</text>
+      <path d="M170 314 V336" stroke="#94a3b8" marker-end="url(#arr64)"></path>
+
+      <rect x="35" y="338" width="270" height="58" rx="8" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="361" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">评测报告 Report</text>
+      <text x="170" y="381" text-anchor="middle" font-size="11" fill="currentColor">通过率、失败样本、风险分布</text>
+
+    <path d="M35 367 H12 V39 H33" stroke="#94a3b8" fill="none" stroke-dasharray="4 4" marker-end="url(#arr64)"></path>
+    <text x="170" y="423" font-size="11" text-anchor="middle" fill="currentColor">根据失败案例持续完善数据集与系统</text>
+  </svg>
+```
+
 从工程角度看，评测系统可以拆分为四个独立组件：数据集定义测试内容，运行器负责执行，评估器负责判断，报告负责汇总结果。
 
 这种设计允许我们在不修改评测数据集的情况下，更换被测模型或者 Agent 实现。
@@ -147,6 +180,32 @@ Agent 评测并不是替代传统软件测试，而是在传统测试的基础�
 企业 Agent 的评测数据不能只覆盖正常业务请求。
 
 企业 Agent 评测数据集构成
+
+```svg
+<svg viewBox="0 0 320 180" width="100%">
+    <circle cx="160" cy="85" r="75" fill="none" stroke="#94a3b8" stroke-opacity=".35"></circle>
+
+      <path d="M160 85 L60 32" stroke="#2563eb" stroke-width="1.5"></path>
+      <rect x="7" y="10" width="106" height="44" rx="7" fill="#2563eb"></rect>
+      <text x="60" y="37" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">正常业务</text>
+
+      <path d="M160 85 L260 32" stroke="#0d9488" stroke-width="1.5"></path>
+      <rect x="207" y="10" width="106" height="44" rx="7" fill="#0d9488"></rect>
+      <text x="260" y="37" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">边界条件</text>
+
+      <path d="M160 85 L60 140" stroke="#d97706" stroke-width="1.5"></path>
+      <rect x="7" y="118" width="106" height="44" rx="7" fill="#d97706"></rect>
+      <text x="60" y="145" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">异常处理</text>
+
+      <path d="M160 85 L260 140" stroke="#dc2626" stroke-width="1.5"></path>
+      <rect x="207" y="118" width="106" height="44" rx="7" fill="#dc2626"></rect>
+      <text x="260" y="145" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">安全对抗</text>
+
+    <circle cx="160" cy="85" r="43" fill="#475569"></circle>
+    <text x="160" y="82" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="600">评测</text>
+    <text x="160" y="99" text-anchor="middle" font-size="12" fill="#ffffff">数据集</text>
+  </svg>
+```
 
 **正常业务**查询订单、知识库问答、生成报表。
 **边界条件**缺少参数、模糊需求、超长输入。
@@ -599,6 +658,37 @@ evals/
 否则，半年后你可能无法解释为什么同一个 Agent 的评测结果发生了变化。
 
 ### 9.2 将生产失败案例转化为回归样本
+
+```svg
+<svg viewBox="0 0 340 265" width="100%">
+    <defs><marker id="cycle64" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="112" y="7" width="116" height="52" rx="7" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="27" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">发现生产问题</text>
+      <text x="170" y="44" text-anchor="middle" font-size="10" fill="currentColor">收集失败轨迹</text>
+
+      <rect x="222" y="106" width="116" height="52" rx="7" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="280" y="126" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">分析与脱敏</text>
+      <text x="280" y="143" text-anchor="middle" font-size="10" fill="currentColor">确认根本原因</text>
+
+      <rect x="112" y="205" width="116" height="52" rx="7" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="225" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">新增评测样本</text>
+      <text x="170" y="242" text-anchor="middle" font-size="10" fill="currentColor">定义正确行为</text>
+
+      <rect x="2" y="106" width="116" height="52" rx="7" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="60" y="126" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">修复与回归</text>
+      <text x="60" y="143" text-anchor="middle" font-size="10" fill="currentColor">验证不再复发</text>
+
+    <g stroke="#94a3b8" fill="none" stroke-width="1.5" marker-end="url(#cycle64)">
+      <path d="M228 33 Q280 33 280 104"></path>
+      <path d="M280 158 Q280 231 230 231"></path>
+      <path d="M112 231 Q60 231 60 160"></path>
+      <path d="M60 106 Q60 33 110 33"></path>
+    </g>
+    <text x="170" y="125" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">持续评测</text>
+    <text x="170" y="142" text-anchor="middle" font-size="10" fill="currentColor">质量改进闭环</text>
+  </svg>
+```
 
 一个成熟的企业 Agent 系统，其评测数据集应该随着业务运行不断完善。
 

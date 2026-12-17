@@ -118,6 +118,34 @@ $$
 
 ### 4.2 终态评估与过程评估
 
+```svg
+<svg viewBox="0 0 340 245" width="100%">
+    <defs><marker id="a65" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="5" y="12" width="100" height="42" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="55" y="37" text-anchor="middle" font-size="12" fill="currentColor">用户需求</text>
+      <path d="M105 33 H118" stroke="#94a3b8" marker-end="url(#a65)"></path>
+
+      <rect x="120" y="12" width="100" height="42" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="37" text-anchor="middle" font-size="12" fill="currentColor">Agent 决策</text>
+      <path d="M220 33 H233" stroke="#94a3b8" marker-end="url(#a65)"></path>
+
+      <rect x="235" y="12" width="100" height="42" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="285" y="37" text-anchor="middle" font-size="12" fill="currentColor">工具执行</text>
+
+    <path d="M285 54 V79 H170 V99" stroke="#94a3b8" fill="none" marker-end="url(#a65)"></path>
+    <rect x="90" y="99" width="160" height="44" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+    <text x="170" y="126" text-anchor="middle" font-size="13" fill="currentColor">实际业务状态</text>
+    <path d="M170 143 V160 H83 V177 M170 160 H257 V177" stroke="#94a3b8" fill="none" marker-end="url(#a65)"></path>
+    <rect x="5" y="177" width="156" height="58" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="83" y="198" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">过程评估</text>
+    <text x="83" y="218" font-size="10" text-anchor="middle" fill="currentColor">工具、权限、执行轨迹</text>
+    <rect x="179" y="177" width="156" height="58" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="257" y="198" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">终态评估</text>
+    <text x="257" y="218" font-size="10" text-anchor="middle" fill="currentColor">数据库、业务结果</text>
+  </svg>
+```
+
 **终态评估（Outcome Evaluation）**关注任务结束后，业务系统是否达到预期状态。
 
 **过程评估（Trajectory Evaluation）**关注 Agent 是如何完成任务的，包括工具选择、执行顺序、权限检查和资源消耗。
@@ -219,6 +247,31 @@ Pass@k
 %
 Pass^k
 
+```svg
+<svg viewBox="0 0 340 180" width="100%">
+
+      <line x1="32" y1="150" x2="325" y2="150" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="27" y="154" text-anchor="end" font-size="9" fill="currentColor">0%</text>
+
+      <line x1="32" y1="117.5" x2="325" y2="117.5" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="27" y="121.5" text-anchor="end" font-size="9" fill="currentColor">25%</text>
+
+      <line x1="32" y1="85" x2="325" y2="85" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="27" y="89" text-anchor="end" font-size="9" fill="currentColor">50%</text>
+
+      <line x1="32" y1="52.5" x2="325" y2="52.5" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="27" y="56.5" text-anchor="end" font-size="9" fill="currentColor">75%</text>
+
+      <line x1="32" y1="20" x2="325" y2="20" stroke="currentColor" stroke-opacity=".12"></line>
+      <text x="27" y="24" text-anchor="end" font-size="9" fill="currentColor">100%</text>
+
+    <polyline points="" fill="none" stroke="#0d9488" stroke-width="2.5"></polyline>
+    <polyline points="" fill="none" stroke="#d97706" stroke-width="2.5"></polyline>
+    <line x1="" y1="20" x2="" y2="150" stroke="#94a3b8" stroke-dasharray="4 3"></line>
+    <text x="32" y="166" text-anchor="middle" font-size="10" fill="currentColor">1</text><text x="93.68421052631578" y="166" text-anchor="middle" font-size="10" fill="currentColor">5</text><text x="170.78947368421052" y="166" text-anchor="middle" font-size="10" fill="currentColor">10</text><text x="247.89473684210526" y="166" text-anchor="middle" font-size="10" fill="currentColor">15</text><text x="325" y="166" text-anchor="middle" font-size="10" fill="currentColor">20</text>
+  </svg>
+```
+
 至少一次成功
 每次均成功
 
@@ -244,6 +297,33 @@ Pass^k
 | 报告任务执行结果 | 自行扩大业务权限 |
 
 ### 7.2 评测架构
+
+```svg
+<svg viewBox="0 0 340 310" width="100%">
+    <defs><marker id="b65" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="65" y="5" width="210" height="47" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">评测任务 Dataset</text>
+      <text x="170" y="40" text-anchor="middle" font-size="10" fill="currentColor">用户身份、任务目标</text>
+
+      <rect x="65" y="72" width="210" height="47" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="91" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Agent Runner</text>
+      <text x="170" y="107" text-anchor="middle" font-size="10" fill="currentColor">执行任务并收集 Trace</text>
+
+    <path d="M170 52 V70 M170 119 V134 H80 V148 M170 134 H260 V148" stroke="#94a3b8" fill="none" marker-end="url(#b65)"></path>
+    <rect x="5" y="148" width="150" height="50" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="80" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Agent 输出</text>
+    <text x="80" y="185" text-anchor="middle" font-size="10" fill="currentColor">声明与工单编号</text>
+    <rect x="185" y="148" width="150" height="50" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="260" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">SQLite 数据库</text>
+    <text x="260" y="185" text-anchor="middle" font-size="10" fill="currentColor">实际业务状态</text>
+    <path d="M80 198 V216 H170 V232 M260 198 V216 H170" stroke="#94a3b8" fill="none" marker-end="url(#b65)"></path>
+    <rect x="65" y="232" width="210" height="62" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="170" y="253" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Task Evaluator</text>
+    <text x="170" y="271" text-anchor="middle" font-size="10" fill="currentColor">成功 / 部分成功 / 失败</text>
+    <text x="170" y="285" text-anchor="middle" font-size="10" fill="currentColor">安全约束独立判断</text>
+  </svg>
+```
 
 ## 八、代码实践：基于业务状态的任务评估器
 
@@ -680,6 +760,12 @@ Agent 自我声明成功率**80%**
 可能存在两种情况：
 
 创建工单接口超时
+
+```svg
+<svg viewBox="0 0 320 35" width="100%" height="35px">
+    <path d="M160 0 V15 H80 V35 M160 15 H240 V35" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+  </svg>
+```
 
 **情况 A**
 

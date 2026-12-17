@@ -76,6 +76,36 @@ Agent 的任务规划也是如此。
 
 ## 03. 任务规划的核心概念
 
+```svg
+<svg viewBox="0 0 350 325" width="100%">
+
+      <rect x="40" y="8" width="270" height="46" rx="7" fill="#8b5cf612" stroke="#8b5cf6"></rect>
+      <text x="175" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Goal · 目标</text>
+      <text x="175" y="42" text-anchor="middle" font-size="10" fill="currentColor">最终需要实现什么</text>
+      <path d="M175 54 v18 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="40" y="72" width="270" height="46" rx="7" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="175" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Plan · 计划</text>
+      <text x="175" y="106" text-anchor="middle" font-size="10" fill="currentColor">实现目标的行动方案</text>
+      <path d="M175 118 v18 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="40" y="136" width="270" height="46" rx="7" fill="#0891b212" stroke="#0891b2"></rect>
+      <text x="175" y="154" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Task · 子任务</text>
+      <text x="175" y="170" text-anchor="middle" font-size="10" fill="currentColor">具有明确输入输出的工作单元</text>
+      <path d="M175 182 v18 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="40" y="200" width="270" height="46" rx="7" fill="#d9770612" stroke="#d97706"></rect>
+      <text x="175" y="218" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Action · 行动</text>
+      <text x="175" y="234" text-anchor="middle" font-size="10" fill="currentColor">一次具体的工具调用或计算</text>
+      <path d="M175 246 v18 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="40" y="264" width="270" height="46" rx="7" fill="#16a34a12" stroke="#16a34a"></rect>
+      <text x="175" y="282" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Observation · 观察</text>
+      <text x="175" y="298" text-anchor="middle" font-size="10" fill="currentColor">执行结果及环境反馈</text>
+
+  </svg>
+```
+
 ### 3.1 Goal：目标
 
 目标描述的是最终希望达到的结果，而不是具体的执行方式。
@@ -138,6 +168,34 @@ Observation 是 Agent 执行行动后获得的反馈。
 
 例如，生成性能报告需要同时获得监控数据和应用日志，但这两项数据的收集工作可以相互独立。
 
+```svg
+<svg viewBox="0 0 350 310" width="100%">
+    <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+      <path d="M175 48 V64 H85 V85 M175 64 H265 V85"></path>
+      <path d="M85 125 V145 H175 V165 M265 125 V145 H175"></path>
+      <path d="M175 205 V240"></path>
+    </g>
+
+      <rect x="100" y="8" width="150" height="40" rx="6" fill="#8b5cf615" stroke="#8b5cf6"></rect>
+      <text x="175" y="33" text-anchor="middle" font-size="12" fill="currentColor">A · 理解问题</text>
+
+      <rect x="10" y="85" width="150" height="40" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
+      <text x="85" y="110" text-anchor="middle" font-size="12" fill="currentColor">B · 获取监控</text>
+
+      <rect x="190" y="85" width="150" height="40" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
+      <text x="265" y="110" text-anchor="middle" font-size="12" fill="currentColor">C · 获取日志</text>
+
+      <rect x="100" y="165" width="150" height="40" rx="6" fill="#d9770615" stroke="#d97706"></rect>
+      <text x="175" y="190" text-anchor="middle" font-size="12" fill="currentColor">D · 综合分析</text>
+
+      <rect x="100" y="240" width="150" height="40" rx="6" fill="#16a34a15" stroke="#16a34a"></rect>
+      <text x="175" y="265" text-anchor="middle" font-size="12" fill="currentColor">E · 生成报告</text>
+
+    <text x="175" y="77" text-anchor="middle" font-size="10" fill="currentColor">可并行</text>
+    <text x="175" y="302" text-anchor="middle" font-size="10" fill="currentColor">有向无环图（DAG）</text>
+  </svg>
+```
+
 DAG 的英文全称是 Directed Acyclic Graph，即有向无环图。
 
 它有两个重要特点：边具有方向，且不存在循环依赖。
@@ -180,6 +238,32 @@ $$
 
 ReAct 将推理与行动结合起来，使模型能够根据环境反馈决定下一步操作。
 
+```svg
+<svg viewBox="0 0 350 270" width="100%">
+
+      <rect x="65" y="8" width="220" height="36" rx="6" fill="#8b5cf615" stroke="#8b5cf6"></rect>
+      <text x="175" y="31" text-anchor="middle" font-size="12" fill="currentColor">接收任务目标</text>
+      <path d="M175 44 v21 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="65" y="65" width="220" height="36" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
+      <text x="175" y="88" text-anchor="middle" font-size="12" fill="currentColor">决定下一步行动</text>
+      <path d="M175 101 v21 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="65" y="122" width="220" height="36" rx="6" fill="#d9770615" stroke="#d97706"></rect>
+      <text x="175" y="145" text-anchor="middle" font-size="12" fill="currentColor">调用工具</text>
+      <path d="M175 158 v21 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="65" y="179" width="220" height="36" rx="6" fill="#0891b215" stroke="#0891b2"></rect>
+      <text x="175" y="202" text-anchor="middle" font-size="12" fill="currentColor">获取观察结果</text>
+
+    <path d="M285 197 H326 V83 H285 l6 -4 m-6 4 l6 4" stroke="#2563eb" fill="none" stroke-width="1.5"></path>
+    <text x="322" y="145" font-size="10" text-anchor="middle" transform="rotate(-90 322 145)" fill="currentColor">继续迭代</text>
+    <path d="M175 215 V232" stroke="#94a3b8"></path>
+    <rect x="65" y="232" width="220" height="32" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+    <text x="175" y="252" text-anchor="middle" font-size="12" fill="currentColor">满足终止条件，输出结果</text>
+  </svg>
+```
+
 它的优势是灵活，能够根据工具结果及时调整行动；缺点是缺乏显式的全局计划时，可能出现重复探索、目标偏移和成本不可控的问题。
 
 ReAct 并不要求生产系统记录或展示模型的私有推理过程。工程上可以记录结构化行动决策、工具调用、观察结果与状态变化。
@@ -205,6 +289,34 @@ Task ATask BTask C
 ### 5.3 Plan-Execute-Replan：动态重新规划
 
 这种模式在计划执行过程中引入结果检查机制。
+
+```svg
+<svg viewBox="0 0 350 320" width="100%">
+
+      <rect x="45" y="8" width="210" height="36" rx="6" fill="#8b5cf615" stroke="#8b5cf6"></rect>
+      <text x="150" y="31" text-anchor="middle" font-size="12" fill="currentColor">Planner · 制定计划</text>
+      <path d="M150 44 v21" stroke="#94a3b8"></path>
+
+      <rect x="45" y="65" width="210" height="36" rx="6" fill="#0891b215" stroke="#0891b2"></rect>
+      <text x="150" y="88" text-anchor="middle" font-size="12" fill="currentColor">Validator · 校验计划</text>
+      <path d="M150 101 v21" stroke="#94a3b8"></path>
+
+      <rect x="45" y="122" width="210" height="36" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
+      <text x="150" y="145" text-anchor="middle" font-size="12" fill="currentColor">Executor · 执行任务</text>
+      <path d="M150 158 v21" stroke="#94a3b8"></path>
+
+    <polygon points="150,179 242,213 150,247 58,213" fill="#d9770612" stroke="#d97706"></polygon>
+    <text x="150" y="210" font-size="11" text-anchor="middle" fill="currentColor">结果是否满足</text>
+    <text x="150" y="224" font-size="11" text-anchor="middle" fill="currentColor">任务要求？</text>
+    <path d="M242 213 H314 V26 H255 l6 -4 m-6 4 l6 4" stroke="#dc2626" fill="none" stroke-width="1.5"></path>
+    <text x="279" y="204" font-size="10" text-anchor="middle" fill="#dc2626">否</text>
+    <text x="309" y="116" font-size="10" text-anchor="middle" transform="rotate(-90 309 116)" fill="currentColor">预算内重新规划</text>
+    <path d="M150 247 V275" stroke="#16a34a"></path>
+    <text x="160" y="265" font-size="10" fill="#16a34a">是</text>
+    <rect x="45" y="275" width="210" height="36" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+    <text x="150" y="298" font-size="12" text-anchor="middle" fill="currentColor">完成或继续剩余任务</text>
+  </svg>
+```
 
 如果 Agent 无法读取数据库慢查询日志，可以尝试获取已有的 APM 链路数据作为替代证据，但必须说明证据缺失，不能凭空生成慢查询记录。
 
@@ -316,6 +428,42 @@ Schema 校验
 ---
 
 ## 08. 企业级任务规划架构
+
+```svg
+<svg viewBox="0 0 350 465" width="100%">
+    <rect x="90" y="8" width="170" height="34" rx="6" fill="#64748b12" stroke="#94a3b8"></rect>
+    <text x="175" y="29" text-anchor="middle" font-size="12" fill="currentColor">用户目标 / 业务需求</text>
+    <path d="M175 42 V62" stroke="#94a3b8"></path>
+    <rect x="65" y="62" width="220" height="40" rx="6" fill="#8b5cf615" stroke="#8b5cf6"></rect>
+    <text x="175" y="79" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Planner</text>
+    <text x="175" y="93" text-anchor="middle" font-size="10" fill="currentColor">目标分解与候选计划生成</text>
+    <path d="M175 102 V122" stroke="#94a3b8"></path>
+    <rect x="65" y="122" width="220" height="40" rx="6" fill="#0891b212" stroke="#0891b2"></rect>
+    <text x="175" y="139" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Plan Validator</text>
+    <text x="175" y="153" text-anchor="middle" font-size="10" fill="currentColor">依赖 / 权限 / 预算 / Schema</text>
+    <path d="M175 162 V182" stroke="#94a3b8"></path>
+    <rect x="65" y="182" width="220" height="40" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
+    <text x="175" y="199" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Scheduler</text>
+    <text x="175" y="213" text-anchor="middle" font-size="10" fill="currentColor">依赖调度与任务领取</text>
+    <path d="M175 222 V242 H85 V260 M175 242 H265 V260" stroke="#94a3b8" fill="none"></path>
+    <rect x="10" y="260" width="150" height="44" rx="6" fill="#d9770615" stroke="#d97706"></rect>
+    <text x="85" y="278" text-anchor="middle" font-size="12" fill="currentColor">Executor</text>
+    <text x="85" y="293" text-anchor="middle" font-size="10" fill="currentColor">模型与工具调用</text>
+    <rect x="190" y="260" width="150" height="44" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+    <text x="265" y="278" text-anchor="middle" font-size="12" fill="currentColor">State Store</text>
+    <text x="265" y="293" text-anchor="middle" font-size="10" fill="currentColor">计划版本与任务状态</text>
+    <path d="M85 304 V324 H175 V342 M265 304 V324 H175" stroke="#94a3b8" fill="none"></path>
+    <rect x="65" y="342" width="220" height="42" rx="6" fill="#0891b212" stroke="#0891b2"></rect>
+    <text x="175" y="359" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Result Evaluator</text>
+    <text x="175" y="374" text-anchor="middle" font-size="10" fill="currentColor">结果验证与重新规划决策</text>
+    <path d="M285 363 H335 V82 H285 l6 -4 m-6 4 l6 4" stroke="#d97706" fill="none"></path>
+    <text x="330" y="215" transform="rotate(-90 330 215)" text-anchor="middle" font-size="10" fill="currentColor">必要时重新规划</text>
+    <path d="M175 384 V410" stroke="#94a3b8"></path>
+    <rect x="65" y="410" width="220" height="42" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+    <text x="175" y="427" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Final Result</text>
+    <text x="175" y="442" text-anchor="middle" font-size="10" fill="currentColor">结果 / 证据 / 未完成事项</text>
+  </svg>
+```
 
 | 模块 | 核心职责 |
 |---|---|
@@ -975,6 +1123,12 @@ Agent 规划成本计算器
 
 **Agent Planning**
 从自然语言目标到可控的任务执行
+
+```svg
+<svg viewBox="0 0 340 25" width="100%" height="25px">
+    <path d="M170 0 V12 H85 V25 M170 12 H255 V25" stroke="currentColor" opacity=".4" fill="none"></path>
+  </svg>
+```
 
 **任务建模**
 

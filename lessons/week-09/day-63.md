@@ -90,6 +90,69 @@ LLM / Agent
 
 ### 3.2 系统架构
 
+```svg
+<svg viewBox="0 0 340 515" width="100%">
+    <defs>
+      <marker id="a63" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
+    </defs>
+
+      <rect x="8" y="8" width="234" height="42" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="125" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">企业员工</text>
+      <text x="125" y="40" text-anchor="middle" font-size="10" fill="currentColor">业务请求</text>
+      <path d="M125 50 V72" stroke="#94a3b8" marker-end="url(#a63)"></path>
+
+      <rect x="8" y="74" width="234" height="42" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="125" y="90" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">身份认证层</text>
+      <text x="125" y="106" text-anchor="middle" font-size="10" fill="currentColor">可信 User ID / Tenant ID / Role</text>
+      <path d="M125 116 V138" stroke="#94a3b8" marker-end="url(#a63)"></path>
+
+      <rect x="8" y="140" width="234" height="42" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="125" y="156" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Agent / LLM</text>
+      <text x="125" y="172" text-anchor="middle" font-size="10" fill="currentColor">生成结构化工具调用建议</text>
+      <path d="M125 182 V204" stroke="#94a3b8" marker-end="url(#a63)"></path>
+
+      <rect x="8" y="206" width="234" height="42" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+      <text x="125" y="222" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">安全执行网关</text>
+      <text x="125" y="238" text-anchor="middle" font-size="10" fill="currentColor">Schema / RBAC / Budget / Policy</text>
+      <path d="M125 248 V270" stroke="#94a3b8" marker-end="url(#a63)"></path>
+
+      <rect x="8" y="272" width="234" height="42" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+      <text x="125" y="288" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">受限工具执行层</text>
+      <text x="125" y="304" text-anchor="middle" font-size="10" fill="currentColor">参数化 SQL / 租户过滤</text>
+      <path d="M125 314 V336" stroke="#94a3b8" marker-end="url(#a63)"></path>
+
+      <rect x="8" y="338" width="234" height="42" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="125" y="354" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">企业数据库</text>
+      <text x="125" y="370" text-anchor="middle" font-size="10" fill="currentColor">只读连接 / 数据最小化</text>
+      <path d="M125 380 V402" stroke="#94a3b8" marker-end="url(#a63)"></path>
+
+      <rect x="8" y="404" width="234" height="42" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+      <text x="125" y="420" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">输出校验层</text>
+      <text x="125" y="436" text-anchor="middle" font-size="10" fill="currentColor">字段白名单 / 敏感信息保护</text>
+      <path d="M125 446 V468" stroke="#94a3b8" marker-end="url(#a63)"></path>
+
+      <rect x="8" y="470" width="234" height="42" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="125" y="486" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">安全业务响应</text>
+      <text x="125" y="502" text-anchor="middle" font-size="10" fill="currentColor">返回授权范围内的数据</text>
+
+    <rect x="263" y="74" width="68" height="372" rx="7" stroke="#d97706" fill="#d97706" fill-opacity=".07"></rect>
+    <text x="297" y="235" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">审计</text>
+    <text x="297" y="255" text-anchor="middle" font-size="12" fill="currentColor">Trace</text>
+    <text x="297" y="275" text-anchor="middle" font-size="12" fill="currentColor">监控</text>
+
+      <path d="M242 95 H261" stroke="#d97706" stroke-dasharray="3 3" marker-end="url(#a63)"></path>
+
+      <path d="M242 161 H261" stroke="#d97706" stroke-dasharray="3 3" marker-end="url(#a63)"></path>
+
+      <path d="M242 227 H261" stroke="#d97706" stroke-dasharray="3 3" marker-end="url(#a63)"></path>
+
+      <path d="M242 293 H261" stroke="#d97706" stroke-dasharray="3 3" marker-end="url(#a63)"></path>
+
+      <path d="M242 425 H261" stroke="#d97706" stroke-dasharray="3 3" marker-end="url(#a63)"></path>
+
+  </svg>
+```
+
 教学架构：身份、权限和业务数据访问由可信程序控制，而不是由模型自行决定。
 
 ## 四、理解安全执行网关

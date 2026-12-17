@@ -40,6 +40,46 @@ license: CC-BY-NC-SA-4.0
 
 大模型必须通过外部工具获取这些数据，才能基于真实业务情况回答问题。
 
+```svg
+<svg viewBox="0 0 340 295" width="100%">
+    <text x="80" y="17" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">普通大模型</text>
+    <text x="255" y="17" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">企业数据 Agent</text>
+
+      <rect x="5" y="32" width="150" height="40" rx="6" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="80" y="57" text-anchor="middle" font-size="11" fill="currentColor">用户提出问题</text>
+      <path d="M80 72 v45 l-4 -6 m4 6 l4 -6" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="117" width="150" height="40" rx="6" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="80" y="142" text-anchor="middle" font-size="11" fill="currentColor">LLM 参数知识</text>
+      <path d="M80 157 v45 l-4 -6 m4 6 l4 -6" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="202" width="150" height="40" rx="6" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="80" y="227" text-anchor="middle" font-size="11" fill="currentColor">生成推测性回答</text>
+
+      <rect x="175" y="32" width="160" height="34" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+      <text x="255" y="53" text-anchor="middle" font-size="11" fill="currentColor">用户提出问题</text>
+      <path d="M255 66 v18 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="175" y="84" width="160" height="34" rx="6" fill="#3b82f6" fill-opacity=".09" stroke="#3b82f6"></rect>
+      <text x="255" y="105" text-anchor="middle" font-size="11" fill="currentColor">LLM 理解查询意图</text>
+      <path d="M255 118 v18 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="175" y="136" width="160" height="34" rx="6" fill="#d97706" fill-opacity=".09" stroke="#d97706"></rect>
+      <text x="255" y="157" text-anchor="middle" font-size="11" fill="currentColor">权限校验与查询工具</text>
+      <path d="M255 170 v18 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="175" y="188" width="160" height="34" rx="6" fill="#0d9488" fill-opacity=".09" stroke="#0d9488"></rect>
+      <text x="255" y="209" text-anchor="middle" font-size="11" fill="currentColor">企业数据库</text>
+      <path d="M255 222 v18 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="175" y="240" width="160" height="34" rx="6" fill="#0d9488" fill-opacity=".09" stroke="#0d9488"></rect>
+      <text x="255" y="261" text-anchor="middle" font-size="11" fill="currentColor">基于真实数据回答</text>
+
+    <text x="80" y="280" text-anchor="middle" font-size="10" fill="#dc2626">缺少实时业务数据</text>
+    <text x="255" y="290" text-anchor="middle" font-size="10" fill="#0d9488">具备业务数据来源</text>
+  </svg>
+```
+
 图1：大模型知识与企业实时数据的区别。
 
 从软件架构角度来看，大模型不应该成为企业业务数据的事实来源，而应该成为业务数据的理解者、查询意图生成者和结果解释者。
@@ -101,6 +141,57 @@ SQL 本质上也是一种具有明确语法规则的文本语言。模型在训�
 
 假设数据库中有以下三张表。
 
+```svg
+<svg viewBox="0 0 350 320" width="100%">
+
+      <rect x="5" y="5" width="155" height="112" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".04"></rect>
+      <rect x="5" y="5" width="155" height="27" rx="5" fill="#3b82f6" fill-opacity=".18"></rect>
+      <text x="15" y="23" font-size="12" font-weight="bold" fill="currentColor">customers</text>
+
+        <text x="15" y="49" font-size="10.5" fill="currentColor">PK  customer_id</text>
+
+        <text x="15" y="69" font-size="10.5" fill="currentColor">tenant_id</text>
+
+        <text x="15" y="89" font-size="10.5" fill="currentColor">name</text>
+
+        <text x="15" y="109" font-size="10.5" fill="currentColor">phone</text>
+
+      <rect x="190" y="5" width="155" height="152" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".04"></rect>
+      <rect x="190" y="5" width="155" height="27" rx="5" fill="#0d9488" fill-opacity=".18"></rect>
+      <text x="200" y="23" font-size="12" font-weight="bold" fill="currentColor">orders</text>
+
+        <text x="200" y="49" font-size="10.5" fill="currentColor">PK  order_id</text>
+
+        <text x="200" y="69" font-size="10.5" fill="currentColor">FK  customer_id</text>
+
+        <text x="200" y="89" font-size="10.5" fill="currentColor">tenant_id</text>
+
+        <text x="200" y="109" font-size="10.5" fill="currentColor">status</text>
+
+        <text x="200" y="129" font-size="10.5" fill="currentColor">amount_cents</text>
+
+        <text x="200" y="149" font-size="10.5" fill="currentColor">created_at</text>
+
+      <rect x="190" y="205" width="155" height="112" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".04"></rect>
+      <rect x="190" y="205" width="155" height="27" rx="5" fill="#8b5cf6" fill-opacity=".18"></rect>
+      <text x="200" y="223" font-size="12" font-weight="bold" fill="currentColor">order_items</text>
+
+        <text x="200" y="249" font-size="10.5" fill="currentColor">PK  item_id</text>
+
+        <text x="200" y="269" font-size="10.5" fill="currentColor">FK  order_id</text>
+
+        <text x="200" y="289" font-size="10.5" fill="currentColor">product_name</text>
+
+        <text x="200" y="309" font-size="10.5" fill="currentColor">quantity</text>
+
+    <path d="M160 50 H175 V69 H190 M267 157 V205" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+    <text x="167" y="43" font-size="9" fill="currentColor">1</text>
+    <text x="180" y="82" font-size="9" fill="currentColor">N</text>
+    <text x="275" y="175" font-size="9" fill="currentColor">1</text>
+    <text x="275" y="199" font-size="9" fill="currentColor">N</text>
+  </svg>
+```
+
 图2：企业订单系统的简化实体关系图。
 
 如果模型不知道这些表及字段的含义，它就只能猜测数据库结构。
@@ -146,13 +237,75 @@ time_dimension: created_at
 
 **方案 A：直接生成并执行 SQL**
 
+```svg
+<svg viewBox="0 0 320 65" width="100%">
+
+        <rect x="0" y="5" width="90" height="36" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+        <text x="45" y="27" text-anchor="middle" font-size="12" fill="currentColor">用户</text>
+        <path d="M90 23 h25 l-5 -4 m5 4 l-5 4" stroke="#64748b" fill="none"></path>
+
+        <rect x="115" y="5" width="90" height="36" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+        <text x="160" y="27" text-anchor="middle" font-size="12" fill="currentColor">LLM</text>
+        <path d="M205 23 h25 l-5 -4 m5 4 l-5 4" stroke="#64748b" fill="none"></path>
+
+        <rect x="230" y="5" width="90" height="36" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+        <text x="275" y="27" text-anchor="middle" font-size="12" fill="currentColor">数据库</text>
+
+      <text x="160" y="60" font-size="10" text-anchor="middle" fill="#dc2626">缺少可信安全边界</text>
+    </svg>
+```
+
 灵活性高，开发成本低，但存在越权、错误查询和资源滥用风险。不建议直接用于生产环境。
 
 **方案 B：生成 SQL 后进行安全校验**
 
+```svg
+<svg viewBox="0 0 340 65" width="100%">
+
+        <rect x="0" y="5" width="76" height="36" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="38" y="27" text-anchor="middle" font-size="11" fill="currentColor">用户</text>
+        <path d="M76 23 h12" stroke="#64748b"></path>
+
+        <rect x="88" y="5" width="76" height="36" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="126" y="27" text-anchor="middle" font-size="11" fill="currentColor">LLM</text>
+        <path d="M164 23 h12" stroke="#64748b"></path>
+
+        <rect x="176" y="5" width="76" height="36" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".09"></rect>
+        <text x="214" y="27" text-anchor="middle" font-size="11" fill="currentColor">SQL 校验器</text>
+        <path d="M252 23 h12" stroke="#64748b"></path>
+
+        <rect x="264" y="5" width="76" height="36" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="302" y="27" text-anchor="middle" font-size="11" fill="currentColor">数据库</text>
+
+      <text x="170" y="60" font-size="10" text-anchor="middle" fill="currentColor">SQL AST、权限、表与字段白名单</text>
+    </svg>
+```
+
 适合受控的探索性数据分析，但需要可靠的 SQL 解析、数据库权限和资源限制。
 
 **方案 C：模型生成查询意图，程序构建 SQL**
+
+```svg
+<svg viewBox="0 0 340 65" width="100%">
+
+        <rect x="0" y="5" width="76" height="36" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="38" y="27" text-anchor="middle" font-size="10.5" fill="currentColor">用户</text>
+        <path d="M76 23 h12" stroke="#64748b"></path>
+
+        <rect x="88" y="5" width="76" height="36" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="126" y="27" text-anchor="middle" font-size="10.5" fill="currentColor">LLM</text>
+        <path d="M164 23 h12" stroke="#64748b"></path>
+
+        <rect x="176" y="5" width="76" height="36" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
+        <text x="214" y="27" text-anchor="middle" font-size="10.5" fill="currentColor">业务查询工具</text>
+        <path d="M252 23 h12" stroke="#64748b"></path>
+
+        <rect x="264" y="5" width="76" height="36" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="302" y="27" text-anchor="middle" font-size="10.5" fill="currentColor">数据库</text>
+
+      <text x="170" y="60" font-size="10" text-anchor="middle" fill="#0d9488">固定查询模板、参数绑定、权限注入</text>
+    </svg>
+```
 
 模型只决定调用哪个查询工具以及业务参数，SQL 由可信代码构建。适合业务指标明确的企业运营助手。
 
@@ -274,6 +427,36 @@ WHERE status = ?
 
 一个真正可靠的企业数据库 Agent，需要建立多层防御。
 
+```svg
+<svg viewBox="0 0 340 340" width="100%">
+
+      <rect x="8" y="5" width="324" height="46" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="170" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">身份认证</text>
+      <text x="170" y="39" text-anchor="middle" font-size="10" fill="currentColor">确认当前用户是谁</text>
+
+      <rect x="14" y="60" width="312" height="46" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="170" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">业务权限校验</text>
+      <text x="170" y="94" text-anchor="middle" font-size="10" fill="currentColor">确认允许查询哪些业务指标</text>
+
+      <rect x="20" y="115" width="300" height="46" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="170" y="133" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">租户与数据范围控制</text>
+      <text x="170" y="149" text-anchor="middle" font-size="10" fill="currentColor">强制注入可信的数据访问范围</text>
+
+      <rect x="26" y="170" width="288" height="46" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="170" y="188" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">SQL 与参数校验</text>
+      <text x="170" y="204" text-anchor="middle" font-size="10" fill="currentColor">固定模板、参数绑定、白名单</text>
+
+      <rect x="32" y="225" width="276" height="46" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="170" y="243" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">数据库最小权限</text>
+      <text x="170" y="259" text-anchor="middle" font-size="10" fill="currentColor">只读账号、视图、行级安全</text>
+
+      <rect x="38" y="280" width="264" height="46" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="298" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">资源限制与审计</text>
+      <text x="170" y="314" text-anchor="middle" font-size="10" fill="currentColor">超时、结果限制、日志、监控</text>
+
+  </svg>
+```
+
 图3：企业数据库访问的纵深防御机制。
 
 不要将安全完全寄托在 Prompt 上。即使系统提示词明确告诉模型“不允许查询其他租户的数据”，程序也必须独立执行权限检查。
@@ -303,6 +486,50 @@ WHERE status = ?
 租户身份由服务端提供，SQL 由工具内部生成。模型只负责业务查询意图。
 
 ### 8.2 技术架构
+
+```svg
+<svg viewBox="0 0 350 365" width="100%">
+
+      <rect x="105" y="5" width="235" height="45" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="222" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">运营人员</text>
+      <text x="222" y="39" font-size="10" text-anchor="middle" fill="currentColor">查询本月已支付订单金额</text>
+      <path d="M222 50 v15" stroke="#64748b"></path>
+
+      <rect x="105" y="65" width="235" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".07"></rect>
+      <text x="222" y="83" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">LLM / Mock Planner</text>
+      <text x="222" y="99" font-size="10" text-anchor="middle" fill="currentColor">生成结构化查询意图</text>
+      <path d="M222 110 v15" stroke="#64748b"></path>
+
+      <rect x="105" y="125" width="235" height="45" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".07"></rect>
+      <text x="222" y="143" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Query Tool</text>
+      <text x="222" y="159" font-size="10" text-anchor="middle" fill="currentColor">指标白名单与日期参数校验</text>
+      <path d="M222 170 v15" stroke="#64748b"></path>
+
+      <rect x="105" y="185" width="235" height="45" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="222" y="203" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">SQL Builder</text>
+      <text x="222" y="219" font-size="10" text-anchor="middle" fill="currentColor">固定 SQL 模板 + 参数绑定</text>
+      <path d="M222 230 v15" stroke="#64748b"></path>
+
+      <rect x="105" y="245" width="235" height="45" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="222" y="263" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">只读 SQLite 数据库</text>
+      <text x="222" y="279" font-size="10" text-anchor="middle" fill="currentColor">执行查询并返回聚合结果</text>
+      <path d="M222 290 v15" stroke="#64748b"></path>
+
+      <rect x="105" y="305" width="235" height="45" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="222" y="323" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">结果解释</text>
+      <text x="222" y="339" font-size="10" text-anchor="middle" fill="currentColor">金额、单位、统计口径</text>
+
+    <rect x="3" y="124" width="88" height="55" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".09"></rect>
+    <text x="47" y="143" font-size="10" text-anchor="middle" font-weight="bold" fill="currentColor">可信身份</text>
+    <text x="47" y="158" font-size="10" text-anchor="middle" fill="currentColor">tenant_id</text>
+    <text x="47" y="171" font-size="9" text-anchor="middle" fill="currentColor">不由模型决定</text>
+    <path d="M91 150 H105 M47 179 V207 H105" stroke="#d97706" stroke-dasharray="4 3" fill="none"></path>
+    <rect x="3" y="249" width="88" height="44" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="47" y="268" font-size="10" text-anchor="middle" fill="currentColor">审计日志</text>
+    <text x="47" y="281" font-size="9" text-anchor="middle" fill="currentColor">查询记录</text>
+    <path d="M105 267 H91" stroke="#64748b" stroke-dasharray="4 3"></path>
+  </svg>
+```
 
 Agent 可以查询和解释授权范围内的业务数据，但不能修改订单、执行退款、查看客户手机号、查询其他企业的数据，也不能自由执行 SQL。
 
@@ -807,6 +1034,53 @@ finally:
 
 整体流程如下：
 
+```svg
+<svg viewBox="0 0 350 270" width="100%">
+
+      <rect x="1" y="5" width="68" height="30" rx="4" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="35" y="24" font-size="9.5" text-anchor="middle" fill="currentColor">用户</text>
+      <path d="M35 35 V262" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="71" y="5" width="68" height="30" rx="4" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="105" y="24" font-size="9.5" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+      <path d="M105 35 V262" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="141" y="5" width="68" height="30" rx="4" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="175" y="24" font-size="9.5" text-anchor="middle" fill="currentColor">LLM</text>
+      <path d="M175 35 V262" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="211" y="5" width="68" height="30" rx="4" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="245" y="24" font-size="9.5" text-anchor="middle" fill="currentColor">Query Tool</text>
+      <path d="M245 35 V262" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="281" y="5" width="68" height="30" rx="4" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="315" y="24" font-size="9.5" text-anchor="middle" fill="currentColor">数据库</text>
+      <path d="M315 35 V262" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <path d="M35 65 H105 l-5 -4 m5 4 l-5 4" stroke="#0d9488" fill="none"></path>
+      <text x="70" y="59" font-size="9" text-anchor="middle" fill="currentColor">业务问题</text>
+
+      <path d="M105 100 H175 l-5 -4 m5 4 l-5 4" stroke="#0d9488" fill="none"></path>
+      <text x="140" y="94" font-size="9" text-anchor="middle" fill="currentColor">问题 + 工具定义</text>
+
+      <path d="M175 135 H105 l5 -4 m-5 4 l5 4" stroke="#0d9488" fill="none"></path>
+      <text x="140" y="129" font-size="9" text-anchor="middle" fill="currentColor">结构化调用意图</text>
+
+      <path d="M105 170 H245 l-5 -4 m5 4 l-5 4" stroke="#0d9488" fill="none"></path>
+      <text x="175" y="164" font-size="9" text-anchor="middle" fill="currentColor">可信身份 + 查询参数</text>
+
+      <path d="M245 200 H315 l-5 -4 m5 4 l-5 4" stroke="#0d9488" fill="none"></path>
+      <text x="280" y="194" font-size="9" text-anchor="middle" fill="currentColor">SQL</text>
+
+      <path d="M315 225 H245 l5 -4 m-5 4 l5 4" stroke="#0d9488" fill="none"></path>
+      <text x="280" y="219" font-size="9" text-anchor="middle" fill="currentColor">数据</text>
+
+      <path d="M245 250 H105 l5 -4 m-5 4 l5 4" stroke="#0d9488" fill="none"></path>
+      <text x="175" y="244" font-size="9" text-anchor="middle" fill="currentColor">查询结果</text>
+
+  </svg>
+```
+
 图4：模型负责生成调用意图，可信运行时负责执行工具并传递身份上下文。
 
 提供给模型的工具 Schema 可以设计为：
@@ -853,6 +1127,38 @@ finally:
 
 ## 十三、生产环境应该如何升级？
 
+```svg
+<svg viewBox="0 0 340 320" width="100%">
+
+      <rect x="45" y="5" width="250" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="170" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Agent API Gateway</text>
+      <text x="170" y="39" font-size="10" text-anchor="middle" fill="currentColor">认证、限流、请求追踪</text>
+      <path d="M170 50 v13" stroke="#64748b"></path>
+
+      <rect x="45" y="63" width="250" height="45" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="170" y="81" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+      <text x="170" y="97" font-size="10" text-anchor="middle" fill="currentColor">模型调用、任务执行、工具选择</text>
+      <path d="M170 108 v13" stroke="#64748b"></path>
+
+      <rect x="45" y="121" width="250" height="45" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="170" y="139" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Data Access Service</text>
+      <text x="170" y="155" font-size="10" text-anchor="middle" fill="currentColor">RBAC、租户隔离、指标定义</text>
+      <path d="M170 166 v13" stroke="#64748b"></path>
+
+      <rect x="45" y="179" width="250" height="45" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="170" y="197" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Query Execution Layer</text>
+      <text x="170" y="213" font-size="10" text-anchor="middle" fill="currentColor">SQL 校验、超时、连接池</text>
+
+    <path d="M170 224 V242 H85 V255 M170 242 H255 V255" stroke="#64748b" fill="none"></path>
+    <rect x="5" y="255" width="160" height="55" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="85" y="277" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">只读数据库 / 副本</text>
+    <text x="85" y="295" text-anchor="middle" font-size="10" fill="currentColor">受限账号与数据视图</text>
+    <rect x="175" y="255" width="160" height="55" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="255" y="277" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">审计与监控系统</text>
+    <text x="255" y="295" text-anchor="middle" font-size="10" fill="currentColor">记录查询与安全事件</text>
+  </svg>
+```
+
 图5：生产级企业 Agent 数据访问架构示意。
 
 | 能力 | 本节课实现 | 生产环境 |
@@ -888,6 +1194,64 @@ SQL 与数据访问知识测试
 提交并查看答案
 
 ## 十六、本节课知识结构
+
+```svg
+<svg viewBox="0 0 350 315" width="100%">
+    <rect x="75" y="5" width="200" height="40" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+    <text x="175" y="29" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">企业 Agent 数据访问</text>
+    <path d="M175 45 V60 H85 V75 M175 60 H265 V75" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="75" width="165" height="108" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".05"></rect>
+      <text x="87.5" y="93" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">智能能力</text>
+
+        <rect x="13" y="101" width="149" height="21" rx="4" fill="#3b82f6" fill-opacity=".09"></rect>
+        <text x="87.5" y="115" text-anchor="middle" font-size="10" fill="currentColor">Text-to-SQL</text>
+
+        <rect x="13" y="126" width="149" height="21" rx="4" fill="#3b82f6" fill-opacity=".09"></rect>
+        <text x="87.5" y="140" text-anchor="middle" font-size="10" fill="currentColor">Schema 与业务语义</text>
+
+        <rect x="13" y="151" width="149" height="21" rx="4" fill="#3b82f6" fill-opacity=".09"></rect>
+        <text x="87.5" y="165" text-anchor="middle" font-size="10" fill="currentColor">结构化查询意图</text>
+
+      <rect x="180" y="75" width="165" height="108" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".05"></rect>
+      <text x="262.5" y="93" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">安全边界</text>
+
+        <rect x="188" y="101" width="149" height="21" rx="4" fill="#d97706" fill-opacity=".09"></rect>
+        <text x="262.5" y="115" text-anchor="middle" font-size="10" fill="currentColor">参数化查询</text>
+
+        <rect x="188" y="126" width="149" height="21" rx="4" fill="#d97706" fill-opacity=".09"></rect>
+        <text x="262.5" y="140" text-anchor="middle" font-size="10" fill="currentColor">身份与租户隔离</text>
+
+        <rect x="188" y="151" width="149" height="21" rx="4" fill="#d97706" fill-opacity=".09"></rect>
+        <text x="262.5" y="165" text-anchor="middle" font-size="10" fill="currentColor">最小权限</text>
+
+      <rect x="5" y="195" width="165" height="108" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".05"></rect>
+      <text x="87.5" y="213" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">工程实现</text>
+
+        <rect x="13" y="221" width="149" height="21" rx="4" fill="#0d9488" fill-opacity=".09"></rect>
+        <text x="87.5" y="235" text-anchor="middle" font-size="10" fill="currentColor">指标白名单</text>
+
+        <rect x="13" y="246" width="149" height="21" rx="4" fill="#0d9488" fill-opacity=".09"></rect>
+        <text x="87.5" y="260" text-anchor="middle" font-size="10" fill="currentColor">只读数据库</text>
+
+        <rect x="13" y="271" width="149" height="21" rx="4" fill="#0d9488" fill-opacity=".09"></rect>
+        <text x="87.5" y="285" text-anchor="middle" font-size="10" fill="currentColor">查询超时</text>
+
+      <rect x="180" y="195" width="165" height="108" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".05"></rect>
+      <text x="262.5" y="213" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">质量保障</text>
+
+        <rect x="188" y="221" width="149" height="21" rx="4" fill="#8b5cf6" fill-opacity=".09"></rect>
+        <text x="262.5" y="235" text-anchor="middle" font-size="10" fill="currentColor">审计日志</text>
+
+        <rect x="188" y="246" width="149" height="21" rx="4" fill="#8b5cf6" fill-opacity=".09"></rect>
+        <text x="262.5" y="260" text-anchor="middle" font-size="10" fill="currentColor">单元测试</text>
+
+        <rect x="188" y="271" width="149" height="21" rx="4" fill="#8b5cf6" fill-opacity=".09"></rect>
+        <text x="262.5" y="285" text-anchor="middle" font-size="10" fill="currentColor">业务口径校验</text>
+
+    <path d="M85 183 V195 M265 183 V195" stroke="#64748b"></path>
+  </svg>
+```
 
 今天最需要建立的认知是：在企业 Agent 系统中，模型可以参与决定查询什么，但不能自行决定它有权查询什么。
 

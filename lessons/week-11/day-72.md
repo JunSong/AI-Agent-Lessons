@@ -30,6 +30,48 @@ license: CC-BY-NC-SA-4.0
 
 但 Agent 系统的一次请求，可能包含多次模型推理、多次工具调用、网页检索、文件分析，甚至等待人工审批。
 
+```svg
+<svg viewBox="0 0 340 275" width="100%">
+
+      <rect x="3" y="5" width="79" height="29" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="42" y="24" font-size="11" text-anchor="middle" fill="currentColor">客户端</text>
+      <path d="M42 34 V264" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="88" y="5" width="79" height="29" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="127" y="24" font-size="11" text-anchor="middle" fill="currentColor">API Server</text>
+      <path d="M127 34 V264" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="173" y="5" width="79" height="29" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="212" y="24" font-size="11" text-anchor="middle" fill="currentColor">Agent</text>
+      <path d="M212 34 V264" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="258" y="5" width="79" height="29" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="297" y="24" font-size="11" text-anchor="middle" fill="currentColor">外部模型</text>
+      <path d="M297 34 V264" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <path d="M42 57 H127 l-5 -4 m5 4 l-5 4" stroke="#2563eb" fill="none"></path>
+      <text x="84.5" y="50" font-size="10" text-anchor="middle" fill="currentColor">提交任务</text>
+
+      <path d="M127 87 H212 l-5 -4 m5 4 l-5 4" stroke="#2563eb" fill="none"></path>
+      <text x="169.5" y="80" font-size="10" text-anchor="middle" fill="currentColor">执行 Agent</text>
+
+      <path d="M212 117 H297 l-5 -4 m5 4 l-5 4" stroke="#2563eb" fill="none"></path>
+      <text x="254.5" y="110" font-size="10" text-anchor="middle" fill="currentColor">模型推理</text>
+
+      <path d="M297 167 H212 l5 -4 m-5 4 l5 4" stroke="#2563eb" fill="none"></path>
+      <text x="254.5" y="160" font-size="10" text-anchor="middle" fill="currentColor">推理结果</text>
+
+      <path d="M212 217 H127 l5 -4 m-5 4 l5 4" stroke="#2563eb" fill="none"></path>
+      <text x="169.5" y="210" font-size="10" text-anchor="middle" fill="currentColor">任务结果</text>
+
+      <path d="M127 250 H42 l5 -4 m-5 4 l5 4" stroke="#2563eb" fill="none"></path>
+      <text x="84.5" y="243" font-size="10" text-anchor="middle" fill="currentColor">HTTP 响应</text>
+
+    <rect x="15" y="65" width="13" height="177" rx="4" fill="#dc2626" fill-opacity=".2"></rect>
+    <text x="22" y="155" font-size="10" fill="#dc2626" text-anchor="middle" transform="rotate(-90 22 155)">客户端持续等待</text>
+  </svg>
+```
+
 图1：同步 Agent 请求。客户端必须等待整个任务执行结束。
 
 这种设计会带来几个工程问题：
@@ -43,6 +85,49 @@ license: CC-BY-NC-SA-4.0
 注意，同步接口并不是不能使用。对于耗时短、结果必须立即返回的任务，同步接口仍然是合理的选择。
 
 ### 2.2 引入任务队列之后
+
+```svg
+<svg viewBox="0 0 340 310" width="100%">
+    <defs><marker id="a72" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#64748b"></path></marker></defs>
+
+      <rect x="5" y="8" width="110" height="32" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="60" y="28" text-anchor="middle" font-size="11" fill="currentColor">客户端</text>
+
+      <rect x="220" y="8" width="115" height="32" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="277.5" y="28" text-anchor="middle" font-size="11" fill="currentColor">API Server</text>
+
+      <rect x="220" y="100" width="115" height="32" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="277.5" y="120" text-anchor="middle" font-size="11" fill="currentColor">持久化任务队列</text>
+
+      <rect x="5" y="100" width="150" height="32" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="80" y="120" text-anchor="middle" font-size="11" fill="currentColor">任务状态存储</text>
+
+      <rect x="220" y="190" width="115" height="32" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="277.5" y="210" text-anchor="middle" font-size="11" fill="currentColor">Worker</text>
+
+      <rect x="220" y="270" width="115" height="32" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="277.5" y="290" text-anchor="middle" font-size="11" fill="currentColor">Agent Runtime</text>
+
+    <g stroke="#64748b" fill="none" marker-end="url(#a72)">
+      <path d="M115 18 H218"></path>
+      <path d="M220 32 H117"></path>
+      <path d="M277 40 V98"></path>
+      <path d="M277 132 V188"></path>
+      <path d="M277 222 V268"></path>
+      <path d="M220 206 H80 V134"></path>
+      <path d="M60 40 V98"></path>
+    </g>
+    <g font-size="10" fill="currentColor">
+      <text x="168" y="12" text-anchor="middle">提交任务</text>
+      <text x="168" y="48" text-anchor="middle">返回 task_id</text>
+      <text x="285" y="75">入队</text>
+      <text x="285" y="165">领取任务</text>
+      <text x="285" y="249">执行</text>
+      <text x="150" y="198" text-anchor="middle">更新状态与结果</text>
+      <text x="67" y="75">查询进度</text>
+    </g>
+  </svg>
+```
 
 图2：异步任务架构。任务提交与实际执行被解耦。
 
@@ -87,6 +172,52 @@ async def run_agent():
 
 ## 四、任务队列的核心组成
 
+```svg
+<svg viewBox="0 0 340 215" width="100%">
+    <rect x="5" y="12" width="100" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="55" y="32" text-anchor="middle" font-size="12" fill="currentColor">Producer</text>
+    <text x="55" y="47" text-anchor="middle" font-size="10" fill="currentColor">生产者</text>
+    <path d="M105 36 H129 l-5 -4 m5 4 l-5 4" stroke="#64748b" fill="none"></path>
+    <rect x="130" y="5" width="205" height="62" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".06"></rect>
+    <text x="232" y="22" font-size="11" text-anchor="middle" fill="currentColor">任务队列</text>
+
+      <rect x="139" y="30" width="33" height="27" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"></rect>
+      <text x="155" y="47" font-size="10" text-anchor="middle" fill="currentColor">T1</text>
+
+      <rect x="177" y="30" width="33" height="27" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"></rect>
+      <text x="193" y="47" font-size="10" text-anchor="middle" fill="currentColor">T2</text>
+
+      <rect x="215" y="30" width="33" height="27" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"></rect>
+      <text x="231" y="47" font-size="10" text-anchor="middle" fill="currentColor">T3</text>
+
+      <rect x="253" y="30" width="33" height="27" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"></rect>
+      <text x="269" y="47" font-size="10" text-anchor="middle" fill="currentColor">T4</text>
+
+      <rect x="291" y="30" width="33" height="27" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"></rect>
+      <text x="307" y="47" font-size="10" text-anchor="middle" fill="currentColor">T5</text>
+
+    <path d="M232 67 V90 H55 V110 M232 90 H170 V110 M232 90 H285 V110" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="110" width="100" height="44" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="55" y="128" font-size="11" text-anchor="middle" fill="currentColor">Worker 1</text>
+      <text x="55" y="143" font-size="10" text-anchor="middle" fill="currentColor">消费任务</text>
+      <path d="M55 154 V176" stroke="#64748b"></path>
+
+      <rect x="120" y="110" width="100" height="44" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="170" y="128" font-size="11" text-anchor="middle" fill="currentColor">Worker 2</text>
+      <text x="170" y="143" font-size="10" text-anchor="middle" fill="currentColor">消费任务</text>
+      <path d="M170 154 V176" stroke="#64748b"></path>
+
+      <rect x="235" y="110" width="100" height="44" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="285" y="128" font-size="11" text-anchor="middle" fill="currentColor">Worker 3</text>
+      <text x="285" y="143" font-size="10" text-anchor="middle" fill="currentColor">消费任务</text>
+      <path d="M285 154 V176" stroke="#64748b"></path>
+
+    <rect x="5" y="176" width="330" height="34" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="197" text-anchor="middle" font-size="11" fill="currentColor">任务状态、结果、日志与执行记录</text>
+  </svg>
+```
+
 Producer（生产者）负责创建任务并提交到队列，例如 API Server。
 
 Queue（队列）负责保存等待执行的任务，并提供相应的任务领取机制。
@@ -100,6 +231,51 @@ Result Store（结果存储）负责保存任务状态、执行结果、错误�
 ## 五、任务状态机
 
 任务队列不能只保存一段待执行的 Prompt，还必须记录任务目前处于什么状态。
+
+```svg
+<svg viewBox="0 0 340 240" width="100%">
+    <defs><marker id="state72" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="10" y="10" width="90" height="40" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="55" y="26" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">PENDING</text>
+      <text x="55" y="41" text-anchor="middle" font-size="10" fill="currentColor">等待执行</text>
+
+      <rect x="125" y="10" width="90" height="40" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="170" y="26" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">RUNNING</text>
+      <text x="170" y="41" text-anchor="middle" font-size="10" fill="currentColor">正在执行</text>
+
+      <rect x="240" y="10" width="90" height="40" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="285" y="26" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">SUCCEEDED</text>
+      <text x="285" y="41" text-anchor="middle" font-size="10" fill="currentColor">执行成功</text>
+
+      <rect x="125" y="100" width="90" height="40" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="170" y="116" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">RETRY</text>
+      <text x="170" y="131" text-anchor="middle" font-size="10" fill="currentColor">等待重试</text>
+
+      <rect x="240" y="100" width="90" height="40" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+      <text x="285" y="116" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">FAILED</text>
+      <text x="285" y="131" text-anchor="middle" font-size="10" fill="currentColor">最终失败</text>
+
+      <rect x="10" y="190" width="90" height="40" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="55" y="206" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">CANCELLED</text>
+      <text x="55" y="221" text-anchor="middle" font-size="10" fill="currentColor">已取消</text>
+
+      <rect x="125" y="190" width="90" height="40" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="170" y="206" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">WAITING</text>
+      <text x="170" y="221" text-anchor="middle" font-size="10" fill="currentColor">等待审批</text>
+
+    <g stroke="#94a3b8" fill="none" marker-end="url(#state72)">
+      <path d="M100 30 H123"></path>
+      <path d="M215 30 H238"></path>
+      <path d="M150 50 V98"></path>
+      <path d="M125 120 H55 V52"></path>
+      <path d="M215 120 H238"></path>
+      <path d="M35 50 V188"></path>
+      <path d="M215 45 H228 V210 H217"></path>
+      <path d="M170 190 V142 H190 V52"></path>
+    </g>
+  </svg>
+```
 
 图3：企业 Agent 任务状态机示意。今天的代码实现其中的基础状态。
 
@@ -118,6 +294,26 @@ Result Store（结果存储）负责保存任务状态、执行结果、错误�
 什么时候应该告诉队列，这条任务已经处理完成？
 
 如果领取后立即确认，随后 Worker 崩溃，任务可能丢失。如果任务执行完成后再确认，Worker 又可能在执行成功但尚未确认时崩溃，导致任务被重新执行。
+
+```svg
+<svg viewBox="0 0 340 155" width="100%">
+
+      <rect x="5" y="15" width="102" height="36" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="56" y="37" font-size="11" text-anchor="middle" fill="currentColor">领取任务</text>
+
+      <rect x="119" y="15" width="102" height="36" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="37" font-size="11" text-anchor="middle" fill="currentColor">业务执行</text>
+
+      <rect x="233" y="15" width="102" height="36" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="284" y="37" font-size="11" text-anchor="middle" fill="currentColor">ACK 确认</text>
+
+    <path d="M107 33 H119 M221 33 H233" stroke="#64748b"></path>
+    <path d="M226 7 V77" stroke="#dc2626" stroke-dasharray="4 3"></path>
+    <text x="226" y="90" text-anchor="middle" font-size="11" fill="#dc2626">危险窗口：执行成功后崩溃</text>
+    <rect x="35" y="108" width="270" height="36" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="170" y="130" font-size="11" text-anchor="middle" fill="currentColor">任务可能再次投递，业务操作可能重复</text>
+  </svg>
+```
 
 这就是为什么使用可靠的消息队列，也不能直接保证业务操作只执行一次。
 
@@ -196,6 +392,41 @@ $$
 假设公司运营人员要求 Agent 生成一份月度经营分析报告。
 
 整个任务包含读取销售数据、计算指标、查询历史数据、生成分析结论和输出报告。
+
+```svg
+<svg viewBox="0 0 340 320" width="100%">
+
+      <rect x="30" y="5" width="280" height="42" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="21" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">运营人员提交报告任务</text>
+      <text x="170" y="36" text-anchor="middle" font-size="10" fill="currentColor">返回 task_id</text>
+      <path d="M170 47 v11 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="30" y="58" width="280" height="42" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="170" y="74" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">任务进入持久化队列</text>
+      <text x="170" y="89" text-anchor="middle" font-size="10" fill="currentColor">PENDING</text>
+      <path d="M170 100 v11 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="30" y="111" width="280" height="42" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="127" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Worker 领取任务</text>
+      <text x="170" y="142" text-anchor="middle" font-size="10" fill="currentColor">RUNNING</text>
+      <path d="M170 153 v11 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="30" y="164" width="280" height="42" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="170" y="180" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">读取数据与计算指标</text>
+      <text x="170" y="195" text-anchor="middle" font-size="10" fill="currentColor">只读授权 · SQL · 计算工具</text>
+      <path d="M170 206 v11 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="30" y="217" width="280" height="42" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="170" y="233" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">LLM 生成分析报告</text>
+      <text x="170" y="248" text-anchor="middle" font-size="10" fill="currentColor">记录模型用量与 Trace</text>
+      <path d="M170 259 v11 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="30" y="270" width="280" height="42" rx="6" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="170" y="286" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">保存报告并通知用户</text>
+      <text x="170" y="301" text-anchor="middle" font-size="10" fill="currentColor">SUCCEEDED</text>
+
+  </svg>
+```
 
 Agent 可以读取授权范围内的数据、组织分析步骤、生成报告以及记录任务执行过程。
 
@@ -608,6 +839,42 @@ Worker 数量个
 
 10分钟后预计积压
 个
+
+```svg
+<svg viewBox="0 0 330 170" width="100%">
+
+      <line x1="40" y1="15" x2="315" y2="15" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="33" y="19" font-size="9" text-anchor="end" fill="currentColor"></text>
+
+      <line x1="40" y1="47" x2="315" y2="47" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="33" y="51" font-size="9" text-anchor="end" fill="currentColor"></text>
+
+      <line x1="40" y1="79" x2="315" y2="79" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="33" y="83" font-size="9" text-anchor="end" fill="currentColor"></text>
+
+      <line x1="40" y1="111" x2="315" y2="111" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="33" y="115" font-size="9" text-anchor="end" fill="currentColor"></text>
+
+      <line x1="40" y1="143" x2="315" y2="143" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="33" y="147" font-size="9" text-anchor="end" fill="currentColor"></text>
+
+    <path d="" fill="#2563eb" fill-opacity=".09"></path>
+    <polyline points="" fill="none" stroke="#2563eb" stroke-width="2.5"></polyline>
+
+      <text x="40" y="160" font-size="10" text-anchor="middle" fill="currentColor">0m</text>
+
+      <text x="95" y="160" font-size="10" text-anchor="middle" fill="currentColor">2m</text>
+
+      <text x="150" y="160" font-size="10" text-anchor="middle" fill="currentColor">4m</text>
+
+      <text x="205" y="160" font-size="10" text-anchor="middle" fill="currentColor">6m</text>
+
+      <text x="260" y="160" font-size="10" text-anchor="middle" fill="currentColor">8m</text>
+
+      <text x="315" y="160" font-size="10" text-anchor="middle" fill="currentColor">10m</text>
+
+  </svg>
+```
 
 简化的流体容量模型，假设每个 Worker 同时处理一个任务，不考虑任务耗时波动、模型限流、重试及其他资源瓶颈。
 

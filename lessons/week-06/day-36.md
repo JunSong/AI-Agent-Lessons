@@ -143,6 +143,32 @@ Agent 短期记忆（Short-term Memory），通常指为了维持当前会话或
 
 ### 3.2 四个容易混淆的概念
 
+```svg
+<svg viewBox="0 0 340 300" width="100%">
+    <rect x="5" y="5" width="330" height="290" rx="12" fill="#64748b" fill-opacity=".05" stroke="#94a3b8"></rect>
+    <text x="20" y="28" font-size="12" font-weight="bold" fill="currentColor">Agent 应用系统</text>
+    <rect x="17" y="42" width="145" height="110" rx="8" fill="#3b82f6" fill-opacity=".09" stroke="#3b82f6"></rect>
+    <text x="89" y="63" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">消息历史</text>
+    <text x="29" y="86" font-size="10" fill="currentColor">User: 用户问题</text>
+    <text x="29" y="104" font-size="10" fill="currentColor">Assistant: 模型回答</text>
+    <text x="29" y="122" font-size="10" fill="currentColor">Tool: 工具结果</text>
+    <rect x="178" y="42" width="145" height="110" rx="8" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="250" y="63" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">任务状态</text>
+    <text x="190" y="86" font-size="10" fill="currentColor">task_id: T001</text>
+    <text x="190" y="104" font-size="10" fill="currentColor">step: 查询日志</text>
+    <text x="190" y="122" font-size="10" fill="currentColor">status: running</text>
+    <path d="M89 152 V168 H170 M250 152 V168 H170 V181" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+    <rect x="45" y="181" width="250" height="40" rx="7" fill="#16a34a" fill-opacity=".09" stroke="#16a34a"></rect>
+    <text x="170" y="197" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">短期记忆管理器</text>
+    <text x="170" y="212" font-size="10" text-anchor="middle" fill="currentColor">选择 · 裁剪 · 组织相关信息</text>
+    <path d="M170 221 V238" stroke="#94a3b8" stroke-width="1.5"></path>
+    <path d="M166 233 L170 239 L174 233" fill="none" stroke="#94a3b8"></path>
+    <rect x="45" y="240" width="250" height="40" rx="7" fill="#8b5cf6" fill-opacity=".09" stroke="#8b5cf6"></rect>
+    <text x="170" y="256" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">模型上下文窗口</text>
+    <text x="170" y="271" text-anchor="middle" font-size="10" fill="currentColor">本次推理能够使用的信息范围</text>
+  </svg>
+```
+
 逻辑关系示意：消息历史和任务状态是信息来源，记忆管理器选择信息，最终形成模型输入。
 
 | 概念 | 本质 | 主要职责 |
@@ -190,6 +216,33 @@ Self-Attention（自注意力）机制允许当前位置结合可访问的前序
 模型可以利用前面的文字，建立“他”与“张三”之间的关联。
 
 上下文信息关联示意
+
+```svg
+<svg viewBox="0 0 340 210" width="100%">
+
+      <rect x="12" y="140" width="48" height="36" rx="6" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="36" y="162" text-anchor="middle" font-size="10" fill="currentColor">张三</text>
+
+      <rect x="79" y="140" width="48" height="36" rx="6" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="103" y="162" text-anchor="middle" font-size="10" fill="currentColor">负责</text>
+
+      <rect x="146" y="140" width="48" height="36" rx="6" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="170" y="162" text-anchor="middle" font-size="10" fill="currentColor">订单系统</text>
+
+      <rect x="213" y="140" width="48" height="36" rx="6" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="237" y="162" text-anchor="middle" font-size="10" fill="currentColor">他</text>
+
+      <rect x="280" y="140" width="48" height="36" rx="6" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="304" y="162" text-anchor="middle" font-size="10" fill="currentColor">检查</text>
+
+    <path d="M237 140 Q237 25 36 140" fill="none" stroke="#3b82f6" stroke-width="3"></path>
+    <path d="M237 140 Q237 65 170 140" fill="none" stroke="#16a34a" stroke-width="2"></path>
+    <path d="M237 140 Q237 95 103 140" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"></path>
+    <rect x="85" y="12" width="170" height="32" rx="6" fill="#3b82f6" fill-opacity=".09"></rect>
+    <text x="170" y="32" text-anchor="middle" font-size="11" fill="currentColor">结合前序上下文形成表示</text>
+    <text x="170" y="199" text-anchor="middle" font-size="10" fill="currentColor">文字单元仅用于教学示意</text>
+  </svg>
+```
 
 连线不是实际模型的注意力权重。真实模型具有多层、多注意力头及更复杂的内部计算。
 
@@ -927,6 +980,12 @@ tenant_id + user_id + session_id
 
 **Agent Short-term Memory**
 维持当前任务的连续性
+
+```svg
+<svg viewBox="0 0 340 28" width="100%" height="28px">
+    <path d="M170 0 V14 H85 V28 M170 14 H255 V28" fill="none" stroke="currentColor" opacity=".4"></path>
+  </svg>
+```
 
 **模型基础**
 

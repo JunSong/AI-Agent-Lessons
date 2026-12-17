@@ -47,6 +47,12 @@ Token 统计
 
 异常转换
 
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M160 0 V15 H40 V35 M160 15 H120 V35 M160 15 H200 V35 M160 15 H280 V35" fill="none" stroke="currentColor" opacity=".5"></path>
+  </svg>
+```
+
 OpenAI
 Adapter
 
@@ -167,6 +173,12 @@ def analyze_ticket(ticket):
 
 知识库 Agent
 
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M53 0 V15 H160 V35 M160 0 V15 M267 0 V15 H160" fill="none" stroke="#dc2626"></path>
+  </svg>
+```
+
 **供应商 SDK**
 更换供应商可能影响多个业务模块
 
@@ -179,6 +191,12 @@ def analyze_ticket(ticket):
 报表 Agent
 
 知识库 Agent
+
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M53 0 V15 H160 V35 M160 0 V15 M267 0 V15 H160" fill="none" stroke="currentColor" opacity=".5"></path>
+  </svg>
+```
 
 Model Client Interface
 
@@ -211,6 +229,25 @@ Mock
 适配器模式是一种结构型设计模式，其作用是让原本接口不兼容的组件能够协同工作。
 
 可以把它理解成电源转换插头。
+
+```svg
+<svg viewBox="0 0 340 160" width="100%">
+    <rect x="10" y="35" width="90" height="85" rx="12" fill="#2563eb12" stroke="#648bc8"></rect>
+    <rect x="35" y="51" width="12" height="27" rx="3" fill="#64748b"></rect>
+    <rect x="63" y="51" width="12" height="27" rx="3" fill="#64748b"></rect>
+    <text x="55" y="104" font-size="12" fill="currentColor" text-anchor="middle">统一接口</text>
+    <path d="M102 77 H127" stroke="currentColor" stroke-width="1.5"></path>
+    <rect x="127" y="24" width="87" height="107" rx="13" fill="#0d948818" stroke="#0d9488"></rect>
+    <path d="M148 50 H193 M148 62 H193 M148 74 H193" stroke="#0d9488" stroke-width="3" stroke-linecap="round"></path>
+    <text x="170" y="103" font-size="12" text-anchor="middle" fill="currentColor">Adapter</text>
+    <path d="M214 77 H239" stroke="currentColor" stroke-width="1.5"></path>
+    <rect x="239" y="35" width="90" height="85" rx="12" fill="#d9770612" stroke="#d97706"></rect>
+    <circle cx="268" cy="65" r="7" fill="#64748b"></circle>
+    <circle cx="300" cy="65" r="7" fill="#64748b"></circle>
+    <text x="284" y="104" font-size="12" text-anchor="middle" fill="currentColor">供应商接口</text>
+    <text x="170" y="151" font-size="11" text-anchor="middle" fill="currentColor">保持上层接口稳定，转换底层差异</text>
+  </svg>
+```
 
 不同模型供应商可能拥有不同的接口，但我们可以在自己的系统中规定统一的调用方式：
 
@@ -307,6 +344,12 @@ usage
   .input_tokens
   .output_tokens
 
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M80 0 V15 H160 V35 M240 0 V15 H160" fill="none" stroke="currentColor" opacity=".5"></path>
+  </svg>
+```
+
 **统一 ModelResponse**
 {
   "text": "工单分析结果",
@@ -399,6 +442,10 @@ $
 
 例如，一个 Agent 执行任务时调用了三次模型：
 
+```chart
+{"chartType":"bar","xKey":"step","series":[{"dataKey":"input","label":"输入 Token"},{"dataKey":"output","label":"输出 Token"}],"data":[{"step":"任务规划","input":1200,"output":200},{"step":"分析数据","input":2400,"output":500},{"step":"生成报告","input":1800,"output":800}]}
+```
+
 整个任务的总消耗为 6900 Token，而不是最后一次调用的 2600 Token。
 
 这就是为什么企业 Agent 通常需要同时记录任务级标识与模型调用级标识。
@@ -438,6 +485,12 @@ $$
 这就是多层重试放大问题。
 
 Agent 重试层：最多3次尝试
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
 
 第1次
 
@@ -480,6 +533,12 @@ SDK 尝试 3
 
 工单分析 Agent
 
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
+
 **简单分类**
 低成本模型
 
@@ -488,6 +547,12 @@ SDK 尝试 3
 
 **敏感工单**
 内部模型
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M53 0 V12 H160 V30 M160 0 V12 M267 0 V12 H160" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
 
 **统一结果与用量统计**
 
@@ -914,6 +979,57 @@ unset MODEL_NAME
 
 ## 十三、一次模型调用的完整时序
 
+```svg
+<svg viewBox="0 0 350 355" width="100%">
+
+      <rect x="3" y="5" width="74" height="30" rx="5" fill="#2563eb15" stroke="#648bc8"></rect>
+      <text x="40" y="24" font-size="10" text-anchor="middle" fill="currentColor">Agent</text>
+      <path d="M40 35 V345" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="4 4"></path>
+
+      <rect x="93" y="5" width="74" height="30" rx="5" fill="#2563eb15" stroke="#648bc8"></rect>
+      <text x="130" y="24" font-size="10" text-anchor="middle" fill="currentColor">Adapter</text>
+      <path d="M130 35 V345" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="4 4"></path>
+
+      <rect x="183" y="5" width="74" height="30" rx="5" fill="#2563eb15" stroke="#648bc8"></rect>
+      <text x="220" y="24" font-size="10" text-anchor="middle" fill="currentColor">SDK</text>
+      <path d="M220 35 V345" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="4 4"></path>
+
+      <rect x="273" y="5" width="74" height="30" rx="5" fill="#2563eb15" stroke="#648bc8"></rect>
+      <text x="310" y="24" font-size="10" text-anchor="middle" fill="currentColor">Model API</text>
+      <path d="M310 35 V345" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="4 4"></path>
+
+      <path d="M40 65 H130" stroke="currentColor" fill="none"></path>
+      <path d="M124 61 L130 65 L124 69" stroke="currentColor" fill="none"></path>
+      <text x="85" y="58" text-anchor="middle" font-size="10" fill="currentColor">generate()</text>
+
+      <path d="M130 137 H220" stroke="currentColor" fill="none"></path>
+      <path d="M214 133 L220 137 L214 141" stroke="currentColor" fill="none"></path>
+      <text x="175" y="130" text-anchor="middle" font-size="10" fill="currentColor">供应商请求</text>
+
+      <path d="M220 175 H310" stroke="currentColor" fill="none"></path>
+      <path d="M304 171 L310 175 L304 179" stroke="currentColor" fill="none"></path>
+      <text x="265" y="168" text-anchor="middle" font-size="10" fill="currentColor">HTTP 请求</text>
+
+      <path d="M310 220 H220" stroke="currentColor" fill="none"></path>
+      <path d="M226 216 L220 220 L226 224" stroke="currentColor" fill="none"></path>
+      <text x="265" y="213" text-anchor="middle" font-size="10" fill="currentColor">HTTP 响应</text>
+
+      <path d="M220 255 H130" stroke="currentColor" fill="none"></path>
+      <path d="M136 251 L130 255 L136 259" stroke="currentColor" fill="none"></path>
+      <text x="175" y="248" text-anchor="middle" font-size="10" fill="currentColor">SDK 响应对象</text>
+
+      <path d="M130 335 H40" stroke="currentColor" fill="none"></path>
+      <path d="M46 331 L40 335 L46 339" stroke="currentColor" fill="none"></path>
+      <text x="85" y="328" text-anchor="middle" font-size="10" fill="currentColor">ModelResponse</text>
+
+    <rect x="88" y="83" width="84" height="35" rx="5" fill="#d9770615" stroke="#d97706"></rect>
+    <text x="130" y="104" font-size="11" fill="currentColor" text-anchor="middle">请求转换</text>
+    <rect x="88" y="270" width="84" height="44" rx="5" fill="#0d948815" stroke="#0d9488"></rect>
+    <text x="130" y="287" font-size="10" fill="currentColor" text-anchor="middle">响应转换</text>
+    <text x="130" y="301" font-size="10" fill="currentColor" text-anchor="middle">Usage 提取</text>
+  </svg>
+```
+
 一次成功的非流式模型调用过程。
 
 如果模型调用失败，适配器就会进入异常转换分支，而不是返回一个伪造的成功响应。
@@ -1112,6 +1228,12 @@ OK
 
 LLM SDK 封装
 让 Agent 不依赖具体模型供应商
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
 
 **设计原则**
 

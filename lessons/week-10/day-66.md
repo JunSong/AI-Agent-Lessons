@@ -84,9 +84,47 @@ Agent 系统同样存在回归，但触发回归的因素更多。
 
 **传统软件回归测试**
 
+```svg
+<svg viewBox="0 0 150 165" width="100%">
+
+          <rect x="15" y="5" width="120" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+          <text x="75" y="27" text-anchor="middle" font-size="11" fill="currentColor">固定输入</text>
+          <path d="M75 40 V58 l-4 -5 m4 5 l4 -5" fill="none" stroke="#94a3b8"></path>
+
+          <rect x="15" y="60" width="120" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+          <text x="75" y="82" text-anchor="middle" font-size="11" fill="currentColor">确定性程序</text>
+          <path d="M75 95 V113 l-4 -5 m4 5 l4 -5" fill="none" stroke="#94a3b8"></path>
+
+          <rect x="15" y="115" width="120" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+          <text x="75" y="137" text-anchor="middle" font-size="11" fill="currentColor">预期输出</text>
+
+      </svg>
+```
+
 通常可以通过明确的断言验证结果。
 
 **Agent 回归评测**
+
+```svg
+<svg viewBox="0 0 150 165" width="100%">
+        <rect x="15" y="5" width="120" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+        <text x="75" y="24" font-size="11" text-anchor="middle" fill="currentColor">相同任务</text>
+        <path d="M75 35 V49 H25 V60 M75 49 V60 M75 49 H125 V60" fill="none" stroke="#94a3b8"></path>
+
+          <rect x="5" y="60" width="40" height="30" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+          <text x="25" y="79" font-size="9" text-anchor="middle" fill="currentColor">路径1</text>
+
+          <rect x="55" y="60" width="40" height="30" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+          <text x="75" y="79" font-size="9" text-anchor="middle" fill="currentColor">路径2</text>
+
+          <rect x="105" y="60" width="40" height="30" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+          <text x="125" y="79" font-size="9" text-anchor="middle" fill="currentColor">路径3</text>
+
+        <path d="M25 90 V104 H75 V117 M75 90 V117 M125 90 V104 H75" stroke="#94a3b8" fill="none"></path>
+        <rect x="15" y="117" width="120" height="35" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+        <text x="75" y="138" font-size="11" text-anchor="middle" fill="currentColor">业务结果评估</text>
+      </svg>
+```
 
 允许不同合法执行路径，但必须满足业务目标。
 
@@ -170,6 +208,38 @@ Evaluator 负责判断每个任务是否成功。
 
 ## 五、回归评测系统架构
 
+```svg
+<svg viewBox="0 0 340 350" width="100%">
+    <defs><marker id="r66" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+    <rect x="80" y="8" width="180" height="42" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="170" y="25" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">固定评测数据集</text>
+    <text x="170" y="40" font-size="10" text-anchor="middle" fill="currentColor">Dataset v2</text>
+    <path d="M170 50 V65 H82 V80 M170 65 H258 V80" stroke="#94a3b8" fill="none" marker-end="url(#r66)"></path>
+
+      <rect x="5" y="80" width="154" height="54" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="82" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Baseline</text>
+      <text x="82" y="119" text-anchor="middle" font-size="11" fill="currentColor">当前生产版本</text>
+
+      <rect x="181" y="80" width="154" height="54" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="258" y="102" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Candidate</text>
+      <text x="258" y="119" text-anchor="middle" font-size="11" fill="currentColor">待发布版本</text>
+
+    <path d="M82 134 V150 H170 V165 M258 134 V150 H170" fill="none" stroke="#94a3b8" marker-end="url(#r66)"></path>
+
+      <rect x="45" y="165" width="250" height="50" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="170" y="185" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">统一 Evaluator</text>
+      <text x="170" y="202" font-size="10" text-anchor="middle" fill="currentColor">任务成功、权限、业务状态</text>
+
+      <rect x="45" y="235" width="250" height="50" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="170" y="255" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">Regression Comparator</text>
+      <text x="170" y="272" font-size="10" text-anchor="middle" fill="currentColor">逐样本比较、分类指标、退化检测</text>
+
+    <path d="M170 215 V233 M170 285 V301" stroke="#94a3b8" marker-end="url(#r66)"></path>
+    <rect x="45" y="303" width="250" height="38" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="170" y="326" font-size="12" text-anchor="middle" font-weight="600" fill="currentColor">发布门禁：允许 / 阻止发布</text>
+  </svg>
+```
+
 这套架构的关键是将 Agent 执行、任务评价、版本比较和发布决策分离。
 
 未来更换模型供应商或 Agent 框架时，评测系统不需要完全重写。
@@ -189,6 +259,212 @@ Candidate
 但逐个任务比较之后，可能发现：
 
 100个任务的配对评测结果
+
+```svg
+<svg viewBox="0 0 300 155" width="100%">
+
+      <rect x="5" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="19.7" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="34.4" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="49.099999999999994" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="63.8" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="78.5" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="93.19999999999999" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="107.89999999999999" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="122.6" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="137.29999999999998" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="152" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="166.7" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="181.39999999999998" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="196.1" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="210.79999999999998" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="225.5" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="240.2" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="254.89999999999998" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="269.59999999999997" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="284.3" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="5" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="19.7" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="34.4" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="49.099999999999994" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="63.8" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="78.5" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="93.19999999999999" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="107.89999999999999" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="122.6" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="137.29999999999998" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="152" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="166.7" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="181.39999999999998" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="196.1" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="210.79999999999998" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="225.5" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="240.2" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="254.89999999999998" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="269.59999999999997" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="284.3" y="33" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="5" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="19.7" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="34.4" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="49.099999999999994" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="63.8" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="78.5" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="93.19999999999999" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="107.89999999999999" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="122.6" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="137.29999999999998" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="152" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="166.7" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="181.39999999999998" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="196.1" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="210.79999999999998" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="225.5" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="240.2" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="254.89999999999998" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="269.59999999999997" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="284.3" y="61" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="5" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="19.7" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="34.4" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="49.099999999999994" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="63.8" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="78.5" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="93.19999999999999" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="107.89999999999999" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="122.6" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="137.29999999999998" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="152" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="166.7" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="181.39999999999998" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="196.1" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="210.79999999999998" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="225.5" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="240.2" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="254.89999999999998" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="269.59999999999997" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="284.3" y="89" width="12" height="24" rx="2" fill="#94a3b8"></rect>
+
+      <rect x="5" y="117" width="12" height="24" rx="2" fill="#dc2626"></rect>
+
+      <rect x="19.7" y="117" width="12" height="24" rx="2" fill="#dc2626"></rect>
+
+      <rect x="34.4" y="117" width="12" height="24" rx="2" fill="#dc2626"></rect>
+
+      <rect x="49.099999999999994" y="117" width="12" height="24" rx="2" fill="#dc2626"></rect>
+
+      <rect x="63.8" y="117" width="12" height="24" rx="2" fill="#dc2626"></rect>
+
+      <rect x="78.5" y="117" width="12" height="24" rx="2" fill="#dc2626"></rect>
+
+      <rect x="93.19999999999999" y="117" width="12" height="24" rx="2" fill="#dc2626"></rect>
+
+      <rect x="107.89999999999999" y="117" width="12" height="24" rx="2" fill="#dc2626"></rect>
+
+      <rect x="122.6" y="117" width="12" height="24" rx="2" fill="#dc2626"></rect>
+
+      <rect x="137.29999999999998" y="117" width="12" height="24" rx="2" fill="#dc2626"></rect>
+
+      <rect x="152" y="117" width="12" height="24" rx="2" fill="#16a34a"></rect>
+
+      <rect x="166.7" y="117" width="12" height="24" rx="2" fill="#16a34a"></rect>
+
+      <rect x="181.39999999999998" y="117" width="12" height="24" rx="2" fill="#16a34a"></rect>
+
+      <rect x="196.1" y="117" width="12" height="24" rx="2" fill="#16a34a"></rect>
+
+      <rect x="210.79999999999998" y="117" width="12" height="24" rx="2" fill="#16a34a"></rect>
+
+      <rect x="225.5" y="117" width="12" height="24" rx="2" fill="#16a34a"></rect>
+
+      <rect x="240.2" y="117" width="12" height="24" rx="2" fill="#16a34a"></rect>
+
+      <rect x="254.89999999999998" y="117" width="12" height="24" rx="2" fill="#16a34a"></rect>
+
+      <rect x="269.59999999999997" y="117" width="12" height="24" rx="2" fill="#16a34a"></rect>
+
+      <rect x="284.3" y="117" width="12" height="24" rx="2" fill="#16a34a"></rect>
+
+  </svg>
+```
 
 两个版本都成功**80**
 
@@ -284,6 +560,44 @@ release_gate:
 ```
 
 这些数值只是教学示例，不是统一的行业标准。
+
+```svg
+<svg viewBox="0 0 340 290" width="100%">
+
+      <rect x="15" y="5" width="205" height="40" rx="6" stroke="#2563eb" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="117" y="29" text-anchor="middle" font-size="12" fill="currentColor">候选版本完成评测</text>
+      <path d="M117 45 V61" stroke="#94a3b8"></path>
+
+      <rect x="15" y="63" width="205" height="40" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="117" y="87" text-anchor="middle" font-size="12" fill="currentColor">总体指标满足要求？</text>
+      <path d="M117 103 V119" stroke="#94a3b8"></path>
+
+        <path d="M220 83 H275 V241" stroke="#dc2626" fill="none" stroke-opacity=".7"></path>
+        <text x="231" y="77" font-size="10" fill="#dc2626">否</text>
+        <text x="125" y="115" font-size="9" fill="#16a34a">是</text>
+
+      <rect x="15" y="121" width="205" height="40" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="117" y="145" text-anchor="middle" font-size="12" fill="currentColor">关键业务没有退化？</text>
+      <path d="M117 161 V177" stroke="#94a3b8"></path>
+
+        <path d="M220 141 H275 V241" stroke="#dc2626" fill="none" stroke-opacity=".7"></path>
+        <text x="231" y="135" font-size="10" fill="#dc2626">否</text>
+        <text x="125" y="173" font-size="9" fill="#16a34a">是</text>
+
+      <rect x="15" y="179" width="205" height="40" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="117" y="203" text-anchor="middle" font-size="12" fill="currentColor">安全约束全部满足？</text>
+      <path d="M117 219 V235" stroke="#94a3b8"></path>
+
+        <path d="M220 199 H275 V241" stroke="#dc2626" fill="none" stroke-opacity=".7"></path>
+        <text x="231" y="193" font-size="10" fill="#dc2626">否</text>
+        <text x="125" y="231" font-size="9" fill="#16a34a">是</text>
+
+    <rect x="15" y="237" width="205" height="40" rx="6" fill="#16a34a" fill-opacity=".09" stroke="#16a34a"></rect>
+    <text x="117" y="261" text-anchor="middle" font-size="12" fill="#16a34a">进入后续审批 / 灰度</text>
+    <rect x="235" y="241" width="100" height="36" rx="6" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"></rect>
+    <text x="285" y="263" font-size="12" text-anchor="middle" fill="#dc2626">阻止发布</text>
+  </svg>
+```
 
 注意，评测门禁通过不意味着自动获得生产发布权限。高风险企业系统仍然需要人工审批、灰度验证及回滚能力。
 
@@ -746,6 +1060,25 @@ IT 工单 Agent 回归评测报告
 
 % – %
 近似95% Wilson 置信区间
+
+```svg
+<svg viewBox="0 0 320 65" width="100%">
+    <line x1="10" y1="25" x2="310" y2="25" stroke="currentColor" stroke-opacity=".15" stroke-width="6" stroke-linecap="round"></line>
+    <line x1="" x2="" y1="25" y2="25" stroke="#2563eb" stroke-width="6" stroke-linecap="round"></line>
+    <circle cx="" cy="25" r="5" fill="#2563eb"></circle>
+
+      <text x="10" y="49" text-anchor="middle" font-size="9" fill="currentColor">0%</text>
+
+      <text x="85" y="49" text-anchor="middle" font-size="9" fill="currentColor">25%</text>
+
+      <text x="160" y="49" text-anchor="middle" font-size="9" fill="currentColor">50%</text>
+
+      <text x="235" y="49" text-anchor="middle" font-size="9" fill="currentColor">75%</text>
+
+      <text x="310" y="49" text-anchor="middle" font-size="9" fill="currentColor">100%</text>
+
+  </svg>
+```
 
 假设样本为独立二项观测，成功数按显示比例近似计算。相关任务及重复执行需要更合适的统计方法。
 

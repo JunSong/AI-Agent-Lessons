@@ -41,6 +41,46 @@ Mock 实验费用
 
 而通过 API 调用模型时，我们需要自己实现其中许多应用层能力。
 
+```svg
+<svg viewBox="0 0 340 295" width="100%">
+    <rect x="5" y="5" width="160" height="280" rx="10" fill="#2563eb" fill-opacity=".04" stroke="#2563eb"></rect>
+    <rect x="175" y="5" width="160" height="280" rx="10" fill="#0d9488" fill-opacity=".04" stroke="#0d9488"></rect>
+    <text x="85" y="28" font-size="14" font-weight="bold" text-anchor="middle" fill="#2563eb">使用 AI 产品</text>
+    <text x="255" y="28" font-size="14" font-weight="bold" text-anchor="middle" fill="#0d9488">开发 AI 产品</text>
+
+      <rect x="15" y="45" width="140" height="40" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="85" y="69" font-size="12" text-anchor="middle" fill="currentColor">用户</text>
+
+      <rect x="15" y="103" width="140" height="40" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="85" y="127" font-size="12" text-anchor="middle" fill="currentColor">ChatGPT 应用</text>
+
+      <rect x="15" y="161" width="140" height="40" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="85" y="185" font-size="12" text-anchor="middle" fill="currentColor">会话 / 工具 / 记忆</text>
+
+      <rect x="15" y="219" width="140" height="40" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="85" y="243" font-size="12" text-anchor="middle" fill="currentColor">大语言模型</text>
+
+      <rect x="185" y="45" width="140" height="40" rx="6" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+      <text x="255" y="69" font-size="12" text-anchor="middle" fill="currentColor">企业用户</text>
+
+      <rect x="185" y="103" width="140" height="40" rx="6" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+      <text x="255" y="127" font-size="12" text-anchor="middle" fill="currentColor">你开发的应用</text>
+
+      <rect x="185" y="161" width="140" height="40" rx="6" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+      <text x="255" y="185" font-size="12" text-anchor="middle" fill="currentColor">你实现的业务逻辑</text>
+
+      <rect x="185" y="219" width="140" height="40" rx="6" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+      <text x="255" y="243" font-size="12" text-anchor="middle" fill="currentColor">模型 API</text>
+
+      <path d="M85 85 v18 m-4 -5 l4 5 l4 -5 M255 85 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M85 143 v18 m-4 -5 l4 5 l4 -5 M255 143 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M85 201 v18 m-4 -5 l4 5 l4 -5 M255 201 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+  </svg>
+```
+
 | 对比维度 | AI 产品 | 模型 API |
 |---|---|---|
 | 使用者 | 普通用户 | 软件开发者 |
@@ -72,6 +112,58 @@ Mock 实验费用
 
 ## 三、一次模型 API 调用经历了什么？
 
+```svg
+<svg viewBox="0 0 340 495" width="100%">
+
+      <rect x="20" y="5" width="300" height="43" rx="7" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="170" y="22" font-size="12" font-weight="bold" text-anchor="middle" fill="#64748b">业务应用</text>
+      <text x="170" y="38" font-size="10" text-anchor="middle" fill="currentColor">用户问题、系统指令、历史消息</text>
+
+      <rect x="20" y="67" width="300" height="43" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="84" font-size="12" font-weight="bold" text-anchor="middle" fill="#2563eb">模型客户端</text>
+      <text x="170" y="100" font-size="10" text-anchor="middle" fill="currentColor">构建请求、认证、超时控制</text>
+
+      <rect x="20" y="129" width="300" height="43" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="146" font-size="12" font-weight="bold" text-anchor="middle" fill="#2563eb">API 服务入口</text>
+      <text x="170" y="162" font-size="10" text-anchor="middle" fill="currentColor">认证、权限、限流、请求校验</text>
+
+      <rect x="20" y="191" width="300" height="43" rx="7" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="170" y="208" font-size="12" font-weight="bold" text-anchor="middle" fill="#7c3aed">模型推理服务</text>
+      <text x="170" y="224" font-size="10" text-anchor="middle" fill="currentColor">请求调度、Tokenization</text>
+
+      <rect x="20" y="253" width="300" height="43" rx="7" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="170" y="270" font-size="12" font-weight="bold" text-anchor="middle" fill="#7c3aed">Prefill 阶段</text>
+      <text x="170" y="286" font-size="10" text-anchor="middle" fill="currentColor">处理输入上下文</text>
+
+      <rect x="20" y="315" width="300" height="43" rx="7" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="170" y="332" font-size="12" font-weight="bold" text-anchor="middle" fill="#7c3aed">Decode 阶段</text>
+      <text x="170" y="348" font-size="10" text-anchor="middle" fill="currentColor">逐步生成后续 Token</text>
+
+      <rect x="20" y="377" width="300" height="43" rx="7" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="394" font-size="12" font-weight="bold" text-anchor="middle" fill="#0d9488">响应封装</text>
+      <text x="170" y="410" font-size="10" text-anchor="middle" fill="currentColor">输出内容、用量、状态</text>
+
+      <rect x="20" y="439" width="300" height="43" rx="7" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="456" font-size="12" font-weight="bold" text-anchor="middle" fill="#0d9488">业务应用</text>
+      <text x="170" y="472" font-size="10" text-anchor="middle" fill="currentColor">结果校验、成本记录、后续处理</text>
+
+      <path d="M170 48 v19 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 110 v19 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 172 v19 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 234 v19 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 296 v19 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 358 v19 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 420 v19 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+  </svg>
+```
+
 典型模型推理服务的逻辑架构，不代表某个供应商的实际内部部署。
 
 ### 3.1 Prefill：处理输入
@@ -87,6 +179,46 @@ Mock 实验费用
 完成输入处理后，模型开始预测后续 Token。
 
 生成一个 Token，再根据更新后的上下文生成下一个 Token，直到满足停止条件。
+
+```svg
+<svg viewBox="0 0 340 150" width="100%">
+    <text x="10" y="16" font-size="11" fill="currentColor">Prefill：处理输入序列</text>
+
+      <rect x="10" y="27" width="58" height="32" rx="5" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+      <text x="39" y="47" font-size="10" text-anchor="middle" fill="currentColor">公司</text>
+
+      <rect x="74" y="27" width="58" height="32" rx="5" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+      <text x="103" y="47" font-size="10" text-anchor="middle" fill="currentColor">VPN</text>
+
+      <rect x="138" y="27" width="58" height="32" rx="5" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+      <text x="167" y="47" font-size="10" text-anchor="middle" fill="currentColor">无法</text>
+
+      <rect x="202" y="27" width="58" height="32" rx="5" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+      <text x="231" y="47" font-size="10" text-anchor="middle" fill="currentColor">连接</text>
+
+      <rect x="266" y="27" width="58" height="32" rx="5" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+      <text x="295" y="47" font-size="10" text-anchor="middle" fill="currentColor">怎么办</text>
+
+    <path d="M170 59 V83 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+    <text x="10" y="94" font-size="11" fill="currentColor">Decode：逐步生成输出</text>
+
+      <rect x="10" y="107" width="67" height="30" rx="5" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"></rect>
+      <text x="43" y="126" font-size="11" text-anchor="middle" fill="currentColor">请</text>
+      <path d="M77 122 h15 m-4 -4 l4 4 l-4 4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="92" y="107" width="67" height="30" rx="5" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"></rect>
+      <text x="125" y="126" font-size="11" text-anchor="middle" fill="currentColor">检查</text>
+      <path d="M159 122 h15 m-4 -4 l4 4 l-4 4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="174" y="107" width="67" height="30" rx="5" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"></rect>
+      <text x="207" y="126" font-size="11" text-anchor="middle" fill="currentColor">网络</text>
+      <path d="M241 122 h15 m-4 -4 l4 4 l-4 4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="256" y="107" width="67" height="30" rx="5" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"></rect>
+      <text x="289" y="126" font-size="11" text-anchor="middle" fill="currentColor">连接</text>
+
+  </svg>
+```
 
 Token 划分仅用于教学示意，不代表真实 Tokenizer 的分词结果。
 
@@ -259,6 +391,10 @@ Agent 完成一个任务时，可能需要进行任务规划、工具选择、�
 单次任务的累计 Token 消耗
 假设性企业 Agent 执行过程
 
+```chart
+{"chartType":"bar","xKey":"step","series":[{"dataKey":"input","label":"输入 Token"},{"dataKey":"output","label":"输出 Token"}],"data":[{"step":"任务规划","input":2000,"output":500},{"step":"工具选择","input":3000,"output":300},{"step":"结果分析","input":5000,"output":800},{"step":"失败重试","input":6000,"output":600},{"step":"最终总结","input":8000,"output":1000}]}
+```
+
 模型调用次数
 5 次
 
@@ -417,6 +553,10 @@ $$
 
 其中 $J$是随机抖动。
 
+```chart
+{"chartType":"bar","xKey":"attempt","series":[{"dataKey":"delay","label":"等待时间","valueSuffix":" 秒"}],"data":[{"attempt":"重试 1","delay":1},{"attempt":"重试 2","delay":2},{"attempt":"重试 3","delay":4},{"attempt":"重试 4","delay":8},{"attempt":"重试 5","delay":16}]}
+```
+
 如果服务器返回 `Retry-After`，还应遵守服务器要求的最短等待时间。
 
 但是，超时后的请求可能已经在服务端执行并产生费用。因此，不能假设所有失败请求都是免费的，也不应该无条件重放已经产生业务副作用的操作。
@@ -430,6 +570,40 @@ $$
 此前，我们已经学习了消息构建、上下文预算、工单结构化输出以及业务校验。
 
 今天新增模型调用层和成本统计层。
+
+```svg
+<svg viewBox="0 0 340 415" width="100%">
+    <rect x="45" y="5" width="250" height="40" rx="7" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="170" y="29" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">企业 IT 工单助手</text>
+    <path d="M170 45 V65" stroke="#94a3b8"></path>
+    <rect x="45" y="65" width="250" height="40" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="170" y="89" text-anchor="middle" font-size="12" fill="currentColor">消息构建与上下文预算</text>
+    <path d="M170 105 V125" stroke="#94a3b8"></path>
+    <rect x="15" y="125" width="310" height="145" rx="9" fill="#7c3aed" fill-opacity=".06" stroke="#7c3aed"></rect>
+    <text x="170" y="146" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">统一模型调用层 · 本课新增</text>
+
+      <rect x="25" y="160" width="140" height="40" rx="5" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed" stroke-opacity=".5"></rect>
+      <text x="95" y="184" font-size="12" text-anchor="middle" fill="currentColor">模型适配器</text>
+
+      <rect x="175" y="160" width="140" height="40" rx="5" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed" stroke-opacity=".5"></rect>
+      <text x="245" y="184" font-size="12" text-anchor="middle" fill="currentColor">成本计算</text>
+
+      <rect x="25" y="213" width="140" height="40" rx="5" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed" stroke-opacity=".5"></rect>
+      <text x="95" y="237" font-size="12" text-anchor="middle" fill="currentColor">异常处理</text>
+
+      <rect x="175" y="213" width="140" height="40" rx="5" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed" stroke-opacity=".5"></rect>
+      <text x="245" y="237" font-size="12" text-anchor="middle" fill="currentColor">用量记录</text>
+
+    <path d="M170 270 V287 H85 V300 M170 287 H255 V300" stroke="#94a3b8" fill="none"></path>
+    <rect x="10" y="300" width="150" height="40" rx="6" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="85" y="324" text-anchor="middle" font-size="12" fill="currentColor">Mock 模型</text>
+    <rect x="180" y="300" width="150" height="40" rx="6" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="255" y="324" text-anchor="middle" font-size="12" fill="currentColor">真实模型 API</text>
+    <path d="M85 340 V355 H170 V370 M255 340 V355 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="45" y="370" width="250" height="38" rx="6" fill="#d97706" fill-opacity=".1" stroke="#d97706"></rect>
+    <text x="170" y="393" text-anchor="middle" font-size="12" fill="currentColor">结构校验与业务审核</text>
+  </svg>
+```
 
 本阶段的系统只负责生成工单建议、记录模型用量和计算教学成本。
 
@@ -929,6 +1103,33 @@ OK
 
 ### 13.1 先检查再扣减的并发问题
 
+```svg
+<svg viewBox="0 0 340 275" width="100%">
+    <rect x="100" y="5" width="140" height="38" rx="6" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="170" y="28" font-size="12" text-anchor="middle" fill="currentColor">剩余额度 1,000</text>
+    <path d="M170 43 V58 H85 V70 M170 58 H255 V70" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="10" y="70" width="150" height="52" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="85" y="89" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">请求 A</text>
+      <text x="85" y="108" text-anchor="middle" font-size="11" fill="currentColor">预计消耗 800</text>
+      <path d="M85 122 V140" stroke="#94a3b8"></path>
+      <rect x="10" y="140" width="150" height="40" rx="6" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+      <text x="85" y="164" font-size="12" text-anchor="middle" fill="#0d9488">额度检查通过</text>
+
+      <rect x="180" y="70" width="150" height="52" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+      <text x="255" y="89" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">请求 B</text>
+      <text x="255" y="108" text-anchor="middle" font-size="11" fill="currentColor">预计消耗 800</text>
+      <path d="M255 122 V140" stroke="#94a3b8"></path>
+      <rect x="180" y="140" width="150" height="40" rx="6" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+      <text x="255" y="164" font-size="12" text-anchor="middle" fill="#0d9488">额度检查通过</text>
+
+    <path d="M85 180 V197 H170 V215 M255 180 V197 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="40" y="215" width="260" height="52" rx="7" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"></rect>
+    <text x="170" y="236" font-size="13" font-weight="bold" text-anchor="middle" fill="#dc2626">实际消耗 1,600 Token</text>
+    <text x="170" y="253" font-size="11" text-anchor="middle" fill="currentColor">超出额度 600 Token</text>
+  </svg>
+```
+
 两个请求都读取到相同的剩余额度，都认为自己可以执行。
 
 这是典型的并发竞争问题，而不是大模型本身的问题。
@@ -936,6 +1137,40 @@ OK
 ### 13.2 预留与结算机制
 
 一种常见的解决思路是调用前预留额度，调用后根据实际用量结算。
+
+```svg
+<svg viewBox="0 0 340 320" width="100%">
+
+      <rect x="20" y="5" width="300" height="45" rx="7" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="170" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">接收模型调用请求</text>
+      <text x="170" y="39" font-size="10" text-anchor="middle" fill="currentColor">计算预计最大用量</text>
+
+      <rect x="20" y="68" width="300" height="45" rx="7" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="170" y="86" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">原子额度预留</text>
+      <text x="170" y="102" font-size="10" text-anchor="middle" fill="currentColor">检查可用额度并冻结预算</text>
+
+      <rect x="20" y="131" width="300" height="45" rx="7" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="170" y="149" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">执行模型调用</text>
+      <text x="170" y="165" font-size="10" text-anchor="middle" fill="currentColor">获得实际Usage</text>
+
+      <rect x="20" y="194" width="300" height="45" rx="7" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="170" y="212" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">实际用量结算</text>
+      <text x="170" y="228" font-size="10" text-anchor="middle" fill="currentColor">扣减实际消耗，释放剩余预留</text>
+
+      <rect x="20" y="257" width="300" height="45" rx="7" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="170" y="275" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">记录用量流水</text>
+      <text x="170" y="291" font-size="10" text-anchor="middle" fill="currentColor">支持审计、对账与去重</text>
+
+      <path d="M170 50 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 113 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 176 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M170 239 v18 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+  </svg>
+```
 
 ### 13.3 额度预留交互实验
 
@@ -1055,6 +1290,56 @@ assert total_cost == Decimal("0.0336")
 ---
 
 ## 十七、本课知识全景图
+
+```svg
+<svg viewBox="0 0 340 365" width="100%">
+    <rect x="60" y="5" width="220" height="38" rx="7" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+    <text x="170" y="28" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">模型 API 与成本管理</text>
+    <path d="M170 43 V60 H85 V75 M170 60 H255 V75" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="75" width="160" height="44" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="85" y="92" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">模型调用</text>
+      <text x="85" y="108" font-size="10" text-anchor="middle" fill="currentColor">请求、认证、响应</text>
+
+      <rect x="175" y="75" width="160" height="44" rx="6" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="255" y="92" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">资源计量</text>
+      <text x="255" y="108" font-size="10" text-anchor="middle" fill="currentColor">输入、输出、缓存</text>
+
+      <rect x="5" y="135" width="160" height="44" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="85" y="152" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">推理过程</text>
+      <text x="85" y="168" font-size="10" text-anchor="middle" fill="currentColor">Prefill / Decode</text>
+
+      <rect x="175" y="135" width="160" height="44" rx="6" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="255" y="152" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">成本计算</text>
+      <text x="255" y="168" font-size="10" text-anchor="middle" fill="currentColor">价格 × Token</text>
+
+      <rect x="5" y="195" width="160" height="44" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="85" y="212" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">可靠性</text>
+      <text x="85" y="228" font-size="10" text-anchor="middle" fill="currentColor">超时、限流、异常</text>
+
+      <rect x="175" y="195" width="160" height="44" rx="6" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="255" y="212" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">额度治理</text>
+      <text x="255" y="228" font-size="10" text-anchor="middle" fill="currentColor">预算、预留、结算</text>
+
+      <rect x="5" y="255" width="160" height="44" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="85" y="272" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">模型适配器</text>
+      <text x="85" y="288" font-size="10" text-anchor="middle" fill="currentColor">统一调用接口</text>
+
+      <rect x="175" y="255" width="160" height="44" rx="6" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="255" y="272" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">用量流水</text>
+      <text x="255" y="288" font-size="10" text-anchor="middle" fill="currentColor">审计、统计、对账</text>
+
+      <path d="M85 119 v16 M255 119 v16" stroke="#94a3b8"></path>
+
+      <path d="M85 179 v16 M255 179 v16" stroke="#94a3b8"></path>
+
+      <path d="M85 239 v16 M255 239 v16" stroke="#94a3b8"></path>
+
+    <path d="M85 299 V312 H170 V325 M255 299 V312 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="20" y="325" width="300" height="34" rx="6" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed"></rect>
+    <text x="170" y="346" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">可替换、可计量的模型服务层</text>
+  </svg>
+```
 
 ## 十八、课程累计进度
 

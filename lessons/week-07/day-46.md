@@ -47,6 +47,32 @@ def research_agent(question):
 
 当进程退出时，内存中的变量和调用栈也随之消失。
 
+```svg
+<svg viewBox="0 0 340 270" width="100%">
+    <rect x="5" y="5" width="330" height="157" rx="8" fill="#3b82f6" fill-opacity=".05" stroke="#3b82f6"></rect>
+    <text x="20" y="25" font-size="12" font-weight="bold" fill="currentColor">进程 A · 内存</text>
+
+      <rect x="20" y="39" width="140" height="30" rx="5" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
+      <text x="90" y="58" font-size="11" text-anchor="middle" fill="currentColor">检索资料</text>
+      <text x="177" y="58" font-size="11" fill="#16a34a">已执行完成</text>
+
+      <rect x="20" y="78" width="140" height="30" rx="5" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
+      <text x="90" y="97" font-size="11" text-anchor="middle" fill="currentColor">分析资料</text>
+      <text x="177" y="97" font-size="11" fill="#16a34a">已执行完成</text>
+
+      <rect x="20" y="117" width="140" height="30" rx="5" fill="#dc2626" fill-opacity=".1" stroke="#dc2626"></rect>
+      <text x="90" y="136" font-size="11" text-anchor="middle" fill="currentColor">生成报告</text>
+      <text x="177" y="136" font-size="11" fill="#dc2626">执行中，突然崩溃</text>
+
+    <path d="M170 162 V185" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"></path>
+    <text x="185" y="178" font-size="10" fill="#dc2626">进程重启</text>
+    <rect x="5" y="190" width="330" height="73" rx="8" fill="#64748b" fill-opacity=".06" stroke="#64748b"></rect>
+    <text x="20" y="212" font-size="12" font-weight="bold" fill="currentColor">进程 B · 新内存</text>
+    <text x="170" y="234" font-size="12" text-anchor="middle" fill="#dc2626">之前的执行位置和中间结果丢失</text>
+    <text x="170" y="251" font-size="10" text-anchor="middle" fill="currentColor">无法直接从原来的位置继续</text>
+  </svg>
+```
+
 图1：没有持久化机制的 Agent 在进程重启后丢失执行状态。
 
 传统 Web 应用中的一次请求通常持续几百毫秒到几秒钟，失败后客户端可以重新发起请求。
@@ -56,6 +82,43 @@ def research_agent(question):
 重新执行整个任务不仅浪费时间，还可能产生额外的 Token 成本，甚至重复触发企业业务操作。
 
 ### 2.2 有了持久化之后会发生什么？
+
+```svg
+<svg viewBox="0 0 340 290" width="100%">
+    <rect x="5" y="5" width="330" height="145" rx="7" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".04"></rect>
+    <text x="18" y="23" font-size="11" font-weight="bold" fill="currentColor">进程 A</text>
+
+      <rect x="15" y="34" width="120" height="29" rx="4" fill="#3b82f6" fill-opacity=".09" stroke="#3b82f6"></rect>
+      <text x="75" y="52" font-size="11" text-anchor="middle" fill="currentColor">检索资料</text>
+
+      <rect x="15" y="72" width="120" height="29" rx="4" fill="#3b82f6" fill-opacity=".09" stroke="#3b82f6"></rect>
+      <text x="75" y="90" font-size="11" text-anchor="middle" fill="currentColor">分析资料</text>
+
+      <rect x="15" y="110" width="120" height="29" rx="4" fill="#3b82f6" fill-opacity=".09" stroke="#3b82f6"></rect>
+      <text x="75" y="128" font-size="11" text-anchor="middle" fill="currentColor">生成报告</text>
+
+    <rect x="195" y="40" width="128" height="88" rx="7" stroke="#16a34a" fill="#16a34a" fill-opacity=".09"></rect>
+    <text x="259" y="59" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">持久化存储</text>
+    <text x="259" y="78" font-size="10" text-anchor="middle" fill="currentColor">检索结果</text>
+    <text x="259" y="93" font-size="10" text-anchor="middle" fill="currentColor">分析结果</text>
+    <text x="259" y="108" font-size="10" text-anchor="middle" fill="currentColor">next: 生成报告</text>
+    <path d="M135 48 H195 M135 86 H195" stroke="#16a34a" stroke-width="1.5"></path>
+    <text x="165" y="42" font-size="9" text-anchor="middle" fill="#16a34a">保存</text>
+    <text x="165" y="80" font-size="9" text-anchor="middle" fill="#16a34a">保存</text>
+    <path d="M135 124 H169" stroke="#dc2626" stroke-dasharray="3 3"></path>
+    <text x="174" y="128" font-size="10" fill="#dc2626">崩溃</text>
+    <path d="M170 150 V183" stroke="#64748b" stroke-dasharray="4 3"></path>
+    <text x="183" y="170" font-size="10" fill="currentColor">重启</text>
+    <rect x="5" y="185" width="330" height="98" rx="7" stroke="#16a34a" fill="#16a34a" fill-opacity=".05"></rect>
+    <text x="18" y="205" font-size="11" font-weight="bold" fill="currentColor">进程 B</text>
+    <rect x="17" y="220" width="140" height="40" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".09"></rect>
+    <text x="87" y="244" font-size="11" text-anchor="middle" fill="currentColor">加载检查点</text>
+    <path d="M157 240 H182 l-5 -4 m5 4 l-5 4" stroke="#16a34a" fill="none"></path>
+    <rect x="182" y="220" width="140" height="40" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".09"></rect>
+    <text x="252" y="244" font-size="11" text-anchor="middle" fill="currentColor">继续生成报告</text>
+    <path d="M323 84 H337 V177 H87 V220" stroke="#16a34a" stroke-dasharray="4 3" fill="none"></path>
+  </svg>
+```
 
 图2：通过持久化检查点恢复任务，已经提交的步骤不必重新执行。
 
@@ -156,6 +219,41 @@ API 密钥、无关个人信息和不必要的大体积数据，不应直接存�
 
 ### 4.1 状态持久化的执行循环
 
+```svg
+<svg viewBox="0 0 340 385" width="100%">
+
+      <rect x="35" y="5" width="210" height="36" rx="5" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6"></rect>
+      <text x="140" y="27" font-size="12" text-anchor="middle" fill="currentColor">启动或恢复任务</text>
+
+      <rect x="35" y="57" width="210" height="36" rx="5" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6"></rect>
+      <text x="140" y="79" font-size="12" text-anchor="middle" fill="currentColor">读取最近一次检查点</text>
+
+      <rect x="35" y="171" width="210" height="36" rx="5" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6"></rect>
+      <text x="140" y="193" font-size="12" text-anchor="middle" fill="currentColor">执行当前节点</text>
+
+      <rect x="35" y="223" width="210" height="36" rx="5" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6"></rect>
+      <text x="140" y="245" font-size="12" text-anchor="middle" fill="currentColor">更新业务状态</text>
+
+      <rect x="35" y="275" width="210" height="36" rx="5" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6"></rect>
+      <text x="140" y="297" font-size="12" text-anchor="middle" fill="currentColor">事务提交状态与下一节点</text>
+
+    <path d="M140 41 V57 M140 93 V108" stroke="#64748b"></path>
+    <path d="M140 108 L210 133 L140 158 L70 133 Z" stroke="#d97706" fill="#d97706" fill-opacity=".08"></path>
+    <text x="140" y="137" font-size="11" text-anchor="middle" fill="currentColor">任务已完成？</text>
+    <path d="M140 158 V171 M140 207 V223 M140 259 V275" stroke="#64748b"></path>
+    <text x="151" y="168" font-size="9" fill="currentColor">否</text>
+    <path d="M210 133 H276 V165" stroke="#16a34a" fill="none"></path>
+    <text x="233" y="125" font-size="10" fill="#16a34a">是</text>
+    <rect x="250" y="165" width="80" height="34" rx="5" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
+    <text x="290" y="186" font-size="11" text-anchor="middle" fill="currentColor">返回结果</text>
+    <path d="M140 311 V337 H15 V75 H35" stroke="#16a34a" fill="none"></path>
+    <text x="140" y="354" font-size="11" text-anchor="middle" fill="#16a34a">进入下一轮执行</text>
+    <path d="M245 189 H315 V75 H245" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+    <text x="276" y="92" font-size="9" text-anchor="middle" fill="#dc2626">未提交时</text>
+    <text x="276" y="104" font-size="9" text-anchor="middle" fill="#dc2626">崩溃恢复</text>
+  </svg>
+```
+
 图3：检查点驱动的工作流执行循环。
 
 将这个过程抽象成伪代码：
@@ -248,6 +346,28 @@ COMMIT;
 
 假设一个经过人工审批的退款工作流调用了企业退款 API。
 
+```svg
+<svg viewBox="0 0 340 275" width="100%">
+    <text x="70" y="17" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Agent</text>
+    <text x="270" y="17" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">退款服务</text>
+    <path d="M70 26 V265 M270 26 V265" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+    <path d="M70 52 H270 l-6 -4 m6 4 l-6 4" stroke="#3b82f6" stroke-width="1.5" fill="none"></path>
+    <text x="170" y="44" font-size="11" text-anchor="middle" fill="currentColor">请求退款</text>
+    <rect x="228" y="63" width="84" height="27" rx="4" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
+    <text x="270" y="80" font-size="10" text-anchor="middle" fill="#16a34a">退款成功</text>
+    <path d="M270 104 H70 l6 -4 m-6 4 l6 4" stroke="#16a34a" fill="none"></path>
+    <text x="170" y="96" font-size="10" text-anchor="middle" fill="currentColor">返回成功结果</text>
+    <rect x="5" y="117" width="130" height="31" rx="5" fill="#dc2626" fill-opacity=".1" stroke="#dc2626"></rect>
+    <text x="70" y="136" font-size="10" text-anchor="middle" fill="#dc2626">保存检查点前崩溃</text>
+    <rect x="5" y="165" width="130" height="30" rx="5" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+    <text x="70" y="184" font-size="11" text-anchor="middle" fill="currentColor">恢复旧检查点</text>
+    <path d="M70 218 H270 l-6 -4 m6 4 l-6 4" stroke="#dc2626" stroke-width="1.5" fill="none"></path>
+    <text x="170" y="210" font-size="11" text-anchor="middle" fill="#dc2626">再次请求退款</text>
+    <rect x="211" y="232" width="118" height="30" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".1"></rect>
+    <text x="270" y="251" font-size="11" text-anchor="middle" fill="#dc2626">存在重复退款风险</text>
+  </svg>
+```
+
 图4：本地检查点无法自动保证外部业务操作只执行一次。
 
 退款服务与 Agent 的检查点数据库是两个不同的系统。
@@ -326,6 +446,63 @@ idempotency_key = (
 
 人工审核可能持续数小时，期间 Agent 服务可能进行升级或重启。
 
+```svg
+<svg viewBox="0 0 340 340" width="100%">
+
+      <rect x="10" y="8" width="190" height="45" rx="6" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6"></rect>
+      <text x="105" y="26" font-size="12" text-anchor="middle" fill="currentColor">接收工单</text>
+      <text x="105" y="42" font-size="10" text-anchor="middle" fill="currentColor">received</text>
+      <path d="M200 30 H238" stroke="#16a34a" stroke-dasharray="4 3"></path>
+
+        <path d="M105 53 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
+
+      <rect x="10" y="73" width="190" height="45" rx="6" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6"></rect>
+      <text x="105" y="91" font-size="12" text-anchor="middle" fill="currentColor">分析问题</text>
+      <text x="105" y="107" font-size="10" text-anchor="middle" fill="currentColor">analyzed</text>
+      <path d="M200 95 H238" stroke="#16a34a" stroke-dasharray="4 3"></path>
+
+        <path d="M105 118 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
+
+      <rect x="10" y="138" width="190" height="45" rx="6" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6"></rect>
+      <text x="105" y="156" font-size="12" text-anchor="middle" fill="currentColor">生成回复草稿</text>
+      <text x="105" y="172" font-size="10" text-anchor="middle" fill="currentColor">drafted</text>
+      <path d="M200 160 H238" stroke="#16a34a" stroke-dasharray="4 3"></path>
+
+        <path d="M105 183 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
+
+      <rect x="10" y="203" width="190" height="45" rx="6" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="105" y="221" font-size="12" text-anchor="middle" fill="currentColor">等待人工审核</text>
+      <text x="105" y="237" font-size="10" text-anchor="middle" fill="currentColor">waiting_approval</text>
+      <path d="M200 225 H238" stroke="#16a34a" stroke-dasharray="4 3"></path>
+
+        <path d="M105 248 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
+
+      <rect x="10" y="268" width="190" height="45" rx="6" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6"></rect>
+      <text x="105" y="286" font-size="12" text-anchor="middle" fill="currentColor">完成处理</text>
+      <text x="105" y="302" font-size="10" text-anchor="middle" fill="currentColor">completed</text>
+      <path d="M200 290 H238" stroke="#16a34a" stroke-dasharray="4 3"></path>
+
+    <rect x="238" y="8" width="96" height="305" rx="7" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+    <text x="286" y="28" font-size="11" text-anchor="middle" font-weight="bold" fill="currentColor">状态数据库</text>
+
+      <rect x="245" y="42" width="82" height="32" rx="4" fill="#16a34a" fill-opacity=".1"></rect>
+      <text x="286" y="62" font-size="9" text-anchor="middle" fill="currentColor">Checkpoint 1</text>
+
+      <rect x="245" y="95" width="82" height="32" rx="4" fill="#16a34a" fill-opacity=".1"></rect>
+      <text x="286" y="115" font-size="9" text-anchor="middle" fill="currentColor">Checkpoint 2</text>
+
+      <rect x="245" y="148" width="82" height="32" rx="4" fill="#16a34a" fill-opacity=".1"></rect>
+      <text x="286" y="168" font-size="9" text-anchor="middle" fill="currentColor">Checkpoint 3</text>
+
+      <rect x="245" y="201" width="82" height="32" rx="4" fill="#16a34a" fill-opacity=".1"></rect>
+      <text x="286" y="221" font-size="9" text-anchor="middle" fill="currentColor">Checkpoint 4</text>
+
+      <rect x="245" y="254" width="82" height="32" rx="4" fill="#16a34a" fill-opacity=".1"></rect>
+      <text x="286" y="274" font-size="9" text-anchor="middle" fill="currentColor">Checkpoint 5</text>
+
+  </svg>
+```
+
 图5：企业工单工作流在不同执行边界保存检查点。
 
 | Agent 可以做什么 | Agent 不可以做什么 |
@@ -376,6 +553,28 @@ CREATE TABLE IF NOT EXISTS jobs (
 | draft | 生成的客服回复草稿 |
 
 定义三个状态：
+
+```svg
+<svg viewBox="0 0 340 100" width="100%">
+
+      <rect x="5" y="15" width="100" height="65" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".09"></rect>
+      <text x="55" y="40" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Step 0</text>
+      <text x="55" y="59" font-size="11" text-anchor="middle" fill="currentColor">尚未处理</text>
+
+        <path d="M105 47 h15 l-5 -4 m5 4 l-5 4" stroke="#64748b" fill="none"></path>
+
+      <rect x="120" y="15" width="100" height="65" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".09"></rect>
+      <text x="170" y="40" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Step 1</text>
+      <text x="170" y="59" font-size="11" text-anchor="middle" fill="currentColor">草稿已保存</text>
+
+        <path d="M220 47 h15 l-5 -4 m5 4 l-5 4" stroke="#64748b" fill="none"></path>
+
+      <rect x="235" y="15" width="100" height="65" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".09"></rect>
+      <text x="285" y="40" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Step 2</text>
+      <text x="285" y="59" font-size="11" text-anchor="middle" fill="currentColor">任务已完成</text>
+
+  </svg>
+```
 
 这里使用整数表示执行位置，是为了降低学习难度。复杂工作流通常需要节点名称、版本号、状态数据以及更丰富的执行元信息。
 
@@ -622,6 +821,53 @@ Step
 
 ### 8.2 推荐的企业级持久化架构
 
+```svg
+<svg viewBox="0 0 340 390" width="100%">
+    <rect x="10" y="5" width="320" height="37" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="28" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">API Gateway / 企业应用</text>
+    <path d="M170 42 V57" stroke="#64748b"></path>
+    <rect x="10" y="57" width="320" height="40" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+    <text x="170" y="73" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">任务管理服务</text>
+    <text x="170" y="87" font-size="10" text-anchor="middle" fill="currentColor">创建 / 查询 / 取消 / 恢复</text>
+    <path d="M170 97 V112" stroke="#64748b"></path>
+    <rect x="10" y="112" width="320" height="35" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="170" y="134" font-size="12" text-anchor="middle" fill="currentColor">任务队列 · Queue</text>
+    <path d="M170 147 V160 H62 V175 M170 160 V175 M170 160 H278 V175" stroke="#64748b" fill="none"></path>
+
+      <rect x="10" y="175" width="104" height="42" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="62" y="193" font-size="11" text-anchor="middle" fill="currentColor">Worker A</text>
+      <text x="62" y="207" font-size="9" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+      <path d="M62 217 V232 H170 V245" stroke="#64748b" fill="none"></path>
+
+      <rect x="118" y="175" width="104" height="42" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="170" y="193" font-size="11" text-anchor="middle" fill="currentColor">Worker B</text>
+      <text x="170" y="207" font-size="9" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+      <path d="M170 217 V232 H170 V245" stroke="#64748b" fill="none"></path>
+
+      <rect x="226" y="175" width="104" height="42" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="278" y="193" font-size="11" text-anchor="middle" fill="currentColor">Worker C</text>
+      <text x="278" y="207" font-size="9" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+      <path d="M278 217 V232 H170 V245" stroke="#64748b" fill="none"></path>
+
+    <rect x="10" y="245" width="320" height="67" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+    <text x="170" y="264" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">持久化与协调层</text>
+
+      <rect x="18" y="275" width="96" height="25" rx="4" fill="#16a34a" fill-opacity=".12"></rect>
+      <text x="66" y="291" font-size="10" text-anchor="middle" fill="currentColor">Checkpoint</text>
+
+      <rect x="122" y="275" width="96" height="25" rx="4" fill="#16a34a" fill-opacity=".12"></rect>
+      <text x="170" y="291" font-size="10" text-anchor="middle" fill="currentColor">任务租约</text>
+
+      <rect x="226" y="275" width="96" height="25" rx="4" fill="#16a34a" fill-opacity=".12"></rect>
+      <text x="274" y="291" font-size="10" text-anchor="middle" fill="currentColor">版本控制</text>
+
+    <path d="M170 312 V327" stroke="#64748b"></path>
+    <rect x="10" y="327" width="320" height="45" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="345" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">持久化基础设施</text>
+    <text x="170" y="360" font-size="10" text-anchor="middle" fill="currentColor">PostgreSQL / Redis / 对象存储</text>
+  </svg>
+```
+
 图6：企业级持久化 Agent 的概念架构，具体组件应根据业务规模选择。
 
 采用这种架构后，Worker A 执行到一半发生故障，Worker B 可以在获得合法执行权后，读取持久化检查点并继续任务。
@@ -634,9 +880,57 @@ Step
 
 **高频保存**
 
+```svg
+<svg viewBox="0 0 145 70" width="100%">
+        <path d="M8 30 H137" stroke="#64748b"></path>
+
+          <circle cx="10" cy="30" r="4" fill="#16a34a"></circle>
+
+          <circle cx="28" cy="30" r="4" fill="#16a34a"></circle>
+
+          <circle cx="46" cy="30" r="4" fill="#16a34a"></circle>
+
+          <circle cx="64" cy="30" r="4" fill="#16a34a"></circle>
+
+          <circle cx="82" cy="30" r="4" fill="#16a34a"></circle>
+
+          <circle cx="100" cy="30" r="4" fill="#16a34a"></circle>
+
+          <circle cx="118" cy="30" r="4" fill="#16a34a"></circle>
+
+          <circle cx="136" cy="30" r="4" fill="#16a34a"></circle>
+
+        <text x="72" y="52" font-size="10" text-anchor="middle" fill="currentColor">每个小步骤保存</text>
+      </svg>
+```
+
 恢复时重复执行较少，但存储与写入开销较高。
 
 **低频保存**
+
+```svg
+<svg viewBox="0 0 145 70" width="100%">
+        <path d="M8 30 H137" stroke="#64748b"></path>
+
+          <circle cx="10" cy="30" r="4" fill="#16a34a"></circle>
+
+          <circle cx="28" cy="30" r="4" fill="#94a3b8"></circle>
+
+          <circle cx="46" cy="30" r="4" fill="#94a3b8"></circle>
+
+          <circle cx="64" cy="30" r="4" fill="#94a3b8"></circle>
+
+          <circle cx="82" cy="30" r="4" fill="#94a3b8"></circle>
+
+          <circle cx="100" cy="30" r="4" fill="#94a3b8"></circle>
+
+          <circle cx="118" cy="30" r="4" fill="#94a3b8"></circle>
+
+          <circle cx="136" cy="30" r="4" fill="#16a34a"></circle>
+
+        <text x="72" y="52" font-size="10" text-anchor="middle" fill="currentColor">阶段性保存</text>
+      </svg>
+```
 
 写入开销较低，但故障后可能重复执行更多任务。
 
@@ -663,6 +957,63 @@ Step
 提交并查看答案
 
 ## 十一、本节知识总结
+
+```svg
+<svg viewBox="0 0 340 320" width="100%">
+    <rect x="65" y="5" width="210" height="36" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+    <text x="170" y="27" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Agent 状态持久化</text>
+    <path d="M170 41 V57 H85 V70 M170 57 H255 V70" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="70" width="160" height="112" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".05"></rect>
+      <text x="85" y="89" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">保存什么</text>
+
+        <rect x="15" y="99" width="140" height="21" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="85" y="113" font-size="11" text-anchor="middle" fill="currentColor">业务状态</text>
+
+        <rect x="15" y="124" width="140" height="21" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="85" y="138" font-size="11" text-anchor="middle" fill="currentColor">执行位置</text>
+
+        <rect x="15" y="149" width="140" height="21" rx="4" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="85" y="163" font-size="11" text-anchor="middle" fill="currentColor">工作流版本</text>
+
+      <rect x="175" y="70" width="160" height="112" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".05"></rect>
+      <text x="255" y="89" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">如何保存</text>
+
+        <rect x="185" y="99" width="140" height="21" rx="4" fill="#8b5cf6" fill-opacity=".1"></rect>
+        <text x="255" y="113" font-size="11" text-anchor="middle" fill="currentColor">Checkpoint</text>
+
+        <rect x="185" y="124" width="140" height="21" rx="4" fill="#8b5cf6" fill-opacity=".1"></rect>
+        <text x="255" y="138" font-size="11" text-anchor="middle" fill="currentColor">数据库事务</text>
+
+        <rect x="185" y="149" width="140" height="21" rx="4" fill="#8b5cf6" fill-opacity=".1"></rect>
+        <text x="255" y="163" font-size="11" text-anchor="middle" fill="currentColor">状态版本控制</text>
+
+      <rect x="5" y="192" width="160" height="112" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".05"></rect>
+      <text x="85" y="211" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">如何恢复</text>
+
+        <rect x="15" y="221" width="140" height="21" rx="4" fill="#16a34a" fill-opacity=".1"></rect>
+        <text x="85" y="235" font-size="11" text-anchor="middle" fill="currentColor">加载检查点</text>
+
+        <rect x="15" y="246" width="140" height="21" rx="4" fill="#16a34a" fill-opacity=".1"></rect>
+        <text x="85" y="260" font-size="11" text-anchor="middle" fill="currentColor">校验版本与权限</text>
+
+        <rect x="15" y="271" width="140" height="21" rx="4" fill="#16a34a" fill-opacity=".1"></rect>
+        <text x="85" y="285" font-size="11" text-anchor="middle" fill="currentColor">继续未完成步骤</text>
+
+      <rect x="175" y="192" width="160" height="112" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".05"></rect>
+      <text x="255" y="211" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">如何保证安全</text>
+
+        <rect x="185" y="221" width="140" height="21" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="255" y="235" font-size="11" text-anchor="middle" fill="currentColor">业务幂等</text>
+
+        <rect x="185" y="246" width="140" height="21" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="255" y="260" font-size="11" text-anchor="middle" fill="currentColor">并发控制</text>
+
+        <rect x="185" y="271" width="140" height="21" rx="4" fill="#d97706" fill-opacity=".1"></rect>
+        <text x="255" y="285" font-size="11" text-anchor="middle" fill="currentColor">对账与人工介入</text>
+
+  </svg>
+```
 
 本节课最重要的三个认知是：
 

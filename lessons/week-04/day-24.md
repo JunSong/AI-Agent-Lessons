@@ -133,6 +133,12 @@ Tool Execution Layer
 **6. 执行记录**
 调用ID、耗时、结果码
 
+```svg
+<svg viewBox="0 0 320 32" width="100%">
+    <path d="M160 0 V14 H53 V32 M160 14 V32 M160 14 H267 V32" fill="none" stroke="currentColor" opacity=".5"></path>
+  </svg>
+```
+
 数据库
 
 业务 API
@@ -230,6 +236,14 @@ REGISTRY = {
 **权限校验**
 当前用户是否有权执行？
 
+```svg
+<svg viewBox="0 0 320 42" width="100%">
+    <path d="M80 0 V14 H160 V42 M240 0 V14 H160" stroke="currentColor" fill="none" opacity=".5"></path>
+    <circle cx="160" cy="14" r="9" fill="#64748b"></circle>
+    <text x="160" y="18" fill="white" text-anchor="middle" font-size="10">&amp;</text>
+  </svg>
+```
+
 **两项均通过后，才允许进入业务执行**
 
 在企业 Agent 中，权限应该来自可信的认证上下文，而不是来自模型生成的消息。
@@ -305,6 +319,35 @@ AND order_id = ?
 这里需要特别理解超时与幂等性之间的关系。
 
 假设 Agent 调用了退款 API，但等待响应时发生网络超时。
+
+```svg
+<svg viewBox="0 0 340 230" width="100%">
+
+      <rect x="11" y="5" width="88" height="32" rx="6" fill="#64748b18" stroke="#64748b"></rect>
+      <text x="55" y="25" text-anchor="middle" font-size="12" fill="currentColor">Agent</text>
+      <path d="M55 37 V220" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"></path>
+
+      <rect x="126" y="5" width="88" height="32" rx="6" fill="#64748b18" stroke="#64748b"></rect>
+      <text x="170" y="25" text-anchor="middle" font-size="12" fill="currentColor">退款服务</text>
+      <path d="M170 37 V220" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"></path>
+
+      <rect x="241" y="5" width="88" height="32" rx="6" fill="#64748b18" stroke="#64748b"></rect>
+      <text x="285" y="25" text-anchor="middle" font-size="12" fill="currentColor">数据库</text>
+      <path d="M285 37 V220" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"></path>
+
+    <path d="M55 70 H170 L163 66 M170 70 L163 74" stroke="currentColor" fill="none"></path>
+    <text x="112" y="62" text-anchor="middle" font-size="11" fill="currentColor">申请退款</text>
+    <path d="M170 105 H285 L278 101 M285 105 L278 109" stroke="currentColor" fill="none"></path>
+    <text x="227" y="97" text-anchor="middle" font-size="11" fill="currentColor">提交事务</text>
+    <path d="M285 138 H170 L177 134 M170 138 L177 142" stroke="#16a34a" fill="none"></path>
+    <text x="227" y="130" text-anchor="middle" font-size="11" fill="#16a34a">退款已完成</text>
+    <path d="M170 173 H90" stroke="#dc2626" stroke-dasharray="4 3"></path>
+    <path d="M78 166 L90 178 M90 166 L78 178" stroke="#dc2626" stroke-width="2"></path>
+    <text x="128" y="163" font-size="11" fill="#dc2626" text-anchor="middle">响应丢失</text>
+    <rect x="8" y="190" width="95" height="28" rx="5" fill="#dc262615" stroke="#dc2626"></rect>
+    <text x="55" y="208" font-size="11" text-anchor="middle" fill="currentColor">Agent 超时</text>
+  </svg>
+```
 
 Agent 没有收到成功响应，但业务操作可能已经完成。
 
@@ -771,6 +814,12 @@ RBAC 权限体系
 
 Tool Execution Layer
 模型与真实业务系统之间的控制边界
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
 
 **执行契约**
 

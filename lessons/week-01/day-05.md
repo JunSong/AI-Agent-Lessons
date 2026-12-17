@@ -50,6 +50,33 @@ license: CC-BY-NC-SA-4.0
 
 但对于程序来说，如何提取故障类别？如何确定优先级？如何决定是否进入人工处理队列？
 
+```svg
+<svg viewBox="0 0 340 292" width="100%">
+    <rect x="30" y="5" width="280" height="43" rx="8" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="170" y="22" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">员工自然语言描述</text>
+    <text x="170" y="37" font-size="10" text-anchor="middle" fill="currentColor">整个财务部门 VPN 无法连接</text>
+    <path d="M170 48 V68" stroke="#94a3b8"></path>
+    <rect x="90" y="68" width="160" height="36" rx="8" fill="#7c3aed" fill-opacity=".12" stroke="#7c3aed"></rect>
+    <text x="170" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">大语言模型</text>
+    <path d="M170 104 V120 H85 V135 M170 120 H255 V135" stroke="#94a3b8" fill="none"></path>
+    <rect x="5" y="135" width="160" height="76" rx="8" fill="#dc2626" fill-opacity=".06" stroke="#dc2626"></rect>
+    <text x="85" y="154" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">自然语言输出</text>
+    <text x="85" y="173" text-anchor="middle" font-size="10" fill="currentColor">可能属于网络故障</text>
+    <text x="85" y="189" text-anchor="middle" font-size="10" fill="currentColor">建议尽快处理……</text>
+    <rect x="175" y="135" width="160" height="76" rx="8" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+    <text x="255" y="154" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">结构化输出</text>
+    <text x="255" y="173" text-anchor="middle" font-size="10" fill="currentColor">category: vpn</text>
+    <text x="255" y="189" text-anchor="middle" font-size="10" fill="currentColor">priority: high</text>
+    <path d="M85 211 V230 M255 211 V230" stroke="#94a3b8"></path>
+    <rect x="5" y="230" width="160" height="52" rx="8" fill="#dc2626" fill-opacity=".06" stroke="#dc2626"></rect>
+    <text x="85" y="251" text-anchor="middle" font-size="12" fill="#dc2626">难以稳定解析</text>
+    <text x="85" y="268" text-anchor="middle" font-size="10" fill="currentColor">需要额外提取逻辑</text>
+    <rect x="175" y="230" width="160" height="52" rx="8" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+    <text x="255" y="251" text-anchor="middle" font-size="12" fill="#0d9488">程序可读取字段</text>
+    <text x="255" y="268" text-anchor="middle" font-size="10" fill="currentColor">校验后进入业务流程</text>
+  </svg>
+```
+
 传统程序需要明确的数据类型、字段和接口契约，而大模型默认生成的是具有不确定性的 Token 序列。
 
 结构化输出就是连接这两种计算方式的桥梁。
@@ -286,6 +313,36 @@ Structured Outputs 可以进一步限制模型输出，使成功完成且未拒�
 
 其基本过程是：
 
+```svg
+<svg viewBox="0 0 340 100" width="100%">
+
+      <rect x="4" y="8" width="74" height="48" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="41" y="27" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">输入</text>
+      <text x="41" y="43" font-size="10" text-anchor="middle" fill="currentColor">上下文</text>
+
+      <rect x="90" y="8" width="74" height="48" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="127" y="27" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">模型</text>
+      <text x="127" y="43" font-size="10" text-anchor="middle" fill="currentColor">Logits</text>
+
+      <rect x="176" y="8" width="74" height="48" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="213" y="27" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">采样</text>
+      <text x="213" y="43" font-size="10" text-anchor="middle" fill="currentColor">选择Token</text>
+
+      <rect x="262" y="8" width="74" height="48" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="299" y="27" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">输出</text>
+      <text x="299" y="43" font-size="10" text-anchor="middle" fill="currentColor">追加Token</text>
+
+      <path d="M78 32 H90 l-4 -4 m4 4 l-4 4" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M164 32 H176 l-4 -4 m4 4 l-4 4" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M250 32 H262 l-4 -4 m4 4 l-4 4" stroke="#94a3b8" fill="none"></path>
+
+    <path d="M299 56 V83 H41 V56" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"></path>
+    <text x="170" y="77" text-anchor="middle" font-size="10" fill="currentColor">重复生成</text>
+  </svg>
+```
+
 假设当前已经生成：
 
 ```json
@@ -346,6 +403,47 @@ $$
 ### 5.4 系统如何知道哪些 Token 合法？
 
 一种常见实现思路是将支持的 Schema 转换为可用于约束生成的语法或解析状态，再根据已经生成的内容计算允许的后续 Token。
+
+```svg
+<svg viewBox="0 0 340 370" width="100%">
+
+      <rect x="12" y="5" width="272" height="45" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="148" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">JSON Schema</text>
+      <text x="148" y="39" text-anchor="middle" font-size="10" fill="currentColor">定义字段、类型与结构</text>
+
+      <rect x="12" y="68" width="272" height="45" rx="7" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="148" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3aed">语法规则 / 解析状态</text>
+      <text x="148" y="102" text-anchor="middle" font-size="10" fill="currentColor">表示允许出现的输出结构</text>
+
+      <rect x="12" y="131" width="272" height="45" rx="7" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="148" y="149" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3aed">计算合法 Token 集合</text>
+      <text x="148" y="165" text-anchor="middle" font-size="10" fill="currentColor">结合当前输出前缀和词表</text>
+
+      <rect x="12" y="194" width="272" height="45" rx="7" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="148" y="212" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">Logit Mask</text>
+      <text x="148" y="228" text-anchor="middle" font-size="10" fill="currentColor">屏蔽不合法候选</text>
+
+      <rect x="12" y="257" width="272" height="45" rx="7" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="148" y="275" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">采样并生成 Token</text>
+      <text x="148" y="291" text-anchor="middle" font-size="10" fill="currentColor">更新输出和解析状态</text>
+
+      <path d="M148 50 V68 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M148 113 V131 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M148 176 V194 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M148 239 V257 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M148 302 V320 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+    <rect x="12" y="320" width="272" height="42" rx="7" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="148" y="337" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">完成结构化输出</text>
+    <text x="148" y="352" text-anchor="middle" font-size="10" fill="currentColor">仍需检查响应状态和业务规则</text>
+    <path d="M284 280 H322 V153 H284" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"></path>
+    <text x="316" y="220" font-size="10" fill="currentColor" transform="rotate(-90 316 220)">未完成则循环</text>
+  </svg>
+```
 
 通用约束解码原理示意，不代表所有模型供应商的具体内部实现。
 
@@ -430,6 +528,53 @@ Structured Outputs 主要解决前两个层次的问题。
 我们继续沿用前几节课的企业 IT 服务台项目。
 
 今天的目标不是让 Agent 自动修复故障，而是实现一个可以将员工自然语言转换为工单草稿的模块。
+
+```svg
+<svg viewBox="0 0 340 420" width="100%">
+
+      <rect x="10" y="5" width="230" height="43" rx="7" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="125" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#64748b">员工故障描述</text>
+      <text x="125" y="37" text-anchor="middle" font-size="10" fill="currentColor">自然语言输入</text>
+
+      <rect x="10" y="65" width="230" height="43" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="125" y="82" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">Prompt 与 Messages</text>
+      <text x="125" y="97" text-anchor="middle" font-size="10" fill="currentColor">复用 Day04 消息管理思想</text>
+
+      <rect x="10" y="125" width="230" height="43" rx="7" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="125" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3aed">LLM / MockModel</text>
+      <text x="125" y="157" text-anchor="middle" font-size="10" fill="currentColor">生成工单 JSON</text>
+
+      <rect x="10" y="185" width="230" height="43" rx="7" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="125" y="202" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">JSON 与 Schema 校验</text>
+      <text x="125" y="217" text-anchor="middle" font-size="10" fill="currentColor">检查格式、类型和字段</text>
+
+      <rect x="10" y="245" width="230" height="43" rx="7" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="125" y="262" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">独立业务规则校验</text>
+      <text x="125" y="277" text-anchor="middle" font-size="10" fill="currentColor">检查优先级、人工处理要求</text>
+
+      <path d="M125 48 V65 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M125 108 V125 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M125 168 V185 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M125 228 V245 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <path d="M125 288 V305 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+    <rect x="10" y="305" width="230" height="43" rx="7" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="125" y="322" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">生成待审核工单</text>
+    <text x="125" y="337" text-anchor="middle" font-size="10" fill="currentColor">不直接执行账号或系统操作</text>
+    <rect x="252" y="195" width="82" height="55" rx="6" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"></rect>
+    <text x="293" y="216" text-anchor="middle" font-size="11" fill="#dc2626">有限重试</text>
+    <text x="293" y="233" text-anchor="middle" font-size="10" fill="currentColor">最多3次</text>
+    <path d="M240 207 H252 M240 266 H293 V250 M293 195 V146 H240" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
+    <path d="M293 250 V380 H240" stroke="#dc2626" fill="none"></path>
+    <rect x="10" y="365" width="230" height="43" rx="7" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+    <text x="125" y="382" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">人工处理队列</text>
+    <text x="125" y="397" text-anchor="middle" font-size="10" fill="currentColor">保留失败原因，不伪造结果</text>
+  </svg>
+```
 
 ### 7.2 制定业务规则
 
@@ -807,6 +952,30 @@ class ModelClient(Protocol):
 ```
 
 至于底层使用 OpenAI、DeepSeek、本地模型还是 MockModel，不应该影响工单校验逻辑。
+
+```svg
+<svg viewBox="0 0 340 185" width="100%">
+    <rect x="70" y="5" width="200" height="40" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="170" y="29" font-size="13" text-anchor="middle" font-weight="bold" fill="currentColor">TicketExtractor</text>
+    <path d="M170 45 V65" stroke="#94a3b8"></path>
+    <rect x="70" y="65" width="200" height="40" rx="7" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed"></rect>
+    <text x="170" y="89" font-size="13" text-anchor="middle" font-weight="bold" fill="currentColor">ModelClient 接口</text>
+    <path d="M170 105 V120 H56 V135 M170 120 V135 M170 120 H284 V135" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="3" y="135" width="106" height="43" rx="7" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="56" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">MockModel</text>
+      <text x="56" y="168" font-size="10" text-anchor="middle" fill="currentColor">本课实现</text>
+
+      <rect x="117" y="135" width="106" height="43" rx="7" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="170" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">云端模型</text>
+      <text x="170" y="168" font-size="10" text-anchor="middle" fill="currentColor">后续实现</text>
+
+      <rect x="231" y="135" width="106" height="43" rx="7" fill="#0d9488" fill-opacity=".07" stroke="#0d9488"></rect>
+      <text x="284" y="152" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">本地模型</text>
+      <text x="284" y="168" font-size="10" text-anchor="middle" fill="currentColor">后续扩展</text>
+
+  </svg>
+```
 
 这实际上就是传统软件开发中的依赖倒置思想。
 
@@ -1209,6 +1378,65 @@ def validate_evidence(description, evidence):
 ---
 
 ## 十六、本课知识全景图
+
+```svg
+<svg viewBox="0 0 340 440" width="100%">
+    <rect x="50" y="5" width="240" height="40" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="170" y="29" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">LLM 结构化输出</text>
+    <path d="M170 45 V60 H85 V75 M170 60 H255 V75" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="5" y="75" width="160" height="34" rx="6" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"></rect>
+      <text x="85" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">模型生成侧</text>
+
+      <rect x="175" y="75" width="160" height="34" rx="6" fill="#0d9488" fill-opacity=".15" stroke="#0d9488"></rect>
+      <text x="255" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">应用消费侧</text>
+
+      <rect x="5" y="125" width="160" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="85" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Prompt</text>
+      <text x="85" y="158" text-anchor="middle" font-size="10" fill="currentColor">引导输出格式</text>
+
+      <rect x="5" y="185" width="160" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="85" y="202" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">JSON Mode</text>
+      <text x="85" y="218" text-anchor="middle" font-size="10" fill="currentColor">限制JSON语法</text>
+
+      <rect x="5" y="245" width="160" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="85" y="262" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Structured Outputs</text>
+      <text x="85" y="278" text-anchor="middle" font-size="10" fill="currentColor">限制数据结构</text>
+
+      <rect x="5" y="305" width="160" height="45" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="85" y="322" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">约束解码</text>
+      <text x="85" y="338" text-anchor="middle" font-size="10" fill="currentColor">过滤非法Token</text>
+
+      <rect x="175" y="125" width="160" height="45" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="255" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">JSON解析</text>
+      <text x="255" y="158" text-anchor="middle" font-size="10" fill="currentColor">检查语法合法性</text>
+
+      <rect x="175" y="185" width="160" height="45" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="255" y="202" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Schema校验</text>
+      <text x="255" y="218" text-anchor="middle" font-size="10" fill="currentColor">检查字段和类型</text>
+
+      <rect x="175" y="245" width="160" height="45" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="255" y="262" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">业务校验</text>
+      <text x="255" y="278" text-anchor="middle" font-size="10" fill="currentColor">执行企业规则</text>
+
+      <rect x="175" y="305" width="160" height="45" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="255" y="322" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">事实验证与审核</text>
+      <text x="255" y="338" text-anchor="middle" font-size="10" fill="currentColor">防止错误业务决策</text>
+
+      <path d="M85 109 V124 M255 109 V124" stroke="#94a3b8"></path>
+
+      <path d="M85 170 V185 M255 170 V185" stroke="#94a3b8"></path>
+
+      <path d="M85 230 V245 M255 230 V245" stroke="#94a3b8"></path>
+
+      <path d="M85 290 V305 M255 290 V305" stroke="#94a3b8"></path>
+
+    <path d="M85 350 V370 H170 V385 M255 350 V370 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="15" y="385" width="310" height="46" rx="7" fill="#d97706" fill-opacity=".1" stroke="#d97706"></rect>
+    <text x="170" y="404" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">可靠的 LLM 业务数据接口</text>
+    <text x="170" y="420" text-anchor="middle" font-size="10" fill="currentColor">结构约束 · 独立校验 · 有限重试 · 人工审核</text>
+  </svg>
+```
 
 ## 十七、企业 Agent 项目累计进度
 

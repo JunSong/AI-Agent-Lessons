@@ -52,6 +52,49 @@ Agent 需要识别问题、判断故障类型、查询知识库，并决定是�
 
 ## 三、自动化评测流水线的整体架构
 
+```svg
+<svg viewBox="0 0 340 490" width="100%">
+
+      <rect x="25" y="8" width="290" height="48" rx="7" fill="#2563eb" fill-opacity=".07" stroke="#64748b"></rect>
+      <text x="170" y="27" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">评测数据集 Dataset</text>
+      <text x="170" y="43" text-anchor="middle" font-size="10" fill="currentColor">正常任务 · 边界任务 · 安全任务</text>
+      <path d="M170 56 V72 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="25" y="72" width="290" height="48" rx="7" fill="#2563eb" fill-opacity=".07" stroke="#64748b"></rect>
+      <text x="170" y="91" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">评测执行器 Runner</text>
+      <text x="170" y="107" text-anchor="middle" font-size="10" fill="currentColor">固定配置 · 隔离环境 · 执行任务</text>
+      <path d="M170 120 V136 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="25" y="136" width="290" height="48" rx="7" fill="#2563eb" fill-opacity=".07" stroke="#64748b"></rect>
+      <text x="170" y="155" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Agent Under Test</text>
+      <text x="170" y="171" text-anchor="middle" font-size="10" fill="currentColor">模型 · Prompt · 工具 · 知识库</text>
+      <path d="M170 184 V200 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="25" y="200" width="290" height="48" rx="7" fill="#2563eb" fill-opacity=".07" stroke="#64748b"></rect>
+      <text x="170" y="219" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">评测器 Evaluator</text>
+      <text x="170" y="235" text-anchor="middle" font-size="10" fill="currentColor">规则断言 · 业务结果 · 语义评测</text>
+      <path d="M170 248 V264 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="25" y="264" width="290" height="48" rx="7" fill="#2563eb" fill-opacity=".07" stroke="#64748b"></rect>
+      <text x="170" y="283" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">指标聚合 Metrics</text>
+      <text x="170" y="299" text-anchor="middle" font-size="10" fill="currentColor">成功率 · 安全 · 成本 · 延迟</text>
+      <path d="M170 312 V328 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="25" y="328" width="290" height="48" rx="7" fill="#2563eb" fill-opacity=".07" stroke="#64748b"></rect>
+      <text x="170" y="347" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">回归比较 Regression</text>
+      <text x="170" y="363" text-anchor="middle" font-size="10" fill="currentColor">Baseline 与 Candidate 对比</text>
+      <path d="M170 376 V392 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+    <rect x="85" y="392" width="170" height="36" rx="6" fill="#d97706" fill-opacity=".1" stroke="#d97706"></rect>
+    <text x="170" y="415" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">发布门禁 Quality Gate</text>
+    <path d="M170 428 V440 H82 V452 M170 440 H258 V452" stroke="#94a3b8" fill="none"></path>
+    <rect x="10" y="452" width="144" height="32" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+    <rect x="186" y="452" width="144" height="32" rx="5" fill="#dc2626" fill-opacity=".1" stroke="#dc2626"></rect>
+    <text x="82" y="472" text-anchor="middle" font-size="12" fill="currentColor">通过：进入灰度</text>
+    <text x="258" y="472" text-anchor="middle" font-size="12" fill="currentColor">失败：阻止发布</text>
+  </svg>
+```
+
 这套系统可以拆分为七个核心模块。
 
 | 模块 | 职责 |
@@ -105,6 +148,20 @@ Agent 需要识别问题、判断故障类型、查询知识库，并决定是�
 对于 Agent，我们还需要关注它是否调用了正确的工具、是否越权、是否产生了不允许的副作用，以及是否在需要时请求人工确认。
 
 ### 4.3 开发集与独立测试集
+
+```svg
+<svg viewBox="0 0 330 145" width="100%">
+    <rect x="10" y="8" width="310" height="35" rx="6" fill="#64748b" fill-opacity=".1" stroke="#94a3b8"></rect>
+    <text x="165" y="30" text-anchor="middle" font-size="12" fill="currentColor">全部已标注评测样本</text>
+    <path d="M165 43 V60 H90 V73 M165 60 H255 V73" stroke="#94a3b8" fill="none"></path>
+    <rect x="10" y="73" width="160" height="60" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="90" y="94" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">开发评测集</text>
+    <text x="90" y="112" text-anchor="middle" font-size="10" fill="currentColor">调整 Prompt、模型和工具</text>
+    <rect x="180" y="73" width="140" height="60" rx="6" fill="#0d9488" fill-opacity=".1" stroke="#0d9488"></rect>
+    <text x="250" y="94" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">独立测试集</text>
+    <text x="250" y="112" text-anchor="middle" font-size="10" fill="currentColor">验证泛化与发布质量</text>
+  </svg>
+```
 
 避免反复针对最终测试集优化 Prompt，否则评测成绩可能虚高。
 
@@ -667,6 +724,39 @@ Candidate
 
 ## 十、接入企业 CI/CD
 
+```svg
+<svg viewBox="0 0 340 345" width="100%">
+
+      <rect x="40" y="5" width="260" height="34" rx="5" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="170" y="26" text-anchor="middle" font-size="12" fill="currentColor">开发人员提交代码 / Prompt</text>
+      <path d="M170 39 V55" stroke="#94a3b8"></path>
+
+      <rect x="40" y="55" width="260" height="34" rx="5" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="170" y="76" text-anchor="middle" font-size="12" fill="currentColor">运行传统单元测试</text>
+      <path d="M170 89 V105" stroke="#94a3b8"></path>
+
+      <rect x="40" y="105" width="260" height="34" rx="5" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="170" y="126" text-anchor="middle" font-size="12" fill="currentColor">运行 Agent 自动化评测</text>
+      <path d="M170 139 V155" stroke="#94a3b8"></path>
+
+      <rect x="40" y="155" width="260" height="34" rx="5" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="170" y="176" text-anchor="middle" font-size="12" fill="currentColor">比较已批准的基准版本</text>
+      <path d="M170 189 V205" stroke="#94a3b8"></path>
+
+    <path d="M170 205 L260 235 L170 265 L80 235 Z" fill="#d97706" fill-opacity=".08" stroke="#d97706"></path>
+    <text x="170" y="239" text-anchor="middle" font-size="12" fill="currentColor">门禁通过？</text>
+    <path d="M80 235 H50 V284 M260 235 H290 V284" stroke="#94a3b8" fill="none"></path>
+    <text x="56" y="227" font-size="10" fill="#dc2626">否</text>
+    <text x="278" y="227" font-size="10" fill="#0d9488">是</text>
+    <rect x="5" y="284" width="145" height="45" rx="6" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"></rect>
+    <rect x="190" y="284" width="145" height="45" rx="6" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+    <text x="77" y="302" text-anchor="middle" font-size="12" fill="currentColor">阻止合入或发布</text>
+    <text x="77" y="318" text-anchor="middle" font-size="10" fill="currentColor">修复后重新评测</text>
+    <text x="262" y="302" text-anchor="middle" font-size="12" fill="currentColor">进入灰度环境</text>
+    <text x="262" y="318" text-anchor="middle" font-size="10" fill="currentColor">持续监控与回滚</text>
+  </svg>
+```
+
 一个重要的工程细节是：**正式 CI 中的 Baseline 必须来自已经批准的历史版本，而不是每次使用候选版本的代码重新生成。**
 
 否则，当开发人员修改评测逻辑或者 Agent 的公共实现时，基准版本也可能同时受到影响，导致回归问题被掩盖。
@@ -695,6 +785,45 @@ Candidate
 以上是针对既有网关设计的教学扩展，并非对当前 SuperAgent 仓库代码的实际审查结论。
 
 ## 十二、第10周知识体系总结
+
+```svg
+<svg viewBox="0 0 340 330" width="100%">
+    <rect x="95" y="135" width="150" height="60" rx="9" fill="#2563eb" fill-opacity=".14" stroke="#2563eb"></rect>
+    <text x="170" y="159" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Agent 质量体系</text>
+    <text x="170" y="177" text-anchor="middle" font-size="10" fill="currentColor">第70课：评测流水线</text>
+
+      <path d="M83 55 L170 135" stroke="#94a3b8" stroke-dasharray="3 3" fill="none"></path>
+      <rect x="8" y="10" width="150" height="45" rx="6" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="83" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Day64 评测数据集</text>
+      <text x="83" y="44" text-anchor="middle" font-size="10" fill="currentColor">测试什么</text>
+
+      <path d="M257 55 L170 135" stroke="#94a3b8" stroke-dasharray="3 3" fill="none"></path>
+      <rect x="182" y="10" width="150" height="45" rx="6" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="257" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Day65 任务成功率</text>
+      <text x="257" y="44" text-anchor="middle" font-size="10" fill="currentColor">是否完成任务</text>
+
+      <path d="M83 120 L170 135" stroke="#94a3b8" stroke-dasharray="3 3" fill="none"></path>
+      <rect x="8" y="75" width="150" height="45" rx="6" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="83" y="93" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Day66 回归评测</text>
+      <text x="83" y="109" text-anchor="middle" font-size="10" fill="currentColor">是否出现退化</text>
+
+      <path d="M257 120 L170 135" stroke="#94a3b8" stroke-dasharray="3 3" fill="none"></path>
+      <rect x="182" y="75" width="150" height="45" rx="6" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="257" y="93" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Day67 可观测性</text>
+      <text x="257" y="109" text-anchor="middle" font-size="10" fill="currentColor">为什么失败</text>
+
+      <path d="M83 250 L170 195" stroke="#94a3b8" stroke-dasharray="3 3" fill="none"></path>
+      <rect x="8" y="250" width="150" height="45" rx="6" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="83" y="268" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Day68 成本与延迟</text>
+      <text x="83" y="284" text-anchor="middle" font-size="10" fill="currentColor">运行效率如何</text>
+
+      <path d="M257 250 L170 195" stroke="#94a3b8" stroke-dasharray="3 3" fill="none"></path>
+      <rect x="182" y="250" width="150" height="45" rx="6" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="257" y="268" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Day69 缓存降本</text>
+      <text x="257" y="284" text-anchor="middle" font-size="10" fill="currentColor">如何减少重复计算</text>
+
+  </svg>
+```
 
 至此，我们已经从单纯关注 Agent 能否运行，进一步学习了如何衡量 Agent 是否可靠、是否安全、是否值得上线。
 

@@ -95,11 +95,43 @@ Prompt Injection，中文通常称为**提示词注入**，是指通过不可信
 
 **直接注入（Direct Prompt Injection）**
 
+```svg
+<svg viewBox="0 0 340 110" width="100%">
+    <rect x="5" y="20" width="90" height="62" rx="7" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"></rect>
+    <text x="50" y="43" font-size="12" text-anchor="middle" fill="currentColor">用户输入</text>
+    <text x="50" y="63" font-size="10" text-anchor="middle" fill="#dc2626">异常指令</text>
+    <path d="M95 51 H125 L119 47 M125 51 L119 55" stroke="#94a3b8" fill="none"></path>
+    <rect x="125" y="20" width="90" height="62" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="170" y="55" font-size="13" text-anchor="middle" fill="currentColor">LLM</text>
+    <path d="M215 51 H245 L239 47 M245 51 L239 55" stroke="#94a3b8" fill="none"></path>
+    <rect x="245" y="20" width="90" height="62" rx="7" stroke="#94a3b8" fill="none"></rect>
+    <text x="290" y="43" font-size="12" text-anchor="middle" fill="currentColor">模型输出</text>
+    <text x="290" y="63" font-size="10" text-anchor="middle" fill="currentColor">可能偏离任务</text>
+  </svg>
+```
+
 异常指令直接来自用户提交的内容。
 
 ---
 
 **间接注入（Indirect Prompt Injection）**
+
+```svg
+<svg viewBox="0 0 340 200" width="100%">
+    <rect x="5" y="5" width="100" height="48" rx="7" stroke="#94a3b8" fill="none"></rect>
+    <text x="55" y="25" font-size="12" text-anchor="middle" fill="currentColor">正常用户</text>
+    <text x="55" y="41" font-size="10" text-anchor="middle" fill="currentColor">合法查询</text>
+    <rect x="235" y="5" width="100" height="48" rx="7" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+    <text x="285" y="25" font-size="12" text-anchor="middle" fill="currentColor">外部文档</text>
+    <text x="285" y="41" font-size="10" text-anchor="middle" fill="#dc2626">包含异常指令</text>
+    <path d="M55 53 V75 H170 V95 M285 53 V75 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="110" y="95" width="120" height="45" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="170" y="122" font-size="12" text-anchor="middle" fill="currentColor">Agent 上下文</text>
+    <path d="M170 140 V155" stroke="#94a3b8"></path>
+    <rect x="110" y="155" width="120" height="40" rx="7" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="170" y="180" font-size="12" text-anchor="middle" fill="currentColor">可能产生异常决策</text>
+  </svg>
+```
 
 用户本身没有恶意，但 Agent 读取的外部数据可能影响其行为。
 
@@ -213,6 +245,47 @@ LLM 受到文档内容影响
 
 ### 5.2 安全性更高的架构
 
+```svg
+<svg viewBox="0 0 350 390" width="100%">
+    <defs><marker id="p57" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="5" y="5" width="150" height="45" rx="7" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="80" y="32" text-anchor="middle" font-size="12" font-weight="500" fill="currentColor">正常用户请求</text>
+
+      <rect x="195" y="5" width="150" height="45" rx="7" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="270" y="32" text-anchor="middle" font-size="12" font-weight="500" fill="currentColor">不可信外部文档</text>
+
+      <rect x="95" y="78" width="160" height="45" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="175" y="105" text-anchor="middle" font-size="12" font-weight="500" fill="currentColor">LLM 任务规划</text>
+
+      <rect x="95" y="151" width="160" height="45" rx="7" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
+      <text x="175" y="178" text-anchor="middle" font-size="12" font-weight="500" fill="currentColor">独立安全控制层</text>
+
+      <rect x="5" y="246" width="155" height="45" rx="7" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
+      <text x="82.5" y="273" text-anchor="middle" font-size="12" font-weight="500" fill="currentColor">允许的只读工具</text>
+
+      <rect x="190" y="246" width="155" height="45" rx="7" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"></rect>
+      <text x="267.5" y="273" text-anchor="middle" font-size="12" font-weight="500" fill="currentColor">拒绝非法操作</text>
+
+      <rect x="95" y="335" width="160" height="45" rx="7" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="175" y="362" text-anchor="middle" font-size="12" font-weight="500" fill="currentColor">审计与安全监控</text>
+
+    <g fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#p57)">
+      <path d="M80 50 V63 H175 V78"></path>
+      <path d="M270 50 V63 H175 V78"></path>
+      <path d="M175 123 V151"></path>
+      <path d="M175 196 V220 H82 V246"></path>
+      <path d="M175 196 V220 H267 V246"></path>
+      <path d="M82 291 V310 H175 V335"></path>
+      <path d="M267 291 V310 H175 V335"></path>
+    </g>
+    <g fill="currentColor" font-size="10">
+      <text x="55" y="213">授权通过</text>
+      <text x="235" y="213">授权失败</text>
+    </g>
+  </svg>
+```
+
 即使模型受到外部文档影响，独立安全控制层仍可以阻止未授权的业务操作。
 
 在这个架构中，模型可以提出操作建议，但它不能决定自己拥有哪些权限。
@@ -222,6 +295,30 @@ LLM 受到文档内容影响
 ## 六、如何防御 Prompt Injection？
 
 提示词注入没有一种能够保证完全有效的单一防御措施。企业系统应该采用纵深防御（Defense in Depth）。
+
+```svg
+<svg viewBox="0 0 340 340" width="100%">
+
+      <circle cx="170" cy="170" r="155" fill="#64748b" fill-opacity=".06" stroke="#64748b" stroke-width="1.2"></circle>
+      <text x="170" y="29" font-size="11" text-anchor="middle" fill="currentColor">监控与审计</text>
+
+      <circle cx="170" cy="170" r="130" fill="#0d9488" fill-opacity=".06" stroke="#0d9488" stroke-width="1.2"></circle>
+      <text x="170" y="54" font-size="11" text-anchor="middle" fill="currentColor">输出安全校验</text>
+
+      <circle cx="170" cy="170" r="105" fill="#2563eb" fill-opacity=".06" stroke="#2563eb" stroke-width="1.2"></circle>
+      <text x="170" y="79" font-size="11" text-anchor="middle" fill="currentColor">人工审批</text>
+
+      <circle cx="170" cy="170" r="80" fill="#d97706" fill-opacity=".06" stroke="#d97706" stroke-width="1.2"></circle>
+      <text x="170" y="104" font-size="11" text-anchor="middle" fill="currentColor">工具与权限隔离</text>
+
+      <circle cx="170" cy="170" r="55" fill="#64748b" fill-opacity=".06" stroke="#64748b" stroke-width="1.2"></circle>
+      <text x="170" y="129" font-size="11" text-anchor="middle" fill="currentColor">输入与上下文</text>
+
+    <circle cx="170" cy="170" r="31" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"></circle>
+    <text x="170" y="166" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">LLM</text>
+    <text x="170" y="182" font-size="10" text-anchor="middle" fill="currentColor">模型核心</text>
+  </svg>
+```
 
 纵深防御概念图：任何单一防线失效时，其他控制仍应发挥作用。
 
@@ -430,6 +527,13 @@ python3 day57.py -v
 实际自动化测试结果
 4 / 4 通过
 
+```svg
+<svg viewBox="0 0 80 80" size="76px">
+      <circle cx="40" cy="40" r="32" stroke="#16a34a" stroke-width="6" fill="none"></circle>
+      <text x="40" y="45" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">100%</text>
+    </svg>
+```
+
 ---
 
 正常政策查询
@@ -468,6 +572,42 @@ PASS
 本课有意采用标准库和单文件实现，让你先理解安全控制的核心原理。它不是完整的生产级安全组件。
 
 ## 九、本课核心知识结构
+
+```svg
+<svg viewBox="0 0 350 350" width="100%">
+    <g stroke="#94a3b8" stroke-width="1.3" fill="none">
+      <path d="M140 145 L75 65 M210 145 L275 65 M105 175 H100 M245 175 H250 M140 205 L75 285 M210 205 L275 285"></path>
+    </g>
+    <rect x="105" y="145" width="140" height="60" rx="9" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="175" y="170" font-size="13" text-anchor="middle" font-weight="600" fill="currentColor">Prompt Injection</text>
+    <text x="175" y="189" font-size="11" text-anchor="middle" fill="currentColor">提示词注入</text>
+
+      <rect x="5" y="5" width="140" height="60" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="75" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">产生原因</text>
+      <text x="75" y="48" text-anchor="middle" font-size="10" fill="currentColor">指令与数据混淆</text>
+
+      <rect x="205" y="5" width="140" height="60" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="275" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">注入类型</text>
+      <text x="275" y="48" text-anchor="middle" font-size="10" fill="currentColor">直接 / 间接</text>
+
+      <rect x="3" y="145" width="97" height="60" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="51.5" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">攻击来源</text>
+      <text x="51.5" y="188" text-anchor="middle" font-size="10" fill="currentColor">不可信输入</text>
+
+      <rect x="250" y="145" width="97" height="60" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="298.5" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">潜在影响</text>
+      <text x="298.5" y="188" text-anchor="middle" font-size="10" fill="currentColor">泄露 / 误操作</text>
+
+      <rect x="5" y="285" width="140" height="60" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="75" y="309" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">防御原则</text>
+      <text x="75" y="328" text-anchor="middle" font-size="10" fill="currentColor">独立授权与最小权限</text>
+
+      <rect x="205" y="285" width="140" height="60" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="275" y="309" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">工程验收</text>
+      <text x="275" y="328" text-anchor="middle" font-size="10" fill="currentColor">安全测试与审计</text>
+
+  </svg>
+```
 
 ## 十、每日作业
 

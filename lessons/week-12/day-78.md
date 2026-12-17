@@ -42,6 +42,52 @@ license: CC-BY-NC-SA-4.0
 
 ### 2.2 从技术驱动转向价值驱动
 
+```svg
+<svg viewBox="0 0 340 310" width="100%">
+    <text x="80" y="18" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">技术驱动</text>
+    <text x="260" y="18" font-size="13" font-weight="bold" fill="#059669" text-anchor="middle">价值驱动</text>
+
+        <rect x="5" y="35" width="150" height="39" rx="6" fill="#dc2626" fill-opacity=".07" stroke="#dc2626"></rect>
+        <text x="80" y="59" text-anchor="middle" font-size="12" fill="currentColor">发现新技术</text>
+
+          <path d="M80 74 v17 m-4 -5 l4 5 l4 -5" fill="none" stroke="#dc2626"></path>
+
+        <rect x="5" y="94" width="150" height="39" rx="6" fill="#dc2626" fill-opacity=".07" stroke="#dc2626"></rect>
+        <text x="80" y="118" text-anchor="middle" font-size="12" fill="currentColor">搭建Agent平台</text>
+
+          <path d="M80 133 v17 m-4 -5 l4 5 l4 -5" fill="none" stroke="#dc2626"></path>
+
+        <rect x="5" y="153" width="150" height="39" rx="6" fill="#dc2626" fill-opacity=".07" stroke="#dc2626"></rect>
+        <text x="80" y="177" text-anchor="middle" font-size="12" fill="currentColor">寻找应用场景</text>
+
+          <path d="M80 192 v17 m-4 -5 l4 5 l4 -5" fill="none" stroke="#dc2626"></path>
+
+        <rect x="5" y="212" width="150" height="39" rx="6" fill="#dc2626" fill-opacity=".07" stroke="#dc2626"></rect>
+        <text x="80" y="236" text-anchor="middle" font-size="12" fill="currentColor">尝试证明价值</text>
+
+        <rect x="185" y="35" width="150" height="39" rx="6" fill="#059669" fill-opacity=".07" stroke="#059669"></rect>
+        <text x="260" y="59" text-anchor="middle" font-size="12" fill="currentColor">发现业务痛点</text>
+
+          <path d="M260 74 v17 m-4 -5 l4 5 l4 -5" fill="none" stroke="#059669"></path>
+
+        <rect x="185" y="94" width="150" height="39" rx="6" fill="#059669" fill-opacity=".07" stroke="#059669"></rect>
+        <text x="260" y="118" text-anchor="middle" font-size="12" fill="currentColor">量化问题成本</text>
+
+          <path d="M260 133 v17 m-4 -5 l4 5 l4 -5" fill="none" stroke="#059669"></path>
+
+        <rect x="185" y="153" width="150" height="39" rx="6" fill="#059669" fill-opacity=".07" stroke="#059669"></rect>
+        <text x="260" y="177" text-anchor="middle" font-size="12" fill="currentColor">选择合适技术</text>
+
+          <path d="M260 192 v17 m-4 -5 l4 5 l4 -5" fill="none" stroke="#059669"></path>
+
+        <rect x="185" y="212" width="150" height="39" rx="6" fill="#059669" fill-opacity=".07" stroke="#059669"></rect>
+        <text x="260" y="236" text-anchor="middle" font-size="12" fill="currentColor">验证业务收益</text>
+
+    <text x="80" y="280" font-size="11" fill="#dc2626" text-anchor="middle">容易出现技术与需求脱节</text>
+    <text x="260" y="280" font-size="11" fill="#059669" text-anchor="middle">更容易形成商业闭环</text>
+  </svg>
+```
+
 图1：两种企业 AI 项目立项思路。
 
 NIST 发布的 AI 风险管理框架 AI RMF 1.0 中，MAP 1.4 也强调应明确 AI 系统的业务价值或使用场景，MAP 1.5 则要求明确组织的风险容忍度。企业 AI 项目不应该脱离业务目标和风险约束独立建设。
@@ -51,6 +97,29 @@ NIST 发布的 AI 风险管理框架 AI RMF 1.0 中，MAP 1.4 也强调应明确
 ### 3.1 企业自动化的四个层次
 
 不是所有自动化需求都需要大模型，更不是所有大模型应用都需要 Agent。
+
+```svg
+<svg viewBox="0 0 340 290" width="100%">
+
+      <rect x="80" y="8" width="180" height="52" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".09"></rect>
+      <text x="170" y="29" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">自主 Agent</text>
+      <text x="170" y="47" text-anchor="middle" font-size="10" fill="currentColor">动态规划、选择工具、调整路径</text>
+
+      <rect x="55" y="72" width="230" height="52" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".09"></rect>
+      <text x="170" y="93" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">LLM 工作流</text>
+      <text x="170" y="111" text-anchor="middle" font-size="10" fill="currentColor">固定流程中的语义理解与生成</text>
+
+      <rect x="30" y="136" width="280" height="52" rx="5" stroke="#0891b2" fill="#0891b2" fill-opacity=".09"></rect>
+      <text x="170" y="157" text-anchor="middle" font-size="13" font-weight="bold" fill="#0891b2">传统自动化 / RPA</text>
+      <text x="170" y="175" text-anchor="middle" font-size="10" fill="currentColor">确定性规则与重复操作</text>
+
+      <rect x="5" y="200" width="330" height="52" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
+      <text x="170" y="221" text-anchor="middle" font-size="13" font-weight="bold" fill="#64748b">人工处理</text>
+      <text x="170" y="239" text-anchor="middle" font-size="10" fill="currentColor">复杂判断、责任承担、例外处理</text>
+
+    <text x="170" y="278" text-anchor="middle" font-size="11" fill="currentColor">根据业务需要选择，而不是一味追求自主性</text>
+  </svg>
+```
 
 图2：企业自动化技术选型层次示意。
 
@@ -94,6 +163,14 @@ NIST 发布的 AI 风险管理框架 AI RMF 1.0 中，MAP 1.4 也强调应明确
 
 综合评分
 / 100
+
+```svg
+<svg viewBox="0 0 110 65" width="100%">
+        <path d="M10 55 A45 45 0 0 1 100 55" stroke="#94a3b8" stroke-opacity=".2" stroke-width="10" fill="none" stroke-linecap="round"></path>
+        <path d="M10 55 A45 45 0 0 1 100 55" pathLength="100" stroke="" stroke-width="10" fill="none" stroke-dasharray="" stroke-linecap="round"></path>
+        <text x="55" y="53" font-size="15" text-anchor="middle" font-weight="bold" fill="currentColor"></text>
+      </svg>
+```
 
 ****
 
@@ -179,6 +256,32 @@ $$
 
 TCO（Total Cost of Ownership）指一个系统在整个使用周期内产生的总成本。
 
+```svg
+<svg viewBox="0 0 340 280" width="100%">
+    <rect x="132" y="8" width="76" height="38" rx="5" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+    <text x="170" y="31" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">模型费用</text>
+    <path d="M0 63 Q42 55 85 63 T170 63 T255 63 T340 63 V280 H0Z" fill="#0891b2" fill-opacity=".08"></path>
+    <path d="M0 63 Q42 55 85 63 T170 63 T255 63 T340 63" fill="none" stroke="#0891b2" stroke-dasharray="5 4"></path>
+    <text x="8" y="53" font-size="10" fill="#64748b">显性成本</text>
+    <text x="8" y="82" font-size="10" fill="#0891b2">容易被忽略的成本</text>
+    <path d="M132 46 H208 L307 240 H33 Z" fill="#2563eb" fill-opacity=".06" stroke="#2563eb" stroke-opacity=".4"></path>
+
+      <text x="170" y="95" font-size="12" text-anchor="middle" fill="currentColor">应用开发与系统集成</text>
+
+      <text x="170" y="120" font-size="12" text-anchor="middle" fill="currentColor">数据清洗与知识库维护</text>
+
+      <text x="170" y="145" font-size="12" text-anchor="middle" fill="currentColor">工具调用与基础设施</text>
+
+      <text x="170" y="170" font-size="12" text-anchor="middle" fill="currentColor">人工审核与异常处理</text>
+
+      <text x="170" y="195" font-size="12" text-anchor="middle" fill="currentColor">安全治理与持续评测</text>
+
+      <text x="170" y="220" font-size="12" text-anchor="middle" fill="currentColor">运维、监控与版本升级</text>
+
+    <text x="170" y="265" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Agent 成本冰山</text>
+  </svg>
+```
+
 图3：模型调用费用只是 Agent 总拥有成本的一部分，图形不代表实际成本比例。
 
 ### 5.1 一次性成本与持续性成本
@@ -207,6 +310,62 @@ TCO（Total Cost of Ownership）指一个系统在整个使用周期内产生的
 这些工作涉及自然语言理解、知识检索和业务系统查询，具备使用 LLM 与 Agent 的条件。
 
 ### 6.2 改造前后业务流程
+
+```svg
+<svg viewBox="0 0 340 340" width="100%">
+    <text x="80" y="17" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">传统人工流程</text>
+    <text x="260" y="17" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">Agent辅助流程</text>
+
+        <rect x="5" y="30" width="150" height="32" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+        <text x="80" y="50" font-size="11" text-anchor="middle" fill="currentColor">阅读工单</text>
+        <path d="M80 62 v13" stroke="#64748b"></path>
+
+        <rect x="5" y="75" width="150" height="32" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+        <text x="80" y="95" font-size="11" text-anchor="middle" fill="currentColor">查询订单</text>
+        <path d="M80 107 v13" stroke="#64748b"></path>
+
+        <rect x="5" y="120" width="150" height="32" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+        <text x="80" y="140" font-size="11" text-anchor="middle" fill="currentColor">查阅售后制度</text>
+        <path d="M80 152 v13" stroke="#64748b"></path>
+
+        <rect x="5" y="165" width="150" height="32" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+        <text x="80" y="185" font-size="11" text-anchor="middle" fill="currentColor">分析问题</text>
+        <path d="M80 197 v13" stroke="#64748b"></path>
+
+        <rect x="5" y="210" width="150" height="32" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+        <text x="80" y="230" font-size="11" text-anchor="middle" fill="currentColor">撰写回复</text>
+        <path d="M80 242 v13" stroke="#64748b"></path>
+
+        <rect x="5" y="255" width="150" height="32" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+        <text x="80" y="275" font-size="11" text-anchor="middle" fill="currentColor">提交处理结果</text>
+
+        <rect x="185" y="30" width="150" height="32" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+        <text x="260" y="50" font-size="11" text-anchor="middle" fill="currentColor">Agent理解工单</text>
+        <path d="M260 62 v13" stroke="#2563eb"></path>
+
+        <rect x="185" y="75" width="150" height="32" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+        <text x="260" y="95" font-size="11" text-anchor="middle" fill="currentColor">调用只读订单API</text>
+        <path d="M260 107 v13" stroke="#2563eb"></path>
+
+        <rect x="185" y="120" width="150" height="32" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+        <text x="260" y="140" font-size="11" text-anchor="middle" fill="currentColor">RAG检索制度</text>
+        <path d="M260 152 v13" stroke="#2563eb"></path>
+
+        <rect x="185" y="165" width="150" height="32" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+        <text x="260" y="185" font-size="11" text-anchor="middle" fill="currentColor">生成处理建议</text>
+        <path d="M260 197 v13" stroke="#2563eb"></path>
+
+        <rect x="185" y="210" width="150" height="32" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+        <text x="260" y="230" font-size="11" text-anchor="middle" fill="currentColor">人工审核回复</text>
+        <path d="M260 242 v13" stroke="#2563eb"></path>
+
+        <rect x="185" y="255" width="150" height="32" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+        <text x="260" y="275" font-size="11" text-anchor="middle" fill="currentColor">提交处理结果</text>
+
+    <text x="80" y="320" font-size="16" font-weight="bold" text-anchor="middle" fill="#64748b">15分钟</text>
+    <text x="260" y="320" font-size="16" font-weight="bold" text-anchor="middle" fill="#059669">6分钟</text>
+  </svg>
+```
 
 图4：假设性业务改造案例，处理时间需要通过实际试点验证。
 
@@ -325,6 +484,45 @@ $$
 
 **累计净现金价值预测**
 
+```svg
+<svg viewBox="0 0 340 215" width="100%">
+
+      <line x1="62" x2="325" y1="15" y2="15" stroke="currentColor" stroke-opacity=".09"></line>
+      <text x="55" y="19" text-anchor="end" font-size="9" fill="currentColor">万</text>
+
+      <line x1="62" x2="325" y1="55" y2="55" stroke="currentColor" stroke-opacity=".09"></line>
+      <text x="55" y="59" text-anchor="end" font-size="9" fill="currentColor">万</text>
+
+      <line x1="62" x2="325" y1="95" y2="95" stroke="currentColor" stroke-opacity=".09"></line>
+      <text x="55" y="99" text-anchor="end" font-size="9" fill="currentColor">万</text>
+
+      <line x1="62" x2="325" y1="135" y2="135" stroke="currentColor" stroke-opacity=".09"></line>
+      <text x="55" y="139" text-anchor="end" font-size="9" fill="currentColor">万</text>
+
+      <line x1="62" x2="325" y1="175" y2="175" stroke="currentColor" stroke-opacity=".09"></line>
+      <text x="55" y="179" text-anchor="end" font-size="9" fill="currentColor">万</text>
+
+    <line x1="62" x2="325" y1="" y2="" stroke="#94a3b8" stroke-dasharray="4 3"></line>
+    <polyline points="" fill="none" stroke="" stroke-width="2.5"></polyline>
+
+      <circle cx="62" cy="" r="3" fill=""></circle>
+      <text x="62" y="194" font-size="10" text-anchor="middle" fill="currentColor">0月</text>
+
+      <circle cx="127.75" cy="" r="3" fill=""></circle>
+      <text x="127.75" y="194" font-size="10" text-anchor="middle" fill="currentColor">3月</text>
+
+      <circle cx="193.5" cy="" r="3" fill=""></circle>
+      <text x="193.5" y="194" font-size="10" text-anchor="middle" fill="currentColor">6月</text>
+
+      <circle cx="259.25" cy="" r="3" fill=""></circle>
+      <text x="259.25" y="194" font-size="10" text-anchor="middle" fill="currentColor">9月</text>
+
+      <circle cx="325" cy="" r="3" fill=""></circle>
+      <text x="325" y="194" font-size="10" text-anchor="middle" fill="currentColor">12月</text>
+
+  </svg>
+```
+
 累计价值＝累计兑现收益－累计运营成本－初始投入。只有兑现收益属于实际现金流时，才可直接视为现金流预测。
 恢复案例默认参数
 
@@ -337,6 +535,10 @@ $$
 企业在立项时，不应该只计算一份乐观的 ROI。
 
 保持其他参数不变，仅改变收益兑现率：
+
+```chart
+{"chartType":"bar","xKey":"scenario","series":[{"dataKey":"benefit","label":"月兑现收益","valuePrefix":"¥"},{"dataKey":"cost","label":"月运营成本","valuePrefix":"¥"}],"data":[{"scenario":"悲观20%","benefit":9072,"cost":7800},{"scenario":"基准60%","benefit":27216,"cost":7800},{"scenario":"乐观90%","benefit":40824,"cost":7800}]}
+```
 
 | 情景 | 月净收益 | 回收期 | 首年ROI |
 |---|---|---|---|
@@ -391,6 +593,41 @@ Baseline（基线）是引入 Agent 之前的业务表现。
 不能只看处理速度。如果 Agent 让客服工作速度提升一倍，却导致投诉率显著增加，项目可能并没有创造净价值。
 
 ### 9.2 从 PoC 到正式上线
+
+```svg
+<svg viewBox="0 0 340 365" width="100%">
+
+      <rect x="35" y="5" width="270" height="45" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="170" y="23" font-size="13" font-weight="bold" text-anchor="middle" fill="#64748b">业务调研</text>
+      <text x="170" y="39" font-size="10" text-anchor="middle" fill="currentColor">确定痛点、成本、基线</text>
+      <path d="M170 50 v15" stroke="#94a3b8"></path>
+
+      <rect x="35" y="65" width="270" height="45" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="83" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">PoC 概念验证</text>
+      <text x="170" y="99" font-size="10" text-anchor="middle" fill="currentColor">验证技术能力与基本可行性</text>
+      <path d="M170 110 v15" stroke="#94a3b8"></path>
+
+      <rect x="35" y="125" width="270" height="45" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="170" y="143" font-size="13" font-weight="bold" text-anchor="middle" fill="#7c3aed">Shadow Mode 影子运行</text>
+      <text x="170" y="159" font-size="10" text-anchor="middle" fill="currentColor">生成结果但不执行真实操作</text>
+      <path d="M170 170 v15" stroke="#94a3b8"></path>
+
+      <rect x="35" y="185" width="270" height="45" rx="6" stroke="#0891b2" fill="#0891b2" fill-opacity=".07"></rect>
+      <text x="170" y="203" font-size="13" font-weight="bold" text-anchor="middle" fill="#0891b2">小规模业务试点</text>
+      <text x="170" y="219" font-size="10" text-anchor="middle" fill="currentColor">人工审核、对照实验</text>
+      <path d="M170 230 v15" stroke="#94a3b8"></path>
+
+      <rect x="35" y="245" width="270" height="45" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".07"></rect>
+      <text x="170" y="263" font-size="13" font-weight="bold" text-anchor="middle" fill="#d97706">业务与安全验收</text>
+      <text x="170" y="279" font-size="10" text-anchor="middle" fill="currentColor">收益、质量、风险、成本</text>
+      <path d="M170 290 v15" stroke="#94a3b8"></path>
+
+      <rect x="35" y="305" width="270" height="45" rx="6" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="170" y="323" font-size="13" font-weight="bold" text-anchor="middle" fill="#059669">灰度上线</text>
+      <text x="170" y="339" font-size="10" text-anchor="middle" fill="currentColor">逐步扩大流量并持续监控</text>
+
+  </svg>
+```
 
 图5：企业 Agent 从业务验证到正式上线的推荐路径。
 
@@ -736,6 +973,43 @@ RAG + RBAC + 引用溯源· 难度：中等
 这个场景能够覆盖过去11周学习的大部分核心技术，同时能够通过 Mock 企业接口构建完整实践环境，不需要一开始就接入真实企业生产系统。
 
 它的毕业项目架构可以设计为：
+
+```svg
+<svg viewBox="0 0 340 345" width="100%">
+    <rect x="90" y="5" width="160" height="35" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
+    <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">企业IT工单</text>
+    <path d="M170 40 V55" stroke="#94a3b8"></path>
+    <rect x="65" y="55" width="210" height="45" rx="5" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+    <text x="170" y="74" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">Agent API + RBAC</text>
+    <text x="170" y="90" font-size="10" text-anchor="middle" fill="currentColor">身份认证与任务管理</text>
+    <path d="M170 100 V115" stroke="#94a3b8"></path>
+    <rect x="65" y="115" width="210" height="45" rx="5" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+    <text x="170" y="134" font-size="13" font-weight="bold" text-anchor="middle" fill="#7c3aed">Agent Runtime</text>
+    <text x="170" y="150" font-size="10" text-anchor="middle" fill="currentColor">规划、推理、工具选择</text>
+    <path d="M170 160 V175 H55 V190 M170 175 V190 M170 175 H285 V190" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="5" y="190" width="100" height="45" rx="5" fill="#059669" fill-opacity=".07" stroke="#059669"></rect>
+      <text x="55" y="208" font-size="11" text-anchor="middle" fill="currentColor">故障知识库</text>
+      <text x="55" y="224" font-size="10" text-anchor="middle" fill="currentColor">RAG检索</text>
+      <path d="M55 235 V250 H170 V265" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="120" y="190" width="100" height="45" rx="5" fill="#059669" fill-opacity=".07" stroke="#059669"></rect>
+      <text x="170" y="208" font-size="11" text-anchor="middle" fill="currentColor">监控工具</text>
+      <text x="170" y="224" font-size="10" text-anchor="middle" fill="currentColor">只读指标查询</text>
+      <path d="M170 235 V250 H170 V265" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="235" y="190" width="100" height="45" rx="5" fill="#059669" fill-opacity=".07" stroke="#059669"></rect>
+      <text x="285" y="208" font-size="11" text-anchor="middle" fill="currentColor">工单系统</text>
+      <text x="285" y="224" font-size="10" text-anchor="middle" fill="currentColor">只读历史记录</text>
+      <path d="M285 235 V250 H170 V265" stroke="#94a3b8" fill="none"></path>
+
+    <rect x="65" y="265" width="210" height="40" rx="5" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+    <text x="170" y="282" font-size="12" font-weight="bold" text-anchor="middle" fill="#d97706">故障分析报告 + 人工审核</text>
+    <text x="170" y="297" font-size="10" text-anchor="middle" fill="currentColor">不自主修改生产环境</text>
+    <rect x="5" y="320" width="330" height="22" rx="4" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="335" font-size="10" text-anchor="middle" fill="currentColor">日志 · 评测 · 计费 · 监控 · 审计</text>
+  </svg>
+```
 
 图6：建议的毕业项目架构，尚未正式确定选题。
 

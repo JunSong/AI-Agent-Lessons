@@ -31,6 +31,62 @@ Docker 不会让 Agent 变得更聪明，但它能够让 Agent 的运行环境�
 
 开发环境使用 Python 3.11、FastAPI、SQLite 和若干 Python 依赖包。现在需要将它部署到测试环境和生产环境。
 
+```svg
+<svg viewBox="0 0 340 245" width="100%">
+
+      <rect x="4" y="5" width="104" height="155" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".05"></rect>
+      <text x="56" y="25" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">开发环境</text>
+      <rect x="13" y="37" width="86" height="27" rx="4" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="56" y="54" text-anchor="middle" font-size="11" fill="currentColor">Agent 源码</text>
+
+        <rect x="13" y="70" width="86" height="23" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="56" y="85" text-anchor="middle" font-size="10" fill="currentColor">Python 3.11</text>
+
+        <rect x="13" y="97" width="86" height="23" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="56" y="112" text-anchor="middle" font-size="10" fill="currentColor">依赖版本 A</text>
+
+        <rect x="13" y="124" width="86" height="23" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="56" y="139" text-anchor="middle" font-size="10" fill="currentColor">macOS</text>
+
+      <text x="56" y="180" font-size="12" text-anchor="middle" fill="#059669">运行正常</text>
+
+      <rect x="118" y="5" width="104" height="155" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".05"></rect>
+      <text x="170" y="25" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">测试环境</text>
+      <rect x="127" y="37" width="86" height="27" rx="4" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="170" y="54" text-anchor="middle" font-size="11" fill="currentColor">Agent 源码</text>
+
+        <rect x="127" y="70" width="86" height="23" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="170" y="85" text-anchor="middle" font-size="10" fill="currentColor">Python 3.10</text>
+
+        <rect x="127" y="97" width="86" height="23" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="170" y="112" text-anchor="middle" font-size="10" fill="currentColor">依赖版本 B</text>
+
+        <rect x="127" y="124" width="86" height="23" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="170" y="139" text-anchor="middle" font-size="10" fill="currentColor">Ubuntu</text>
+
+      <text x="170" y="180" font-size="12" text-anchor="middle" fill="#dc2626">接口报错</text>
+
+      <rect x="232" y="5" width="104" height="155" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".05"></rect>
+      <text x="284" y="25" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">生产环境</text>
+      <rect x="241" y="37" width="86" height="27" rx="4" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="284" y="54" text-anchor="middle" font-size="11" fill="currentColor">Agent 源码</text>
+
+        <rect x="241" y="70" width="86" height="23" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="284" y="85" text-anchor="middle" font-size="10" fill="currentColor">Python 3.12</text>
+
+        <rect x="241" y="97" width="86" height="23" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="284" y="112" text-anchor="middle" font-size="10" fill="currentColor">缺少系统库</text>
+
+        <rect x="241" y="124" width="86" height="23" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="284" y="139" text-anchor="middle" font-size="10" fill="currentColor">Linux</text>
+
+      <text x="284" y="180" font-size="12" text-anchor="middle" fill="#dc2626">启动失败</text>
+
+    <path d="M56 190 V205 H284 V190 M170 190 V205 V215" stroke="#94a3b8" fill="none"></path>
+    <text x="170" y="235" font-size="12" text-anchor="middle" fill="currentColor">相同源码，不同运行环境，不同结果</text>
+  </svg>
+```
+
 图1：传统部署方式中的环境差异问题。
 
 传统部署往往只交付源码或者编译产物，然后由运维人员安装运行环境。
@@ -39,6 +95,41 @@ Docker 不会让 Agent 变得更聪明，但它能够让 Agent 的运行环境�
 
 Docker 的解决思路是：**不仅交付应用程序，还将应用程序所需要的用户态运行环境一起打包。**
 
+```svg
+<svg viewBox="0 0 340 235" width="100%">
+    <rect x="95" y="5" width="150" height="110" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".06"></rect>
+    <text x="170" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Agent Docker Image</text>
+
+      <rect x="105" y="32" width="130" height="16" rx="3" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="170" y="44" font-size="10" text-anchor="middle" fill="currentColor">Agent 应用程序</text>
+
+      <rect x="105" y="51" width="130" height="16" rx="3" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="170" y="63" font-size="10" text-anchor="middle" fill="currentColor">Python 运行时</text>
+
+      <rect x="105" y="70" width="130" height="16" rx="3" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="170" y="82" font-size="10" text-anchor="middle" fill="currentColor">Python 依赖包</text>
+
+      <rect x="105" y="89" width="130" height="16" rx="3" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="170" y="101" font-size="10" text-anchor="middle" fill="currentColor">用户态系统库</text>
+
+    <path d="M170 115 V135 H55 V150 M170 135 V150 M170 135 H285 V150" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="150" width="100" height="55" rx="6" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+      <text x="55" y="170" font-size="12" text-anchor="middle" fill="currentColor">开发环境</text>
+      <text x="55" y="190" font-size="11" text-anchor="middle" fill="#059669">相同应用镜像</text>
+
+      <rect x="120" y="150" width="100" height="55" rx="6" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+      <text x="170" y="170" font-size="12" text-anchor="middle" fill="currentColor">测试环境</text>
+      <text x="170" y="190" font-size="11" text-anchor="middle" fill="#059669">相同应用镜像</text>
+
+      <rect x="235" y="150" width="100" height="55" rx="6" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+      <text x="285" y="170" font-size="12" text-anchor="middle" fill="currentColor">生产环境</text>
+      <text x="285" y="190" font-size="11" text-anchor="middle" fill="#059669">相同应用镜像</text>
+
+    <text x="170" y="225" text-anchor="middle" font-size="10" fill="currentColor">Build once, deploy consistently</text>
+  </svg>
+```
+
 图2：使用统一镜像减少环境差异。仍需保证 CPU 架构、内核能力及外部配置兼容。
 
 ## 三、Docker 的底层原理
@@ -46,6 +137,56 @@ Docker 的解决思路是：**不仅交付应用程序，还将应用程序所�
 ### 3.1 虚拟机与容器有什么区别？
 
 很多初学者认为 Docker 容器就是一种轻量级虚拟机。这种理解并不完全准确。
+
+```svg
+<svg viewBox="0 0 340 275" width="100%">
+    <text x="82" y="15" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">虚拟机架构</text>
+    <text x="258" y="15" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">容器架构</text>
+
+      <rect x="4" y="28" width="76" height="35" rx="3" fill="#2563eb" fill-opacity=".14" stroke="#2563eb"></rect>
+      <text x="42" y="49" font-size="10" text-anchor="middle" fill="currentColor">应用 A</text>
+      <rect x="4" y="67" width="76" height="30" rx="3" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed"></rect>
+      <text x="42" y="86" font-size="10" text-anchor="middle" fill="currentColor">依赖库</text>
+      <rect x="4" y="101" width="76" height="55" rx="3" fill="#d97706" fill-opacity=".12" stroke="#d97706"></rect>
+      <text x="42" y="123" font-size="10" text-anchor="middle" fill="currentColor">Guest OS</text>
+      <text x="42" y="140" font-size="10" text-anchor="middle" fill="currentColor">独立内核</text>
+      <rect x="180" y="28" width="76" height="65" rx="3" fill="#2563eb" fill-opacity=".14" stroke="#2563eb"></rect>
+      <text x="218" y="63" font-size="10" text-anchor="middle" fill="currentColor">应用 A</text>
+      <rect x="180" y="97" width="76" height="59" rx="3" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed"></rect>
+      <text x="218" y="130" font-size="10" text-anchor="middle" fill="currentColor">用户态依赖</text>
+
+      <rect x="84" y="28" width="76" height="35" rx="3" fill="#2563eb" fill-opacity=".14" stroke="#2563eb"></rect>
+      <text x="122" y="49" font-size="10" text-anchor="middle" fill="currentColor">应用 B</text>
+      <rect x="84" y="67" width="76" height="30" rx="3" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed"></rect>
+      <text x="122" y="86" font-size="10" text-anchor="middle" fill="currentColor">依赖库</text>
+      <rect x="84" y="101" width="76" height="55" rx="3" fill="#d97706" fill-opacity=".12" stroke="#d97706"></rect>
+      <text x="122" y="123" font-size="10" text-anchor="middle" fill="currentColor">Guest OS</text>
+      <text x="122" y="140" font-size="10" text-anchor="middle" fill="currentColor">独立内核</text>
+      <rect x="260" y="28" width="76" height="65" rx="3" fill="#2563eb" fill-opacity=".14" stroke="#2563eb"></rect>
+      <text x="298" y="63" font-size="10" text-anchor="middle" fill="currentColor">应用 B</text>
+      <rect x="260" y="97" width="76" height="59" rx="3" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed"></rect>
+      <text x="298" y="130" font-size="10" text-anchor="middle" fill="currentColor">用户态依赖</text>
+
+      <rect x="4" y="160" width="156" height="33" rx="4" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
+      <text x="82" y="181" text-anchor="middle" font-size="11" fill="currentColor">Hypervisor</text>
+
+      <rect x="180" y="160" width="156" height="33" rx="4" stroke="#059669" fill="#059669" fill-opacity=".09"></rect>
+      <text x="258" y="181" text-anchor="middle" font-size="11" fill="currentColor">Container Runtime</text>
+
+      <rect x="4" y="198" width="156" height="33" rx="4" stroke="#d97706" fill="#d97706" fill-opacity=".09"></rect>
+      <text x="82" y="219" text-anchor="middle" font-size="11" fill="currentColor">宿主操作系统（如有）</text>
+
+      <rect x="180" y="198" width="156" height="33" rx="4" stroke="#d97706" fill="#d97706" fill-opacity=".09"></rect>
+      <text x="258" y="219" text-anchor="middle" font-size="11" fill="currentColor">共享 Linux 内核</text>
+
+      <rect x="4" y="236" width="156" height="33" rx="4" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
+      <text x="82" y="257" text-anchor="middle" font-size="11" fill="currentColor">物理硬件</text>
+
+      <rect x="180" y="236" width="156" height="33" rx="4" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
+      <text x="258" y="257" text-anchor="middle" font-size="11" fill="currentColor">物理硬件</text>
+
+  </svg>
+```
 
 图3：典型虚拟机与 Linux 容器的架构对比。
 
@@ -65,6 +206,45 @@ Docker 的解决思路是：**不仅交付应用程序，还将应用程序所�
 ### 3.2 Namespace：让进程看到不同的世界
 
 Linux Namespace 用于隔离进程能够看到的系统资源。
+
+```svg
+<svg viewBox="0 0 340 190" width="100%">
+
+      <rect x="5" y="5" width="155" height="130" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".04"></rect>
+      <text x="82" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">容器 A</text>
+
+        <rect x="15" y="35" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="82" y="48" text-anchor="middle" font-size="10" fill="currentColor">PID 1：Python</text>
+
+        <rect x="15" y="58" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="82" y="71" text-anchor="middle" font-size="10" fill="currentColor">172.18.0.2</text>
+
+        <rect x="15" y="81" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="82" y="94" text-anchor="middle" font-size="10" fill="currentColor">独立文件系统视图</text>
+
+        <rect x="15" y="104" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="82" y="117" text-anchor="middle" font-size="10" fill="currentColor">独立进程视图</text>
+
+      <rect x="180" y="5" width="155" height="130" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".04"></rect>
+      <text x="257" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">容器 B</text>
+
+        <rect x="190" y="35" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="257" y="48" text-anchor="middle" font-size="10" fill="currentColor">PID 1：Python</text>
+
+        <rect x="190" y="58" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="257" y="71" text-anchor="middle" font-size="10" fill="currentColor">172.18.0.3</text>
+
+        <rect x="190" y="81" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="257" y="94" text-anchor="middle" font-size="10" fill="currentColor">独立文件系统视图</text>
+
+        <rect x="190" y="104" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="257" y="117" text-anchor="middle" font-size="10" fill="currentColor">独立进程视图</text>
+
+    <path d="M82 135 V150 M257 135 V150" stroke="#94a3b8"></path>
+    <rect x="5" y="150" width="330" height="35" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="170" y="172" font-size="12" text-anchor="middle" fill="currentColor">同一个 Linux Kernel</text>
+  </svg>
+```
 
 | Namespace 类型 | 隔离对象 |
 |---|---|
@@ -113,6 +293,34 @@ CPU 配额占服务器 CPU 容量比例
 
 可以用软件开发中类与实例的关系进行类比。
 
+```svg
+<svg viewBox="0 0 340 220" width="100%">
+    <rect x="100" y="5" width="140" height="40" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="22" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">Dockerfile</text>
+    <text x="170" y="36" font-size="10" text-anchor="middle" fill="currentColor">构建说明</text>
+    <path d="M170 45 V75" stroke="#64748b"></path>
+    <text x="180" y="63" font-size="10" fill="currentColor">docker build</text>
+    <rect x="100" y="75" width="140" height="45" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="170" y="94" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">Image</text>
+    <text x="170" y="109" font-size="10" text-anchor="middle" fill="currentColor">agent:1.0.0</text>
+    <path d="M170 120 V150 H55 V170 M170 150 V170 M170 150 H285 V170" stroke="#64748b" fill="none"></path>
+    <text x="180" y="141" font-size="10" fill="currentColor">docker run</text>
+
+      <rect x="5" y="170" width="100" height="43" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="55" y="188" font-size="11" text-anchor="middle" fill="currentColor">Container A</text>
+      <text x="55" y="203" font-size="10" text-anchor="middle" fill="currentColor">独立运行实例</text>
+
+      <rect x="120" y="170" width="100" height="43" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="170" y="188" font-size="11" text-anchor="middle" fill="currentColor">Container B</text>
+      <text x="170" y="203" font-size="10" text-anchor="middle" fill="currentColor">独立运行实例</text>
+
+      <rect x="235" y="170" width="100" height="43" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="285" y="188" font-size="11" text-anchor="middle" fill="currentColor">Container C</text>
+      <text x="285" y="203" font-size="10" text-anchor="middle" fill="currentColor">独立运行实例</text>
+
+  </svg>
+```
+
 图4：Dockerfile、Image 与 Container 的关系。
 
 Dockerfile 是构建说明，Image 是构建后的应用镜像，Container 是基于镜像创建的运行实例。
@@ -122,6 +330,32 @@ Dockerfile 是构建说明，Image 是构建后的应用镜像，Container 是�
 ### 4.2 镜像为什么采用分层设计？
 
 假设一个 Agent 镜像包含以下内容。
+
+```svg
+<svg viewBox="0 0 340 250" width="100%">
+
+      <rect x="15" y="5" width="310" height="39" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".09"></rect>
+      <text x="170" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Container Writable Layer</text>
+      <text x="170" y="35" text-anchor="middle" font-size="10" fill="currentColor">容器运行期间产生的修改</text>
+
+      <rect x="19" y="52" width="302" height="39" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".09"></rect>
+      <text x="170" y="67" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Agent 应用源码</text>
+      <text x="170" y="82" text-anchor="middle" font-size="10" fill="currentColor">COPY app.py worker.py</text>
+
+      <rect x="23" y="99" width="294" height="39" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".09"></rect>
+      <text x="170" y="114" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Python 依赖</text>
+      <text x="170" y="129" text-anchor="middle" font-size="10" fill="currentColor">RUN pip install ...</text>
+
+      <rect x="27" y="146" width="286" height="39" rx="5" stroke="#0891b2" fill="#0891b2" fill-opacity=".09"></rect>
+      <text x="170" y="161" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Python Runtime</text>
+      <text x="170" y="176" text-anchor="middle" font-size="10" fill="currentColor">Python 3.11</text>
+
+      <rect x="31" y="193" width="278" height="39" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
+      <text x="170" y="208" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">基础用户态文件系统</text>
+      <text x="170" y="223" text-anchor="middle" font-size="10" fill="currentColor">Debian slim</text>
+
+  </svg>
+```
 
 图5：镜像只读层与容器可写层的概念示意。
 
@@ -189,6 +423,35 @@ RUN 在构建镜像时执行，而 CMD 是容器启动时的默认命令。
 
 我们开发一个企业报告生成助手：用户提交报告生成任务，API 将任务保存到数据库，Worker 异步执行任务，用户可以查询任务状态与生成结果。
 
+```svg
+<svg viewBox="0 0 340 320" width="100%">
+    <rect x="105" y="5" width="130" height="35" rx="6" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">企业用户 / 客户端</text>
+    <path d="M170 40 V68" stroke="#64748b"></path>
+    <text x="180" y="56" font-size="10" fill="currentColor">localhost:8000</text>
+    <rect x="5" y="68" width="330" height="245" rx="8" stroke="#94a3b8" stroke-dasharray="5 3" fill="#64748b" fill-opacity=".025"></rect>
+    <text x="15" y="85" font-size="11" fill="currentColor">Docker Compose</text>
+
+      <rect x="17" y="100" width="143" height="65" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="88" y="122" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">API Container</text>
+      <text x="88" y="141" font-size="11" text-anchor="middle" fill="currentColor">FastAPI / HTTP</text>
+      <text x="88" y="155" font-size="10" text-anchor="middle" fill="#2563eb">agent:1.0.0</text>
+
+      <rect x="180" y="100" width="143" height="65" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="251" y="122" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Worker Container</text>
+      <text x="251" y="141" font-size="11" text-anchor="middle" fill="currentColor">异步任务执行</text>
+      <text x="251" y="155" font-size="10" text-anchor="middle" fill="#2563eb">agent:1.0.0</text>
+
+    <path d="M88 165 V190 H170 M251 165 V190 H170 V210" stroke="#64748b" fill="none"></path>
+    <rect x="80" y="210" width="180" height="44" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <text x="170" y="228" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Named Volume</text>
+    <text x="170" y="244" text-anchor="middle" font-size="11" fill="currentColor">SQLite /data/agent.db</text>
+    <path d="M251 165 V270" stroke="#7c3aed" stroke-dasharray="4 3"></path>
+    <rect x="180" y="270" width="143" height="30" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+    <text x="251" y="289" font-size="11" text-anchor="middle" fill="currentColor">Mock Model Adapter</text>
+  </svg>
+```
+
 图6：今日实践的单机部署架构。API 与 Worker 使用同一个镜像，但运行不同进程。
 
 Agent 负责生成报告内容，不负责管理宿主机、修改 Docker 配置、获取其他容器的密钥或者绕过审批。
@@ -218,6 +481,32 @@ Docker Compose 可以使用一个 YAML 文件描述多个服务、网络、数�
 | `docker compose down` | 停止并移除相关容器和网络 |
 
 ### 7.2 容器之间如何通信？
+
+```svg
+<svg viewBox="0 0 340 205" width="100%">
+    <rect x="100" y="5" width="140" height="35" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">宿主机 localhost</text>
+    <path d="M170 40 V68" stroke="#64748b"></path>
+    <text x="180" y="56" font-size="10" fill="currentColor">8000:8000</text>
+    <rect x="5" y="68" width="330" height="130" rx="7" stroke="#059669" stroke-dasharray="4 3" fill="#059669" fill-opacity=".03"></rect>
+    <text x="15" y="85" font-size="11" fill="#059669">Compose Network</text>
+
+      <rect x="15" y="100" width="90" height="50" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="60" y="120" font-size="11" text-anchor="middle" fill="currentColor">API</text>
+      <text x="60" y="137" font-size="10" text-anchor="middle" fill="currentColor">api:8000</text>
+
+      <rect x="125" y="100" width="90" height="50" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="170" y="120" font-size="11" text-anchor="middle" fill="currentColor">Worker</text>
+      <text x="170" y="137" font-size="10" text-anchor="middle" fill="currentColor">worker</text>
+
+      <rect x="235" y="100" width="90" height="50" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="280" y="120" font-size="11" text-anchor="middle" fill="currentColor">PostgreSQL</text>
+      <text x="280" y="137" font-size="10" text-anchor="middle" fill="currentColor">db:5432</text>
+
+    <path d="M60 150 V170 H280 V150 M170 150 V170" stroke="#64748b" fill="none"></path>
+    <text x="170" y="188" font-size="10" text-anchor="middle" fill="currentColor">通过服务名称进行内部通信</text>
+  </svg>
+```
 
 图7：未来接入 PostgreSQL 时的 Compose 网络示意。
 
@@ -693,6 +982,51 @@ Worker 处理完成后，预期得到：
 
 ### 9.5 理解整个运行过程
 
+```svg
+<svg viewBox="0 0 340 290" width="100%">
+
+      <rect x="3" y="5" width="78" height="28" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="42" y="23" font-size="11" text-anchor="middle" fill="currentColor">Client</text>
+      <path d="M42 33 V280" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="88" y="5" width="78" height="28" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="127" y="23" font-size="11" text-anchor="middle" fill="currentColor">API</text>
+      <path d="M127 33 V280" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="173" y="5" width="78" height="28" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="212" y="23" font-size="11" text-anchor="middle" fill="currentColor">SQLite</text>
+      <path d="M212 33 V280" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="258" y="5" width="78" height="28" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="297" y="23" font-size="11" text-anchor="middle" fill="currentColor">Worker</text>
+      <path d="M297 33 V280" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <path d="M42 60 H127 l-5 -3 m5 3 l-5 3" stroke="#2563eb" fill="none"></path>
+      <text x="84.5" y="54" text-anchor="middle" font-size="9" fill="currentColor">POST /tasks</text>
+
+      <path d="M127 90 H212 l-5 -3 m5 3 l-5 3" stroke="#2563eb" fill="none"></path>
+      <text x="169.5" y="84" text-anchor="middle" font-size="9" fill="currentColor">INSERT PENDING</text>
+
+      <path d="M127 120 H42 l5 -3 m-5 3 l5 3" stroke="#059669" fill="none"></path>
+      <text x="84.5" y="114" text-anchor="middle" font-size="9" fill="currentColor">202 + task_id</text>
+
+      <path d="M297 150 H212 l5 -3 m-5 3 l5 3" stroke="#2563eb" fill="none"></path>
+      <text x="254.5" y="144" text-anchor="middle" font-size="9" fill="currentColor">领取任务</text>
+
+      <path d="M297 205 H212 l5 -3 m-5 3 l5 3" stroke="#059669" fill="none"></path>
+      <text x="254.5" y="199" text-anchor="middle" font-size="9" fill="currentColor">保存结果</text>
+
+      <path d="M42 235 H127 l-5 -3 m5 3 l-5 3" stroke="#2563eb" fill="none"></path>
+      <text x="84.5" y="229" text-anchor="middle" font-size="9" fill="currentColor">GET /tasks/id</text>
+
+      <path d="M127 265 H42 l5 -3 m-5 3 l5 3" stroke="#059669" fill="none"></path>
+      <text x="84.5" y="259" text-anchor="middle" font-size="9" fill="currentColor">SUCCEEDED</text>
+
+    <rect x="255" y="165" width="83" height="24" rx="4" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="296" y="181" font-size="10" text-anchor="middle" fill="currentColor">Mock Model</text>
+  </svg>
+```
+
 图8：Agent 任务从提交到完成的时序图。
 
 ### 9.6 验证数据持久化
@@ -760,6 +1094,24 @@ ENV MODEL_API_KEY=your-secret-key
 删除 Dockerfile 中的密钥，也不代表已经构建并发布的旧镜像不再包含它。
 
 更合理的做法是使用运行时密钥注入。
+
+```svg
+<svg viewBox="0 0 340 180" width="100%">
+    <rect x="100" y="5" width="140" height="35" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="170" y="26" font-size="12" text-anchor="middle" fill="currentColor">Secret Manager</text>
+    <path d="M170 40 V65 H85 V85 M170 65 H255 V85" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="85" width="155" height="62" rx="6" stroke="#94a3b8" fill="#64748b" fill-opacity=".05"></rect>
+      <text x="82" y="107" font-size="12" text-anchor="middle" fill="currentColor">API Container</text>
+      <text x="82" y="129" font-size="11" text-anchor="middle" fill="currentColor">无模型密钥权限</text>
+
+      <rect x="180" y="85" width="155" height="62" rx="6" stroke="#059669" fill="#64748b" fill-opacity=".05"></rect>
+      <text x="257" y="107" font-size="12" text-anchor="middle" fill="currentColor">Worker Container</text>
+      <text x="257" y="129" font-size="11" text-anchor="middle" fill="#059669">获得所需模型密钥</text>
+
+    <text x="170" y="170" text-anchor="middle" font-size="11" fill="currentColor">按照服务职责分配最小必要权限</text>
+  </svg>
+```
 
 Compose 支持通过 Secret 文件向指定服务提供敏感信息，应用可以从 `/run/secrets/` 下读取。
 

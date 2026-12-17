@@ -85,6 +85,44 @@ license: CC-BY-NC-SA-4.0
 
 ### 3.1 从模型到应用层记忆
 
+```svg
+<svg viewBox="0 0 350 390" width="100%">
+    <rect x="80" y="8" width="190" height="44" rx="8" fill="#3b82f6" fill-opacity=".12" stroke="#3b82f6"></rect>
+    <text x="175" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">用户当前任务</text>
+    <text x="175" y="42" text-anchor="middle" font-size="10" fill="currentColor">当前问题与目标</text>
+    <path d="M175 52 V75" stroke="#94a3b8" stroke-width="1.5"></path>
+    <path d="M170 69 L175 76 L180 69" fill="none" stroke="#94a3b8"></path>
+    <rect x="55" y="77" width="240" height="45" rx="8" fill="#8b5cf6" fill-opacity=".1" stroke="#8b5cf6"></rect>
+    <text x="175" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Context Builder</text>
+    <text x="175" y="112" text-anchor="middle" font-size="10" fill="currentColor">选择并组织模型输入</text>
+
+      <rect x="5" y="150" width="106" height="62" rx="7" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6"></rect>
+      <text x="58" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">短期记忆</text>
+      <text x="58" y="193" text-anchor="middle" font-size="10" fill="currentColor">最近对话</text>
+      <path d="M58 150 V136 H175 V122" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="122" y="150" width="106" height="62" rx="7" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
+      <text x="175" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">长期记忆</text>
+      <text x="175" y="193" text-anchor="middle" font-size="10" fill="currentColor">偏好与经验</text>
+      <path d="M175 150 V136 H175 V122" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="239" y="150" width="106" height="62" rx="7" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="292" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">外部知识</text>
+      <text x="292" y="193" text-anchor="middle" font-size="10" fill="currentColor">文档与业务数据</text>
+      <path d="M292 150 V136 H175 V122" fill="none" stroke="#94a3b8"></path>
+
+    <path d="M175 212 V235" stroke="#94a3b8" stroke-dasharray="4 3"></path>
+    <rect x="15" y="236" width="320" height="65" rx="8" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+    <text x="175" y="258" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">持久化存储层</text>
+    <text x="175" y="280" text-anchor="middle" font-size="11" fill="currentColor">SQLite / PostgreSQL / 向量数据库</text>
+    <rect x="55" y="326" width="240" height="48" rx="8" fill="#8b5cf6" fill-opacity=".08" stroke="#8b5cf6"></rect>
+    <text x="175" y="346" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">LLM 推理层</text>
+    <text x="175" y="363" text-anchor="middle" font-size="10" fill="currentColor">使用构建后的上下文生成回答</text>
+    <path d="M295 99 H345 V350 H295" fill="none" stroke="#8b5cf6" stroke-width="1.5"></path>
+    <path d="M301 345 L295 350 L301 355" fill="none" stroke="#8b5cf6"></path>
+  </svg>
+```
+
 Agent 记忆分层示意。数据库负责保存数据，Context Builder 负责将相关信息组织成模型能够使用的上下文。
 
 这里需要注意：模型并不是直接连接所有记忆数据库。
@@ -839,6 +877,53 @@ python demo.py ask "设计用户管理模块"
 
 ### 9.6 代码调用时序
 
+```svg
+<svg viewBox="0 0 350 330" width="100%">
+
+      <rect x="7" y="8" width="72" height="32" rx="5" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="43" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">用户</text>
+      <line x1="43" y1="40" x2="43" y2="310" stroke="#94a3b8" stroke-dasharray="4 4"></line>
+
+      <rect x="94" y="8" width="72" height="32" rx="5" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="130" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Agent</text>
+      <line x1="130" y1="40" x2="130" y2="310" stroke="#94a3b8" stroke-dasharray="4 4"></line>
+
+      <rect x="182" y="8" width="72" height="32" rx="5" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="218" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Memory</text>
+      <line x1="218" y1="40" x2="218" y2="310" stroke="#94a3b8" stroke-dasharray="4 4"></line>
+
+      <rect x="270" y="8" width="72" height="32" rx="5" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="306" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">SQLite</text>
+      <line x1="306" y1="40" x2="306" y2="310" stroke="#94a3b8" stroke-dasharray="4 4"></line>
+
+      <text x="86.5" y="61" text-anchor="middle" font-size="10" fill="currentColor">提出任务</text>
+      <line x1="43" y1="68" x2="130" y2="68" stroke="#3b82f6" stroke-width="1.5"></line>
+      <path d="M124 64 L130 68 L124 72" fill="none" stroke="#3b82f6"></path>
+
+      <text x="174" y="101" text-anchor="middle" font-size="10" fill="currentColor">读取相关记忆</text>
+      <line x1="130" y1="108" x2="218" y2="108" stroke="#3b82f6" stroke-width="1.5"></line>
+      <path d="M212 104 L218 108 L212 112" fill="none" stroke="#3b82f6"></path>
+
+      <text x="262" y="141" text-anchor="middle" font-size="10" fill="currentColor">隔离查询</text>
+      <line x1="218" y1="148" x2="306" y2="148" stroke="#3b82f6" stroke-width="1.5"></line>
+      <path d="M300 144 L306 148 L300 152" fill="none" stroke="#3b82f6"></path>
+
+      <text x="262" y="181" text-anchor="middle" font-size="10" fill="currentColor">有效记录</text>
+      <line x1="306" y1="188" x2="218" y2="188" stroke="#3b82f6" stroke-width="1.5"></line>
+      <path d="M224 184 L218 188 L224 192" fill="none" stroke="#3b82f6"></path>
+
+      <text x="174" y="221" text-anchor="middle" font-size="10" fill="currentColor">记忆数据</text>
+      <line x1="218" y1="228" x2="130" y2="228" stroke="#3b82f6" stroke-width="1.5"></line>
+      <path d="M136 224 L130 228 L136 232" fill="none" stroke="#3b82f6"></path>
+
+    <rect x="88" y="242" width="84" height="32" rx="5" fill="#16a34a" fill-opacity=".12" stroke="#16a34a"></rect>
+    <text x="130" y="262" text-anchor="middle" font-size="10" fill="currentColor">调用 MockModel</text>
+    <line x1="130" y1="295" x2="43" y2="295" stroke="#16a34a" stroke-width="1.5"></line>
+    <path d="M49 291 L43 295 L49 299" fill="none" stroke="#16a34a"></path>
+    <text x="86" y="288" text-anchor="middle" font-size="10" fill="currentColor">生成回答</text>
+  </svg>
+```
+
 读取记忆时序图：模型只接收应用层筛选出的记忆，而不是直接访问整个数据库。
 
 ---
@@ -1196,6 +1281,12 @@ preferred_language = TypeScript
 
 **Agent 持久化记忆系统**
 跨时间、跨会话的信息连续性
+
+```svg
+<svg viewBox="0 0 340 28" width="100%" height="28px">
+    <path d="M170 0 V14 H85 V28 M170 14 H255 V28" stroke="currentColor" opacity=".4" fill="none"></path>
+  </svg>
+```
 
 **记忆分类**
 

@@ -36,6 +36,37 @@ Workflow，即工作流，是将一个业务任务拆分为多个步骤，并按
 
 假设我们要开发一个企业报销审批系统。
 
+```svg
+<svg viewBox="0 0 340 345" width="100%">
+    <defs><marker id="w16" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
+
+      <rect x="85" y="5" width="170" height="34" rx="7" fill="#2563eb"></rect>
+      <text x="170" y="26" text-anchor="middle" fill="white" font-size="12">员工提交报销申请</text>
+      <path d="M170 39 V54" stroke="#94a3b8" marker-end="url(#w16)"></path>
+
+      <rect x="85" y="55" width="170" height="34" rx="7" fill="#2563eb"></rect>
+      <text x="170" y="76" text-anchor="middle" fill="white" font-size="12">检查发票与申请材料</text>
+      <path d="M170 89 V104" stroke="#94a3b8" marker-end="url(#w16)"></path>
+
+    <path d="M170 105 L250 140 L170 175 L90 140Z" fill="#d97706" fill-opacity=".13" stroke="#d97706"></path>
+    <text x="170" y="136" text-anchor="middle" font-size="12" fill="currentColor">金额是否超过</text>
+    <text x="170" y="152" text-anchor="middle" font-size="12" fill="currentColor">5000 元？</text>
+    <path d="M90 140 H73 V196 M250 140 H267 V196" stroke="#94a3b8" fill="none" marker-end="url(#w16)"></path>
+    <text x="57" y="163" fill="currentColor" font-size="11">否</text>
+    <text x="278" y="163" fill="currentColor" font-size="11">是</text>
+    <rect x="6" y="197" width="134" height="35" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+    <rect x="200" y="197" width="134" height="35" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+    <text x="73" y="219" text-anchor="middle" fill="currentColor" font-size="12">部门经理审批</text>
+    <text x="267" y="219" text-anchor="middle" fill="currentColor" font-size="12">高级主管审批</text>
+    <path d="M73 232 V249 H267 V232 M170 249 V264" stroke="#94a3b8" fill="none" marker-end="url(#w16)"></path>
+    <rect x="85" y="265" width="170" height="32" rx="6" fill="#0d9488"></rect>
+    <text x="170" y="285" text-anchor="middle" fill="white" font-size="12">财务复核</text>
+    <path d="M170 297 V310" stroke="#94a3b8" marker-end="url(#w16)"></path>
+    <rect x="85" y="311" width="170" height="30" rx="6" fill="#64748b"></rect>
+    <text x="170" y="330" text-anchor="middle" fill="white" font-size="12">结束并记录结果</text>
+  </svg>
+```
+
 传统报销工作流：审批通过的主路径示意。实际系统还需处理拒绝、退回及异常分支。
 
 这个系统虽然存在条件判断，不同金额也会走不同路径，但所有可能的执行路径，主要由开发人员事先定义。
@@ -49,6 +80,36 @@ Workflow，即工作流，是将一个业务任务拆分为多个步骤，并按
 答案是：可以仍然是工作流。
 
 例如，我们对报销系统进行 AI 改造，让大模型帮助识别发票内容、判断报销类别和生成审批摘要。
+
+```svg
+<svg viewBox="0 0 340 220" width="100%">
+
+      <rect x="12" y="4" width="215" height="32" rx="6" fill="#64748b"></rect>
+      <text x="119" y="24" text-anchor="middle" fill="white" font-size="12">上传发票</text>
+      <text x="239" y="24" fill="currentColor" font-size="11">普通程序</text>
+      <path d="M119 36 V48" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <rect x="12" y="48" width="215" height="32" rx="6" fill="#7c3aed"></rect>
+      <text x="119" y="68" text-anchor="middle" fill="white" font-size="12">提取发票信息</text>
+      <text x="239" y="68" fill="currentColor" font-size="11">LLM</text>
+      <path d="M119 80 V92" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <rect x="12" y="92" width="215" height="32" rx="6" fill="#7c3aed"></rect>
+      <text x="119" y="112" text-anchor="middle" fill="white" font-size="12">判断报销类别</text>
+      <text x="239" y="112" fill="currentColor" font-size="11">LLM</text>
+      <path d="M119 124 V136" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <rect x="12" y="136" width="215" height="32" rx="6" fill="#2563eb"></rect>
+      <text x="119" y="156" text-anchor="middle" fill="white" font-size="12">执行金额与权限校验</text>
+      <text x="239" y="156" fill="currentColor" font-size="11">业务规则</text>
+      <path d="M119 168 V180" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <rect x="12" y="180" width="215" height="32" rx="6" fill="#0d9488"></rect>
+      <text x="119" y="200" text-anchor="middle" fill="white" font-size="12">进入人工审批</text>
+      <text x="239" y="200" fill="currentColor" font-size="11">审批系统</text>
+
+  </svg>
+```
 
 AI Workflow：紫色节点使用大模型，但整体执行顺序仍由程序控制。
 
@@ -64,9 +125,64 @@ AI Workflow：紫色节点使用大模型，但整体执行顺序仍由程序控
 
 **Workflow**
 
+```svg
+<svg viewBox="0 0 160 250" width="100%">
+          <rect x="8" y="5" width="144" height="42" rx="7" fill="#2563eb"></rect>
+          <text x="80" y="22" text-anchor="middle" fill="white" font-size="12">开发人员</text>
+          <text x="80" y="36" text-anchor="middle" fill="white" font-size="10">预定义流程</text>
+          <path d="M80 47 V65" stroke="#94a3b8"></path>
+
+            <rect x="24" y="65" width="112" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-opacity=".5"></rect>
+            <text x="80" y="85" text-anchor="middle" fill="currentColor" font-size="12">步骤 A</text>
+            <path d="M80 97 V111" stroke="#94a3b8"></path>
+
+            <rect x="24" y="111" width="112" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-opacity=".5"></rect>
+            <text x="80" y="131" text-anchor="middle" fill="currentColor" font-size="12">步骤 B</text>
+            <path d="M80 143 V157" stroke="#94a3b8"></path>
+
+            <rect x="24" y="157" width="112" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-opacity=".5"></rect>
+            <text x="80" y="177" text-anchor="middle" fill="currentColor" font-size="12">步骤 C</text>
+            <path d="M80 189 V203" stroke="#94a3b8"></path>
+
+            <rect x="24" y="203" width="112" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-opacity=".5"></rect>
+            <text x="80" y="223" text-anchor="middle" fill="currentColor" font-size="12">结束</text>
+
+        </svg>
+```
+
 程序决定下一步执行什么。
 
 **Agent**
+
+```svg
+<svg viewBox="0 0 160 250" width="100%">
+          <rect x="8" y="5" width="144" height="42" rx="7" fill="#64748b"></rect>
+          <text x="80" y="22" text-anchor="middle" fill="white" font-size="12">用户目标</text>
+          <text x="80" y="36" text-anchor="middle" fill="white" font-size="10">权限与约束</text>
+          <path d="M80 47 V65" stroke="#94a3b8"></path>
+          <rect x="15" y="65" width="130" height="36" rx="6" fill="#7c3aed"></rect>
+          <text x="80" y="87" text-anchor="middle" fill="white" font-size="12">模型动态决策</text>
+          <path d="M80 101 V117 H27 V130 M80 117 V130 M80 117 H133 V130" stroke="#94a3b8" fill="none"></path>
+
+            <rect x="4" y="130" width="46" height="32" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+            <text x="27" y="150" text-anchor="middle" fill="currentColor" font-size="10">工具A</text>
+            <path d="M27 162 V178 H80" stroke="#94a3b8" fill="none"></path>
+
+            <rect x="57" y="130" width="46" height="32" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+            <text x="80" y="150" text-anchor="middle" fill="currentColor" font-size="10">工具B</text>
+            <path d="M80 162 V178 H80" stroke="#94a3b8" fill="none"></path>
+
+            <rect x="110" y="130" width="46" height="32" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+            <text x="133" y="150" text-anchor="middle" fill="currentColor" font-size="10">工具C</text>
+            <path d="M133 162 V178 H80" stroke="#94a3b8" fill="none"></path>
+
+          <rect x="25" y="178" width="110" height="32" rx="6" fill="#64748b" fill-opacity=".13"></rect>
+          <text x="80" y="198" text-anchor="middle" fill="currentColor" font-size="12">观察反馈</text>
+          <path d="M135 194 H155 V83 H145" stroke="#7c3aed" stroke-width="1.5" fill="none"></path>
+          <path d="M80 210 V224" stroke="#94a3b8"></path>
+          <text x="80" y="240" text-anchor="middle" fill="currentColor" font-size="11">满足终止条件后结束</text>
+        </svg>
+```
 
 模型参与决定下一步执行什么。
 
@@ -161,6 +277,35 @@ while not should_stop(state):
 
 无论客户投诉什么问题，系统都依次执行以下操作：
 
+```svg
+<svg viewBox="0 0 340 245" width="100%">
+
+      <rect x="65" y="4" width="210" height="29" rx="5" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-opacity=".6"></rect>
+      <text x="170" y="23" text-anchor="middle" font-size="12" fill="currentColor">读取客户投诉</text>
+      <path d="M170 33 V44" stroke="#94a3b8"></path>
+
+      <rect x="65" y="44" width="210" height="29" rx="5" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-opacity=".6"></rect>
+      <text x="170" y="63" text-anchor="middle" font-size="12" fill="currentColor">查询订单信息</text>
+      <path d="M170 73 V84" stroke="#94a3b8"></path>
+
+      <rect x="65" y="84" width="210" height="29" rx="5" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-opacity=".6"></rect>
+      <text x="170" y="103" text-anchor="middle" font-size="12" fill="currentColor">查询支付记录</text>
+      <path d="M170 113 V124" stroke="#94a3b8"></path>
+
+      <rect x="65" y="124" width="210" height="29" rx="5" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-opacity=".6"></rect>
+      <text x="170" y="143" text-anchor="middle" font-size="12" fill="currentColor">查询物流信息</text>
+      <path d="M170 153 V164" stroke="#94a3b8"></path>
+
+      <rect x="65" y="164" width="210" height="29" rx="5" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-opacity=".6"></rect>
+      <text x="170" y="183" text-anchor="middle" font-size="12" fill="currentColor">查询售后记录</text>
+      <path d="M170 193 V204" stroke="#94a3b8"></path>
+
+      <rect x="65" y="204" width="210" height="29" rx="5" fill="#0d9488" fill-opacity="1" stroke="#0d9488" stroke-opacity=".6"></rect>
+      <text x="170" y="223" text-anchor="middle" font-size="12" fill="white">生成调查报告</text>
+
+  </svg>
+```
+
 这种方式的优点是执行路径清晰、容易测试，而且能够收集比较完整的资料。
 
 缺点是可能执行大量不必要的查询。
@@ -191,6 +336,43 @@ Workflow 与 Agent 执行路径对比实验
 因此，更合理的架构是：
 
 **Workflow 管控业务流程，Agent 处理不确定性，确定性程序执行权限和业务规则。**
+
+```svg
+<svg viewBox="0 0 340 395" width="100%">
+    <rect x="4" y="4" width="332" height="387" rx="12" fill="#2563eb" fill-opacity=".025" stroke="#2563eb" stroke-dasharray="5 4"></rect>
+    <text x="17" y="24" fill="#2563eb" font-size="12" font-weight="bold">企业业务 Workflow</text>
+    <rect x="85" y="35" width="170" height="30" rx="5" fill="#64748b"></rect>
+    <text x="170" y="54" text-anchor="middle" fill="white" font-size="12">接收退款申请</text>
+    <path d="M170 65 V78" stroke="#94a3b8"></path>
+    <rect x="85" y="78" width="170" height="30" rx="5" fill="#2563eb"></rect>
+    <text x="170" y="97" text-anchor="middle" fill="white" font-size="12">身份及权限校验</text>
+    <path d="M170 108 V121" stroke="#94a3b8"></path>
+    <rect x="17" y="121" width="306" height="126" rx="9" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+    <text x="170" y="141" text-anchor="middle" fill="#7c3aed" font-size="13" font-weight="bold">只读调查 Agent</text>
+    <rect x="100" y="151" width="140" height="30" rx="5" fill="#7c3aed"></rect>
+    <text x="170" y="170" text-anchor="middle" fill="white" font-size="12">动态选择调查工具</text>
+    <path d="M170 181 V193 H65 V202 M170 193 V202 M170 193 H275 V202" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="22" y="202" width="86" height="30" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+      <text x="65" y="221" text-anchor="middle" fill="currentColor" font-size="11">订单 API</text>
+
+      <rect x="127" y="202" width="86" height="30" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+      <text x="170" y="221" text-anchor="middle" fill="currentColor" font-size="11">支付 API</text>
+
+      <rect x="232" y="202" width="86" height="30" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+      <text x="275" y="221" text-anchor="middle" fill="currentColor" font-size="11">物流 API</text>
+
+    <path d="M170 247 V260" stroke="#94a3b8"></path>
+    <rect x="85" y="260" width="170" height="30" rx="5" fill="#2563eb"></rect>
+    <text x="170" y="279" text-anchor="middle" fill="white" font-size="12">确定性业务规则校验</text>
+    <path d="M170 290 V303" stroke="#94a3b8"></path>
+    <rect x="85" y="303" width="170" height="30" rx="5" fill="#d97706"></rect>
+    <text x="170" y="322" text-anchor="middle" fill="white" font-size="12">人工审批</text>
+    <path d="M170 333 V346" stroke="#94a3b8"></path>
+    <rect x="85" y="346" width="170" height="30" rx="5" fill="#0d9488"></rect>
+    <text x="170" y="365" text-anchor="middle" fill="white" font-size="12">业务系统执行退款</text>
+  </svg>
+```
 
 混合架构的审批通过路径。拒绝、证据不足、权限失败等情况应进入相应的终止或人工处理分支。
 
@@ -599,6 +781,38 @@ python3 -m unittest -v
 
 ## 九、什么时候不应该使用 Agent？
 
+```svg
+<svg viewBox="0 0 340 320" width="100%">
+    <rect x="95" y="4" width="150" height="30" rx="6" fill="#64748b"></rect>
+    <text x="170" y="23" text-anchor="middle" fill="white" font-size="12">分析业务需求</text>
+    <path d="M170 34 V49" stroke="#94a3b8"></path>
+    <path d="M170 49 L260 82 L170 115 L80 82Z" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></path>
+    <text x="170" y="78" text-anchor="middle" fill="currentColor" font-size="11">业务路径能否</text>
+    <text x="170" y="93" text-anchor="middle" fill="currentColor" font-size="11">提前定义？</text>
+    <path d="M80 82 H63 V135 M260 82 H275 V135" stroke="#94a3b8" fill="none"></path>
+    <text x="48" y="75" fill="currentColor" font-size="11">能</text>
+    <text x="278" y="75" fill="currentColor" font-size="11">难以</text>
+    <rect x="3" y="135" width="120" height="38" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+    <text x="63" y="151" text-anchor="middle" fill="currentColor" font-size="11">优先使用</text>
+    <text x="63" y="165" text-anchor="middle" fill="currentColor" font-size="11">Workflow</text>
+    <path d="M275 135 L338 165 L275 195 L212 165Z" fill="#7c3aed" fill-opacity=".12" stroke="#7c3aed"></path>
+    <text x="275" y="162" text-anchor="middle" fill="currentColor" font-size="10">是否需要</text>
+    <text x="275" y="175" text-anchor="middle" fill="currentColor" font-size="10">动态工具调用？</text>
+    <path d="M212 165 H171 V220 M275 195 V220" stroke="#94a3b8" fill="none"></path>
+    <text x="182" y="158" fill="currentColor" font-size="10">否</text>
+    <text x="287" y="211" fill="currentColor" font-size="10">是</text>
+    <rect x="117" y="220" width="108" height="38" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+    <text x="171" y="236" text-anchor="middle" fill="currentColor" font-size="11">简单 LLM</text>
+    <text x="171" y="250" text-anchor="middle" fill="currentColor" font-size="11">或 RAG 应用</text>
+    <rect x="233" y="220" width="104" height="38" rx="6" fill="#0d9488"></rect>
+    <text x="285" y="243" text-anchor="middle" fill="white" font-size="12">受控 Agent</text>
+    <path d="M285 258 V274" stroke="#94a3b8"></path>
+    <rect x="180" y="274" width="157" height="39" rx="6" fill="#d97706" fill-opacity=".12" stroke="#d97706"></rect>
+    <text x="258" y="290" text-anchor="middle" fill="currentColor" font-size="11">高风险业务优先采用</text>
+    <text x="258" y="304" text-anchor="middle" fill="currentColor" font-size="11">混合架构与人工审批</text>
+  </svg>
+```
+
 企业 AI 应用选型的初步判断方法。
 
 | 企业业务 | 建议优先采用 |
@@ -618,6 +832,31 @@ python3 -m unittest -v
 ## 十、本课知识总结
 
 Workflow、LLM 与 Agent 的职责分工
+
+```svg
+<svg viewBox="0 0 340 230" width="100%">
+    <rect x="5" y="5" width="330" height="220" rx="12" fill="#64748b" fill-opacity=".04" stroke="#64748b" stroke-opacity=".5"></rect>
+    <text x="170" y="25" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">企业 AI 系统</text>
+
+      <rect x="17" y="39" width="92" height="37" rx="6" fill="#2563eb"></rect>
+      <text x="63" y="62" text-anchor="middle" fill="white" font-size="13" font-weight="bold">Workflow</text>
+      <rect x="118" y="39" width="205" height="37" rx="6" fill="#2563eb" fill-opacity=".09"></rect>
+      <text x="220" y="62" text-anchor="middle" fill="currentColor" font-size="11">组织业务流程与确定性规则</text>
+
+      <rect x="17" y="86" width="92" height="37" rx="6" fill="#7c3aed"></rect>
+      <text x="63" y="109" text-anchor="middle" fill="white" font-size="13" font-weight="bold">LLM</text>
+      <rect x="118" y="86" width="205" height="37" rx="6" fill="#7c3aed" fill-opacity=".09"></rect>
+      <text x="220" y="109" text-anchor="middle" fill="currentColor" font-size="11">理解语言、提取信息、生成内容</text>
+
+      <rect x="17" y="133" width="92" height="37" rx="6" fill="#0d9488"></rect>
+      <text x="63" y="156" text-anchor="middle" fill="white" font-size="13" font-weight="bold">Agent</text>
+      <rect x="118" y="133" width="205" height="37" rx="6" fill="#0d9488" fill-opacity=".09"></rect>
+      <text x="220" y="156" text-anchor="middle" fill="currentColor" font-size="11">根据目标和反馈动态选择行动</text>
+
+    <rect x="17" y="185" width="306" height="28" rx="6" fill="#d97706" fill-opacity=".13" stroke="#d97706" stroke-opacity=".5"></rect>
+    <text x="170" y="203" text-anchor="middle" fill="currentColor" font-size="11">共同约束：权限 · 安全 · 审计 · 评测 · 成本</text>
+  </svg>
+```
 
 真正成熟的企业 AI 系统，不是让 Agent 接管所有业务，而是合理分配确定性程序与概率性模型的职责。
 

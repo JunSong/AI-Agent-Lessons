@@ -91,17 +91,52 @@ Human-in-the-loop 是指在自动化系统的运行过程中，将人类判断�
 
 **Human-in-the-loop（人在环路）**
 
+```svg
+<svg viewBox="0 0 340 105" width="100%">
+      <rect x="5" y="15" width="90" height="38" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
+      <rect x="125" y="15" width="90" height="38" rx="6" fill="#d9770615" stroke="#d97706"></rect>
+      <rect x="245" y="15" width="90" height="38" rx="6" fill="#16a34a15" stroke="#16a34a"></rect>
+      <g fill="currentColor" font-size="12" text-anchor="middle">
+        <text x="50" y="38">Agent</text><text x="170" y="38">人工确认</text><text x="290" y="38">执行操作</text>
+      </g>
+      <g stroke="#94a3b8" fill="none"><path d="M95 34 H125 l-6 -4 m6 4 l-6 4"></path><path d="M215 34 H245 l-6 -4 m6 4 l-6 4"></path></g>
+      <path d="M170 53 V75" stroke="#dc2626"></path>
+      <text x="170" y="91" fill="#dc2626" font-size="11" text-anchor="middle">拒绝则停止或调整计划</text>
+    </svg>
+```
+
 指定操作必须等待人类参与，例如退款审批、生产环境变更。
 
 ---
 
 **Human-on-the-loop（人在监督环路）**
 
+```svg
+<svg viewBox="0 0 340 115" width="100%">
+      <rect x="115" y="4" width="110" height="32" rx="6" fill="#d9770615" stroke="#d97706"></rect>
+      <rect x="20" y="65" width="110" height="35" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
+      <rect x="210" y="65" width="110" height="35" rx="6" fill="#16a34a15" stroke="#16a34a"></rect>
+      <g fill="currentColor" font-size="12" text-anchor="middle"><text x="170" y="24">人工监督</text><text x="75" y="87">Agent</text><text x="265" y="87">自动执行</text></g>
+      <path d="M130 82 H210 l-6 -4 m6 4 l-6 4" stroke="#94a3b8" fill="none"></path>
+      <path d="M170 36 V48 H75 V65 M170 48 H265 V65" stroke="#d97706" stroke-dasharray="4 3" fill="none"></path>
+    </svg>
+```
+
 系统默认自动运行，人类监控运行过程，必要时暂停或干预。
 
 ---
 
 **Human-out-of-the-loop（人不在实时环路）**
+
+```svg
+<svg viewBox="0 0 340 65" width="100%">
+      <rect x="15" y="12" width="120" height="40" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
+      <rect x="205" y="12" width="120" height="40" rx="6" fill="#16a34a15" stroke="#16a34a"></rect>
+      <text x="75" y="36" font-size="12" text-anchor="middle" fill="currentColor">Agent</text>
+      <text x="265" y="36" font-size="12" text-anchor="middle" fill="currentColor">自动执行</text>
+      <path d="M135 32 H205 l-6 -4 m6 4 l-6 4" stroke="#94a3b8" fill="none"></path>
+    </svg>
+```
 
 单次运行不需要人工实时参与，例如低风险的文本分类、格式转换。
 
@@ -172,6 +207,36 @@ if answer == "yes":
 
 这三个概念是理解 HITL 的关键。
 
+```svg
+<svg viewBox="0 0 350 325" width="100%">
+
+      <rect x="40" y="8" width="270" height="46" rx="7" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="175" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Agent 正常执行</text>
+      <text x="175" y="42" text-anchor="middle" font-size="10" fill="currentColor">读取数据、生成操作建议</text>
+      <path d="M175 54 v18 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="40" y="72" width="270" height="46" rx="7" fill="#d9770612" stroke="#d97706"></rect>
+      <text x="175" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Interrupt · 中断</text>
+      <text x="175" y="106" text-anchor="middle" font-size="10" fill="currentColor">遇到必须审批的操作</text>
+      <path d="M175 118 v18 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="40" y="136" width="270" height="46" rx="7" fill="#0891b212" stroke="#0891b2"></rect>
+      <text x="175" y="154" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Checkpoint · 检查点</text>
+      <text x="175" y="170" text-anchor="middle" font-size="10" fill="currentColor">持久化任务状态和操作参数</text>
+      <path d="M175 182 v18 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="40" y="200" width="270" height="46" rx="7" fill="#8b5cf612" stroke="#8b5cf6"></rect>
+      <text x="175" y="218" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Human Decision · 人工决策</text>
+      <text x="175" y="234" text-anchor="middle" font-size="10" fill="currentColor">批准 / 拒绝 / 超时</text>
+      <path d="M175 246 v18 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="40" y="264" width="270" height="46" rx="7" fill="#16a34a12" stroke="#16a34a"></rect>
+      <text x="175" y="282" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Resume · 恢复</text>
+      <text x="175" y="298" text-anchor="middle" font-size="10" fill="currentColor">读取状态，校验授权后继续</text>
+
+  </svg>
+```
+
 **Interrupt（中断）**：Agent 在执行指定操作之前停止推进任务，并创建人工审批请求。
 
 **Checkpoint（检查点）**：将任务状态、计划版本、待执行操作及相关上下文保存到持久化存储中。
@@ -189,6 +254,51 @@ if answer == "yes":
 不能仅仅使用一个 `approved = True` 字段来表示整个审批过程。
 
 因为 Agent 需要区分尚未审批、已经批准、正在执行、执行成功、拒绝和审批超时等状态。
+
+```svg
+<svg viewBox="0 0 350 365" width="100%">
+    <g stroke="#94a3b8" fill="none" stroke-width="1.4">
+      <path d="M175 43 V67"></path>
+      <path d="M175 105 V127 H62 V151 M175 127 V151 M175 127 H288 V151"></path>
+      <path d="M175 189 V215"></path>
+      <path d="M175 253 V275 H95 V300 M175 275 H255 V300"></path>
+    </g>
+
+      <rect x="100" y="5" width="150" height="38" rx="6" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="175" y="20" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">PROPOSED</text>
+      <text x="175" y="34" font-size="10" text-anchor="middle" fill="currentColor">已提出操作</text>
+
+      <rect x="85" y="67" width="180" height="38" rx="6" fill="#d9770612" stroke="#d97706"></rect>
+      <text x="175" y="82" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">WAITING_APPROVAL</text>
+      <text x="175" y="96" font-size="10" text-anchor="middle" fill="currentColor">等待审批</text>
+
+      <rect x="7" y="151" width="110" height="38" rx="6" fill="#dc262612" stroke="#dc2626"></rect>
+      <text x="62" y="166" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">REJECTED</text>
+      <text x="62" y="180" font-size="10" text-anchor="middle" fill="currentColor">拒绝</text>
+
+      <rect x="120" y="151" width="110" height="38" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+      <text x="175" y="166" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">APPROVED</text>
+      <text x="175" y="180" font-size="10" text-anchor="middle" fill="currentColor">批准</text>
+
+      <rect x="233" y="151" width="110" height="38" rx="6" fill="#64748b12" stroke="#64748b"></rect>
+      <text x="288" y="166" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">EXPIRED</text>
+      <text x="288" y="180" font-size="10" text-anchor="middle" fill="currentColor">超时</text>
+
+      <rect x="105" y="215" width="140" height="38" rx="6" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="175" y="230" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">EXECUTING</text>
+      <text x="175" y="244" font-size="10" text-anchor="middle" fill="currentColor">正在执行</text>
+
+      <rect x="35" y="300" width="120" height="38" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+      <text x="95" y="315" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">SUCCEEDED</text>
+      <text x="95" y="329" font-size="10" text-anchor="middle" fill="currentColor">执行成功</text>
+
+      <rect x="195" y="300" width="120" height="38" rx="6" fill="#dc262612" stroke="#dc2626"></rect>
+      <text x="255" y="315" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">FAILED</text>
+      <text x="255" y="329" font-size="10" text-anchor="middle" fill="currentColor">执行失败</text>
+
+    <text x="175" y="359" text-anchor="middle" font-size="10" fill="currentColor">批准成功不等于操作执行成功</text>
+  </svg>
+```
 
 ### 6.1 合法状态转换
 
@@ -345,6 +455,55 @@ idempotency_key = refund-request-20261214-001
 
 ## 09. 企业级 HITL 技术架构
 
+```svg
+<svg viewBox="0 0 350 455" width="100%">
+
+      <rect x="90" y="8" width="170" height="42" rx="6" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="175" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Agent Runtime</text>
+      <text x="175" y="40" text-anchor="middle" font-size="10" fill="currentColor">任务规划与执行</text>
+
+      <rect x="90" y="70" width="170" height="42" rx="6" fill="#0891b212" stroke="#0891b2"></rect>
+      <text x="175" y="87" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Policy Engine</text>
+      <text x="175" y="102" text-anchor="middle" font-size="10" fill="currentColor">权限与风险策略</text>
+
+      <rect x="10" y="150" width="145" height="42" rx="6" fill="#d9770612" stroke="#d97706"></rect>
+      <text x="82.5" y="167" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Approval Service</text>
+      <text x="82.5" y="182" text-anchor="middle" font-size="10" fill="currentColor">创建与管理审批</text>
+
+      <rect x="195" y="150" width="145" height="42" rx="6" fill="#8b5cf612" stroke="#8b5cf6"></rect>
+      <text x="267.5" y="167" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">State Store</text>
+      <text x="267.5" y="182" text-anchor="middle" font-size="10" fill="currentColor">检查点与操作摘要</text>
+
+      <rect x="10" y="230" width="145" height="42" rx="6" fill="#d9770612" stroke="#d97706"></rect>
+      <text x="82.5" y="247" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Human Reviewer</text>
+      <text x="82.5" y="262" text-anchor="middle" font-size="10" fill="currentColor">人工审核与决策</text>
+
+      <rect x="195" y="230" width="145" height="42" rx="6" fill="#64748b12" stroke="#64748b"></rect>
+      <text x="267.5" y="247" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Audit Store</text>
+      <text x="267.5" y="262" text-anchor="middle" font-size="10" fill="currentColor">审批与执行事件</text>
+
+      <rect x="90" y="310" width="170" height="42" rx="6" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="175" y="327" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Resume Worker</text>
+      <text x="175" y="342" text-anchor="middle" font-size="10" fill="currentColor">恢复与重新校验</text>
+
+      <rect x="90" y="390" width="170" height="42" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+      <text x="175" y="407" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Business API</text>
+      <text x="175" y="422" text-anchor="middle" font-size="10" fill="currentColor">执行授权操作</text>
+
+    <g stroke="#94a3b8" fill="none" stroke-width="1.4">
+      <path d="M175 50 V70"></path>
+      <path d="M175 112 V130 H82 V150 M175 130 H267 V150"></path>
+      <path d="M155 171 H195"></path>
+      <path d="M82 192 V230"></path>
+      <path d="M82 272 V290 H175 V310"></path>
+      <path d="M267 192 H345 V290 H175"></path>
+      <path d="M175 352 V390"></path>
+      <path d="M260 331 H267 V272" stroke-dasharray="4 3"></path>
+      <path d="M155 251 H195" stroke-dasharray="4 3"></path>
+    </g>
+  </svg>
+```
+
 | 模块 | 职责 |
 |---|---|
 | Agent Runtime | 执行任务，提出待审批操作 |
@@ -408,6 +567,54 @@ Agent 不应该自行扩大退款权限、修改已批准的退款金额、伪�
 本次不引入 LangGraph 等框架，目的是先理解审批机制的底层实现。
 
 ### 11.2 数据库设计
+
+```svg
+<svg viewBox="0 0 350 270" width="100%">
+    <rect x="5" y="5" width="180" height="252" rx="7" stroke="#2563eb" fill="#2563eb08"></rect>
+    <rect x="5" y="5" width="180" height="30" rx="7" fill="#2563eb20"></rect>
+    <text x="95" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">approvals</text>
+
+      <text x="16" y="53" font-size="11" fill="currentColor">id · PK</text>
+
+      <text x="16" y="75" font-size="11" fill="currentColor">action_json</text>
+
+      <text x="16" y="97" font-size="11" fill="currentColor">action_hash</text>
+
+      <text x="16" y="119" font-size="11" fill="currentColor">requester</text>
+
+      <text x="16" y="141" font-size="11" fill="currentColor">status</text>
+
+      <text x="16" y="163" font-size="11" fill="currentColor">reviewer</text>
+
+      <text x="16" y="185" font-size="11" fill="currentColor">expires_at</text>
+
+      <text x="16" y="207" font-size="11" fill="currentColor">decided_at</text>
+
+      <text x="16" y="229" font-size="11" fill="currentColor">created_at</text>
+
+    <rect x="215" y="5" width="130" height="115" rx="7" stroke="#16a34a" fill="#16a34a08"></rect>
+    <rect x="215" y="5" width="130" height="30" rx="7" fill="#16a34a20"></rect>
+    <text x="280" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">refunds</text>
+
+      <text x="223" y="53" font-size="10" fill="currentColor">approval_id · PK</text>
+
+      <text x="223" y="76" font-size="10" fill="currentColor">order_id · UNIQUE</text>
+
+      <text x="223" y="99" font-size="10" fill="currentColor">amount_cents</text>
+
+    <rect x="215" y="143" width="130" height="114" rx="7" stroke="#64748b" fill="#64748b08"></rect>
+    <rect x="215" y="143" width="130" height="30" rx="7" fill="#64748b20"></rect>
+    <text x="280" y="162" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">audit_events</text>
+
+      <text x="225" y="191" font-size="11" fill="currentColor">approval_id</text>
+
+      <text x="225" y="214" font-size="11" fill="currentColor">event</text>
+
+      <text x="225" y="237" font-size="11" fill="currentColor">created_at</text>
+
+    <path d="M185 65 H215 M185 200 H215" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"></path>
+  </svg>
+```
 
 三个表分别保存审批请求、模拟退款结果和审计事件。
 
@@ -1104,6 +1311,38 @@ OK
 
 但这里的审批要求必须由可信策略引擎计算，不能由 LLM 随意填写并决定是否跳过。
 
+```svg
+<svg viewBox="0 0 350 320" width="100%">
+
+      <rect x="65" y="8" width="220" height="34" rx="6" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="175" y="30" font-size="12" text-anchor="middle" fill="currentColor">读取订单</text>
+      <path d="M175 42 v20 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="65" y="62" width="220" height="34" rx="6" fill="#2563eb12" stroke="#2563eb"></rect>
+      <text x="175" y="84" font-size="12" text-anchor="middle" fill="currentColor">验证售后政策</text>
+      <path d="M175 96 v20 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="65" y="116" width="220" height="34" rx="6" fill="#8b5cf612" stroke="#8b5cf6"></rect>
+      <text x="175" y="138" font-size="12" text-anchor="middle" fill="currentColor">生成退款建议</text>
+      <path d="M175 150 v20 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="65" y="170" width="220" height="34" rx="6" fill="#d9770612" stroke="#d97706"></rect>
+      <text x="175" y="192" font-size="12" text-anchor="middle" fill="currentColor">人工审批节点</text>
+      <path d="M175 204 v20 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="65" y="224" width="220" height="34" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+      <text x="175" y="246" font-size="12" text-anchor="middle" fill="currentColor">执行退款</text>
+      <path d="M175 258 v20 m-4 -6 l4 6 l4 -6" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="65" y="278" width="220" height="34" rx="6" fill="#0891b212" stroke="#0891b2"></rect>
+      <text x="175" y="300" font-size="12" text-anchor="middle" fill="currentColor">生成最终处理报告</text>
+
+    <path d="M285 187 H330 V215" stroke="#dc2626" fill="none"></path>
+    <text x="330" y="230" text-anchor="middle" font-size="10" fill="#dc2626">停止</text>
+    <text x="307" y="178" text-anchor="middle" font-size="10" fill="#dc2626">拒绝</text>
+  </svg>
+```
+
 当审批节点处于 WAITING_APPROVAL 状态时，所有依赖该节点的任务都不能执行。
 
 这就将上一课的 DAG 任务依赖调度与今天的人工审批机制结合了起来。
@@ -1163,6 +1402,12 @@ OK
 
 **Human-in-the-loop**
 在自主执行与人工控制之间建立可靠边界
+
+```svg
+<svg viewBox="0 0 340 25" width="100%" height="25px">
+    <path d="M170 0 V12 H85 V25 M170 12 H255 V25" stroke="currentColor" opacity=".4" fill="none"></path>
+  </svg>
+```
 
 **控制模式**
 

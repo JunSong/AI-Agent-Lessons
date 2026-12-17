@@ -92,6 +92,38 @@ license: CC-BY-NC-SA-4.0
 
 ## 三、可观测性的三大核心信号
 
+```svg
+<svg viewBox="0 0 340 240" width="100%">
+    <rect x="95" y="5" width="150" height="40" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
+    <text x="170" y="29" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">企业 Agent 服务</text>
+    <path d="M170 45 V65 H55 V85 M170 65 V85 M170 65 H285 V85" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="85" width="100" height="100" rx="6" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
+      <text x="55" y="105" font-size="12" font-weight="bold" fill="#2563eb" text-anchor="middle">Metrics</text>
+      <text x="55" y="123" font-size="11" fill="currentColor" text-anchor="middle">指标</text>
+      <text x="55" y="148" font-size="11" fill="currentColor" text-anchor="middle">失败率</text>
+      <text x="55" y="169" font-size="11" fill="currentColor" text-anchor="middle">Token 消耗</text>
+      <path d="M55 185 V200 H170 V210" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="120" y="85" width="100" height="100" rx="6" fill="#059669" fill-opacity=".07" stroke="#059669"></rect>
+      <text x="170" y="105" font-size="12" font-weight="bold" fill="#059669" text-anchor="middle">Logs</text>
+      <text x="170" y="123" font-size="11" fill="currentColor" text-anchor="middle">日志</text>
+      <text x="170" y="148" font-size="11" fill="currentColor" text-anchor="middle">异常原因</text>
+      <text x="170" y="169" font-size="11" fill="currentColor" text-anchor="middle">执行事件</text>
+      <path d="M170 185 V200 H170 V210" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="235" y="85" width="100" height="100" rx="6" fill="#7c3aed" fill-opacity=".07" stroke="#7c3aed"></rect>
+      <text x="285" y="105" font-size="12" font-weight="bold" fill="#7c3aed" text-anchor="middle">Traces</text>
+      <text x="285" y="123" font-size="11" fill="currentColor" text-anchor="middle">链路追踪</text>
+      <text x="285" y="148" font-size="11" fill="currentColor" text-anchor="middle">调用关系</text>
+      <text x="285" y="169" font-size="11" fill="currentColor" text-anchor="middle">各阶段耗时</text>
+      <path d="M285 185 V200 H170 V210" stroke="#94a3b8" fill="none"></path>
+
+    <rect x="80" y="210" width="180" height="27" rx="5" fill="#64748b" fill-opacity=".1"></rect>
+    <text x="170" y="228" font-size="12" text-anchor="middle" fill="currentColor">故障发现与根因定位</text>
+  </svg>
+```
+
 图1：Metrics、Logs、Traces 的协同关系。
 
 ### 3.1 Metrics：指标
@@ -151,6 +183,56 @@ agent_queue_depth = 32
 Agent Trace 瀑布图
 Trace ID: trace-001 · 总耗时 6.0s
 
+```svg
+<svg viewBox="0 0 340 205" width="100%">
+
+      <line x1="118" y1="20" x2="118" y2="185" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="118" y="12" font-size="9" text-anchor="middle" fill="currentColor">0s</text>
+
+      <line x1="152" y1="20" x2="152" y2="185" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="152" y="12" font-size="9" text-anchor="middle" fill="currentColor">1s</text>
+
+      <line x1="186" y1="20" x2="186" y2="185" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="186" y="12" font-size="9" text-anchor="middle" fill="currentColor">2s</text>
+
+      <line x1="220" y1="20" x2="220" y2="185" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="220" y="12" font-size="9" text-anchor="middle" fill="currentColor">3s</text>
+
+      <line x1="254" y1="20" x2="254" y2="185" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="254" y="12" font-size="9" text-anchor="middle" fill="currentColor">4s</text>
+
+      <line x1="288" y1="20" x2="288" y2="185" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="288" y="12" font-size="9" text-anchor="middle" fill="currentColor">5s</text>
+
+      <line x1="322" y1="20" x2="322" y2="185" stroke="currentColor" stroke-opacity=".1"></line>
+      <text x="322" y="12" font-size="9" text-anchor="middle" fill="currentColor">6s</text>
+
+      <text x="5" y="36" font-size="10" fill="currentColor">Agent.run</text>
+      <rect x="118" y="24" width="204" height="17" rx="3" fill="#64748b"></rect>
+      <text x="220" y="36" font-size="9" fill="#ffffff" text-anchor="middle">6s</text>
+
+      <text x="15" y="62" font-size="10" fill="currentColor">LLM.plan</text>
+      <rect x="118" y="50" width="47.599999999999994" height="17" rx="3" fill="#2563eb"></rect>
+      <text x="141.8" y="62" font-size="9" fill="#ffffff" text-anchor="middle">1.4s</text>
+
+      <text x="15" y="88" font-size="10" fill="currentColor">Tool.query</text>
+      <rect x="165.6" y="76" width="71.4" height="17" rx="3" fill="#d97706"></rect>
+      <text x="201.3" y="88" font-size="9" fill="#ffffff" text-anchor="middle">2.1s</text>
+
+      <text x="25" y="114" font-size="10" fill="currentColor">DB.select</text>
+      <rect x="172.4" y="102" width="57.8" height="17" rx="3" fill="#0891b2"></rect>
+      <text x="201.3" y="114" font-size="9" fill="#ffffff" text-anchor="middle">1.7s</text>
+
+      <text x="15" y="140" font-size="10" fill="currentColor">LLM.answer</text>
+      <rect x="237" y="128" width="74.80000000000001" height="17" rx="3" fill="#7c3aed"></rect>
+      <text x="274.4" y="140" font-size="9" fill="#ffffff" text-anchor="middle">2.2s</text>
+
+      <text x="15" y="166" font-size="10" fill="currentColor">Validate</text>
+      <rect x="311.8" y="154" width="10.2" height="17" rx="3" fill="#059669"></rect>
+
+  </svg>
+```
+
 DB.select 是 Tool.query 的子 Span，其耗时已经包含在父 Span 中，不能重复累加。
 
 未来开发多 Agent、异步 Worker 和分布式工具服务时，Trace Context 的跨服务传播会变得尤其重要。
@@ -193,6 +275,41 @@ Prometheus是一个开源监控与告警系统，它将指标以带时间戳和�
 
 典型部署采用 Pull 模式，由 Prometheus 定期从应用的指标接口抓取数据。
 
+```svg
+<svg viewBox="0 0 340 285" width="100%">
+
+      <rect x="5" y="5" width="100" height="45" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".06"></rect>
+      <text x="55" y="23" font-size="11" text-anchor="middle" fill="currentColor">Agent API</text>
+      <text x="55" y="39" font-size="10" text-anchor="middle" fill="#2563eb">/metrics</text>
+      <path d="M55 50 V75 H170 V94" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="120" y="5" width="100" height="45" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".06"></rect>
+      <text x="170" y="23" font-size="11" text-anchor="middle" fill="currentColor">Agent Worker</text>
+      <text x="170" y="39" font-size="10" text-anchor="middle" fill="#2563eb">/metrics</text>
+      <path d="M170 50 V75 H170 V94" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="235" y="5" width="100" height="45" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".06"></rect>
+      <text x="285" y="23" font-size="11" text-anchor="middle" fill="currentColor">Model Gateway</text>
+      <text x="285" y="39" font-size="10" text-anchor="middle" fill="#2563eb">/metrics</text>
+      <path d="M285 50 V75 H170 V94" stroke="#94a3b8" fill="none"></path>
+
+    <text x="178" y="87" font-size="9" fill="currentColor">定期抓取</text>
+    <rect x="80" y="94" width="180" height="55" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="170" y="115" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Prometheus</text>
+    <text x="170" y="134" font-size="11" text-anchor="middle" fill="currentColor">时间序列存储 / PromQL</text>
+    <path d="M170 149 V170 H80 V185 M170 170 H260 V185" stroke="#94a3b8" fill="none"></path>
+    <rect x="10" y="185" width="140" height="43" rx="6" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+    <text x="80" y="203" font-size="12" text-anchor="middle" fill="currentColor">Grafana</text>
+    <text x="80" y="218" font-size="10" text-anchor="middle" fill="currentColor">监控仪表盘</text>
+    <rect x="190" y="185" width="140" height="43" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".07"></rect>
+    <text x="260" y="203" font-size="12" text-anchor="middle" fill="currentColor">Alertmanager</text>
+    <text x="260" y="218" font-size="10" text-anchor="middle" fill="currentColor">告警分组与通知</text>
+    <path d="M260 228 V245" stroke="#94a3b8"></path>
+    <rect x="190" y="245" width="140" height="32" rx="5" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="260" y="265" font-size="11" text-anchor="middle" fill="currentColor">企业微信 / 邮件 / 值班</text>
+  </svg>
+```
+
 图2：典型企业 Agent 监控架构。
 
 Prometheus 负责采集、存储和计算指标；Grafana 负责可视化；Alertmanager 负责告警分组、抑制、静默及通知路由。
@@ -201,17 +318,65 @@ Prometheus 负责采集、存储和计算指标；Grafana 负责可视化；Aler
 
 **Counter · 计数器**
 
+```svg
+<svg viewBox="0 0 150 75" width="100%">
+        <path d="M10 5 V65 H145" stroke="currentColor" stroke-opacity=".2" fill="none"></path>
+        <path d="M10 60 H25 V50 H48 V35 H70 V30 H100 V15 H125 V5 H145" stroke="#2563eb" stroke-width="2" fill="none"></path>
+      </svg>
+```
+
 累计请求、Token 消耗。进程重启时可能归零。
 
 **Gauge · 仪表值**
+
+```svg
+<svg viewBox="0 0 150 75" width="100%">
+        <path d="M10 5 V65 H145" stroke="currentColor" stroke-opacity=".2" fill="none"></path>
+        <path d="M10 45 L28 20 L45 40 L60 12 L78 35 L95 50 L115 22 L145 38" stroke="#059669" stroke-width="2" fill="none"></path>
+      </svg>
+```
 
 队列长度、活跃任务数、内存使用量。
 
 **Histogram · 直方图**
 
+```svg
+<svg viewBox="0 0 150 75" width="100%">
+        <path d="M10 5 V65 H145" stroke="currentColor" stroke-opacity=".2" fill="none"></path>
+
+          <rect x="16" y="53" width="17" height="12" fill="#7c3aed" fill-opacity=".75"></rect>
+
+          <rect x="37" y="33" width="17" height="32" fill="#7c3aed" fill-opacity=".75"></rect>
+
+          <rect x="58" y="10" width="17" height="55" fill="#7c3aed" fill-opacity=".75"></rect>
+
+          <rect x="79" y="25" width="17" height="40" fill="#7c3aed" fill-opacity=".75"></rect>
+
+          <rect x="100" y="45" width="17" height="20" fill="#7c3aed" fill-opacity=".75"></rect>
+
+          <rect x="121" y="57" width="17" height="8" fill="#7c3aed" fill-opacity=".75"></rect>
+
+      </svg>
+```
+
 请求耗时分布，可用于估算 P95、P99。
 
 **Summary · 摘要**
+
+```svg
+<svg viewBox="0 0 150 75" width="100%">
+
+          <text x="2" y="17" font-size="10" fill="currentColor">P50</text>
+          <rect x="27" y="6" width="40" height="14" rx="2" fill="#0891b2" fill-opacity=".75"></rect>
+
+          <text x="2" y="41" font-size="10" fill="currentColor">P95</text>
+          <rect x="27" y="30" width="90" height="14" rx="2" fill="#0891b2" fill-opacity=".75"></rect>
+
+          <text x="2" y="65" font-size="10" fill="currentColor">P99</text>
+          <rect x="27" y="54" width="118" height="14" rx="2" fill="#0891b2" fill-opacity=".75"></rect>
+
+      </svg>
+```
 
 统计摘要；分位数支持取决于客户端实现。
 
@@ -300,6 +465,47 @@ Agent 错误预算计算器
 
 假设网关统一接入多个模型供应商，负责模型路由、Token 额度、调用统计和限流。
 
+```svg
+<svg viewBox="0 0 340 265" width="100%">
+    <rect x="85" y="5" width="170" height="33" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="26" font-size="12" text-anchor="middle" fill="currentColor">企业 Agent / 应用</text>
+    <path d="M170 38 V55" stroke="#94a3b8"></path>
+    <rect x="10" y="55" width="320" height="112" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".05"></rect>
+    <text x="170" y="74" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Model Gateway</text>
+
+      <rect x="20" y="84" width="94" height="28" rx="4" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="67" y="102" font-size="10" text-anchor="middle" fill="currentColor">身份认证</text>
+
+      <rect x="123" y="84" width="94" height="28" rx="4" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="170" y="102" font-size="10" text-anchor="middle" fill="currentColor">模型路由</text>
+
+      <rect x="226" y="84" width="94" height="28" rx="4" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="273" y="102" font-size="10" text-anchor="middle" fill="currentColor">Token额度</text>
+
+      <rect x="20" y="119" width="94" height="28" rx="4" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="67" y="137" font-size="10" text-anchor="middle" fill="currentColor">限流重试</text>
+
+      <rect x="123" y="119" width="94" height="28" rx="4" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="170" y="137" font-size="10" text-anchor="middle" fill="currentColor">用量记录</text>
+
+      <rect x="226" y="119" width="94" height="28" rx="4" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="273" y="137" font-size="10" text-anchor="middle" fill="currentColor">监控埋点</text>
+
+    <path d="M170 167 V185 H55 V200 M170 185 V200 M170 185 H285 V200" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="200" width="100" height="35" rx="5" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="55" y="222" font-size="10" text-anchor="middle" fill="currentColor">模型供应商 A</text>
+
+      <rect x="120" y="200" width="100" height="35" rx="5" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="170" y="222" font-size="10" text-anchor="middle" fill="currentColor">模型供应商 B</text>
+
+      <rect x="235" y="200" width="100" height="35" rx="5" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
+      <text x="285" y="222" font-size="10" text-anchor="middle" fill="currentColor">模型供应商 C</text>
+
+    <text x="170" y="258" font-size="11" text-anchor="middle" fill="currentColor">统一观测模型调用、额度与异常</text>
+  </svg>
+```
+
 图3：大模型网关是模型层监控的重要埋点位置。
 
 建议在网关层设计以下指标：
@@ -322,6 +528,39 @@ Agent 错误预算计算器
 **不应该将 Prometheus 作为企业 Token 额度扣减和精确计费的唯一数据来源。**
 
 Prometheus 的采集过程中可能出现抓取失败、进程重启、数据缺失等情况。其官方文档也明确区分了监控统计与要求精确性的逐请求计费场景。
+
+```svg
+<svg viewBox="0 0 340 200" width="100%">
+    <rect x="90" y="5" width="160" height="35" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">模型调用完成</text>
+    <path d="M170 40 V60 H85 V75 M170 60 H255 V75" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="75" width="155" height="115" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".05"></rect>
+      <text x="82" y="95" font-size="12" font-weight="bold" text-anchor="middle" fill="#2563eb">精确计费链路</text>
+
+        <rect x="15" y="104" width="135" height="21" rx="3" fill="#2563eb" fill-opacity=".08"></rect>
+        <text x="82" y="118" font-size="10" text-anchor="middle" fill="currentColor">持久化用量事件</text>
+
+        <rect x="15" y="131" width="135" height="21" rx="3" fill="#2563eb" fill-opacity=".08"></rect>
+        <text x="82" y="145" font-size="10" text-anchor="middle" fill="currentColor">幂等去重 / 对账</text>
+
+        <rect x="15" y="158" width="135" height="21" rx="3" fill="#2563eb" fill-opacity=".08"></rect>
+        <text x="82" y="172" font-size="10" text-anchor="middle" fill="currentColor">额度扣减</text>
+
+      <rect x="180" y="75" width="155" height="115" rx="6" stroke="#059669" fill="#059669" fill-opacity=".05"></rect>
+      <text x="257" y="95" font-size="12" font-weight="bold" text-anchor="middle" fill="#059669">运行监控链路</text>
+
+        <rect x="190" y="104" width="135" height="21" rx="3" fill="#059669" fill-opacity=".08"></rect>
+        <text x="257" y="118" font-size="10" text-anchor="middle" fill="currentColor">Prometheus Counter</text>
+
+        <rect x="190" y="131" width="135" height="21" rx="3" fill="#059669" fill-opacity=".08"></rect>
+        <text x="257" y="145" font-size="10" text-anchor="middle" fill="currentColor">趋势 / 聚合统计</text>
+
+        <rect x="190" y="158" width="135" height="21" rx="3" fill="#059669" fill-opacity=".08"></rect>
+        <text x="257" y="172" font-size="10" text-anchor="middle" fill="currentColor">告警与仪表盘</text>
+
+  </svg>
+```
 
 图4：精确计费与运行监控应当采用不同的数据保障机制。
 
@@ -352,6 +591,10 @@ Prometheus 官方最佳实践建议优先针对影响用户的故障症状进行
 ### 9.1 为什么告警需要持续时间？
 
 如果模型供应商偶尔发生一次超时，就立即通知值班人员，系统可能产生大量无意义告警。
+
+```chart
+{"chartType":"line","xKey":"time","series":[{"dataKey":"rate","label":"任务失败率","valueSuffix":"%"},{"dataKey":"threshold","label":"告警阈值","valueSuffix":"%"}],"data":[{"time":"00分","rate":1,"threshold":5},{"time":"01分","rate":2,"threshold":5},{"time":"02分","rate":8,"threshold":5},{"time":"03分","rate":2,"threshold":5},{"time":"04分","rate":1,"threshold":5},{"time":"05分","rate":6,"threshold":5},{"time":"06分","rate":7,"threshold":5},{"time":"07分","rate":8,"threshold":5},{"time":"08分","rate":7,"threshold":5},{"time":"09分","rate":9,"threshold":5},{"time":"10分","rate":8,"threshold":5}]}
+```
 
 第2分钟发生了短暂波动，不需要触发持续5分钟的告警。从第5分钟开始，异常持续存在，到第10分钟满足持续时间条件。
 
@@ -793,9 +1036,34 @@ Token 消耗
 
 **任务流量趋势**
 
+```chart
+{"chartType":"line","xKey":"time","series":[{"dataKey":"tasks","label":"每小时任务量"}],"data":[{"time":"00:00","tasks":320},{"time":"03:00","tasks":180},{"time":"06:00","tasks":480},{"time":"09:00","tasks":1850},{"time":"12:00","tasks":2300},{"time":"15:00","tasks":2100},{"time":"18:00","tasks":1750},{"time":"21:00","tasks":1100},{"time":"24:00","tasks":350}]}
+```
+
 **模型调用失败率**
 
+```chart
+{"chartType":"bar","xKey":"model","series":[{"dataKey":"rate","label":"失败率","valueSuffix":"%"}],"data":[{"model":"Model A","rate":0.8},{"model":"Model B","rate":1.2},{"model":"Model C","rate":6.5}]}
+```
+
 **任务异常分类**
+
+```svg
+<svg viewBox="0 0 120 120" width="100%">
+        <circle cx="60" cy="60" r="43" fill="none" stroke="#64748b" stroke-opacity=".1" stroke-width="20"></circle>
+
+          <circle cx="60" cy="60" r="43" pathLength="100" fill="none" stroke="#2563eb" stroke-width="20" stroke-dasharray="45 55" stroke-dashoffset="0" transform="rotate(-90 60 60)"></circle>
+
+          <circle cx="60" cy="60" r="43" pathLength="100" fill="none" stroke="#d97706" stroke-width="20" stroke-dasharray="30 70" stroke-dashoffset="-45" transform="rotate(-90 60 60)"></circle>
+
+          <circle cx="60" cy="60" r="43" pathLength="100" fill="none" stroke="#7c3aed" stroke-width="20" stroke-dasharray="15 85" stroke-dashoffset="-75" transform="rotate(-90 60 60)"></circle>
+
+          <circle cx="60" cy="60" r="43" pathLength="100" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="10 90" stroke-dashoffset="-90" transform="rotate(-90 60 60)"></circle>
+
+        <text x="60" y="57" font-size="16" font-weight="bold" text-anchor="middle" fill="currentColor">100%</text>
+        <text x="60" y="72" font-size="10" text-anchor="middle" fill="currentColor">异常分类</text>
+      </svg>
+```
 
 模型超时45%
 
@@ -812,6 +1080,41 @@ Token 消耗
 ## 十四、故障发生后如何定位？
 
 假设生产环境 Agent 的 P95 延迟突然从2秒上升到12秒。
+
+```svg
+<svg viewBox="0 0 340 330" width="100%">
+
+      <rect x="45" y="5" width="250" height="44" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".06"></rect>
+      <text x="170" y="22" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">收到 Agent 高延迟告警</text>
+      <text x="170" y="38" font-size="10" text-anchor="middle" fill="currentColor">确认影响范围</text>
+      <path d="M170 49 V59" stroke="#94a3b8"></path>
+
+      <rect x="45" y="59" width="250" height="44" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".06"></rect>
+      <text x="170" y="76" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">检查 Metrics</text>
+      <text x="170" y="92" font-size="10" text-anchor="middle" fill="currentColor">哪个模型、服务或版本异常？</text>
+      <path d="M170 103 V113" stroke="#94a3b8"></path>
+
+      <rect x="45" y="113" width="250" height="44" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".06"></rect>
+      <text x="170" y="130" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">查看慢请求 Trace</text>
+      <text x="170" y="146" font-size="10" text-anchor="middle" fill="currentColor">定位耗时最大的 Span</text>
+      <path d="M170 157 V167" stroke="#94a3b8"></path>
+
+      <rect x="45" y="167" width="250" height="44" rx="6" stroke="#0891b2" fill="#0891b2" fill-opacity=".06"></rect>
+      <text x="170" y="184" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">查询关联 Logs</text>
+      <text x="170" y="200" font-size="10" text-anchor="middle" fill="currentColor">确认超时、限流、重试等原因</text>
+      <path d="M170 211 V221" stroke="#94a3b8"></path>
+
+      <rect x="45" y="221" width="250" height="44" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".06"></rect>
+      <text x="170" y="238" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">执行受控恢复操作</text>
+      <text x="170" y="254" font-size="10" text-anchor="middle" fill="currentColor">限流、降级、切换或回滚</text>
+      <path d="M170 265 V275" stroke="#94a3b8"></path>
+
+      <rect x="45" y="275" width="250" height="44" rx="6" stroke="#059669" fill="#059669" fill-opacity=".06"></rect>
+      <text x="170" y="292" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">验证恢复与复盘</text>
+      <text x="170" y="308" font-size="10" text-anchor="middle" fill="currentColor">确认 SLI 恢复，记录根因</text>
+
+  </svg>
+```
 
 图5：企业 Agent 故障处理流程。
 

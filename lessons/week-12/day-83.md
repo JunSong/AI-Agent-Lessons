@@ -37,6 +37,43 @@ W12 Day6 · AI Agent 从零到企业实战 · 2026年12月16日
 
 这是因为 Agent 的行为不仅取决于业务代码，还取决于多个相互关联的组件。
 
+```svg
+<svg viewBox="0 0 340 310" width="100%">
+
+      <rect x="5" y="5" width="155" height="48" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="82.5" y="24" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">业务代码</text>
+      <text x="82.5" y="40" font-size="10" text-anchor="middle" fill="#64748b">Code</text>
+
+      <rect x="180" y="5" width="155" height="48" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="257.5" y="24" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">大语言模型</text>
+      <text x="257.5" y="40" font-size="10" text-anchor="middle" fill="#64748b">Model</text>
+
+      <rect x="5" y="65" width="155" height="48" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="82.5" y="84" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">提示词</text>
+      <text x="82.5" y="100" font-size="10" text-anchor="middle" fill="#64748b">Prompt</text>
+
+      <rect x="180" y="65" width="155" height="48" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="257.5" y="84" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">工具定义</text>
+      <text x="257.5" y="100" font-size="10" text-anchor="middle" fill="#64748b">Tools</text>
+
+      <rect x="5" y="125" width="155" height="48" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="82.5" y="144" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">知识库与索引</text>
+      <text x="82.5" y="160" font-size="10" text-anchor="middle" fill="#64748b">Knowledge</text>
+
+      <rect x="180" y="125" width="155" height="48" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="257.5" y="144" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">权限与策略</text>
+      <text x="257.5" y="160" font-size="10" text-anchor="middle" fill="#64748b">Policy</text>
+
+    <path d="M82 173 V187 H170 M257 173 V187 H170 V200" stroke="#94a3b8" fill="none"></path>
+    <rect x="45" y="200" width="250" height="45" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".09"></rect>
+    <text x="170" y="218" font-size="13" text-anchor="middle" fill="#7c3aed" font-weight="bold">Agent Release</text>
+    <text x="170" y="234" font-size="11" text-anchor="middle" fill="currentColor">完整、可追踪的发布版本</text>
+    <path d="M170 245 V260" stroke="#94a3b8"></path>
+    <rect x="45" y="260" width="250" height="40" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <text x="170" y="284" font-size="12" text-anchor="middle" fill="currentColor">最终用户体验与系统行为</text>
+  </svg>
+```
+
 图1：Agent 的行为由多个版本化组件共同决定。
 
 因此，企业 Agent 的发布单位不应该只是一个 Docker 镜像，而应该是一组可追踪、可复现的组件配置。
@@ -47,6 +84,75 @@ W12 Day6 · AI Agent 从零到企业实战 · 2026年12月16日
 
 **3.1 全量发布（Big Bang Deployment）**
 
+```svg
+<svg viewBox="0 0 320 120" width="100%">
+      <text x="80" y="15" font-size="11" text-anchor="middle" fill="currentColor">发布前</text>
+      <text x="240" y="15" font-size="11" text-anchor="middle" fill="currentColor">发布后</text>
+
+        <circle cx="30" cy="32" r="7" fill="#2563eb"></circle>
+        <circle cx="190" cy="32" r="7" fill="#d97706"></circle>
+
+        <circle cx="55" cy="32" r="7" fill="#2563eb"></circle>
+        <circle cx="215" cy="32" r="7" fill="#d97706"></circle>
+
+        <circle cx="80" cy="32" r="7" fill="#2563eb"></circle>
+        <circle cx="240" cy="32" r="7" fill="#d97706"></circle>
+
+        <circle cx="105" cy="32" r="7" fill="#2563eb"></circle>
+        <circle cx="265" cy="32" r="7" fill="#d97706"></circle>
+
+        <circle cx="130" cy="32" r="7" fill="#2563eb"></circle>
+        <circle cx="290" cy="32" r="7" fill="#d97706"></circle>
+
+        <circle cx="30" cy="53" r="7" fill="#2563eb"></circle>
+        <circle cx="190" cy="53" r="7" fill="#d97706"></circle>
+
+        <circle cx="55" cy="53" r="7" fill="#2563eb"></circle>
+        <circle cx="215" cy="53" r="7" fill="#d97706"></circle>
+
+        <circle cx="80" cy="53" r="7" fill="#2563eb"></circle>
+        <circle cx="240" cy="53" r="7" fill="#d97706"></circle>
+
+        <circle cx="105" cy="53" r="7" fill="#2563eb"></circle>
+        <circle cx="265" cy="53" r="7" fill="#d97706"></circle>
+
+        <circle cx="130" cy="53" r="7" fill="#2563eb"></circle>
+        <circle cx="290" cy="53" r="7" fill="#d97706"></circle>
+
+        <circle cx="30" cy="74" r="7" fill="#2563eb"></circle>
+        <circle cx="190" cy="74" r="7" fill="#d97706"></circle>
+
+        <circle cx="55" cy="74" r="7" fill="#2563eb"></circle>
+        <circle cx="215" cy="74" r="7" fill="#d97706"></circle>
+
+        <circle cx="80" cy="74" r="7" fill="#2563eb"></circle>
+        <circle cx="240" cy="74" r="7" fill="#d97706"></circle>
+
+        <circle cx="105" cy="74" r="7" fill="#2563eb"></circle>
+        <circle cx="265" cy="74" r="7" fill="#d97706"></circle>
+
+        <circle cx="130" cy="74" r="7" fill="#2563eb"></circle>
+        <circle cx="290" cy="74" r="7" fill="#d97706"></circle>
+
+        <circle cx="30" cy="95" r="7" fill="#2563eb"></circle>
+        <circle cx="190" cy="95" r="7" fill="#d97706"></circle>
+
+        <circle cx="55" cy="95" r="7" fill="#2563eb"></circle>
+        <circle cx="215" cy="95" r="7" fill="#d97706"></circle>
+
+        <circle cx="80" cy="95" r="7" fill="#2563eb"></circle>
+        <circle cx="240" cy="95" r="7" fill="#d97706"></circle>
+
+        <circle cx="105" cy="95" r="7" fill="#2563eb"></circle>
+        <circle cx="265" cy="95" r="7" fill="#d97706"></circle>
+
+        <circle cx="130" cy="95" r="7" fill="#2563eb"></circle>
+        <circle cx="290" cy="95" r="7" fill="#d97706"></circle>
+
+      <path d="M143 60 H175 L167 54 M175 60 L167 66" stroke="currentColor" fill="none"></path>
+    </svg>
+```
+
 ●旧版本
 ●新版本
 
@@ -54,13 +160,179 @@ W12 Day6 · AI Agent 从零到企业实战 · 2026年12月16日
 
 **3.2 金丝雀发布（Canary Deployment）**
 
+```svg
+<svg viewBox="0 0 320 110" width="100%">
+
+        <text x="55" y="14" font-size="11" text-anchor="middle" fill="currentColor">5%</text>
+
+          <circle cx="20" cy="32" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="37" cy="32" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="54" cy="32" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="71" cy="32" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="88" cy="32" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="20" cy="53" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="37" cy="53" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="54" cy="53" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="71" cy="53" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="88" cy="53" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="20" cy="74" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="37" cy="74" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="54" cy="74" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="71" cy="74" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="88" cy="74" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="20" cy="95" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="37" cy="95" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="54" cy="95" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="71" cy="95" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="88" cy="95" r="5.5" fill="#2563eb"></circle>
+
+        <text x="160" y="14" font-size="11" text-anchor="middle" fill="currentColor">25%</text>
+
+          <circle cx="125" cy="32" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="142" cy="32" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="159" cy="32" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="176" cy="32" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="193" cy="32" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="125" cy="53" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="142" cy="53" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="159" cy="53" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="176" cy="53" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="193" cy="53" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="125" cy="74" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="142" cy="74" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="159" cy="74" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="176" cy="74" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="193" cy="74" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="125" cy="95" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="142" cy="95" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="159" cy="95" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="176" cy="95" r="5.5" fill="#2563eb"></circle>
+
+          <circle cx="193" cy="95" r="5.5" fill="#2563eb"></circle>
+
+        <text x="265" y="14" font-size="11" text-anchor="middle" fill="currentColor">100%</text>
+
+          <circle cx="230" cy="32" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="247" cy="32" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="264" cy="32" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="281" cy="32" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="298" cy="32" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="230" cy="53" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="247" cy="53" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="264" cy="53" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="281" cy="53" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="298" cy="53" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="230" cy="74" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="247" cy="74" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="264" cy="74" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="281" cy="74" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="298" cy="74" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="230" cy="95" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="247" cy="95" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="264" cy="95" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="281" cy="95" r="5.5" fill="#d97706"></circle>
+
+          <circle cx="298" cy="95" r="5.5" fill="#d97706"></circle>
+
+    </svg>
+```
+
 先让少量用户使用新版本，观察实际运行指标，再逐步扩大流量。金丝雀发布是灰度发布的一种常见实现方式。
 
 **3.3 蓝绿部署（Blue-Green Deployment）**
 
+```svg
+<svg viewBox="0 0 320 150" width="100%">
+      <rect x="100" y="5" width="120" height="30" rx="5" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".1"></rect>
+      <text x="160" y="24" font-size="11" text-anchor="middle" fill="currentColor">流量网关</text>
+      <path d="M160 35 V52 H80 V75" stroke="#2563eb" stroke-width="2" fill="none"></path>
+      <path d="M160 52 H240 V75" stroke="#059669" stroke-dasharray="4 4" fill="none"></path>
+      <rect x="8" y="75" width="144" height="60" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".12"></rect>
+      <text x="80" y="97" font-size="13" text-anchor="middle" fill="#2563eb" font-weight="bold">Blue · V1</text>
+      <text x="80" y="118" font-size="11" text-anchor="middle" fill="currentColor">当前生产环境</text>
+      <rect x="168" y="75" width="144" height="60" rx="6" stroke="#059669" fill="#059669" fill-opacity=".12"></rect>
+      <text x="240" y="97" font-size="13" text-anchor="middle" fill="#059669" font-weight="bold">Green · V2</text>
+      <text x="240" y="118" font-size="11" text-anchor="middle" fill="currentColor">待切换环境</text>
+    </svg>
+```
+
 同时维护两个环境，新版本验证完成后切换流量。旧环境仍然保留，便于快速回滚，但需要额外资源和数据兼容设计。
 
 **3.4 影子测试（Shadow Testing）**
+
+```svg
+<svg viewBox="0 0 320 200" width="100%">
+      <rect x="100" y="5" width="120" height="30" rx="5" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".1"></rect>
+      <text x="160" y="24" font-size="11" text-anchor="middle" fill="currentColor">真实请求</text>
+      <path d="M160 35 V50 H80 V70 M160 50 H240 V70" stroke="#94a3b8" fill="none"></path>
+      <rect x="8" y="70" width="144" height="40" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="80" y="94" font-size="12" text-anchor="middle" fill="#2563eb">生产 Agent V1</text>
+      <rect x="168" y="70" width="144" height="40" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="240" y="94" font-size="12" text-anchor="middle" fill="#7c3aed">影子 Agent V2</text>
+      <path d="M80 110 V135 M240 110 V135" stroke="#94a3b8"></path>
+      <rect x="8" y="135" width="144" height="48" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="80" y="155" font-size="11" text-anchor="middle" fill="currentColor">返回真实用户</text>
+      <text x="80" y="170" font-size="10" text-anchor="middle" fill="#059669">正常业务响应</text>
+      <rect x="168" y="135" width="144" height="48" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="240" y="155" font-size="11" text-anchor="middle" fill="currentColor">仅记录评测结果</text>
+      <text x="240" y="170" font-size="10" text-anchor="middle" fill="#d97706">禁止产生业务副作用</text>
+    </svg>
+```
 
 将经过授权的请求复制给新版本进行测试，但不将新版本的结果返回用户，也不允许影子 Agent 执行真实业务写操作。
 
@@ -137,6 +409,212 @@ $$
 
 %
 
+```svg
+<svg viewBox="0 0 300 300" width="100%">
+
+      <rect x="3" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="33" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="63" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="93" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="123" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="153" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="183" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="213" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="243" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="273" y="3" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="3" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="33" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="63" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="93" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="123" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="153" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="183" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="213" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="243" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="273" y="33" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="3" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="33" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="63" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="93" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="123" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="153" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="183" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="213" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="243" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="273" y="63" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="3" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="33" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="63" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="93" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="123" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="153" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="183" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="213" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="243" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="273" y="93" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="3" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="33" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="63" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="93" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="123" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="153" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="183" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="213" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="243" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="273" y="123" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="3" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="33" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="63" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="93" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="123" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="153" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="183" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="213" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="243" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="273" y="153" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="3" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="33" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="63" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="93" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="123" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="153" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="183" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="213" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="243" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="273" y="183" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="3" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="33" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="63" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="93" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="123" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="153" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="183" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="213" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="243" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="273" y="213" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="3" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="33" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="63" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="93" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="123" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="153" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="183" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="213" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="243" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="273" y="243" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="3" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="33" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="63" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="93" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="123" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="153" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="183" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="213" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="243" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+      <rect x="273" y="273" width="24" height="24" rx="4" fill="" fill-opacity=".85"></rect>
+
+  </svg>
+```
+
 ●稳定版本 V1
 %
 
@@ -197,6 +675,50 @@ $$
 因此，Agent 的监控数据至少应能够按照发布版本、模型版本、任务类型和租户进行适当拆分，同时避免在监控标签中暴露敏感信息。
 
 ## 七、完整的 Agent 发布流程
+
+```svg
+<svg viewBox="0 0 340 475" width="100%">
+
+      <rect x="20" y="5" width="230" height="46" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="135" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">构建不可变发布版本</text>
+      <text x="135" y="39" font-size="10" text-anchor="middle" fill="#64748b">代码、模型、Prompt、策略</text>
+      <path d="M135 51 v14" stroke="#94a3b8"></path>
+
+      <rect x="20" y="65" width="230" height="46" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="135" y="83" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">离线安全与质量评测</text>
+      <text x="135" y="99" font-size="10" text-anchor="middle" fill="#64748b">安全关键项必须全部通过</text>
+      <path d="M135 111 v14" stroke="#94a3b8"></path>
+
+      <rect x="20" y="125" width="230" height="46" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="135" y="143" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">影子测试</text>
+      <text x="135" y="159" font-size="10" text-anchor="middle" fill="#64748b">不产生真实业务副作用</text>
+      <path d="M135 171 v14" stroke="#94a3b8"></path>
+
+      <rect x="20" y="185" width="230" height="46" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="135" y="203" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">内部用户试用</text>
+      <text x="135" y="219" font-size="10" text-anchor="middle" fill="#64748b">验证真实任务表现</text>
+      <path d="M135 231 v14" stroke="#94a3b8"></path>
+
+      <rect x="20" y="245" width="230" height="46" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="135" y="263" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">5% → 10% → 25% → 50%</text>
+      <text x="135" y="279" font-size="10" text-anchor="middle" fill="#64748b">分阶段灰度、观察与审批</text>
+      <path d="M135 291 v14" stroke="#94a3b8"></path>
+
+    <path d="M135 305 L205 340 L135 375 L65 340 Z" stroke="#d97706" fill="#d97706" fill-opacity=".08"></path>
+    <text x="135" y="344" font-size="12" text-anchor="middle" fill="currentColor">指标达标？</text>
+    <path d="M205 340 H280 V380" stroke="#dc2626" fill="none"></path>
+    <text x="235" y="331" font-size="10" fill="#dc2626">否</text>
+    <rect x="235" y="380" width="100" height="65" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+    <text x="285" y="400" font-size="11" text-anchor="middle" fill="#dc2626">暂停 / 回滚</text>
+    <text x="285" y="416" font-size="10" text-anchor="middle" fill="currentColor">排查根因</text>
+    <text x="285" y="432" font-size="10" text-anchor="middle" fill="currentColor">重新验收</text>
+    <path d="M135 375 V405" stroke="#059669"></path>
+    <text x="145" y="392" font-size="10" fill="#059669">是</text>
+    <rect x="20" y="405" width="205" height="50" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <text x="122" y="425" font-size="12" text-anchor="middle" fill="#059669" font-weight="bold">100% 全量发布</text>
+    <text x="122" y="442" font-size="10" text-anchor="middle" fill="currentColor">持续监控与保留回滚能力</text>
+  </svg>
+```
 
 图2：企业 Agent 分阶段发布流程。
 
@@ -376,6 +898,15 @@ PASS
 
 1000个模拟租户的实际分桶结果
 
+```svg
+<svg viewBox="0 0 120 120" width="120px">
+      <circle cx="60" cy="60" r="44" fill="none" stroke="#2563eb" stroke-width="18"></circle>
+      <circle cx="60" cy="60" r="44" fill="none" stroke="#d97706" stroke-width="18" stroke-dasharray="29.58 276.46" transform="rotate(-90 60 60)"></circle>
+      <text x="60" y="58" font-size="19" text-anchor="middle" fill="currentColor" font-weight="bold">1000</text>
+      <text x="60" y="73" font-size="10" text-anchor="middle" fill="currentColor">模拟租户</text>
+    </svg>
+```
+
 ●
 稳定版本
 
@@ -478,11 +1009,64 @@ tenant_id + task_id + operation_id
 
 常见的解决思路是 Expand-Contract 数据库迁移策略。
 
+```svg
+<svg viewBox="0 0 340 270" width="100%">
+
+      <rect x="20" y="5" width="300" height="50" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">阶段1：Expand</text>
+      <text x="170" y="42" text-anchor="middle" font-size="11" fill="#64748b">新增字段，保留旧字段</text>
+      <path d="M170 55 v15" stroke="#94a3b8"></path>
+
+      <rect x="20" y="70" width="300" height="50" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">阶段2：Migrate</text>
+      <text x="170" y="107" text-anchor="middle" font-size="11" fill="#64748b">迁移数据，新旧版本兼容</text>
+      <path d="M170 120 v15" stroke="#94a3b8"></path>
+
+      <rect x="20" y="135" width="300" height="50" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="155" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">阶段3：Switch</text>
+      <text x="170" y="172" text-anchor="middle" font-size="11" fill="#64748b">新版本逐步切换读取方式</text>
+      <path d="M170 185 v15" stroke="#94a3b8"></path>
+
+      <rect x="20" y="200" width="300" height="50" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">阶段4：Contract</text>
+      <text x="170" y="237" text-anchor="middle" font-size="11" fill="#64748b">回滚窗口结束后移除旧结构</text>
+
+  </svg>
+```
+
 图3：通过分阶段迁移保持数据库向后兼容。
 
 对于 Agent，向量数据库索引、Embedding 模型、记忆数据结构和工具 Schema 也存在类似的版本兼容问题。
 
 ## 十三、生产级回滚架构
+
+```svg
+<svg viewBox="0 0 340 350" width="100%">
+    <rect x="85" y="5" width="170" height="35" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">用户 / 企业业务系统</text>
+    <path d="M170 40 V55" stroke="#94a3b8"></path>
+    <rect x="85" y="55" width="170" height="40" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="79" font-size="12" text-anchor="middle" fill="#2563eb" font-weight="bold">Agent 流量网关</text>
+    <path d="M170 95 V110 H80 V125 M170 110 H260 V125" stroke="#94a3b8" fill="none"></path>
+    <rect x="5" y="125" width="150" height="55" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="80" y="147" font-size="12" text-anchor="middle" fill="#2563eb">Stable Agent</text>
+    <text x="80" y="165" font-size="10" text-anchor="middle" fill="currentColor">稳定版本</text>
+    <rect x="185" y="125" width="150" height="55" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="260" y="147" font-size="12" text-anchor="middle" fill="#d97706">Canary Agent</text>
+    <text x="260" y="165" font-size="10" text-anchor="middle" fill="currentColor">候选版本</text>
+    <path d="M80 180 V195 H170 M260 180 V195 H170 V210" stroke="#94a3b8" fill="none"></path>
+    <rect x="45" y="210" width="250" height="42" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="170" y="227" font-size="12" text-anchor="middle" fill="#7c3aed">监控与评测系统</text>
+    <text x="170" y="242" font-size="10" text-anchor="middle" fill="currentColor">版本维度的质量、安全、成本指标</text>
+    <path d="M170 252 V270" stroke="#94a3b8"></path>
+    <rect x="45" y="270" width="250" height="45" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+    <text x="170" y="289" font-size="12" text-anchor="middle" fill="#dc2626" font-weight="bold">Release Controller</text>
+    <text x="170" y="305" font-size="10" text-anchor="middle" fill="currentColor">暂停、回滚、人工审批</text>
+    <path d="M45 292 H0 V75 H85" stroke="#dc2626" stroke-dasharray="5 3" fill="none"></path>
+    <path d="M79 70 L85 75 L79 80" stroke="#dc2626" fill="none"></path>
+    <text x="170" y="338" font-size="10" text-anchor="middle" fill="#64748b">发布控制器根据监控结果调整流量网关</text>
+  </svg>
+```
 
 如果将今天的教学程序真正应用到企业，还需要补充持久化发布状态、分布式配置同步、监控数据采集、任务版本绑定、发布权限控制、审计日志、业务补偿和人工紧急停止开关。
 

@@ -33,6 +33,52 @@ Capstone Project，通常称为综合实践项目或毕业项目。
 
 我们的毕业项目是 **OpsAgent——企业智能运维故障分析助手**。
 
+```svg
+<svg viewBox="0 0 340 300" width="100%">
+
+      <rect x="5" y="5" width="100" height="58" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="55" y="29" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3aed">LLM</text>
+      <text x="55" y="47" text-anchor="middle" font-size="11" fill="currentColor">语言理解</text>
+
+      <rect x="120" y="5" width="100" height="58" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="29" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">RAG</text>
+      <text x="170" y="47" text-anchor="middle" font-size="11" fill="currentColor">知识检索</text>
+
+      <rect x="235" y="5" width="100" height="58" rx="6" fill="#0891b2" fill-opacity=".08" stroke="#0891b2"></rect>
+      <text x="285" y="29" text-anchor="middle" font-size="12" font-weight="bold" fill="#0891b2">Tools</text>
+      <text x="285" y="47" text-anchor="middle" font-size="11" fill="currentColor">业务工具</text>
+
+      <rect x="5" y="77" width="100" height="58" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="55" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3aed">Memory</text>
+      <text x="55" y="119" text-anchor="middle" font-size="11" fill="currentColor">任务记忆</text>
+
+      <rect x="120" y="77" width="100" height="58" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">Workflow</text>
+      <text x="170" y="119" text-anchor="middle" font-size="11" fill="currentColor">任务编排</text>
+
+      <rect x="235" y="77" width="100" height="58" rx="6" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="285" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">Security</text>
+      <text x="285" y="119" text-anchor="middle" font-size="11" fill="currentColor">权限控制</text>
+
+      <rect x="5" y="149" width="100" height="58" rx="6" fill="#059669" fill-opacity=".08" stroke="#059669"></rect>
+      <text x="55" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">Evaluation</text>
+      <text x="55" y="191" text-anchor="middle" font-size="11" fill="currentColor">系统评测</text>
+
+      <rect x="120" y="149" width="100" height="58" rx="6" fill="#0891b2" fill-opacity=".08" stroke="#0891b2"></rect>
+      <text x="170" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#0891b2">Trace</text>
+      <text x="170" y="191" text-anchor="middle" font-size="11" fill="currentColor">可观测性</text>
+
+      <rect x="235" y="149" width="100" height="58" rx="6" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="285" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">HITL</text>
+      <text x="285" y="191" text-anchor="middle" font-size="11" fill="currentColor">人工审核</text>
+
+    <path d="M55 207 V222 H285 V207 M170 207 V240" stroke="#94a3b8" fill="none"></path>
+    <rect x="35" y="240" width="270" height="52" rx="7" stroke="#059669" fill="#059669" fill-opacity=".09"></rect>
+    <text x="170" y="261" font-size="17" font-weight="bold" fill="#059669" text-anchor="middle">OpsAgent</text>
+    <text x="170" y="279" font-size="11" fill="currentColor" text-anchor="middle">企业智能运维故障分析系统</text>
+  </svg>
+```
+
 图1：将独立知识点整合为企业 Agent 系统。部分组件将在后续生产化过程中完善。
 
 对于有软件开发经验的你而言，这个阶段尤其重要。学习 Agent 并不是学习如何调用某个框架，而是学习如何设计一个包含概率性模型组件、同时具备确定性工程约束的软件系统。
@@ -67,6 +113,61 @@ Capstone Project，通常称为综合实践项目或毕业项目。
 
 系统需要完成身份校验、数据收集、报告生成、证据验证和人工审核。
 
+```svg
+<svg viewBox="0 0 340 540" width="100%">
+
+      <rect x="50" y="5" width="240" height="45" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#64748b">运维工程师提交任务</text>
+      <text x="170" y="39" text-anchor="middle" font-size="10" fill="currentColor">自然语言 + 服务标识</text>
+
+      <rect x="50" y="65" width="240" height="45" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="170" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">身份认证与授权</text>
+      <text x="170" y="99" text-anchor="middle" font-size="10" fill="currentColor">Tenant / RBAC</text>
+
+      <rect x="50" y="125" width="240" height="45" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="170" y="143" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">创建任务与 Trace ID</text>
+      <text x="170" y="159" text-anchor="middle" font-size="10" fill="currentColor">初始化任务状态</text>
+
+      <rect x="50" y="185" width="240" height="45" rx="6" stroke="#0891b2" fill="#0891b2" fill-opacity=".08"></rect>
+      <text x="170" y="203" text-anchor="middle" font-size="12" font-weight="bold" fill="#0891b2">收集业务证据</text>
+      <text x="170" y="219" text-anchor="middle" font-size="10" fill="currentColor">知识库 / 工单 / 监控</text>
+
+      <rect x="50" y="245" width="240" height="45" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="170" y="263" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3aed">模型生成分析报告</text>
+      <text x="170" y="279" text-anchor="middle" font-size="10" fill="currentColor">Model Adapter</text>
+
+      <rect x="50" y="305" width="240" height="45" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="170" y="323" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">结构与证据校验</text>
+      <text x="170" y="339" text-anchor="middle" font-size="10" fill="currentColor">Output Validator</text>
+
+      <rect x="50" y="385" width="240" height="45" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="170" y="403" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">等待人工审核</text>
+      <text x="170" y="419" text-anchor="middle" font-size="10" fill="currentColor">Human-in-the-loop</text>
+
+      <rect x="50" y="465" width="240" height="45" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="170" y="483" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">报告审核完成</text>
+      <text x="170" y="499" text-anchor="middle" font-size="10" fill="currentColor">不自动修改生产系统</text>
+
+      <path d="M170 50 v15" stroke="#94a3b8"></path>
+
+      <path d="M170 110 v15" stroke="#94a3b8"></path>
+
+      <path d="M170 170 v15" stroke="#94a3b8"></path>
+
+      <path d="M170 230 v15" stroke="#94a3b8"></path>
+
+      <path d="M170 290 v15" stroke="#94a3b8"></path>
+
+      <path d="M170 350 v35" stroke="#94a3b8"></path>
+
+      <path d="M170 430 v35" stroke="#94a3b8"></path>
+
+    <path d="M290 327 H325 V267 H290" stroke="#d97706" fill="none" stroke-dasharray="4 3"></path>
+    <text x="314" y="301" font-size="9" text-anchor="middle" fill="#d97706">重试</text>
+    <text x="170" y="532" text-anchor="middle" font-size="10" fill="currentColor">权限失败或重试耗尽时终止任务</text>
+  </svg>
+```
+
 图2：OpsAgent 端到端业务处理流程。
 
 需要注意的是，今天的教学原型采用固定工作流，模型只负责报告生成，并不拥有自由选择和执行任意工具的能力。
@@ -76,6 +177,51 @@ Capstone Project，通常称为综合实践项目或毕业项目。
 ## 四、企业 Agent 的技术架构
 
 ### 4.1 目标架构
+
+```svg
+<svg viewBox="0 0 360 490" width="100%">
+    <rect x="60" y="5" width="240" height="40" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="180" y="30" text-anchor="middle" font-size="12" fill="currentColor">Web / CLI / 企业业务入口</text>
+    <path d="M180 45 V62" stroke="#94a3b8"></path>
+    <rect x="25" y="62" width="310" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="180" y="81" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">Application Layer</text>
+    <text x="180" y="98" text-anchor="middle" font-size="10" fill="currentColor">API / 身份认证 / 请求校验</text>
+    <path d="M180 110 V127" stroke="#94a3b8"></path>
+    <rect x="25" y="127" width="310" height="68" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="180" y="149" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">Agent Runtime</text>
+    <text x="180" y="168" text-anchor="middle" font-size="11" fill="currentColor">任务编排 · 状态机 · 重试控制</text>
+    <text x="180" y="183" text-anchor="middle" font-size="10" fill="currentColor">证据校验 · 人工审核</text>
+    <path d="M180 195 V215 H57 V235 M180 215 H303 V235 M180 215 V235" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="3" y="235" width="108" height="58" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="57" y="258" text-anchor="middle" font-size="10" font-weight="bold" fill="#7c3aed">Model Adapter</text>
+      <text x="57" y="277" text-anchor="middle" font-size="11" fill="currentColor">模型接口</text>
+
+      <rect x="126" y="235" width="108" height="58" rx="5" stroke="#0891b2" fill="#0891b2" fill-opacity=".08"></rect>
+      <text x="180" y="258" text-anchor="middle" font-size="10" font-weight="bold" fill="#0891b2">Tool Gateway</text>
+      <text x="180" y="277" text-anchor="middle" font-size="11" fill="currentColor">工具执行</text>
+
+      <rect x="249" y="235" width="108" height="58" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="303" y="258" text-anchor="middle" font-size="10" font-weight="bold" fill="#2563eb">Task Store</text>
+      <text x="303" y="277" text-anchor="middle" font-size="11" fill="currentColor">状态存储</text>
+
+    <path d="M57 293 V320 M180 293 V320 M303 293 V320" stroke="#94a3b8"></path>
+
+      <rect x="3" y="320" width="108" height="43" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="57" y="346" text-anchor="middle" font-size="10" fill="currentColor">LLM / Mock</text>
+
+      <rect x="126" y="320" width="108" height="43" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="180" y="346" text-anchor="middle" font-size="10" fill="currentColor">KB / SQL / API</text>
+
+      <rect x="249" y="320" width="108" height="43" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="303" y="346" text-anchor="middle" font-size="10" fill="currentColor">SQLite / DB</text>
+
+    <rect x="25" y="390" width="310" height="38" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="180" y="414" text-anchor="middle" font-size="12" fill="#d97706">Security · 权限 / 隔离 / 安全策略</text>
+    <rect x="25" y="438" width="310" height="38" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <text x="180" y="462" text-anchor="middle" font-size="12" fill="#059669">Observability · 日志 / Trace / 评测</text>
+  </svg>
+```
 
 图3：OpsAgent 生产化目标架构，并非本课所有组件均已实现。
 
@@ -105,6 +251,44 @@ Agent 开发并没有使这些传统工程能力失去价值，反而更加依�
 这种方式可以用于简单实验，但是在企业系统中，你必须能够回答以下问题：任务执行到了哪一步？失败后能否重试？用户是否已经审核？重复审核会发生什么？程序重启后能否恢复？
 
 状态机可以为这些问题提供明确的工程约束。
+
+```svg
+<svg viewBox="0 0 340 365" width="100%">
+
+      <rect x="70" y="5" width="200" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+      <text x="170" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">COLLECTING</text>
+      <text x="170" y="41" text-anchor="middle" font-size="11" fill="currentColor">收集证据</text>
+
+      <rect x="70" y="75" width="200" height="48" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+      <text x="170" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3aed">DRAFTING</text>
+      <text x="170" y="111" text-anchor="middle" font-size="11" fill="currentColor">生成与校验报告</text>
+
+      <rect x="70" y="165" width="200" height="48" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="170" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">PENDING_REVIEW</text>
+      <text x="170" y="201" text-anchor="middle" font-size="11" fill="currentColor">等待人工审核</text>
+
+    <path d="M170 53 V75 M170 123 V165" stroke="#94a3b8"></path>
+    <path d="M270 99 H325 V60 H270 V75" stroke="#d97706" fill="none" stroke-dasharray="4 3"></path>
+    <text x="300" y="50" text-anchor="middle" font-size="10" fill="#d97706">有限重试</text>
+    <path d="M70 29 H35 V260 M70 99 H35" stroke="#dc2626" fill="none" stroke-dasharray="4 3"></path>
+    <path d="M170 213 V237 H115 V260 M170 237 H265 V260" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="3" y="260" width="64" height="48" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+      <text x="35" y="279" font-size="10" font-weight="bold" text-anchor="middle" fill="#dc2626">FAILED</text>
+      <text x="35" y="296" font-size="11" text-anchor="middle" fill="currentColor">失败</text>
+
+      <rect x="75" y="260" width="80" height="48" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="115" y="279" font-size="10" font-weight="bold" text-anchor="middle" fill="#059669">APPROVED</text>
+      <text x="115" y="296" font-size="11" text-anchor="middle" fill="currentColor">通过</text>
+
+      <rect x="225" y="260" width="110" height="48" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+      <text x="280" y="279" font-size="10" font-weight="bold" text-anchor="middle" fill="#dc2626">REJECTED</text>
+      <text x="280" y="296" font-size="11" text-anchor="middle" fill="currentColor">驳回</text>
+
+    <text x="170" y="332" font-size="11" text-anchor="middle" fill="currentColor">权限拒绝进入独立 DENIED 终态</text>
+    <text x="170" y="350" font-size="11" text-anchor="middle" fill="currentColor">终态禁止重复审核</text>
+  </svg>
+```
 
 图4：本课任务状态转换模型。
 
@@ -162,6 +346,28 @@ OpsAgent 执行模拟器
 如果业务代码直接依赖某家模型厂商的 SDK，那么切换模型时，可能需要修改大量业务逻辑。
 
 更合理的设计是定义统一的模型接口。
+
+```svg
+<svg viewBox="0 0 340 210" width="100%">
+    <rect x="65" y="5" width="210" height="38" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="28" font-size="12" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+    <path d="M170 43 V63" stroke="#94a3b8"></path>
+    <rect x="40" y="63" width="260" height="48" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="170" y="82" font-size="12" font-weight="bold" text-anchor="middle" fill="#7c3aed">统一模型接口</text>
+    <text x="170" y="99" font-size="10" text-anchor="middle" fill="currentColor">model(question, evidence)</text>
+    <path d="M170 111 V132 H55 V150 M170 132 H285 V150 M170 132 V150" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="4" y="150" width="106" height="45" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="57" y="177" text-anchor="middle" font-size="11" fill="currentColor">Mock Model</text>
+
+      <rect x="117" y="150" width="106" height="45" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="170" y="177" text-anchor="middle" font-size="11" fill="currentColor">云端模型</text>
+
+      <rect x="230" y="150" width="106" height="45" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+      <text x="283" y="177" text-anchor="middle" font-size="11" fill="currentColor">本地模型</text>
+
+  </svg>
+```
 
 图5：通过统一接口降低模型与业务逻辑之间的耦合。
 
@@ -584,6 +790,24 @@ def test_forged(self):
 ## 十一、人工审核不等于自动执行
 
 企业 Agent 中一个非常容易出现的设计错误，是将报告审核通过和生产操作授权混为一谈。
+
+```svg
+<svg viewBox="0 0 340 240" width="100%">
+    <rect x="65" y="5" width="210" height="40" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="170" y="29" text-anchor="middle" font-size="12" fill="currentColor">Agent 生成故障报告</text>
+    <path d="M170 45 V65" stroke="#94a3b8"></path>
+    <rect x="65" y="65" width="210" height="40" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <text x="170" y="89" text-anchor="middle" font-size="12" fill="#059669">人工审核报告</text>
+    <path d="M170 105 V130 H80 V150 M170 130 H260 V150" stroke="#94a3b8" fill="none"></path>
+    <rect x="5" y="150" width="150" height="65" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
+    <text x="80" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">允许</text>
+    <text x="80" y="192" text-anchor="middle" font-size="11" fill="currentColor">发布已审核报告</text>
+    <rect x="185" y="150" width="150" height="65" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+    <text x="260" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">不自动允许</text>
+    <text x="260" y="192" text-anchor="middle" font-size="11" fill="currentColor">重启数据库等操作</text>
+    <text x="170" y="234" font-size="10" text-anchor="middle" fill="currentColor">生产变更必须经过独立授权流程</text>
+  </svg>
+```
 
 图6：报告审核与生产变更授权是两个不同的安全边界。
 

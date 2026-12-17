@@ -794,6 +794,10 @@ Tokens
 
 例如，下面是一组构造的100条评测数据：
 
+```chart
+{"chartType":"bar","xKey":"category","series":[{"dataKey":"count","label":"测试样本数"}],"data":[{"category":"正常问答","count":40},{"category":"无证据问题","count":20},{"category":"权限隔离","count":15},{"category":"过期知识","count":10},{"category":"证据冲突","count":10},{"category":"恶意输入","count":5}]}
+```
+
 企业可以根据自己的业务场景建立评测集，重点关注以下指标。
 
 | 指标 | 含义 |
@@ -855,6 +859,12 @@ RAG 主要解决的是知识获取问题，Agent 主要解决的是任务执行�
 ## 十六、第五周知识体系总结
 
 **企业知识库与 RAG**
+
+```svg
+<svg viewBox="0 0 340 25" width="100%" height="25px">
+    <path d="M170 0 V12 H85 V25 M170 12 H255 V25" stroke="currentColor" opacity=".45" fill="none"></path>
+  </svg>
+```
 
 **知识表示**
 

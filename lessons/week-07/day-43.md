@@ -65,9 +65,59 @@ if result.valid:
 
 **传统函数调用**
 
+```svg
+<svg viewBox="0 0 155 230" width="100%">
+
+            <rect x="10" y="5" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
+            <text x="77.5" y="24" text-anchor="middle" font-size="11" fill="currentColor">提取报销信息</text>
+            <path d="M77.5 35 v15 m-4 -5 l4 5 4 -5" stroke="#94a3b8" fill="none"></path>
+
+            <rect x="10" y="50" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
+            <text x="77.5" y="69" text-anchor="middle" font-size="11" fill="currentColor">查询报销政策</text>
+            <path d="M77.5 80 v15 m-4 -5 l4 5 4 -5" stroke="#94a3b8" fill="none"></path>
+
+            <rect x="10" y="95" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
+            <text x="77.5" y="114" text-anchor="middle" font-size="11" fill="currentColor">校验报销金额</text>
+            <path d="M77.5 125 v15 m-4 -5 l4 5 4 -5" stroke="#94a3b8" fill="none"></path>
+
+            <rect x="10" y="140" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
+            <text x="77.5" y="159" text-anchor="middle" font-size="11" fill="currentColor">等待审批</text>
+            <path d="M77.5 170 v15 m-4 -5 l4 5 4 -5" stroke="#94a3b8" fill="none"></path>
+
+            <rect x="10" y="185" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
+            <text x="77.5" y="204" text-anchor="middle" font-size="11" fill="currentColor">创建报销单</text>
+
+        </svg>
+```
+
 控制逻辑分散在业务代码中。
 
 **工作流编排**
+
+```svg
+<svg viewBox="0 0 155 230" width="100%">
+          <rect x="5" y="5" width="145" height="40" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
+          <text x="77.5" y="21" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Orchestrator</text>
+          <text x="77.5" y="35" font-size="10" text-anchor="middle" fill="currentColor">统一调度与状态管理</text>
+
+            <rect x="20" y="65" width="115" height="28" rx="5" fill="#16a34a12" stroke="#16a34a"></rect>
+            <text x="77.5" y="83" font-size="11" text-anchor="middle" fill="currentColor">任务依赖</text>
+            <path d="M12 45 V79 H20" fill="none" stroke="#94a3b8"></path>
+
+            <rect x="20" y="105" width="115" height="28" rx="5" fill="#16a34a12" stroke="#16a34a"></rect>
+            <text x="77.5" y="123" font-size="11" text-anchor="middle" fill="currentColor">失败重试</text>
+            <path d="M12 45 V119 H20" fill="none" stroke="#94a3b8"></path>
+
+            <rect x="20" y="145" width="115" height="28" rx="5" fill="#16a34a12" stroke="#16a34a"></rect>
+            <text x="77.5" y="163" font-size="11" text-anchor="middle" fill="currentColor">人工审批</text>
+            <path d="M12 45 V159 H20" fill="none" stroke="#94a3b8"></path>
+
+            <rect x="20" y="185" width="115" height="28" rx="5" fill="#16a34a12" stroke="#16a34a"></rect>
+            <text x="77.5" y="203" font-size="11" text-anchor="middle" fill="currentColor">断点恢复</text>
+            <path d="M12 45 V199 H20" fill="none" stroke="#94a3b8"></path>
+
+        </svg>
+```
 
 控制逻辑由独立的编排层统一管理。
 
@@ -146,6 +196,28 @@ Workflow Orchestration 是指根据预先定义或运行时生成的任务关系
 
 当三个员工分别提交报销申请时，就会产生三个独立的工作流实例。
 
+```svg
+<svg viewBox="0 0 350 190" width="100%">
+    <rect x="75" y="5" width="200" height="50" rx="6" fill="#2563eb12" stroke="#2563eb"></rect>
+    <text x="175" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">expense_approval v1</text>
+    <text x="175" y="42" text-anchor="middle" font-size="11" fill="currentColor">工作流定义</text>
+    <path d="M175 55 V80 H60 V105 M175 80 V105 M175 80 H290 V105" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="105" width="110" height="65" rx="6" stroke="#2563eb" fill="#2563eb10"></rect>
+      <text x="60" y="128" font-size="12" text-anchor="middle" fill="currentColor">实例 A</text>
+      <text x="60" y="150" font-size="10" text-anchor="middle" fill="#2563eb">RUNNING</text>
+
+      <rect x="120" y="105" width="110" height="65" rx="6" stroke="#d97706" fill="#d9770610"></rect>
+      <text x="175" y="128" font-size="12" text-anchor="middle" fill="currentColor">实例 B</text>
+      <text x="175" y="150" font-size="10" text-anchor="middle" fill="#d97706">WAITING</text>
+
+      <rect x="235" y="105" width="110" height="65" rx="6" stroke="#16a34a" fill="#16a34a10"></rect>
+      <text x="290" y="128" font-size="12" text-anchor="middle" fill="currentColor">实例 C</text>
+      <text x="290" y="150" font-size="10" text-anchor="middle" fill="#16a34a">SUCCEEDED</text>
+
+  </svg>
+```
+
 定义可以被多个实例复用，但每个实例拥有独立的输入、执行状态和输出结果。
 
 这也意味着，当我们升级工作流定义时，需要考虑已经运行中的旧实例应该继续使用旧版本，还是迁移至新版本。
@@ -158,17 +230,70 @@ Workflow Orchestration 是指根据预先定义或运行时生成的任务关系
 
 ### 4.1 顺序执行（Sequence）
 
+```svg
+<svg viewBox="0 0 350 85" width="100%">
+
+      <rect x="5" y="20" width="100" height="40" rx="6" stroke="#2563eb" fill="#2563eb10"></rect>
+      <text x="55" y="44" text-anchor="middle" font-size="12" fill="currentColor">信息提取</text>
+      <path d="M105 40 h20 m-5 -4 l5 4 -5 4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="125" y="20" width="100" height="40" rx="6" stroke="#2563eb" fill="#2563eb10"></rect>
+      <text x="175" y="44" text-anchor="middle" font-size="12" fill="currentColor">数据校验</text>
+      <path d="M225 40 h20 m-5 -4 l5 4 -5 4" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="245" y="20" width="100" height="40" rx="6" stroke="#2563eb" fill="#2563eb10"></rect>
+      <text x="295" y="44" text-anchor="middle" font-size="12" fill="currentColor">结果生成</text>
+
+  </svg>
+```
+
 任务 B 必须等待任务 A 成功完成后才能执行。
 
 这是最简单的工作流，也是后续所有复杂编排结构的基础。
 
 ### 4.2 条件分支（Conditional Branch）
 
+```svg
+<svg viewBox="0 0 350 190" width="100%">
+    <path d="M175 5 L270 50 L175 95 L80 50 Z" stroke="#d97706" fill="#d9770610"></path>
+    <text x="175" y="47" font-size="12" text-anchor="middle" fill="currentColor">报销金额</text>
+    <text x="175" y="63" font-size="11" text-anchor="middle" fill="currentColor">超过5000元？</text>
+    <path d="M80 50 H65 V125 M270 50 H285 V125" stroke="#94a3b8" fill="none"></path>
+    <text x="45" y="90" font-size="11" fill="currentColor">否</text>
+    <text x="295" y="90" font-size="11" fill="currentColor">是</text>
+    <rect x="5" y="125" width="120" height="42" rx="6" stroke="#2563eb" fill="#2563eb10"></rect>
+    <rect x="225" y="125" width="120" height="42" rx="6" stroke="#8b5cf6" fill="#8b5cf610"></rect>
+    <text x="65" y="150" font-size="12" text-anchor="middle" fill="currentColor">主管审批</text>
+    <text x="285" y="150" font-size="12" text-anchor="middle" fill="currentColor">主管＋财务审批</text>
+  </svg>
+```
+
 根据任务数据选择不同的执行路径。
 
 企业场景中的金额阈值、权限等级等规则，应由确定性代码或策略系统进行判断，而不是让模型自由决定。
 
 ### 4.3 并行执行（Parallel）
+
+```svg
+<svg viewBox="0 0 350 190" width="100%">
+    <rect x="115" y="5" width="120" height="32" rx="5" stroke="#2563eb" fill="#2563eb10"></rect>
+    <text x="175" y="25" text-anchor="middle" font-size="12" fill="currentColor">开始查询</text>
+    <path d="M175 37 V55 H55 V75 M175 55 V75 M175 55 H295 V75" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="75" width="100" height="35" rx="5" stroke="#0891b2" fill="#0891b210"></rect>
+      <text x="55" y="97" font-size="11" text-anchor="middle" fill="currentColor">员工信息</text>
+
+      <rect x="125" y="75" width="100" height="35" rx="5" stroke="#0891b2" fill="#0891b210"></rect>
+      <text x="175" y="97" font-size="11" text-anchor="middle" fill="currentColor">报销政策</text>
+
+      <rect x="245" y="75" width="100" height="35" rx="5" stroke="#0891b2" fill="#0891b210"></rect>
+      <text x="295" y="97" font-size="11" text-anchor="middle" fill="currentColor">预算余额</text>
+
+    <path d="M55 110 V130 H175 V150 M175 110 V150 M295 110 V130 H175" stroke="#94a3b8" fill="none"></path>
+    <rect x="115" y="150" width="120" height="32" rx="5" stroke="#16a34a" fill="#16a34a10"></rect>
+    <text x="175" y="170" text-anchor="middle" font-size="12" fill="currentColor">汇总结果</text>
+  </svg>
+```
 
 如果多个任务不存在数据依赖，就可以考虑并发执行，以降低整体等待时间。
 
@@ -178,6 +303,22 @@ Workflow Orchestration 是指根据预先定义或运行时生成的任务关系
 
 ### 4.4 循环执行（Loop）
 
+```svg
+<svg viewBox="0 0 350 200" width="100%">
+    <rect x="105" y="5" width="140" height="35" rx="6" stroke="#2563eb" fill="#2563eb10"></rect>
+    <text x="175" y="27" font-size="12" text-anchor="middle" fill="currentColor">模型生成报告</text>
+    <path d="M175 40 V60" stroke="#94a3b8"></path>
+    <path d="M175 60 L250 100 L175 140 L100 100 Z" stroke="#d97706" fill="#d9770610"></path>
+    <text x="175" y="104" font-size="12" text-anchor="middle" fill="currentColor">质量达标？</text>
+    <path d="M250 100 H305 V22 H245" stroke="#d97706" fill="none" stroke-dasharray="4 3"></path>
+    <text x="279" y="88" font-size="11" fill="currentColor">否</text>
+    <path d="M175 140 V160" stroke="#94a3b8"></path>
+    <text x="190" y="153" font-size="10" fill="currentColor">是</text>
+    <rect x="105" y="160" width="140" height="32" rx="6" stroke="#16a34a" fill="#16a34a10"></rect>
+    <text x="175" y="180" font-size="12" text-anchor="middle" fill="currentColor">输出报告</text>
+  </svg>
+```
+
 循环结构常用于 Agent 的自我修正、反复检索和质量评估。
 
 需要设置明确的终止条件，例如最大迭代次数、最大 Token 消耗、最大执行时间以及质量阈值。
@@ -185,6 +326,22 @@ Workflow Orchestration 是指根据预先定义或运行时生成的任务关系
 否则，Agent 可能陷入无法结束的循环。
 
 ### 4.5 人工介入（Human-in-the-loop）
+
+```svg
+<svg viewBox="0 0 350 120" width="100%">
+    <rect x="5" y="35" width="95" height="45" rx="6" stroke="#2563eb" fill="#2563eb10"></rect>
+    <text x="52" y="53" font-size="11" text-anchor="middle" fill="currentColor">生成方案</text>
+    <text x="52" y="68" font-size="9" text-anchor="middle" fill="currentColor">Agent</text>
+    <rect x="120" y="20" width="110" height="75" rx="6" stroke="#d97706" fill="#d9770610"></rect>
+    <text x="175" y="43" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">暂停执行</text>
+    <text x="175" y="60" font-size="11" text-anchor="middle" fill="currentColor">持久化状态</text>
+    <text x="175" y="77" font-size="11" text-anchor="middle" fill="currentColor">等待人工审批</text>
+    <rect x="250" y="35" width="95" height="45" rx="6" stroke="#16a34a" fill="#16a34a10"></rect>
+    <text x="297" y="53" font-size="11" text-anchor="middle" fill="currentColor">恢复执行</text>
+    <text x="297" y="68" font-size="9" text-anchor="middle" fill="currentColor">Executor</text>
+    <path d="M100 57 H120 M230 57 H250" stroke="#94a3b8" fill="none"></path>
+  </svg>
+```
 
 真正的人工介入，不应该让一个线程或者 HTTP 请求一直等待用户审批。
 
@@ -203,6 +360,32 @@ DAG 的全称是 Directed Acyclic Graph。
 ### 5.1 一个具体的例子
 
 假设我们需要生成企业经营分析报告。
+
+```svg
+<svg viewBox="0 0 350 285" width="100%">
+    <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+      <path d="M175 40 V60 H60 V85 M175 60 V85 M175 60 H290 V85"></path>
+      <path d="M60 125 V145 H175 V165 M175 125 V165 M290 125 V145 H175"></path>
+      <path d="M175 205 V240"></path>
+    </g>
+    <rect x="115" y="5" width="120" height="35" rx="5" stroke="#2563eb" fill="#2563eb12"></rect>
+    <text x="175" y="27" font-size="12" text-anchor="middle" fill="currentColor">A · 接收任务</text>
+
+      <rect x="5" y="85" width="110" height="40" rx="5" stroke="#0891b2" fill="#0891b212"></rect>
+      <text x="60" y="109" font-size="11" text-anchor="middle" fill="currentColor">B · 销售数据</text>
+
+      <rect x="120" y="85" width="110" height="40" rx="5" stroke="#0891b2" fill="#0891b212"></rect>
+      <text x="175" y="109" font-size="11" text-anchor="middle" fill="currentColor">C · 成本数据</text>
+
+      <rect x="235" y="85" width="110" height="40" rx="5" stroke="#0891b2" fill="#0891b212"></rect>
+      <text x="290" y="109" font-size="11" text-anchor="middle" fill="currentColor">D · 客户数据</text>
+
+    <rect x="105" y="165" width="140" height="40" rx="5" stroke="#8b5cf6" fill="#8b5cf612"></rect>
+    <text x="175" y="189" font-size="12" text-anchor="middle" fill="currentColor">E · LLM 分析</text>
+    <rect x="105" y="240" width="140" height="35" rx="5" stroke="#16a34a" fill="#16a34a12"></rect>
+    <text x="175" y="262" font-size="12" text-anchor="middle" fill="currentColor">F · 生成报告</text>
+  </svg>
+```
 
 节点依赖关系如下：
 
@@ -265,17 +448,80 @@ DAG 不是工作流编排的唯一形式。工作流还可以使用状态机、�
 
 **模式一：工作流调用 Agent**
 
+```svg
+<svg viewBox="0 0 350 105" width="100%">
+
+      <rect x="5" y="30" width="100" height="40" rx="5" stroke="#64748b" fill="#64748b12"></rect>
+      <text x="55" y="54" font-size="12" text-anchor="middle" fill="currentColor">读取数据</text>
+
+      <rect x="125" y="30" width="100" height="40" rx="5" stroke="#8b5cf6" fill="#8b5cf612"></rect>
+      <text x="175" y="54" font-size="12" text-anchor="middle" fill="currentColor">Agent 分析</text>
+
+      <rect x="245" y="30" width="100" height="40" rx="5" stroke="#d97706" fill="#d9770612"></rect>
+      <text x="295" y="54" font-size="12" text-anchor="middle" fill="currentColor">人工审核</text>
+
+    <path d="M105 50 H125 M225 50 H245" stroke="#94a3b8"></path>
+    <rect x="1" y="5" width="348" height="95" rx="7" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"></rect>
+    <text x="175" y="90" text-anchor="middle" font-size="10" fill="currentColor">Workflow 控制整个执行路径</text>
+  </svg>
+```
+
 适用于财务、审批、报表等流程相对明确的业务。
 
 ---
 
 **模式二：Agent 调用工作流**
 
+```svg
+<svg viewBox="0 0 350 145" width="100%">
+    <rect x="105" y="5" width="140" height="35" rx="6" stroke="#8b5cf6" fill="#8b5cf612"></rect>
+    <text x="175" y="27" text-anchor="middle" font-size="12" fill="currentColor">Agent 决策</text>
+    <path d="M175 40 V60 H60 V80 M175 60 V80 M175 60 H290 V80" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="80" width="110" height="40" rx="5" stroke="#2563eb" fill="#2563eb10"></rect>
+      <text x="60" y="104" font-size="11" text-anchor="middle" fill="currentColor">查询订单流程</text>
+
+      <rect x="120" y="80" width="110" height="40" rx="5" stroke="#2563eb" fill="#2563eb10"></rect>
+      <text x="175" y="104" font-size="11" text-anchor="middle" fill="currentColor">申请退款流程</text>
+
+      <rect x="235" y="80" width="110" height="40" rx="5" stroke="#2563eb" fill="#2563eb10"></rect>
+      <text x="290" y="104" font-size="11" text-anchor="middle" fill="currentColor">创建工单流程</text>
+
+  </svg>
+```
+
 适用于需要理解自然语言，并在多个受控业务流程之间选择的场景。
 
 ---
 
 **模式三：工作流与 Agent 混合编排**
+
+```svg
+<svg viewBox="0 0 350 160" width="100%">
+    <rect x="5" y="5" width="340" height="150" rx="8" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"></rect>
+
+      <rect x="20" y="25" width="90" height="35" rx="5" stroke="#64748b" fill="#64748b12"></rect>
+      <text x="65" y="47" font-size="11" text-anchor="middle" fill="currentColor">规则节点</text>
+
+      <rect x="130" y="25" width="90" height="35" rx="5" stroke="#8b5cf6" fill="#8b5cf612"></rect>
+      <text x="175" y="47" font-size="11" text-anchor="middle" fill="currentColor">Agent 节点</text>
+
+      <rect x="240" y="25" width="90" height="35" rx="5" stroke="#d97706" fill="#d9770612"></rect>
+      <text x="285" y="47" font-size="11" text-anchor="middle" fill="currentColor">审批节点</text>
+
+    <path d="M110 42 H130 M220 42 H240 M175 60 V85 H65 V100 M175 85 V100 M175 85 H285 V100" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="20" y="100" width="90" height="30" rx="5" stroke="#16a34a" fill="#16a34a10"></rect>
+      <text x="65" y="119" font-size="10" text-anchor="middle" fill="currentColor">检索工具</text>
+
+      <rect x="130" y="100" width="90" height="30" rx="5" stroke="#16a34a" fill="#16a34a10"></rect>
+      <text x="175" y="119" font-size="10" text-anchor="middle" fill="currentColor">计算工具</text>
+
+      <rect x="240" y="100" width="90" height="30" rx="5" stroke="#16a34a" fill="#16a34a10"></rect>
+      <text x="285" y="119" font-size="10" text-anchor="middle" fill="currentColor">模型服务</text>
+
+  </svg>
+```
 
 在明确的业务边界内，允许局部 Agent 进行动态推理和工具选择。
 
@@ -312,6 +558,32 @@ Agent 可以解释计算结果，但不应该成为财务数据的唯一事实�
 
 ### 7.2 工作流实例的生命周期
 
+```svg
+<svg viewBox="0 0 350 265" width="100%">
+
+      <rect x="110" y="5" width="130" height="35" rx="6" stroke="#64748b" fill="#64748b12"></rect>
+      <text x="175" y="27" font-size="12" text-anchor="middle" fill="currentColor">PENDING</text>
+
+      <rect x="110" y="60" width="130" height="35" rx="6" stroke="#2563eb" fill="#2563eb12"></rect>
+      <text x="175" y="82" font-size="12" text-anchor="middle" fill="currentColor">RUNNING</text>
+
+      <rect x="5" y="130" width="130" height="35" rx="6" stroke="#d97706" fill="#d9770612"></rect>
+      <text x="70" y="152" font-size="12" text-anchor="middle" fill="currentColor">WAITING</text>
+
+      <rect x="215" y="130" width="130" height="35" rx="6" stroke="#dc2626" fill="#dc262612"></rect>
+      <text x="280" y="152" font-size="12" text-anchor="middle" fill="currentColor">FAILED</text>
+
+      <rect x="110" y="220" width="130" height="35" rx="6" stroke="#16a34a" fill="#16a34a12"></rect>
+      <text x="175" y="242" font-size="12" text-anchor="middle" fill="currentColor">SUCCEEDED</text>
+
+    <path d="M175 40 V60 M110 77 H70 V130 M70 165 V185 H150 V95 M240 77 H280 V130 M175 95 V220" stroke="#94a3b8" fill="none"></path>
+    <text x="20" y="111" font-size="10" fill="currentColor">等待审批</text>
+    <text x="79" y="200" font-size="10" fill="currentColor">审批通过后恢复</text>
+    <text x="285" y="110" font-size="10" fill="currentColor">失败</text>
+    <text x="184" y="211" font-size="10" fill="currentColor">全部完成</text>
+  </svg>
+```
+
 生产环境还需要取消、超时、重试等待等状态。本课先聚焦核心执行机制。
 
 ---
@@ -325,6 +597,34 @@ Agent 可以解释计算结果，但不应该成为财务数据的唯一事实�
 Workflow 调度模拟器
 
 /7 节点
+
+```svg
+<svg viewBox="0 0 350 355" width="100%">
+    <path d="M175 37 V50 H85 V65 M175 50 H265 V65 M85 97 V110 H175 V125 M265 97 V110 H175 M175 157 V185 M175 217 V245 M175 277 V305" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="110" y="5" width="130" height="32" rx="5" stroke="" fill=""></rect>
+      <text x="175" y="25" font-size="11" text-anchor="middle" fill="currentColor">A · 接收任务</text>
+
+      <rect x="20" y="65" width="130" height="32" rx="5" stroke="" fill=""></rect>
+      <text x="85" y="85" font-size="11" text-anchor="middle" fill="currentColor">B · 销售收入</text>
+
+      <rect x="200" y="65" width="130" height="32" rx="5" stroke="" fill=""></rect>
+      <text x="265" y="85" font-size="11" text-anchor="middle" fill="currentColor">C · 经营成本</text>
+
+      <rect x="110" y="125" width="130" height="32" rx="5" stroke="" fill=""></rect>
+      <text x="175" y="145" font-size="11" text-anchor="middle" fill="currentColor">D · 计算指标</text>
+
+      <rect x="110" y="185" width="130" height="32" rx="5" stroke="" fill=""></rect>
+      <text x="175" y="205" font-size="11" text-anchor="middle" fill="currentColor">E · 生成报告</text>
+
+      <rect x="110" y="245" width="130" height="32" rx="5" stroke="" fill=""></rect>
+      <text x="175" y="265" font-size="11" text-anchor="middle" fill="currentColor">F · 人工审批</text>
+
+      <rect x="110" y="305" width="130" height="32" rx="5" stroke="" fill=""></rect>
+      <text x="175" y="325" font-size="11" text-anchor="middle" fill="currentColor">G · 保存报告</text>
+
+  </svg>
+```
 
 已完成
 可执行
@@ -1055,6 +1355,28 @@ python -m unittest -v test_engine.py
 
 如果直接重试，就有可能创建第二张报销单。
 
+```svg
+<svg viewBox="0 0 350 250" width="100%">
+    <rect x="20" y="5" width="120" height="30" rx="5" fill="#2563eb12" stroke="#2563eb"></rect>
+    <rect x="210" y="5" width="120" height="30" rx="5" fill="#64748b12" stroke="#64748b"></rect>
+    <text x="80" y="24" font-size="12" text-anchor="middle" fill="currentColor">编排器</text>
+    <text x="270" y="24" font-size="12" text-anchor="middle" fill="currentColor">财务系统</text>
+    <path d="M80 35 V240 M270 35 V240" stroke="#94a3b8" stroke-dasharray="4 3"></path>
+    <path d="M80 65 H270 l-6 -4 m6 4 l-6 4" stroke="#2563eb" fill="none"></path>
+    <text x="175" y="58" font-size="11" text-anchor="middle" fill="currentColor">创建报销单</text>
+    <rect x="225" y="80" width="90" height="25" rx="4" fill="#16a34a15" stroke="#16a34a"></rect>
+    <text x="270" y="96" font-size="10" text-anchor="middle" fill="currentColor">创建成功 #001</text>
+    <path d="M270 120 H175" stroke="#dc2626" stroke-dasharray="4 3"></path>
+    <path d="M169 114 l12 12 m0 -12 l-12 12" stroke="#dc2626" stroke-width="2"></path>
+    <text x="220" y="137" font-size="10" text-anchor="middle" fill="currentColor">响应丢失</text>
+    <text x="80" y="155" font-size="10" text-anchor="middle" fill="#dc2626">请求超时</text>
+    <path d="M80 180 H270 l-6 -4 m6 4 l-6 4" stroke="#d97706" fill="none"></path>
+    <text x="175" y="173" font-size="11" text-anchor="middle" fill="currentColor">再次创建</text>
+    <rect x="225" y="200" width="90" height="25" rx="4" fill="#dc262612" stroke="#dc2626"></rect>
+    <text x="270" y="216" font-size="10" text-anchor="middle" fill="currentColor">重复创建 #002</text>
+  </svg>
+```
+
 解决这类问题的常见方式，是使用幂等键。
 
 ```python
@@ -1106,6 +1428,46 @@ idempotency_key = f"{run_id}:create_expense"
 ---
 
 ## 十四、生产级工作流引擎是怎么运行的？
+
+```svg
+<svg viewBox="0 0 350 420" width="100%">
+    <rect x="95" y="5" width="160" height="36" rx="6" stroke="#64748b" fill="#64748b12"></rect>
+    <text x="175" y="27" text-anchor="middle" font-size="12" fill="currentColor">API / Event Trigger</text>
+    <rect x="75" y="65" width="200" height="45" rx="6" stroke="#2563eb" fill="#2563eb12"></rect>
+    <text x="175" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Orchestration Engine</text>
+    <text x="175" y="99" text-anchor="middle" font-size="10" fill="currentColor">流程定义 / 状态转换</text>
+    <rect x="5" y="135" width="160" height="45" rx="6" stroke="#0891b2" fill="#0891b212"></rect>
+    <text x="85" y="153" font-size="12" text-anchor="middle" fill="currentColor">State Store</text>
+    <text x="85" y="169" font-size="10" text-anchor="middle" fill="currentColor">实例与检查点</text>
+    <rect x="185" y="135" width="160" height="45" rx="6" stroke="#d97706" fill="#d9770612"></rect>
+    <text x="265" y="153" font-size="12" text-anchor="middle" fill="currentColor">Scheduler</text>
+    <text x="265" y="169" font-size="10" text-anchor="middle" fill="currentColor">任务调度</text>
+    <rect x="95" y="205" width="160" height="36" rx="6" stroke="#8b5cf6" fill="#8b5cf612"></rect>
+    <text x="175" y="227" text-anchor="middle" font-size="12" fill="currentColor">Task Queue</text>
+
+      <rect x="5" y="265" width="110" height="35" rx="6" stroke="#16a34a" fill="#16a34a12"></rect>
+      <text x="60" y="287" font-size="11" text-anchor="middle" fill="currentColor">Worker A</text>
+
+      <rect x="120" y="265" width="110" height="35" rx="6" stroke="#16a34a" fill="#16a34a12"></rect>
+      <text x="175" y="287" font-size="11" text-anchor="middle" fill="currentColor">Worker B</text>
+
+      <rect x="235" y="265" width="110" height="35" rx="6" stroke="#16a34a" fill="#16a34a12"></rect>
+      <text x="290" y="287" font-size="11" text-anchor="middle" fill="currentColor">Worker C</text>
+
+      <rect x="5" y="325" width="110" height="35" rx="6" stroke="#64748b" fill="#64748b12"></rect>
+      <text x="60" y="347" font-size="11" text-anchor="middle" fill="currentColor">LLM API</text>
+
+      <rect x="120" y="325" width="110" height="35" rx="6" stroke="#64748b" fill="#64748b12"></rect>
+      <text x="175" y="347" font-size="11" text-anchor="middle" fill="currentColor">企业系统</text>
+
+      <rect x="235" y="325" width="110" height="35" rx="6" stroke="#64748b" fill="#64748b12"></rect>
+      <text x="290" y="347" font-size="11" text-anchor="middle" fill="currentColor">知识库</text>
+
+    <rect x="5" y="385" width="340" height="27" rx="5" stroke="#94a3b8" fill="#64748b10"></rect>
+    <text x="175" y="402" text-anchor="middle" font-size="11" fill="currentColor">Tracing · Metrics · Logs · Audit</text>
+    <path d="M175 41 V65 M175 110 V122 H85 V135 M175 122 H265 V135 M265 180 V192 H175 V205 M175 241 V253 H60 V265 M175 253 V265 M175 253 H290 V265 M60 300 V325 M175 300 V325 M290 300 V325" stroke="#94a3b8" fill="none"></path>
+  </svg>
+```
 
 与今天的 Python 教学引擎相比，生产级架构通常会将编排器和执行器分离。
 
@@ -1223,6 +1585,53 @@ idempotency_key = f"{run_id}:create_expense"
 以上为本课推荐的原始技术资料。本次未进行实时网页核验，不将其描述为已经完成最新版本调研。
 
 ## 二十、本课知识结构总结
+
+```svg
+<svg viewBox="0 0 350 285" width="100%">
+    <rect x="85" y="5" width="180" height="40" rx="6" stroke="#2563eb" fill="#2563eb12"></rect>
+    <text x="175" y="29" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">工作流编排</text>
+
+      <rect x="5" y="80" width="110" height="130" rx="6" stroke="#2563eb" fill="#2563eb08"></rect>
+      <text x="60" y="102" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">流程定义</text>
+
+        <rect x="13" y="115" width="94" height="23" rx="4" stroke="#2563eb70" fill="#2563eb10"></rect>
+        <text x="60" y="130" font-size="11" text-anchor="middle" fill="currentColor">DAG</text>
+
+        <rect x="13" y="144" width="94" height="23" rx="4" stroke="#2563eb70" fill="#2563eb10"></rect>
+        <text x="60" y="159" font-size="11" text-anchor="middle" fill="currentColor">状态机</text>
+
+        <rect x="13" y="173" width="94" height="23" rx="4" stroke="#2563eb70" fill="#2563eb10"></rect>
+        <text x="60" y="188" font-size="11" text-anchor="middle" fill="currentColor">条件与循环</text>
+
+      <rect x="120" y="80" width="110" height="130" rx="6" stroke="#8b5cf6" fill="#8b5cf608"></rect>
+      <text x="175" y="102" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">运行时控制</text>
+
+        <rect x="128" y="115" width="94" height="23" rx="4" stroke="#8b5cf670" fill="#8b5cf610"></rect>
+        <text x="175" y="130" font-size="11" text-anchor="middle" fill="currentColor">调度</text>
+
+        <rect x="128" y="144" width="94" height="23" rx="4" stroke="#8b5cf670" fill="#8b5cf610"></rect>
+        <text x="175" y="159" font-size="11" text-anchor="middle" fill="currentColor">执行</text>
+
+        <rect x="128" y="173" width="94" height="23" rx="4" stroke="#8b5cf670" fill="#8b5cf610"></rect>
+        <text x="175" y="188" font-size="11" text-anchor="middle" fill="currentColor">检查点</text>
+
+      <rect x="235" y="80" width="110" height="130" rx="6" stroke="#16a34a" fill="#16a34a08"></rect>
+      <text x="290" y="102" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">可靠性治理</text>
+
+        <rect x="243" y="115" width="94" height="23" rx="4" stroke="#16a34a70" fill="#16a34a10"></rect>
+        <text x="290" y="130" font-size="11" text-anchor="middle" fill="currentColor">重试</text>
+
+        <rect x="243" y="144" width="94" height="23" rx="4" stroke="#16a34a70" fill="#16a34a10"></rect>
+        <text x="290" y="159" font-size="11" text-anchor="middle" fill="currentColor">幂等</text>
+
+        <rect x="243" y="173" width="94" height="23" rx="4" stroke="#16a34a70" fill="#16a34a10"></rect>
+        <text x="290" y="188" font-size="11" text-anchor="middle" fill="currentColor">补偿</text>
+
+    <path d="M175 45 V62 H60 V80 M175 62 V80 M175 62 H290 V80 M60 210 V225 H175 V245 M175 210 V245 M290 210 V225 H175" stroke="#94a3b8" fill="none"></path>
+    <rect x="45" y="245" width="260" height="35" rx="6" stroke="#64748b" fill="#64748b12"></rect>
+    <text x="175" y="267" font-size="12" text-anchor="middle" fill="currentColor">可控、可恢复的企业 Agent 系统</text>
+  </svg>
+```
 
 本课最重要的认知是：**Agent 解决不确定性决策问题，工作流编排解决任务协调与执行控制问题，两者共同构成企业智能系统的重要基础。**
 

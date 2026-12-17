@@ -50,6 +50,65 @@ license: CC-BY-NC-SA-4.0
 
 如果采用流式响应，用户可能在约 800ms 后就开始看到生成内容。
 
+```svg
+<svg viewBox="0 0 350 252" width="100%">
+    <text x="12" y="19" font-size="13" font-weight="bold" fill="currentColor">普通响应（Non-streaming）</text>
+    <rect x="12" y="35" width="326" height="37" rx="5" fill="#94a3b8" fill-opacity=".15" stroke="#94a3b8"></rect>
+    <text x="175" y="58" text-anchor="middle" font-size="12" fill="currentColor">等待模型生成完整回答</text>
+    <path d="M12 85 H338" stroke="#94a3b8"></path>
+    <circle cx="338" cy="85" r="5" fill="#2563eb"></circle>
+    <text x="12" y="102" font-size="10" fill="currentColor">0s</text>
+    <text x="338" y="102" font-size="10" text-anchor="end" fill="currentColor">20.8s：收到完整回答</text>
+    <text x="12" y="137" font-size="13" font-weight="bold" fill="currentColor">流式响应（Streaming）</text>
+    <rect x="12" y="153" width="14" height="37" rx="3" fill="#94a3b8" fill-opacity=".3"></rect>
+
+      <rect x="30" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.4"></rect>
+
+      <rect x="45.5" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.42500000000000004"></rect>
+
+      <rect x="61" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.45"></rect>
+
+      <rect x="76.5" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.47500000000000003"></rect>
+
+      <rect x="92" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.5"></rect>
+
+      <rect x="107.5" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.525"></rect>
+
+      <rect x="123" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.55"></rect>
+
+      <rect x="138.5" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.5750000000000001"></rect>
+
+      <rect x="154" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.6000000000000001"></rect>
+
+      <rect x="169.5" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.625"></rect>
+
+      <rect x="185" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.65"></rect>
+
+      <rect x="200.5" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.675"></rect>
+
+      <rect x="216" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.7000000000000001"></rect>
+
+      <rect x="231.5" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.7250000000000001"></rect>
+
+      <rect x="247" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.75"></rect>
+
+      <rect x="262.5" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.775"></rect>
+
+      <rect x="278" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.8"></rect>
+
+      <rect x="293.5" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.8250000000000001"></rect>
+
+      <rect x="309" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.8500000000000001"></rect>
+
+      <rect x="324.5" y="153" width="11" height="37" rx="2" fill="#0d9488" fill-opacity="0.875"></rect>
+
+    <path d="M12 203 H338" stroke="#94a3b8"></path>
+    <circle cx="25" cy="203" r="5" fill="#0d9488"></circle>
+    <text x="25" y="220" font-size="10" fill="#0d9488">0.8s：开始显示</text>
+    <text x="338" y="239" font-size="10" text-anchor="end" fill="currentColor">20.8s：生成结束</text>
+  </svg>
+```
+
 流式响应主要缩短用户感知到的等待时间，不代表模型本身的生成速度一定变快。
 
 ### 2.2 三个重要的性能指标
@@ -140,6 +199,35 @@ SSE 全称为 Server-Sent Events，即服务器发送事件。
 
 它是一种基于 HTTP 的服务端向客户端持续发送事件的机制，许多大模型 API 使用 SSE 作为流式响应的传输格式。
 
+```svg
+<svg viewBox="0 0 340 295" width="100%">
+    <rect x="8" y="8" width="100" height="34" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <rect x="232" y="8" width="100" height="34" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="58" y="30" font-size="12" text-anchor="middle" fill="currentColor">客户端</text>
+    <text x="282" y="30" font-size="12" text-anchor="middle" fill="currentColor">模型服务</text>
+    <path d="M58 42 V280 M282 42 V280" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <path d="M58 70 H282 l-6 -4 m6 4 l-6 4" stroke="#2563eb" fill="none"></path>
+      <text x="170" y="62" text-anchor="middle" font-size="11" fill="currentColor">HTTP POST · stream=true</text>
+
+      <path d="M282 110 H58 l6 -4 m-6 4 l6 4" stroke="#0d9488" fill="none"></path>
+      <text x="170" y="102" text-anchor="middle" font-size="11" fill="currentColor">HTTP 200 · text/event-stream</text>
+
+      <path d="M282 150 H58 l6 -4 m-6 4 l6 4" stroke="#0d9488" fill="none"></path>
+      <text x="170" y="142" text-anchor="middle" font-size="11" fill="currentColor">data: 文本增量 1</text>
+
+      <path d="M282 185 H58 l6 -4 m-6 4 l6 4" stroke="#0d9488" fill="none"></path>
+      <text x="170" y="177" text-anchor="middle" font-size="11" fill="currentColor">data: 文本增量 2</text>
+
+      <path d="M282 220 H58 l6 -4 m-6 4 l6 4" stroke="#0d9488" fill="none"></path>
+      <text x="170" y="212" text-anchor="middle" font-size="11" fill="currentColor">data: 文本增量 3</text>
+
+      <path d="M282 260 H58 l6 -4 m-6 4 l6 4" stroke="#0d9488" fill="none"></path>
+      <text x="170" y="252" text-anchor="middle" font-size="11" fill="currentColor">完成事件</text>
+
+  </svg>
+```
+
 典型的 SSE 响应内容如下：
 
 ```text
@@ -215,6 +303,46 @@ id":"IT-
 
 大模型应用不仅依赖自身代码，还依赖模型服务、网络、工具服务、数据库等多个组件。
 
+```svg
+<svg viewBox="0 0 340 305" width="100%">
+
+      <rect x="8" y="5" width="140" height="42" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="78" y="31" text-anchor="middle" font-size="12" fill="currentColor">客户端</text>
+      <path d="M148 26 H165" stroke="#dc2626" stroke-dasharray="3 3"></path>
+      <rect x="165" y="5" width="168" height="42" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
+      <text x="249" y="30" text-anchor="middle" font-size="10" fill="currentColor">用户取消、连接断开</text>
+      <path d="M78 47 v17 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="8" y="64" width="140" height="42" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="78" y="90" text-anchor="middle" font-size="12" fill="currentColor">Agent 服务</text>
+      <path d="M148 85 H165" stroke="#dc2626" stroke-dasharray="3 3"></path>
+      <rect x="165" y="64" width="168" height="42" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
+      <text x="249" y="89" text-anchor="middle" font-size="10" fill="currentColor">参数错误、预算超限</text>
+      <path d="M78 106 v17 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="8" y="123" width="140" height="42" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="78" y="149" text-anchor="middle" font-size="12" fill="currentColor">模型网关</text>
+      <path d="M148 144 H165" stroke="#dc2626" stroke-dasharray="3 3"></path>
+      <rect x="165" y="123" width="168" height="42" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
+      <text x="249" y="148" text-anchor="middle" font-size="10" fill="currentColor">限流、鉴权、额度不足</text>
+      <path d="M78 165 v17 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="8" y="182" width="140" height="42" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="78" y="208" text-anchor="middle" font-size="12" fill="currentColor">大模型服务</text>
+      <path d="M148 203 H165" stroke="#dc2626" stroke-dasharray="3 3"></path>
+      <rect x="165" y="182" width="168" height="42" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
+      <text x="249" y="207" text-anchor="middle" font-size="10" fill="currentColor">超时、服务不可用、输出异常</text>
+      <path d="M78 224 v17 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="8" y="241" width="140" height="42" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="78" y="267" text-anchor="middle" font-size="12" fill="currentColor">工具与业务系统</text>
+      <path d="M148 262 H165" stroke="#dc2626" stroke-dasharray="3 3"></path>
+      <rect x="165" y="241" width="168" height="42" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
+      <text x="249" y="266" text-anchor="middle" font-size="10" fill="currentColor">数据库故障、权限不足、执行失败</text>
+
+  </svg>
+```
+
 一次 Agent 请求可能经过多个独立的故障域。
 
 ### 5.1 常见 HTTP 错误分类
@@ -256,6 +384,39 @@ id":"IT-
 | Total Timeout | 整个请求的总耗时 |
 | Tool Timeout | 单次工具执行的耗时 |
 | Task Deadline | 整个 Agent 任务的时间预算 |
+
+```svg
+<svg viewBox="0 0 340 190" width="100%">
+    <path d="M15 100 H325" stroke="#94a3b8" stroke-width="2"></path>
+
+      <circle cx="15" cy="100" r="4" fill="#2563eb"></circle>
+      <text x="15" y="120" font-size="10" text-anchor="middle" fill="currentColor">请求</text>
+
+      <circle cx="65" cy="100" r="4" fill="#2563eb"></circle>
+      <text x="65" y="120" font-size="10" text-anchor="middle" fill="currentColor">连接</text>
+
+      <circle cx="130" cy="100" r="4" fill="#2563eb"></circle>
+      <text x="130" y="120" font-size="10" text-anchor="middle" fill="currentColor">首事件</text>
+
+      <circle cx="185" cy="100" r="4" fill="#2563eb"></circle>
+      <text x="185" y="120" font-size="10" text-anchor="middle" fill="currentColor">增量</text>
+
+      <circle cx="240" cy="100" r="4" fill="#2563eb"></circle>
+      <text x="240" y="120" font-size="10" text-anchor="middle" fill="currentColor">增量</text>
+
+      <circle cx="325" cy="100" r="4" fill="#2563eb"></circle>
+      <text x="325" y="120" font-size="10" text-anchor="middle" fill="currentColor">结束</text>
+
+    <path d="M15 85 V65 H65 V85" stroke="#2563eb" fill="none"></path>
+    <text x="40" y="56" font-size="10" text-anchor="middle" fill="currentColor">连接超时</text>
+    <path d="M65 85 V35 H130 V85" stroke="#7c3aed" fill="none"></path>
+    <text x="97" y="26" font-size="10" text-anchor="middle" fill="currentColor">首事件等待</text>
+    <path d="M185 85 V65 H240 V85" stroke="#d97706" fill="none"></path>
+    <text x="212" y="56" font-size="10" text-anchor="middle" fill="currentColor">空闲超时</text>
+    <path d="M15 135 V150 H325 V135" stroke="#dc2626" fill="none"></path>
+    <text x="170" y="170" font-size="12" text-anchor="middle" fill="currentColor">整个请求的总时间预算</text>
+  </svg>
+```
 
 在 Agent 系统中，还应建立整个任务的 Deadline，避免每个子步骤都在各自允许的时间内运行，但所有步骤加起来远远超过业务允许的时间。
 
@@ -377,6 +538,29 @@ sequenceDiagram
 如果请求超时，再次提交时使用相同的幂等键。
 
 服务端通过持久化记录、唯一约束和事务等机制，识别这是否是已经处理过的业务操作。
+
+```svg
+<svg viewBox="0 0 340 275" width="100%">
+    <rect x="65" y="8" width="210" height="35" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="30" font-size="12" text-anchor="middle" fill="currentColor">请求 + 稳定幂等键</text>
+    <path d="M170 43 V65" stroke="#94a3b8"></path>
+    <path d="M170 65 L255 105 L170 145 L85 105 Z" stroke="#d97706" fill="#d97706" fill-opacity=".08"></path>
+    <text x="170" y="102" font-size="11" text-anchor="middle" fill="currentColor">是否已有相同</text>
+    <text x="170" y="117" font-size="11" text-anchor="middle" fill="currentColor">业务操作记录？</text>
+    <path d="M85 105 H47 V166 M255 105 H290 V166" stroke="#94a3b8" fill="none"></path>
+    <text x="49" y="96" font-size="10" fill="currentColor">是</text>
+    <text x="277" y="96" font-size="10" fill="currentColor">否</text>
+    <rect x="4" y="166" width="120" height="43" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="64" y="183" font-size="11" text-anchor="middle" fill="currentColor">检查参数一致性</text>
+    <text x="64" y="199" font-size="10" text-anchor="middle" fill="currentColor">复用结果或查询状态</text>
+    <rect x="214" y="166" width="122" height="43" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="275" y="183" font-size="11" text-anchor="middle" fill="currentColor">原子化执行</text>
+    <text x="275" y="199" font-size="10" text-anchor="middle" fill="currentColor">持久化操作结果</text>
+    <path d="M64 209 V225 H170 V239 M275 209 V225 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="95" y="239" width="150" height="30" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="170" y="258" font-size="11" text-anchor="middle" fill="currentColor">返回业务结果</text>
+  </svg>
+```
 
 需要注意，客户端生成一个幂等键并不意味着已经实现幂等性。服务端必须真正支持它。
 
@@ -973,6 +1157,41 @@ print(buffer.finish("call_002"))
 
 结合你此前研究的大模型网关，可以进一步理解今天这些机制应该放在哪一层。
 
+```svg
+<svg viewBox="0 0 340 360" width="100%">
+
+      <rect x="20" y="5" width="300" height="55" rx="7" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="170" y="27" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">Agent 应用层</text>
+      <text x="170" y="46" font-size="11" text-anchor="middle" fill="currentColor">任务状态、人工审批、业务恢复</text>
+      <path d="M170 60 v18" stroke="#94a3b8"></path>
+
+      <rect x="20" y="78" width="300" height="55" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="170" y="100" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">模型客户端层</text>
+      <text x="170" y="119" font-size="11" text-anchor="middle" fill="currentColor">流式解析、事件转换、部分响应处理</text>
+      <path d="M170 133 v18" stroke="#94a3b8"></path>
+
+      <rect x="20" y="151" width="300" height="55" rx="7" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+      <text x="170" y="173" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">大模型网关层</text>
+      <text x="170" y="192" font-size="11" text-anchor="middle" fill="currentColor">路由、限流、额度、超时、调用记录</text>
+      <path d="M170 206 v18" stroke="#94a3b8"></path>
+
+    <path d="M170 224 H62 V244 M170 224 V244 M170 224 H278 V244" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="8" y="244" width="106" height="39" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="61" y="268" font-size="11" text-anchor="middle" fill="currentColor">模型服务 A</text>
+
+      <rect x="116" y="244" width="106" height="39" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="169" y="268" font-size="11" text-anchor="middle" fill="currentColor">模型服务 B</text>
+
+      <rect x="224" y="244" width="106" height="39" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="277" y="268" font-size="11" text-anchor="middle" fill="currentColor">模型服务 C</text>
+
+    <rect x="20" y="306" width="300" height="45" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".06"></rect>
+    <text x="170" y="324" font-size="11" text-anchor="middle" fill="currentColor">贯穿各层：Trace ID、Token 用量</text>
+    <text x="170" y="340" font-size="11" text-anchor="middle" fill="currentColor">错误分类、耗时、任务预算</text>
+  </svg>
+```
+
 ### 13.1 避免多层重试放大
 
 假设 Agent 层、模型客户端层和模型网关层都设置了最多重试三次。
@@ -1033,6 +1252,54 @@ $$
 提交并查看答案
 
 ## 十六、本课知识结构图
+
+```svg
+<svg viewBox="0 0 350 345" width="100%">
+    <rect x="65" y="5" width="220" height="36" rx="7" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
+    <text x="175" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">可靠的 AI Agent 客户端</text>
+    <path d="M175 41 V57 H85 V73 M175 57 H265 V73" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="73" width="160" height="35" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".1"></rect>
+      <text x="85" y="95" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">流式响应</text>
+
+        <rect x="5" y="118" width="160" height="25" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".04"></rect>
+        <text x="85" y="135" font-size="10.5" text-anchor="middle" fill="currentColor">Token / Chunk / Event</text>
+
+        <rect x="5" y="149" width="160" height="25" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".04"></rect>
+        <text x="85" y="166" font-size="10.5" text-anchor="middle" fill="currentColor">SSE 事件传输</text>
+
+        <rect x="5" y="180" width="160" height="25" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".04"></rect>
+        <text x="85" y="197" font-size="10.5" text-anchor="middle" fill="currentColor">工具参数缓冲区</text>
+
+        <rect x="5" y="211" width="160" height="25" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".04"></rect>
+        <text x="85" y="228" font-size="10.5" text-anchor="middle" fill="currentColor">完成事件与完整性</text>
+
+        <rect x="5" y="242" width="160" height="25" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".04"></rect>
+        <text x="85" y="259" font-size="10.5" text-anchor="middle" fill="currentColor">TTFT / TPOT / E2E</text>
+
+      <rect x="185" y="73" width="160" height="35" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".1"></rect>
+      <text x="265" y="95" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">错误处理</text>
+
+        <rect x="185" y="118" width="160" height="25" rx="4" stroke="#d97706" fill="#d97706" fill-opacity=".04"></rect>
+        <text x="265" y="135" font-size="10.5" text-anchor="middle" fill="currentColor">错误分类</text>
+
+        <rect x="185" y="149" width="160" height="25" rx="4" stroke="#d97706" fill="#d97706" fill-opacity=".04"></rect>
+        <text x="265" y="166" font-size="10.5" text-anchor="middle" fill="currentColor">分层超时与 Deadline</text>
+
+        <rect x="185" y="180" width="160" height="25" rx="4" stroke="#d97706" fill="#d97706" fill-opacity=".04"></rect>
+        <text x="265" y="197" font-size="10.5" text-anchor="middle" fill="currentColor">指数退避与 Jitter</text>
+
+        <rect x="185" y="211" width="160" height="25" rx="4" stroke="#d97706" fill="#d97706" fill-opacity=".04"></rect>
+        <text x="265" y="228" font-size="10.5" text-anchor="middle" fill="currentColor">部分响应保护</text>
+
+        <rect x="185" y="242" width="160" height="25" rx="4" stroke="#d97706" fill="#d97706" fill-opacity=".04"></rect>
+        <text x="265" y="259" font-size="10.5" text-anchor="middle" fill="currentColor">幂等性与重试边界</text>
+
+    <path d="M85 267 V285 H175 V300 M265 267 V285 H175" stroke="#94a3b8" fill="none"></path>
+    <rect x="30" y="300" width="290" height="37" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+    <text x="175" y="323" font-size="12" text-anchor="middle" fill="currentColor">可观测、可恢复、有限执行、业务安全</text>
+  </svg>
+```
 
 ## 十七、参考资料
 

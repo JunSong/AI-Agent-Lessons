@@ -51,6 +51,12 @@ license: CC-BY-NC-SA-4.0
 
 LLM 动态决策
 
+```svg
+<svg viewBox="0 0 140 25" width="100%">
+        <path d="M70 0 V10 H22 V25 M70 10 V25 M70 10 H118 V25" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+      </svg>
+```
+
 查询
 
 退款
@@ -128,6 +134,38 @@ Agent 请求
 
 审计事件设计通常围绕五个基本问题：Who、When、What、Which、Result。
 
+```svg
+<svg viewBox="0 0 340 280" width="100%">
+    <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+      <path d="M170 113 V62 M116 130 L65 93 M224 130 L275 93 M130 165 L72 224 M210 165 L268 224"></path>
+    </g>
+    <rect x="112" y="112" width="116" height="56" rx="10" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+    <text x="170" y="136" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">审计事件</text>
+    <text x="170" y="153" text-anchor="middle" font-size="11" fill="currentColor">Audit Event</text>
+
+      <rect x="120" y="5" width="100" height="50" rx="8" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="170" y="24" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">When</text>
+      <text x="170" y="41" font-size="11" text-anchor="middle" fill="currentColor">什么时候</text>
+
+      <rect x="5" y="49" width="100" height="50" rx="8" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="55" y="68" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Who</text>
+      <text x="55" y="85" font-size="11" text-anchor="middle" fill="currentColor">谁发起操作</text>
+
+      <rect x="235" y="49" width="100" height="50" rx="8" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="285" y="68" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">What</text>
+      <text x="285" y="85" font-size="11" text-anchor="middle" fill="currentColor">执行什么操作</text>
+
+      <rect x="13" y="222" width="100" height="50" rx="8" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="63" y="241" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Which</text>
+      <text x="63" y="258" font-size="11" text-anchor="middle" fill="currentColor">操作哪个资源</text>
+
+      <rect x="227" y="222" width="100" height="50" rx="8" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
+      <text x="277" y="241" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Result</text>
+      <text x="277" y="258" font-size="11" text-anchor="middle" fill="currentColor">最终结果如何</text>
+
+  </svg>
+```
+
 下面是一条较完整的企业 Agent 审计事件示例。
 
 ```json
@@ -170,6 +208,12 @@ Agent 请求
 **业务操作：退款申请 OP-001**
 operation_id 始终保持不变
 
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M160 0 V16 H80 V35 M160 16 H240 V35" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+  </svg>
+```
+
 **第一次调用**
 trace_id: T001
 operation_id: OP-001
@@ -189,6 +233,54 @@ operation_id: OP-001
 ### 2.5 审计日志应该在哪一层生成？
 
 这是 Agent 架构设计中非常重要的问题。
+
+```svg
+<svg viewBox="0 0 340 335" width="100%">
+    <defs>
+      <marker id="auditArrow55" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
+    </defs>
+
+      <rect x="8" y="5" width="177" height="47" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="96" y="23" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">用户请求</text>
+      <text x="96" y="39" text-anchor="middle" font-size="10" fill="currentColor">身份认证</text>
+      <path d="M96 52 V69" stroke="#94a3b8" marker-end="url(#auditArrow55)"></path>
+
+      <rect x="8" y="70" width="177" height="47" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="96" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Agent Runtime</text>
+      <text x="96" y="104" text-anchor="middle" font-size="10" fill="currentColor">模型理解与工具选择</text>
+      <path d="M96 117 V134" stroke="#94a3b8" marker-end="url(#auditArrow55)"></path>
+
+      <rect x="8" y="135" width="177" height="47" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="96" y="153" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">权限控制层</text>
+      <text x="96" y="169" text-anchor="middle" font-size="10" fill="currentColor">RBAC · 租户 · 审批</text>
+      <path d="M96 182 V199" stroke="#94a3b8" marker-end="url(#auditArrow55)"></path>
+
+      <rect x="8" y="200" width="177" height="47" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="96" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">工具执行层</text>
+      <text x="96" y="234" text-anchor="middle" font-size="10" fill="currentColor">实际执行及结果校验</text>
+      <path d="M96 247 V264" stroke="#94a3b8" marker-end="url(#auditArrow55)"></path>
+
+      <rect x="8" y="265" width="177" height="47" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="96" y="283" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">企业业务系统</text>
+      <text x="96" y="299" text-anchor="middle" font-size="10" fill="currentColor">订单 · 工单 · 财务</text>
+
+    <rect x="233" y="110" width="100" height="128" rx="9" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
+    <text x="283" y="133" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">审计服务</text>
+    <g font-size="10" fill="currentColor" text-anchor="middle">
+      <text x="283" y="155">事件标准化</text>
+      <text x="283" y="174">敏感信息过滤</text>
+      <text x="283" y="193">完整性保护</text>
+      <text x="283" y="212">持久化存储</text>
+    </g>
+    <g stroke="#16a34a" fill="none" stroke-width="1.3">
+      <path d="M185 28 H211 V125 H233"></path>
+      <path d="M185 93 H219 V145 H233"></path>
+      <path d="M185 158 H233"></path>
+      <path d="M185 223 H233"></path>
+      <path d="M185 288 H211 V233 H233"></path>
+    </g>
+  </svg>
+```
 
 审计事件由可信系统组件产生，而不是依赖 LLM 自行描述执行结果。
 
@@ -231,6 +323,33 @@ H_i=\operatorname{SHA256}(H_{i-1}\Vert E_i)
 $$
 
 其中，$E_i$表示当前事件的确定性序列化内容，$H_{i-1}$表示上一条事件的哈希值。
+
+```svg
+<svg viewBox="0 0 340 240" width="100%">
+
+      <rect x="22" y="5" width="296" height="64" rx="7" fill="#64748b" fill-opacity=".06" stroke="#94a3b8"></rect>
+      <text x="34" y="22" font-size="12" font-weight="600" fill="currentColor">审计事件 1</text>
+      <text x="34" y="40" font-size="10" fill="currentColor">上一条 Hash：000000…</text>
+      <text x="34" y="56" font-size="10" fill="#16a34a">当前 Hash：a81f2c…</text>
+
+        <path d="M170 69 V87" stroke="#94a3b8" stroke-width="1.5"></path>
+        <path d="M166 82 L170 87 L174 82" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="22" y="87" width="296" height="64" rx="7" fill="#64748b" fill-opacity=".06" stroke="#94a3b8"></rect>
+      <text x="34" y="104" font-size="12" font-weight="600" fill="currentColor">审计事件 2</text>
+      <text x="34" y="122" font-size="10" fill="currentColor">上一条 Hash：a81f2c…</text>
+      <text x="34" y="138" font-size="10" fill="#16a34a">当前 Hash：b93d7e…</text>
+
+        <path d="M170 151 V169" stroke="#94a3b8" stroke-width="1.5"></path>
+        <path d="M166 164 L170 169 L174 164" fill="none" stroke="#94a3b8"></path>
+
+      <rect x="22" y="169" width="296" height="64" rx="7" fill="#64748b" fill-opacity=".06" stroke="#94a3b8"></rect>
+      <text x="34" y="186" font-size="12" font-weight="600" fill="currentColor">审计事件 3</text>
+      <text x="34" y="204" font-size="10" fill="currentColor">上一条 Hash：b93d7e…</text>
+      <text x="34" y="220" font-size="10" fill="#16a34a">当前 Hash：c47a9b…</text>
+
+  </svg>
+```
 
 示意哈希值经过缩写，并非实际计算结果。
 
@@ -292,6 +411,43 @@ Event 1 → Event 2 → Event 3
 Agent 可以理解查询需求、选择只读工具、生成查询参数并整理结果，但不能自行提升权限、跨租户访问数据、修改订单或删除审计记录。
 
 ### 完整业务时序
+
+```svg
+<svg viewBox="0 0 350 350" width="100%">
+
+      <text x="36" y="18" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">用户</text>
+      <path d="M36 30 V340" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <text x="125" y="18" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">Agent</text>
+      <path d="M125 30 V340" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <text x="215" y="18" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">执行层</text>
+      <path d="M215 30 V340" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <text x="310" y="18" font-size="11" font-weight="600" text-anchor="middle" fill="currentColor">审计服务</text>
+      <path d="M310 30 V340" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+    <g stroke="#2563eb" stroke-width="1.3" fill="none">
+      <path d="M36 58 H125 L119 54 M125 58 L119 62"></path>
+      <path d="M125 100 H215 L209 96 M215 100 L209 104"></path>
+      <path d="M215 145 H310 L304 141 M310 145 L304 149"></path>
+      <path d="M215 237 H310 L304 233 M310 237 L304 241"></path>
+      <path d="M215 278 H125 L131 274 M125 278 L131 282"></path>
+      <path d="M125 320 H36 L42 316 M36 320 L42 324"></path>
+    </g>
+    <g fill="currentColor" font-size="10" text-anchor="middle">
+      <text x="80" y="49">查询请求</text>
+      <text x="170" y="91">工具调用</text>
+      <text x="262" y="136">记录授权决定</text>
+      <text x="262" y="228">记录执行结果</text>
+      <text x="170" y="269">返回业务数据</text>
+      <text x="80" y="311">生成报表摘要</text>
+    </g>
+    <rect x="171" y="165" width="88" height="43" rx="6" fill="#16a34a" fill-opacity=".09" stroke="#16a34a"></rect>
+    <text x="215" y="183" font-size="10" text-anchor="middle" fill="currentColor">执行只读查询</text>
+    <text x="215" y="197" font-size="9" text-anchor="middle" fill="currentColor">校验返回结果</text>
+  </svg>
+```
 
 这里有一个关键设计：**授权成功与执行成功是两个不同的事件。**
 
@@ -428,9 +584,43 @@ JSON 对象的字段顺序通常不影响其业务含义，但字段顺序变化
 
 没有正确的并发控制
 
+```svg
+<svg viewBox="0 0 320 120" width="100%">
+    <rect x="110" y="4" width="100" height="30" rx="6" fill="#64748b" fill-opacity=".1" stroke="#94a3b8"></rect>
+    <text x="160" y="23" text-anchor="middle" font-size="11" fill="currentColor">已有记录 H1</text>
+    <path d="M160 34 V47 H80 V60 M160 47 H240 V60" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="12" y="60" width="136" height="50" rx="6" fill="#dc2626" fill-opacity=".07" stroke="#dc2626"></rect>
+      <text x="80" y="79" text-anchor="middle" font-size="11" fill="currentColor">Worker A</text>
+      <text x="80" y="96" text-anchor="middle" font-size="10" fill="currentColor">均基于 H1 写入</text>
+
+      <rect x="172" y="60" width="136" height="50" rx="6" fill="#dc2626" fill-opacity=".07" stroke="#dc2626"></rect>
+      <text x="240" y="79" text-anchor="middle" font-size="11" fill="currentColor">Worker B</text>
+      <text x="240" y="96" text-anchor="middle" font-size="10" fill="currentColor">均基于 H1 写入</text>
+
+  </svg>
+```
+
 ---
 
 事务内串行追加
+
+```svg
+<svg viewBox="0 0 320 65" width="100%">
+
+      <rect x="5" y="10" width="90" height="40" rx="6" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
+      <text x="50" y="34" text-anchor="middle" font-size="13" fill="currentColor">H1</text>
+      <path d="M95 30 H115" stroke="#94a3b8"></path>
+
+      <rect x="115" y="10" width="90" height="40" rx="6" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
+      <text x="160" y="34" text-anchor="middle" font-size="13" fill="currentColor">H2</text>
+      <path d="M205 30 H225" stroke="#94a3b8"></path>
+
+      <rect x="225" y="10" width="90" height="40" rx="6" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
+      <text x="270" y="34" text-anchor="middle" font-size="13" fill="currentColor">H3</text>
+
+  </svg>
+```
 
 SQLite 写事务控制使读取上一条哈希与追加记录处于同一个受控事务中。
 
@@ -461,6 +651,14 @@ python3 audit55.py -v
 本次实际运行结果
 5 / 5 通过
 Python 3.13.5 · 0.004 秒
+
+```svg
+<svg viewBox="0 0 90 90" size="84px">
+      <circle cx="45" cy="45" r="36" fill="none" stroke="#16a34a" stroke-width="7"></circle>
+      <text x="45" y="43" font-size="18" font-weight="600" text-anchor="middle" fill="currentColor">100%</text>
+      <text x="45" y="57" font-size="10" text-anchor="middle" fill="currentColor">测试通过</text>
+    </svg>
+```
 
 ---
 
@@ -530,6 +728,12 @@ Agent 服务
 权限服务
 
 业务服务
+
+```svg
+<svg viewBox="0 0 320 28" width="100%">
+    <path d="M50 0 V13 H160 M270 0 V13 H160 M160 0 V28" stroke="#94a3b8" fill="none" stroke-width="1.5"></path>
+  </svg>
+```
 
 **审计事件采集层**
 统一 Schema · 字段过滤 · 身份校验
@@ -603,5 +807,41 @@ Outbox · 消息队列 · 重试与去重
 本课不涉及频繁变化的第三方模型 SDK。上述资料为参考入口，本次未在线逐页核验；实践代码已于2026年12月15日实际运行测试。
 
 ## 十、本课知识总结
+
+```svg
+<svg viewBox="0 0 340 290" width="100%">
+    <g stroke="#94a3b8" stroke-width="1.4" fill="none">
+      <path d="M140 118 L65 54 M200 118 L275 54 M110 145 H99 M230 145 H241 M140 172 L65 236 M200 172 L275 236"></path>
+    </g>
+    <rect x="110" y="118" width="120" height="54" rx="9" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+    <text x="170" y="140" font-size="14" font-weight="600" text-anchor="middle" fill="currentColor">Agent 审计</text>
+    <text x="170" y="157" font-size="11" text-anchor="middle" fill="currentColor">Audit Log</text>
+
+      <rect x="7" y="5" width="116" height="49" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="65" y="24" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">可信身份</text>
+      <text x="65" y="40" font-size="10" text-anchor="middle" fill="currentColor">谁执行了操作</text>
+
+      <rect x="217" y="5" width="116" height="49" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="275" y="24" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">结构化事件</text>
+      <text x="275" y="40" font-size="10" text-anchor="middle" fill="currentColor">发生了什么</text>
+
+      <rect x="3" y="121" width="96" height="49" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="51" y="140" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">关联标识</text>
+      <text x="51" y="156" font-size="10" text-anchor="middle" fill="currentColor">跨调用追踪</text>
+
+      <rect x="241" y="121" width="96" height="49" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="289" y="140" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">隐私保护</text>
+      <text x="289" y="156" font-size="10" text-anchor="middle" fill="currentColor">最小化记录</text>
+
+      <rect x="7" y="236" width="116" height="49" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="65" y="255" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">完整性保护</text>
+      <text x="65" y="271" font-size="10" text-anchor="middle" fill="currentColor">哈希链与检查点</text>
+
+      <rect x="217" y="236" width="116" height="49" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="275" y="255" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">可靠投递</text>
+      <text x="275" y="271" font-size="10" text-anchor="middle" fill="currentColor">持久化与恢复</text>
+
+  </svg>
+```
 
 今天最需要记住的是：**审计日志不是让 Agent 回忆自己做过什么，而是让可信系统记录 Agent 实际做过什么，并能够独立验证这些记录。**

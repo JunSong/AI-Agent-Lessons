@@ -39,6 +39,49 @@ Chunk 是从原始文档中切分出来、可以独立处理的内容片段。
 
 Chunking 则是将原始文档拆分为多个内容片段的过程。
 
+```svg
+<svg viewBox="0 0 340 230" width="100%">
+    <rect x="12" y="25" width="100" height="180" rx="6" fill="#64748b12" stroke="#94a3b8"></rect>
+    <text x="62" y="16" font-size="12" text-anchor="middle" fill="currentColor">员工手册</text>
+
+      <rect x="20" y="38" width="84" height="35" rx="3" fill="#2563eb20"></rect>
+      <text x="62" y="51" font-size="10" text-anchor="middle" fill="#2563eb">考勤制度</text>
+      <path d="M28 58 H96 M28 64 H85" stroke="#2563eb" opacity=".4"></path>
+
+      <rect x="20" y="79" width="84" height="35" rx="3" fill="#16a34a20"></rect>
+      <text x="62" y="92" font-size="10" text-anchor="middle" fill="#16a34a">休假制度</text>
+      <path d="M28 99 H96 M28 105 H85" stroke="#16a34a" opacity=".4"></path>
+
+      <rect x="20" y="120" width="84" height="35" rx="3" fill="#d9770620"></rect>
+      <text x="62" y="133" font-size="10" text-anchor="middle" fill="#d97706">报销制度</text>
+      <path d="M28 140 H96 M28 146 H85" stroke="#d97706" opacity=".4"></path>
+
+      <rect x="20" y="161" width="84" height="35" rx="3" fill="#9333ea20"></rect>
+      <text x="62" y="174" font-size="10" text-anchor="middle" fill="#9333ea">离职制度</text>
+      <path d="M28 181 H96 M28 187 H85" stroke="#9333ea" opacity=".4"></path>
+
+    <path d="M121 115 H165 M158 109 L165 115 L158 121" stroke="currentColor" fill="none" stroke-width="1.5"></path>
+    <text x="143" y="101" font-size="11" text-anchor="middle" fill="currentColor">分块</text>
+
+      <rect x="178" y="25" width="150" height="38" rx="5" fill="#2563eb15" stroke="#2563eb"></rect>
+      <text x="188" y="39" font-size="11" fill="#2563eb">Chunk 1 · 考勤制度</text>
+      <path d="M188 47 H317 M188 54 H280" stroke="#2563eb" opacity=".35"></path>
+
+      <rect x="178" y="73" width="150" height="38" rx="5" fill="#16a34a15" stroke="#16a34a"></rect>
+      <text x="188" y="87" font-size="11" fill="#16a34a">Chunk 2 · 休假制度</text>
+      <path d="M188 95 H317 M188 102 H280" stroke="#16a34a" opacity=".35"></path>
+
+      <rect x="178" y="121" width="150" height="38" rx="5" fill="#d9770615" stroke="#d97706"></rect>
+      <text x="188" y="135" font-size="11" fill="#d97706">Chunk 3 · 报销制度</text>
+      <path d="M188 143 H317 M188 150 H280" stroke="#d97706" opacity=".35"></path>
+
+      <rect x="178" y="169" width="150" height="38" rx="5" fill="#9333ea15" stroke="#9333ea"></rect>
+      <text x="188" y="183" font-size="11" fill="#9333ea">Chunk 4 · 离职制度</text>
+      <path d="M188 191 H317 M188 198 H280" stroke="#9333ea" opacity=".35"></path>
+
+  </svg>
+```
+
 原始文档被拆分为多个可以独立向量化、检索和引用的内容单元。
 
 从软件开发的角度看，可以将 Chunk 理解为知识库中的最小检索记录。它通常不仅包含文本，还包含来源、文档版本、章节、位置和访问权限等元数据。
@@ -160,6 +203,20 @@ Vector 5
 
 分块粒度与工程代价
 
+```svg
+<svg viewBox="0 0 340 210" width="100%">
+    <rect x="132" y="20" width="82" height="150" rx="4" fill="#16a34a" opacity=".09"></rect>
+    <path d="M35 15 V170 H325" stroke="currentColor" opacity=".5" fill="none"></path>
+    <path d="M38 145 C90 142 115 48 170 43 S245 110 320 150" stroke="#2563eb" stroke-width="3" fill="none"></path>
+    <path d="M38 32 C105 65 155 108 320 155" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4" fill="none"></path>
+    <path d="M38 155 C145 147 250 88 320 32" stroke="#9333ea" stroke-width="2" stroke-dasharray="5 4" fill="none"></path>
+    <text x="173" y="33" font-size="10" fill="#16a34a" text-anchor="middle">潜在平衡区</text>
+    <text x="40" y="190" font-size="11" fill="currentColor">较小</text>
+    <text x="170" y="190" font-size="11" fill="currentColor" text-anchor="middle">分块大小</text>
+    <text x="320" y="190" font-size="11" fill="currentColor" text-anchor="end">较大</text>
+  </svg>
+```
+
 潜在检索质量
 索引记录数量
 单块上下文开销
@@ -185,6 +242,63 @@ $$
 例如，Chunk Size 为500 Token，Overlap 为100 Token，那么窗口每次向前移动400 Token。
 
 滑动窗口分块原理
+
+```svg
+<svg viewBox="0 0 340 195" width="100%">
+
+      <rect x="14" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="25.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+
+      <rect x="38" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="49.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+
+      <rect x="62" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="73.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+
+      <rect x="86" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="97.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+
+      <rect x="110" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="121.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">5</text>
+
+      <rect x="134" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="145.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">6</text>
+
+      <rect x="158" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="169.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+
+      <rect x="182" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="193.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">8</text>
+
+      <rect x="206" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="217.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">9</text>
+
+      <rect x="230" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="241.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">10</text>
+
+      <rect x="254" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="265.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">11</text>
+
+      <rect x="278" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="289.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">12</text>
+
+      <rect x="302" y="20" width="23" height="25" rx="2" fill="#94a3b8" opacity=".25"></rect>
+      <text x="313.5" y="36" font-size="10" text-anchor="middle" fill="currentColor">13</text>
+
+      <rect x="14" y="61" width="119" height="30" rx="4" fill="#2563eb20" stroke="#2563eb"></rect>
+      <text x="73" y="80" font-size="11" fill="#2563eb" text-anchor="middle">Chunk 1</text>
+
+      <rect x="110" y="100" width="119" height="30" rx="4" fill="#16a34a20" stroke="#16a34a"></rect>
+      <text x="169" y="119" font-size="11" fill="#16a34a" text-anchor="middle">Chunk 2</text>
+
+      <rect x="206" y="139" width="119" height="30" rx="4" fill="#9333ea20" stroke="#9333ea"></rect>
+      <text x="265" y="158" font-size="11" fill="#9333ea" text-anchor="middle">Chunk 3</text>
+
+    <rect x="110" y="52" width="23" height="86" fill="#d97706" opacity=".13" stroke="#d97706" stroke-dasharray="3 3"></rect>
+    <rect x="206" y="92" width="23" height="84" fill="#d97706" opacity=".13" stroke="#d97706" stroke-dasharray="3 3"></rect>
+    <text x="170" y="190" font-size="11" fill="#d97706" text-anchor="middle">相邻块保留重叠内容</text>
+  </svg>
+```
 
 示例：窗口长度5，重叠长度1，移动步长4。
 
@@ -221,6 +335,12 @@ Chunk Overlap**Token**
 
 前 个窗口示意
 
+```svg
+<svg viewBox="0 0 340 155" width="100%">
+
+    </svg>
+```
+
 计算假设为连续 Token 序列、固定窗口及末尾停止，不考虑标题补充、特殊 Token 和重新编码的差异。
 重置参数
 
@@ -231,6 +351,51 @@ Chunk Overlap**Token**
 ### 5.1 固定长度分块（Fixed-size Chunking）
 
 按照固定的字符数或 Token 数进行切分，不考虑句子、段落和主题边界。
+
+```svg
+<svg viewBox="0 0 340 90" width="100%">
+
+      <rect x="5" y="10" width="20" height="28" rx="2" fill="#2563eb" opacity=".5"></rect>
+
+      <rect x="27" y="10" width="20" height="28" rx="2" fill="#2563eb" opacity=".5"></rect>
+
+      <rect x="49" y="10" width="20" height="28" rx="2" fill="#2563eb" opacity=".5"></rect>
+
+      <rect x="71" y="10" width="20" height="28" rx="2" fill="#2563eb" opacity=".5"></rect>
+
+      <rect x="93" y="10" width="20" height="28" rx="2" fill="#2563eb" opacity=".5"></rect>
+
+      <rect x="115" y="10" width="20" height="28" rx="2" fill="#16a34a" opacity=".5"></rect>
+
+      <rect x="137" y="10" width="20" height="28" rx="2" fill="#16a34a" opacity=".5"></rect>
+
+      <rect x="159" y="10" width="20" height="28" rx="2" fill="#16a34a" opacity=".5"></rect>
+
+      <rect x="181" y="10" width="20" height="28" rx="2" fill="#16a34a" opacity=".5"></rect>
+
+      <rect x="203" y="10" width="20" height="28" rx="2" fill="#16a34a" opacity=".5"></rect>
+
+      <rect x="225" y="10" width="20" height="28" rx="2" fill="#9333ea" opacity=".5"></rect>
+
+      <rect x="247" y="10" width="20" height="28" rx="2" fill="#9333ea" opacity=".5"></rect>
+
+      <rect x="269" y="10" width="20" height="28" rx="2" fill="#9333ea" opacity=".5"></rect>
+
+      <rect x="291" y="10" width="20" height="28" rx="2" fill="#9333ea" opacity=".5"></rect>
+
+      <rect x="313" y="10" width="20" height="28" rx="2" fill="#9333ea" opacity=".5"></rect>
+
+      <path d="M5 45 V52 H112 V45" stroke="currentColor" opacity=".6" fill="none"></path>
+      <text x="58" y="70" font-size="11" text-anchor="middle" fill="currentColor">Chunk 1</text>
+
+      <path d="M115 45 V52 H222 V45" stroke="currentColor" opacity=".6" fill="none"></path>
+      <text x="168" y="70" font-size="11" text-anchor="middle" fill="currentColor">Chunk 2</text>
+
+      <path d="M225 45 V52 H332 V45" stroke="currentColor" opacity=".6" fill="none"></path>
+      <text x="278" y="70" font-size="11" text-anchor="middle" fill="currentColor">Chunk 3</text>
+
+  </svg>
+```
 
 不关心内容语义，只根据长度切分。
 
@@ -778,6 +943,10 @@ $$
 
 不同分块策略的检索评测
 虚构教学数据 · 假设使用100条标注查询
+
+```chart
+{"chartType":"bar","xKey":"strategy","series":[{"dataKey":"hit","label":"Hit@5","valueSuffix":"%"}],"yAxisMin":0,"yAxisMax":100,"data":[{"strategy":"固定长度","hit":68},{"strategy":"滑动窗口","hit":76},{"strategy":"递归分块","hit":84},{"strategy":"语义分块","hit":86},{"strategy":"父子检索","hit":90}]}
+```
 
 策略
 索引数量

@@ -83,6 +83,12 @@ Parametric Knowledge
 External Knowledge
 通过文件、数据库、网页和业务接口获取。
 
+```svg
+<svg viewBox="0 0 320 42" width="100%">
+    <path d="M80 0 V20 H160 V42 M240 0 V20 H160" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
+
 **LLM 根据当前上下文生成答案**
 
 | 对比维度 | 参数知识 | 外部知识 |
@@ -172,6 +178,12 @@ PDF
 
 DOCX
 
+```svg
+<svg viewBox="0 0 320 35" width="100%">
+    <path d="M40 0 V15 H280 V0 M120 0 V15 M200 0 V15 M160 15 V35" fill="none" stroke="currentColor" opacity=".5"></path>
+  </svg>
+```
+
 **Document Parser**
 提取正文、标题、页码等信息
 
@@ -215,6 +227,38 @@ PDF 文件不一定包含可以直接提取的文本。如果 PDF 是扫描件�
 ### 5.1 搜索引擎是怎么找到网页的？
 
 传统搜索引擎大致包含以下几个阶段。
+
+```svg
+<svg viewBox="0 0 340 270" width="100%">
+
+      <rect x="18" y="8" width="96" height="35" rx="6" fill="#64748b15" stroke="#64748b"></rect>
+      <text x="66" y="30" text-anchor="middle" fill="currentColor" font-size="12">网页 A</text>
+      <path d="M66 43 V57 H170 V72" fill="none" stroke="currentColor" opacity=".5"></path>
+
+      <rect x="122" y="8" width="96" height="35" rx="6" fill="#64748b15" stroke="#64748b"></rect>
+      <text x="170" y="30" text-anchor="middle" fill="currentColor" font-size="12">网页 B</text>
+      <path d="M170 43 V57 H170 V72" fill="none" stroke="currentColor" opacity=".5"></path>
+
+      <rect x="226" y="8" width="96" height="35" rx="6" fill="#64748b15" stroke="#64748b"></rect>
+      <text x="274" y="30" text-anchor="middle" fill="currentColor" font-size="12">网页 C</text>
+      <path d="M274 43 V57 H170 V72" fill="none" stroke="currentColor" opacity=".5"></path>
+
+      <rect x="70" y="72" width="200" height="36" rx="7" fill="#2563eb15" stroke="#2563eb"></rect>
+      <text x="170" y="94" text-anchor="middle" fill="currentColor" font-size="12">Crawler · 爬虫抓取</text>
+      <path d="M170 108 V127" stroke="currentColor" opacity=".5"></path>
+
+      <rect x="70" y="127" width="200" height="36" rx="7" fill="#0d948815" stroke="#0d9488"></rect>
+      <text x="170" y="149" text-anchor="middle" fill="currentColor" font-size="12">Indexer · 建立索引</text>
+      <path d="M170 163 V182" stroke="currentColor" opacity=".5"></path>
+
+      <rect x="70" y="182" width="200" height="36" rx="7" fill="#64748b15" stroke="#64748b"></rect>
+      <text x="170" y="204" text-anchor="middle" fill="currentColor" font-size="12">Ranking · 相关性排序</text>
+      <path d="M170 218 V237" stroke="currentColor" opacity=".5"></path>
+
+    <rect x="90" y="237" width="160" height="28" rx="6" fill="#64748b15" stroke="#64748b"></rect>
+    <text x="170" y="255" text-anchor="middle" fill="currentColor" font-size="12">返回搜索结果</text>
+  </svg>
+```
 
 简化的搜索引擎原理图。真实系统还涉及去重、质量评估、语义检索等复杂机制。
 
@@ -293,6 +337,24 @@ expense.md
 
 docs/../expense.md
 
+```svg
+<svg viewBox="0 0 330 165" width="100%">
+    <rect x="10" y="8" width="310" height="147" rx="10" fill="#64748b08" stroke="#64748b" stroke-dasharray="4 4"></rect>
+    <text x="24" y="28" fill="currentColor" font-size="11">应用文件系统</text>
+    <rect x="24" y="42" width="180" height="98" rx="8" fill="#16a34a0b" stroke="#16a34a"></rect>
+    <text x="114" y="62" fill="#16a34a" font-size="12" text-anchor="middle">授权目录 knowledge/</text>
+    <rect x="38" y="79" width="152" height="30" rx="5" fill="#16a34a15"></rect>
+    <text x="114" y="98" fill="currentColor" font-size="11" text-anchor="middle">expense.md</text>
+    <rect x="218" y="52" width="88" height="36" rx="5" fill="#dc262612" stroke="#dc2626"></rect>
+    <text x="262" y="74" text-anchor="middle" font-size="11" fill="currentColor">敏感文件</text>
+
+      <path d="M114 130 H210 V70 H218" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"></path>
+      <circle cx="210" cy="112" r="10" fill="#dc2626"></circle>
+      <path d="M205 107 L215 117 M215 107 L205 117" stroke="white" stroke-width="2"></path>
+
+  </svg>
+```
+
 此实验只模拟路径规范化，不访问真实文件系统，也不检查符号链接或文件是否存在。
 
 实际工程中，应该使用规范化后的真实路径进行目录边界检查，并考虑符号链接等问题。
@@ -310,6 +372,15 @@ docs/../expense.md
 
 **网络访问控制层**
 协议、域名、地址、重定向检查
+
+```svg
+<svg viewBox="0 0 320 38" width="100%">
+    <path d="M160 0 V15 H80 V38" stroke="#16a34a" stroke-width="2" fill="none"></path>
+    <path d="M160 15 H240 V38" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" fill="none"></path>
+    <circle cx="240" cy="24" r="8" fill="#dc2626"></circle>
+    <path d="M236 20 L244 28 M244 20 L236 28" stroke="white" stroke-width="2"></path>
+  </svg>
+```
 
 **授权公开网站**
 允许访问
@@ -848,6 +919,12 @@ RAG 的全称是 Retrieval-Augmented Generation，即检索增强生成。
 Agent 外部知识获取
 External Knowledge Acquisition
 
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
+
 **信息获取**
 
 Search
@@ -877,6 +954,12 @@ Fetch
 大小限制
 
 证据引用
+
+```svg
+<svg viewBox="0 0 320 30" width="100%">
+    <path d="M53 0 V15 H267 V0 M160 0 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg>
+```
 
 **基于外部证据的 Agent**
 为 RAG 与企业知识库奠定基础

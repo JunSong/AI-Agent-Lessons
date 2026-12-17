@@ -76,6 +76,39 @@ Agent 并不是大语言模型出现之后才有的概念。传统人工智能�
 
 **一个以目标为驱动，利用模型进行决策，通过工具与环境交互，并根据反馈调整行动的计算机系统。**
 
+```svg
+<svg viewBox="0 0 350 320" width="100%">
+    <defs>
+      <marker id="arr15" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#94a3b8"></path></marker>
+    </defs>
+    <rect x="104" y="4" width="142" height="35" rx="7" fill="#64748b"></rect>
+    <text x="175" y="26" text-anchor="middle" fill="#fff" font-size="13">用户目标 Goal</text>
+    <path d="M175 39 V61" stroke="#94a3b8" marker-end="url(#arr15)"></path>
+    <rect x="8" y="63" width="334" height="195" rx="13" stroke="#2563eb" stroke-dasharray="5 4" fill="#2563eb" fill-opacity=".035"></rect>
+    <text x="24" y="83" fill="#2563eb" font-size="12" font-weight="bold">Agent Runtime</text>
+
+      <rect x="108" y="94" width="134" height="53" rx="8" fill="#2563eb"></rect>
+      <text x="175" y="116" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">感知与观察</text>
+      <text x="175" y="133" fill="#fff" opacity=".8" font-size="10" text-anchor="middle">Observation</text>
+
+      <rect x="207" y="166" width="134" height="53" rx="8" fill="#7c3aed"></rect>
+      <text x="274" y="188" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">决策与规划</text>
+      <text x="274" y="205" fill="#fff" opacity=".8" font-size="10" text-anchor="middle">Decision</text>
+
+      <rect x="9" y="166" width="134" height="53" rx="8" fill="#0d9488"></rect>
+      <text x="76" y="188" fill="#fff" font-size="13" text-anchor="middle" font-weight="bold">工具执行</text>
+      <text x="76" y="205" fill="#fff" opacity=".8" font-size="10" text-anchor="middle">Action</text>
+
+    <path d="M242 120 H274 V164 M207 192 H145 M76 166 V120 H106" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arr15)"></path>
+    <rect x="107" y="228" width="136" height="22" rx="5" fill="#64748b" fill-opacity=".15"></rect>
+    <text x="175" y="243" text-anchor="middle" fill="currentColor" font-size="11">状态 · 权限 · 终止条件</text>
+    <path d="M76 219 V275 M274 275 V219" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr15)"></path>
+    <rect x="8" y="276" width="334" height="40" rx="8" fill="#64748b" fill-opacity=".13" stroke="#64748b" stroke-opacity=".4"></rect>
+    <text x="175" y="293" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">外部环境 Environment</text>
+    <text x="175" y="307" text-anchor="middle" fill="currentColor" font-size="10">数据库 · API · 文件 · 企业业务系统</text>
+  </svg>
+```
+
 典型 Agent 概念架构：观察环境、选择行动、执行工具、获取反馈，再决定是否继续。
 
 需要注意的是，业界并没有完全统一的 Agent 定义。有些产品将单次工具调用也称为 Agent，有些则强调多步骤自主决策。本课程采用后一种工程视角，便于理解系统架构。
@@ -85,6 +118,37 @@ Agent 并不是大语言模型出现之后才有的概念。传统人工智能�
 这是本节课最重要的知识点之一。
 
 LLM 是模型，Agent 是系统。
+
+```svg
+<svg viewBox="0 0 340 290" width="100%">
+    <rect x="4" y="4" width="332" height="282" rx="14" fill="#2563eb" fill-opacity=".035" stroke="#2563eb" stroke-opacity=".6"></rect>
+    <text x="170" y="27" text-anchor="middle" fill="#2563eb" font-size="16" font-weight="bold">AI Agent 系统</text>
+    <rect x="18" y="42" width="304" height="39" rx="6" fill="#64748b" fill-opacity=".15"></rect>
+    <text x="170" y="66" text-anchor="middle" fill="currentColor" font-size="13">控制器 / Agent Harness</text>
+    <rect x="18" y="94" width="144" height="77" rx="8" fill="#2563eb"></rect>
+    <text x="90" y="121" text-anchor="middle" fill="#fff" font-size="17" font-weight="bold">LLM</text>
+    <text x="90" y="142" text-anchor="middle" fill="#dbeafe" font-size="11">理解 · 推理 · 决策建议</text>
+    <text x="90" y="156" text-anchor="middle" fill="#dbeafe" font-size="10">模型能力</text>
+    <rect x="176" y="94" width="146" height="77" rx="8" fill="#7c3aed" fill-opacity=".12" stroke="#7c3aed" stroke-opacity=".5"></rect>
+    <text x="249" y="125" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">State / Memory</text>
+    <text x="249" y="145" text-anchor="middle" fill="currentColor" font-size="11">状态与历史信息</text>
+
+      <rect x="18" y="184" width="96" height="52" rx="7" fill="#0d9488" fill-opacity=".12" stroke="#0d9488" stroke-opacity=".4"></rect>
+      <text x="66" y="205" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">工具系统</text>
+      <text x="66" y="221" text-anchor="middle" fill="currentColor" font-size="10">Tools</text>
+
+      <rect x="122" y="184" width="96" height="52" rx="7" fill="#0d9488" fill-opacity=".12" stroke="#0d9488" stroke-opacity=".4"></rect>
+      <text x="170" y="205" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">权限控制</text>
+      <text x="170" y="221" text-anchor="middle" fill="currentColor" font-size="10">Permissions</text>
+
+      <rect x="226" y="184" width="96" height="52" rx="7" fill="#0d9488" fill-opacity=".12" stroke="#0d9488" stroke-opacity=".4"></rect>
+      <text x="274" y="205" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">执行限制</text>
+      <text x="274" y="221" text-anchor="middle" fill="currentColor" font-size="10">Limits</text>
+
+    <rect x="18" y="248" width="304" height="26" rx="5" fill="#64748b" fill-opacity=".15"></rect>
+    <text x="170" y="265" text-anchor="middle" fill="currentColor" font-size="11">日志 · 评测 · 安全 · 人工审批</text>
+  </svg>
+```
 
 LLM 只是 Agent 系统中的一个组件。图中展示的是典型企业级架构，并非所有组件都是最小 Agent 的必要条件。
 
@@ -231,6 +295,45 @@ Agent 的自主性越高，并不意味着它应该拥有越大的权限。
 
 Agent 的典型运行机制可以抽象为一个反馈控制循环。
 
+```svg
+<svg viewBox="0 0 340 370" width="100%">
+    <defs>
+      <marker id="loop15" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#94a3b8"></path></marker>
+    </defs>
+
+      <rect x="60" y="3" width="190" height="34" rx="7" fill="#64748b"></rect>
+      <text x="155" y="24" fill="#fff" text-anchor="middle" font-size="12" font-weight="bold">接收任务目标</text>
+      <path d="M155 37 V50" stroke="#94a3b8" marker-end="url(#loop15)"></path>
+
+      <rect x="60" y="51" width="190" height="34" rx="7" fill="#2563eb"></rect>
+      <text x="155" y="72" fill="#fff" text-anchor="middle" font-size="12" font-weight="bold">读取当前状态</text>
+      <path d="M155 85 V98" stroke="#94a3b8" marker-end="url(#loop15)"></path>
+
+      <rect x="60" y="99" width="190" height="34" rx="7" fill="#7c3aed"></rect>
+      <text x="155" y="120" fill="#fff" text-anchor="middle" font-size="12" font-weight="bold">决定下一步行动</text>
+      <path d="M155 133 V146" stroke="#94a3b8" marker-end="url(#loop15)"></path>
+
+      <rect x="60" y="147" width="190" height="34" rx="7" fill="#d97706"></rect>
+      <text x="155" y="168" fill="#fff" text-anchor="middle" font-size="12" font-weight="bold">权限与参数校验</text>
+      <path d="M155 181 V194" stroke="#94a3b8" marker-end="url(#loop15)"></path>
+
+      <rect x="60" y="195" width="190" height="34" rx="7" fill="#0d9488"></rect>
+      <text x="155" y="216" fill="#fff" text-anchor="middle" font-size="12" font-weight="bold">执行工具并获取结果</text>
+      <path d="M155 229 V242" stroke="#94a3b8" marker-end="url(#loop15)"></path>
+
+    <rect x="60" y="243" width="190" height="32" rx="7" fill="#64748b" fill-opacity=".15" stroke="#64748b" stroke-opacity=".5"></rect>
+    <text x="155" y="263" fill="currentColor" text-anchor="middle" font-size="12">更新任务状态</text>
+    <path d="M155 275 V286" stroke="#94a3b8" marker-end="url(#loop15)"></path>
+    <path d="M155 287 L231 313 L155 339 L79 313 Z" fill="#d97706" fill-opacity=".12" stroke="#d97706"></path>
+    <text x="155" y="317" fill="currentColor" text-anchor="middle" font-size="12">是否应该结束？</text>
+    <path d="M231 313 H304 V68 H252" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#loop15)"></path>
+    <text x="314" y="190" text-anchor="middle" fill="currentColor" font-size="11" transform="rotate(-90 314 190)">否：继续下一轮</text>
+    <path d="M155 339 V347" stroke="#94a3b8"></path>
+    <rect x="95" y="347" width="120" height="23" rx="5" fill="#15803d"></rect>
+    <text x="155" y="362" text-anchor="middle" fill="#fff" font-size="11">是：返回最终结果</text>
+  </svg>
+```
+
 简化的 Agent 控制循环。实际系统还应在行动前检查预算、终止条件和审批状态。
 
 用伪代码表示：
@@ -278,6 +381,38 @@ Agent 动态决策实验台
 
 ### 6.1 系统架构
 
+```svg
+<svg viewBox="0 0 340 345" width="100%">
+    <rect x="80" y="3" width="180" height="34" rx="7" fill="#64748b"></rect>
+    <text x="170" y="24" fill="#fff" text-anchor="middle" font-size="13">员工 / 告警平台</text>
+    <path d="M170 37 V55" stroke="currentColor" stroke-opacity=".4"></path>
+    <rect x="55" y="55" width="230" height="55" rx="8" fill="#2563eb"></rect>
+    <text x="170" y="77" fill="#fff" text-anchor="middle" font-size="14" font-weight="bold">IT 运维 Agent</text>
+    <text x="170" y="95" fill="#dbeafe" text-anchor="middle" font-size="11">任务理解 · 决策 · 状态管理</text>
+    <path d="M170 110 V127" stroke="currentColor" stroke-opacity=".4"></path>
+    <rect x="55" y="127" width="230" height="36" rx="7" fill="#0d9488"></rect>
+    <text x="170" y="149" fill="#fff" text-anchor="middle" font-size="12">权限网关 / 工具执行层</text>
+    <path d="M170 163 V180 H55 V195 M170 180 V195 M170 180 H285 V195" fill="none" stroke="currentColor" stroke-opacity=".4"></path>
+
+      <rect x="3" y="195" width="104" height="49" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b" stroke-opacity=".4"></rect>
+      <text x="55" y="215" fill="currentColor" text-anchor="middle" font-size="12" font-weight="bold">监控系统</text>
+      <text x="55" y="231" fill="currentColor" text-anchor="middle" font-size="10">只读指标</text>
+
+      <rect x="118" y="195" width="104" height="49" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b" stroke-opacity=".4"></rect>
+      <text x="170" y="215" fill="currentColor" text-anchor="middle" font-size="12" font-weight="bold">日志平台</text>
+      <text x="170" y="231" fill="currentColor" text-anchor="middle" font-size="10">只读日志</text>
+
+      <rect x="233" y="195" width="104" height="49" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b" stroke-opacity=".4"></rect>
+      <text x="285" y="215" fill="currentColor" text-anchor="middle" font-size="12" font-weight="bold">数据库</text>
+      <text x="285" y="231" fill="currentColor" text-anchor="middle" font-size="10">只读诊断</text>
+
+    <rect x="3" y="260" width="334" height="34" rx="6" fill="#d97706" fill-opacity=".12" stroke="#d97706" stroke-opacity=".5"></rect>
+    <text x="170" y="281" text-anchor="middle" fill="currentColor" font-size="12">人工审批：重启服务 / 修改配置 / 修复操作</text>
+    <rect x="3" y="308" width="334" height="33" rx="6" fill="#64748b" fill-opacity=".13"></rect>
+    <text x="170" y="329" text-anchor="middle" fill="currentColor" font-size="12">全链路审计 · 执行日志 · 成本预算</text>
+  </svg>
+```
+
 ### 6.2 Agent 应该做什么？
 
 | 操作 | 本期设计 |
@@ -311,6 +446,35 @@ Agent 动态决策实验台
 | 在多个业务系统中完成复杂调查 | 受控 Agent |
 
 可以通过下面的决策图进行初步判断。
+
+```svg
+<svg viewBox="0 0 340 285" width="100%">
+    <rect x="100" y="4" width="140" height="30" rx="6" fill="#64748b"></rect>
+    <text x="170" y="23" text-anchor="middle" fill="#fff" font-size="12">一个业务需求</text>
+    <path d="M170 34 V49" stroke="currentColor" stroke-opacity=".5"></path>
+    <path d="M170 49 L255 81 L170 113 L85 81 Z" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></path>
+    <text x="170" y="78" text-anchor="middle" fill="currentColor" font-size="11">执行规则是否</text>
+    <text x="170" y="92" text-anchor="middle" fill="currentColor" font-size="11">可以明确预定义？</text>
+    <path d="M85 81 H52 V131 M255 81 H285 V131" stroke="currentColor" stroke-opacity=".5" fill="none"></path>
+    <text x="58" y="74" fill="currentColor" font-size="10">是</text>
+    <text x="275" y="74" fill="currentColor" font-size="10">否</text>
+    <rect x="2" y="131" width="102" height="42" rx="6" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
+    <text x="53" y="148" text-anchor="middle" fill="currentColor" font-size="11">传统程序</text>
+    <text x="53" y="162" text-anchor="middle" fill="currentColor" font-size="11">或工作流</text>
+    <path d="M285 131 L338 161 L285 191 L232 161 Z" fill="#7c3aed" fill-opacity=".12" stroke="#7c3aed"></path>
+    <text x="285" y="158" text-anchor="middle" fill="currentColor" font-size="10">是否需要</text>
+    <text x="285" y="171" text-anchor="middle" fill="currentColor" font-size="10">动态行动？</text>
+    <path d="M232 161 H170 V216 M285 191 V216" stroke="currentColor" stroke-opacity=".5" fill="none"></path>
+    <text x="196" y="154" fill="currentColor" font-size="10">否</text>
+    <text x="295" y="205" fill="currentColor" font-size="10">是</text>
+    <rect x="116" y="216" width="108" height="43" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
+    <text x="170" y="234" text-anchor="middle" fill="currentColor" font-size="11">LLM / RAG</text>
+    <text x="170" y="248" text-anchor="middle" fill="currentColor" font-size="10">简单 AI 应用</text>
+    <rect x="234" y="216" width="104" height="43" rx="6" fill="#0d9488"></rect>
+    <text x="286" y="234" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Agent</text>
+    <text x="286" y="248" text-anchor="middle" fill="#fff" font-size="10">评估风险与收益</text>
+  </svg>
+```
 
 选型启发式：优先选择能够满足业务需求的最简单架构。
 

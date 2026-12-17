@@ -85,6 +85,34 @@ Embedding 可以将两段文字转换为向量，再通过向量相似度判断�
 
 能否在家办公？
 
+```svg
+<svg viewBox="0 0 160 133" width="100%">
+        <rect x="2" y="2" width="156" height="129" rx="6" fill="#94a3b810"></rect>
+        <circle cx="52" cy="48" r="30" fill="#16a34a10" stroke="#16a34a" stroke-dasharray="4 3"></circle>
+
+          <circle cx="30" cy="30" r="4" fill="#16a34a"></circle>
+
+          <circle cx="43" cy="65" r="4" fill="#16a34a"></circle>
+
+          <circle cx="67" cy="36" r="4" fill="#16a34a"></circle>
+
+          <circle cx="74" cy="58" r="4" fill="#16a34a"></circle>
+
+          <circle cx="112" cy="90" r="4" fill="#94a3b8"></circle>
+
+          <circle cx="130" cy="42" r="4" fill="#94a3b8"></circle>
+
+          <circle cx="104" cy="113" r="4" fill="#94a3b8"></circle>
+
+          <circle cx="20" cy="108" r="4" fill="#94a3b8"></circle>
+
+          <circle cx="140" cy="116" r="4" fill="#94a3b8"></circle>
+
+        <path d="M52 40 L60 48 L52 56 L44 48 Z" fill="#d97706"></path>
+        <text x="52" y="15" font-size="9" fill="currentColor" text-anchor="middle">语义近邻</text>
+      </svg>
+```
+
 根据相似度排序记录
 
 两种查询能力并不互斥，关系型数据库也可以通过扩展支持向量检索。
@@ -206,6 +234,10 @@ $$
 
 这不是实际 CPU 指令数或响应时间，而是用于理解计算规模的近似指标。
 
+```chart
+{"chartType":"bar","xKey":"count","series":[{"dataKey":"work","label":"维度处理规模","valueFormat":"compact"}],"data":[{"count":"1万","work":7680000},{"count":"10万","work":76800000},{"count":"100万","work":768000000},{"count":"1000万","work":7680000000}]}
+```
+
 当然，精确搜索也可以通过 SIMD、GPU、批量计算等技术进行优化。因此不能简单地认为数据量达到某个固定阈值，就一定要使用近似搜索。
 
 ## 四、向量存储到底需要多少内存？
@@ -259,9 +291,284 @@ ANN 的全称是 Approximate Nearest Neighbor，即近似最近邻搜索。
 
 **精确搜索**
 
+```svg
+<svg viewBox="0 0 160 170" width="100%">
+
+          <line x1="80" y1="78" x2="12" y2="21" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="12" cy="21" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="31.56448003223947" y2="12.503118980717145" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="31.56448003223947" cy="12.503118980717145" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="48.8823380072043" y2="11.078138274818329" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="48.8823380072043" cy="11.078138274818329" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="70.64847394096702" y2="20.761021719902196" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="70.64847394096702" cy="20.761021719902196" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="85.85370832799826" y2="14.126999797148319" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="85.85370832799826" cy="14.126999797148319" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="109.60115136062846" y2="9.965570825541285" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="109.60115136062846" cy="9.965570825541285" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="122.9960510129133" y2="20.06312375239495" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="122.9960510129133" cy="20.06312375239495" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="148.34662255414423" y2="15.820423309247001" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="148.34662255414423" cy="15.820423309247001" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="8.377686551973504" y2="34.25404311805969" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="8.377686551973504" cy="34.25404311805969" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="34.82550371361801" y2="43.96190024946448" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="34.82550371361801" cy="43.96190024946448" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="46.04787350362855" y2="42.44849237088035" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="46.04787350362855" cy="42.44849237088035" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="72.99964744042907" y2="34.00023504163218" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="72.99964744042907" cy="34.00023504163218" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="84.03288458622754" y2="42.54507404402198" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="84.03288458622754" cy="42.54507404402198" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="110.85518154513635" y2="43.88151593397184" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="110.85518154513635" cy="43.88151593397184" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="122.33391380833747" y2="34.2243648021186" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="122.33391380833747" cy="34.2243648021186" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="148.40361409813647" y2="40.925508699325505" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="148.40361409813647" cy="40.925508699325505" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="8.926981354705333" y2="70.00534016303907" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="8.926981354705333" cy="70.00534016303907" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="33.6809167033735" y2="59.90857835129237" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="33.6809167033735" cy="59.90857835129237" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="47.76484380459353" y2="64.23221786223557" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="47.76484380459353" cy="64.23221786223557" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="70.74465902099129" y2="70.73044186428376" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="70.74465902099129" cy="70.73044186428376" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="86.78075751559113" y2="60.99837163008643" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="86.78075751559113" cy="60.99837163008643" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="107.66942280121123" y2="62.60008811006989" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="107.66942280121123" cy="62.60008811006989" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="125.89379538390413" y2="70.99905985188614" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="125.89379538390413" cy="70.99905985188614" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="144.54086074486725" y2="62.40693233069133" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="144.54086074486725" cy="62.40693233069133" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="13.015293451048144" y2="86.1591339631848" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="13.015293451048144" cy="86.1591339631848" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="29.44887345836228" y2="95.78979617095268" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="29.44887345836228" cy="95.78979617095268" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="52.05591382395014" y2="89.02205531522577" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="52.05591382395014" cy="89.02205531522577" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="66.48044802290218" y2="85.0241410028211" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="66.48044802290218" cy="85.0241410028211" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="90.93276128029316" y2="95.11932064633551" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="90.93276128029316" cy="95.11932064633551" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="103.71272865347672" y2="90.71508081269292" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="103.71272865347672" cy="90.71508081269292" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="129.57598665440224" y2="84.28552211750906" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="129.57598665440224" cy="84.28552211750906" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="141.2068714349202" y2="94.04104297394152" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="141.2068714349202" cy="94.04104297394152" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="15.93435098173738" y2="117.3511433825773" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="15.93435098173738" cy="117.3511433825773" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="27.003172663254585" y2="109.0021152642019" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="27.003172663254585" cy="109.0021152642019" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="53.979307165433625" y2="117.64085813497624" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="53.979307165433625" cy="117.64085813497624" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="65.11785886585007" y2="118.7999152185178" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="65.11785886585007" cy="118.7999152185178" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="91.70727402167114" y2="109.1964964703567" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="91.70727402167114" cy="109.1964964703567" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="103.54179420555757" y2="116.03030405098467" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="103.54179420555757" cy="116.03030405098467" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="129.13992155472525" y2="119.94598798664535" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="129.13992155472525" cy="119.94598798664535" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="142.24120823625844" y2="109.85318144053008" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="142.24120823625844" cy="109.85318144053008" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="14.322444736849256" y2="139.33767653696572" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="14.322444736849256" cy="139.33767653696572" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="29.160386037241636" y2="145.69806618729527" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="29.160386037241636" cy="145.69806618729527" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="51.31996330269513" y2="135.91985902647596" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="51.31996330269513" cy="135.91985902647596" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="68.22610643184612" y2="137.69780933030154" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="68.22610643184612" cy="137.69780933030154" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="88.21233434858424" y2="145.99623970217075" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="88.21233434858424" cy="145.99623970217075" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="107.353474744416" y2="137.31155830322498" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="107.353474744416" cy="137.31155830322498" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="125.08779096199656" y2="136.24133331253796" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="125.08779096199656" cy="136.24133331253796" r="3.5" fill="#2563eb"></circle>
+
+          <line x1="80" y1="78" x2="146.45268546149305" y2="145.81675620001994" stroke="#2563eb" opacity=".17"></line>
+          <circle cx="146.45268546149305" cy="145.81675620001994" r="3.5" fill="#2563eb"></circle>
+
+        <circle cx="80" cy="78" r="7" fill="#d97706" stroke="#fff" stroke-width="1.5"></circle>
+      </svg>
+```
+
 检查全部候选向量
 
 **近似搜索**
+
+```svg
+<svg viewBox="0 0 160 170" width="100%">
+        <circle cx="80" cy="78" r="39" fill="#16a34a10" stroke="#16a34a" stroke-dasharray="4 3"></circle>
+
+          <circle cx="12" cy="21" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="31.56448003223947" cy="12.503118980717145" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="48.8823380072043" cy="11.078138274818329" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="70.64847394096702" cy="20.761021719902196" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="85.85370832799826" cy="14.126999797148319" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="109.60115136062846" cy="9.965570825541285" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="122.9960510129133" cy="20.06312375239495" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="148.34662255414423" cy="15.820423309247001" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="8.377686551973504" cy="34.25404311805969" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="34.82550371361801" cy="43.96190024946448" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="46.04787350362855" cy="42.44849237088035" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="72.99964744042907" cy="34.00023504163218" r="3.5" fill="#94a3b8"></circle>
+
+            <line x1="80" y1="78" x2="84.03288458622754" y2="42.54507404402198" stroke="#16a34a" opacity=".5"></line>
+
+          <circle cx="84.03288458622754" cy="42.54507404402198" r="3.5" fill="#16a34a"></circle>
+
+          <circle cx="110.85518154513635" cy="43.88151593397184" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="122.33391380833747" cy="34.2243648021186" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="148.40361409813647" cy="40.925508699325505" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="8.926981354705333" cy="70.00534016303907" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="33.6809167033735" cy="59.90857835129237" r="3.5" fill="#94a3b8"></circle>
+
+            <line x1="80" y1="78" x2="47.76484380459353" y2="64.23221786223557" stroke="#16a34a" opacity=".5"></line>
+
+          <circle cx="47.76484380459353" cy="64.23221786223557" r="3.5" fill="#16a34a"></circle>
+
+            <line x1="80" y1="78" x2="70.74465902099129" y2="70.73044186428376" stroke="#16a34a" opacity=".5"></line>
+
+          <circle cx="70.74465902099129" cy="70.73044186428376" r="3.5" fill="#16a34a"></circle>
+
+            <line x1="80" y1="78" x2="86.78075751559113" y2="60.99837163008643" stroke="#16a34a" opacity=".5"></line>
+
+          <circle cx="86.78075751559113" cy="60.99837163008643" r="3.5" fill="#16a34a"></circle>
+
+            <line x1="80" y1="78" x2="107.66942280121123" y2="62.60008811006989" stroke="#16a34a" opacity=".5"></line>
+
+          <circle cx="107.66942280121123" cy="62.60008811006989" r="3.5" fill="#16a34a"></circle>
+
+          <circle cx="125.89379538390413" cy="70.99905985188614" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="144.54086074486725" cy="62.40693233069133" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="13.015293451048144" cy="86.1591339631848" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="29.44887345836228" cy="95.78979617095268" r="3.5" fill="#94a3b8"></circle>
+
+            <line x1="80" y1="78" x2="52.05591382395014" y2="89.02205531522577" stroke="#16a34a" opacity=".5"></line>
+
+          <circle cx="52.05591382395014" cy="89.02205531522577" r="3.5" fill="#16a34a"></circle>
+
+            <line x1="80" y1="78" x2="66.48044802290218" y2="85.0241410028211" stroke="#16a34a" opacity=".5"></line>
+
+          <circle cx="66.48044802290218" cy="85.0241410028211" r="3.5" fill="#16a34a"></circle>
+
+            <line x1="80" y1="78" x2="90.93276128029316" y2="95.11932064633551" stroke="#16a34a" opacity=".5"></line>
+
+          <circle cx="90.93276128029316" cy="95.11932064633551" r="3.5" fill="#16a34a"></circle>
+
+            <line x1="80" y1="78" x2="103.71272865347672" y2="90.71508081269292" stroke="#16a34a" opacity=".5"></line>
+
+          <circle cx="103.71272865347672" cy="90.71508081269292" r="3.5" fill="#16a34a"></circle>
+
+          <circle cx="129.57598665440224" cy="84.28552211750906" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="141.2068714349202" cy="94.04104297394152" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="15.93435098173738" cy="117.3511433825773" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="27.003172663254585" cy="109.0021152642019" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="53.979307165433625" cy="117.64085813497624" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="65.11785886585007" cy="118.7999152185178" r="3.5" fill="#94a3b8"></circle>
+
+            <line x1="80" y1="78" x2="91.70727402167114" y2="109.1964964703567" stroke="#16a34a" opacity=".5"></line>
+
+          <circle cx="91.70727402167114" cy="109.1964964703567" r="3.5" fill="#16a34a"></circle>
+
+          <circle cx="103.54179420555757" cy="116.03030405098467" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="129.13992155472525" cy="119.94598798664535" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="142.24120823625844" cy="109.85318144053008" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="14.322444736849256" cy="139.33767653696572" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="29.160386037241636" cy="145.69806618729527" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="51.31996330269513" cy="135.91985902647596" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="68.22610643184612" cy="137.69780933030154" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="88.21233434858424" cy="145.99623970217075" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="107.353474744416" cy="137.31155830322498" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="125.08779096199656" cy="136.24133331253796" r="3.5" fill="#94a3b8"></circle>
+
+          <circle cx="146.45268546149305" cy="145.81675620001994" r="3.5" fill="#94a3b8"></circle>
+
+        <circle cx="80" cy="78" r="7" fill="#d97706" stroke="#fff" stroke-width="1.5"></circle>
+      </svg>
+```
 
 优先检查部分候选向量
 
@@ -286,6 +593,103 @@ HNSW 全称 Hierarchical Navigable Small World，即分层可导航小世界图�
 高速公路负责快速接近目标区域，城市主干道负责进一步缩小范围，街道负责最终定位。
 
 HNSW 多层图索引
+
+```svg
+<svg viewBox="0 0 340 325" width="100%">
+
+      <rect x="8" y="12" width="324" height="82" rx="6" fill="#94a3b80b" stroke="#94a3b8" stroke-opacity=".4"></rect>
+      <text x="18" y="28" font-size="10" fill="currentColor">Layer 2 · 稀疏导航层</text>
+
+      <rect x="8" y="116" width="324" height="82" rx="6" fill="#94a3b80b" stroke="#94a3b8" stroke-opacity=".4"></rect>
+      <text x="18" y="132" font-size="10" fill="currentColor">Layer 1 · 中间导航层</text>
+
+      <rect x="8" y="220" width="324" height="94" rx="6" fill="#94a3b80b" stroke="#94a3b8" stroke-opacity=".4"></rect>
+      <text x="18" y="236" font-size="10" fill="currentColor">Layer 0 · 基础近邻图</text>
+
+      <line x1="42" y1="63" x2="167" y2="63" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="167" y1="63" x2="290" y2="63" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="42" y1="63" x2="290" y2="63" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="42" y1="164" x2="94" y2="148" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="94" y1="148" x2="167" y2="164" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="167" y1="164" x2="222" y2="145" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="222" y1="145" x2="290" y2="164" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="94" y1="148" x2="222" y2="145" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="42" y1="164" x2="167" y2="164" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="167" y1="164" x2="290" y2="164" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="30" y1="278" x2="70" y2="254" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="70" y1="254" x2="112" y2="285" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="112" y1="285" x2="154" y2="254" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="154" y1="254" x2="195" y2="284" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="195" y1="284" x2="238" y2="253" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="238" y1="253" x2="278" y2="285" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="278" y1="285" x2="310" y2="250" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="70" y1="254" x2="154" y2="254" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="154" y1="254" x2="238" y2="253" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="112" y1="285" x2="195" y2="284" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="195" y1="284" x2="278" y2="285" stroke="#94a3b8" stroke-width="1.5"></line>
+
+      <line x1="238" y1="253" x2="310" y2="250" stroke="#94a3b8" stroke-width="1.5"></line>
+
+    <path d="M42 63 H167 H290 V164 L222 145 V207 L238 253 L278 285" stroke="#16a34a" stroke-width="3" fill="none" stroke-linejoin="round"></path>
+
+      <circle cx="42" cy="63" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="167" cy="63" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="290" cy="63" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="42" cy="164" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="94" cy="148" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="167" cy="164" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="222" cy="145" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="290" cy="164" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="30" cy="278" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="70" cy="254" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="112" cy="285" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="154" cy="254" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="195" cy="284" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="238" cy="253" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="278" cy="285" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+      <circle cx="310" cy="250" r="6" fill="#2563eb" stroke="#fff" stroke-width="1"></circle>
+
+    <circle cx="42" cy="63" r="7" fill="#d97706"></circle>
+    <circle cx="278" cy="285" r="9" fill="#16a34a" stroke="#fff" stroke-width="2"></circle>
+    <text x="54" y="50" font-size="9" fill="#d97706">入口</text>
+    <text x="278" y="305" font-size="10" text-anchor="middle" fill="#16a34a">候选近邻</text>
+  </svg>
+```
 
 绿色路径表示简化的逐层搜索过程。真实 HNSW 会维护候选集合并探索多个图节点。
 
@@ -334,6 +738,17 @@ return nearest_k(candidates, k)
 
 搜索宽度与性能之间的权衡
 
+```svg
+<svg viewBox="0 0 340 205" width="100%">
+    <path d="M32 15 V172 H322" stroke="currentColor" opacity=".5" fill="none"></path>
+    <path d="M36 150 C90 74 135 42 318 27" stroke="#16a34a" stroke-width="3" fill="none"></path>
+    <path d="M36 162 C130 140 225 100 318 55" stroke="#d97706" stroke-width="3" fill="none"></path>
+    <text x="317" y="18" font-size="11" fill="#16a34a" text-anchor="end">召回率潜力</text>
+    <text x="317" y="73" font-size="11" fill="#d97706" text-anchor="end">查询开销</text>
+    <text x="175" y="195" font-size="11" fill="currentColor" text-anchor="middle">efSearch 逐渐增大 →</text>
+  </svg>
+```
+
 概念趋势图，不是真实性能测试。不同数据分布、索引配置和硬件会产生不同结果。
 
 HNSW 通常适合对查询延迟和召回率有较高要求、且能够承担图索引内存开销的场景。
@@ -351,6 +766,14 @@ IVF 全称 Inverted File Index，在向量检索场景中，通常利用聚类�
 每次查询时，先判断查询向量与哪些聚类中心最接近，然后只搜索对应的若干组。
 
 IVF 聚类检索模拟器
+
+```svg
+<svg viewBox="0 0 350 255" width="100%">
+
+    <path d="M190 112 L198 120 L190 128 L182 120 Z" fill="#dc2626" stroke="#fff"></path>
+    <text x="205" y="116" font-size="10" fill="#dc2626">Q</text>
+  </svg>
+```
 
 nprobe：探查聚类数量**/ 6**
 
@@ -450,6 +873,14 @@ $$
 ---
 
 共同命中3条记录
+```svg
+<svg viewBox="0 0 100 100" size="85px">
+      <circle cx="50" cy="50" r="39" stroke="#94a3b830" stroke-width="10" fill="none"></circle>
+      <circle cx="50" cy="50" r="39" stroke="#16a34a" stroke-width="10" fill="none" stroke-dasharray="147 245" transform="rotate(-90 50 50)" stroke-linecap="round"></circle>
+      <text x="50" y="55" font-size="18" text-anchor="middle" fill="currentColor">3/5</text>
+    </svg>
+```
+
 注意，这里的 Recall@K 衡量的是 ANN 相对于精确向量搜索的召回情况，而不是企业问题的答案正确率。
 
 如果 Embedding 模型本身没有准确表达文本语义，即使 ANN Recall@K 达到100%，也可能检索不到正确的业务证据。

@@ -64,9 +64,74 @@ def chat(user_id, question):
 
 未分层的系统
 
+```svg
+<svg viewBox="0 0 170 230" width="100%">
+        <rect x="5" y="8" width="160" height="214" rx="9" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
+
+          <rect x="15" y="25" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
+          <text x="49" y="45" font-size="9" text-anchor="middle" fill="currentColor">API 接口</text>
+
+          <rect x="85" y="25" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
+          <text x="119" y="45" font-size="9" text-anchor="middle" fill="currentColor">Agent 循环</text>
+
+          <rect x="15" y="73" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
+          <text x="49" y="93" font-size="9" text-anchor="middle" fill="currentColor">模型调用</text>
+
+          <rect x="85" y="73" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
+          <text x="119" y="93" font-size="9" text-anchor="middle" fill="currentColor">权限校验</text>
+
+          <rect x="15" y="121" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
+          <text x="49" y="141" font-size="9" text-anchor="middle" fill="currentColor">工具执行</text>
+
+          <rect x="85" y="121" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
+          <text x="119" y="141" font-size="9" text-anchor="middle" fill="currentColor">数据库访问</text>
+
+          <rect x="15" y="169" width="68" height="33" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".12"></rect>
+          <text x="49" y="189" font-size="9" text-anchor="middle" fill="currentColor">日志与计费</text>
+
+          <path d="M49 58 L119 73" stroke="#dc2626" stroke-opacity=".5" fill="none"></path>
+
+          <path d="M119 58 L49 121" stroke="#dc2626" stroke-opacity=".5" fill="none"></path>
+
+          <path d="M49 106 L119 169" stroke="#dc2626" stroke-opacity=".5" fill="none"></path>
+
+          <path d="M119 106 L49 169" stroke="#dc2626" stroke-opacity=".5" fill="none"></path>
+
+          <path d="M49 154 L119 42" stroke="#dc2626" stroke-opacity=".5" fill="none"></path>
+
+          <path d="M119 154 L49 42" stroke="#dc2626" stroke-opacity=".5" fill="none"></path>
+
+      </svg>
+```
+
 职责混杂，模块相互耦合，修改影响范围难以预测。
 
 分层后的系统
+
+```svg
+<svg viewBox="0 0 170 230" width="100%">
+
+          <rect x="10" y="8" width="150" height="32" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
+          <text x="85" y="28" font-size="11" text-anchor="middle" fill="currentColor">API 接入层</text>
+          <path d="M85 40 v13 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+          <rect x="10" y="53" width="150" height="32" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
+          <text x="85" y="73" font-size="11" text-anchor="middle" fill="currentColor">应用服务层</text>
+          <path d="M85 85 v13 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+          <rect x="10" y="98" width="150" height="32" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
+          <text x="85" y="118" font-size="11" text-anchor="middle" fill="currentColor">Agent 核心层</text>
+          <path d="M85 130 v13 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+          <rect x="10" y="143" width="150" height="32" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
+          <text x="85" y="163" font-size="11" text-anchor="middle" fill="currentColor">能力接口层</text>
+          <path d="M85 175 v13 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
+
+          <rect x="10" y="188" width="150" height="32" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
+          <text x="85" y="208" font-size="11" text-anchor="middle" fill="currentColor">基础设施适配层</text>
+
+      </svg>
+```
 
 职责明确，通过接口协作，局部实现可以独立替换。
 
@@ -88,6 +153,94 @@ Microsoft 的 Clean Architecture 架构指南也强调，应将业务逻辑置�
 ## 三、企业 Agent 系统的完整架构
 
 下面是一套适合作为企业 Agent 系统设计起点的参考架构，并非唯一的行业标准。
+
+```svg
+<svg viewBox="0 0 360 570" width="100%">
+    <defs>
+      <marker id="arr71" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#94a3b8"></path></marker>
+    </defs>
+    <rect x="8" y="8" width="344" height="50" rx="7" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+    <text x="180" y="26" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">用户与业务系统</text>
+
+      <text x="65" y="45" font-size="10" text-anchor="middle" fill="currentColor">Web / App</text>
+
+      <text x="180" y="45" font-size="10" text-anchor="middle" fill="currentColor">企业 IM</text>
+
+      <text x="295" y="45" font-size="10" text-anchor="middle" fill="currentColor">业务 API</text>
+
+      <path d="M150 58 V75" stroke="#94a3b8" marker-end="url(#arr71)"></path>
+      <rect x="8" y="77" width="284" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="150" y="96" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">01 API 接入层</text>
+      <text x="150" y="112" font-size="10" text-anchor="middle" fill="currentColor">认证 · 参数校验 · 限流</text>
+
+      <path d="M150 125 V142" stroke="#94a3b8" marker-end="url(#arr71)"></path>
+      <rect x="8" y="144" width="284" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="150" y="163" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">02 应用服务层</text>
+      <text x="150" y="179" font-size="10" text-anchor="middle" fill="currentColor">会话 · 任务生命周期 · 业务授权</text>
+
+      <path d="M150 192 V209" stroke="#94a3b8" marker-end="url(#arr71)"></path>
+      <rect x="8" y="211" width="284" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="150" y="230" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">03 Agent 核心层</text>
+      <text x="150" y="246" font-size="10" text-anchor="middle" fill="currentColor">规划 · 决策 · 状态机 · 控制循环</text>
+
+    <rect x="8" y="279" width="284" height="111" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".05"></rect>
+    <text x="150" y="296" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">04 能力接口与服务层</text>
+
+      <rect x="16" y="307" width="88" height="29" rx="4" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="60" y="325" font-size="10" text-anchor="middle" fill="currentColor">模型网关</text>
+
+      <rect x="106" y="307" width="88" height="29" rx="4" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="150" y="325" font-size="10" text-anchor="middle" fill="currentColor">工具执行器</text>
+
+      <rect x="196" y="307" width="88" height="29" rx="4" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="240" y="325" font-size="10" text-anchor="middle" fill="currentColor">RAG 检索</text>
+
+      <rect x="16" y="345" width="88" height="29" rx="4" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="60" y="363" font-size="10" text-anchor="middle" fill="currentColor">记忆管理</text>
+
+      <rect x="106" y="345" width="88" height="29" rx="4" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="150" y="363" font-size="10" text-anchor="middle" fill="currentColor">审批服务</text>
+
+      <rect x="196" y="345" width="88" height="29" rx="4" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="240" y="363" font-size="10" text-anchor="middle" fill="currentColor">安全策略</text>
+
+    <path d="M150 259 V277" stroke="#94a3b8" marker-end="url(#arr71)"></path>
+    <path d="M150 390 V407" stroke="#94a3b8" marker-end="url(#arr71)"></path>
+    <rect x="8" y="409" width="284" height="68" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".06"></rect>
+    <text x="150" y="428" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">05 基础设施适配层</text>
+    <text x="150" y="448" font-size="10" text-anchor="middle" fill="currentColor">模型 SDK · MCP Client · Repository</text>
+    <text x="150" y="464" font-size="10" text-anchor="middle" fill="currentColor">消息队列客户端 · 外部 API Adapter</text>
+    <rect x="306" y="77" width="46" height="400" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+
+      <text x="329" y="125" font-size="12" text-anchor="middle" fill="currentColor">横</text>
+
+      <text x="329" y="153" font-size="12" text-anchor="middle" fill="currentColor">切</text>
+
+      <text x="329" y="181" font-size="12" text-anchor="middle" fill="currentColor">能</text>
+
+      <text x="329" y="209" font-size="12" text-anchor="middle" fill="currentColor">力</text>
+
+      <text x="329" y="237" font-size="12" text-anchor="middle" fill="currentColor">·</text>
+
+      <text x="329" y="265" font-size="12" text-anchor="middle" fill="currentColor">监</text>
+
+      <text x="329" y="293" font-size="12" text-anchor="middle" fill="currentColor">控</text>
+
+      <text x="329" y="321" font-size="12" text-anchor="middle" fill="currentColor">审</text>
+
+      <text x="329" y="349" font-size="12" text-anchor="middle" fill="currentColor">计</text>
+
+      <text x="329" y="377" font-size="12" text-anchor="middle" fill="currentColor">评</text>
+
+      <text x="329" y="405" font-size="12" text-anchor="middle" fill="currentColor">测</text>
+
+    <path d="M150 477 V494" stroke="#94a3b8" marker-end="url(#arr71)"></path>
+    <rect x="8" y="496" width="344" height="62" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="180" y="514" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">06 外部资源与基础设施</text>
+    <text x="180" y="533" font-size="10" text-anchor="middle" fill="currentColor">LLM Provider · PostgreSQL · Redis</text>
+    <text x="180" y="548" font-size="10" text-anchor="middle" fill="currentColor">向量数据库 · 企业系统 · 消息队列</text>
+  </svg>
+```
 
 图1：企业 Agent 系统逻辑架构。箭头表示主要运行时调用方向，而非全部源码依赖关系。
 
@@ -123,6 +276,43 @@ API 层需要知道用户是谁，但具体允许用户执行哪些业务操作�
 > 帮我查询上个月的销售数据，并生成分析报告。
 
 应用服务层需要处理的是任务生命周期，而不是如何生成报告中的每一句话。
+
+```svg
+<svg viewBox="0 0 340 205" width="100%">
+
+      <rect x="10" y="15" width="100" height="38" rx="5" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="60" y="30" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">CREATED</text>
+      <text x="60" y="44" font-size="10" text-anchor="middle" fill="currentColor">已创建</text>
+
+      <rect x="120" y="15" width="100" height="38" rx="5" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="170" y="30" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">RUNNING</text>
+      <text x="170" y="44" font-size="10" text-anchor="middle" fill="currentColor">执行中</text>
+
+      <rect x="230" y="15" width="100" height="38" rx="5" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="280" y="30" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">COMPLETED</text>
+      <text x="280" y="44" font-size="10" text-anchor="middle" fill="currentColor">已完成</text>
+
+      <rect x="120" y="90" width="100" height="38" rx="5" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="170" y="105" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">WAITING</text>
+      <text x="170" y="119" font-size="10" text-anchor="middle" fill="currentColor">等待审批</text>
+
+      <rect x="10" y="160" width="100" height="38" rx="5" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="60" y="175" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">CANCELLED</text>
+      <text x="60" y="189" font-size="10" text-anchor="middle" fill="currentColor">已取消</text>
+
+      <rect x="230" y="160" width="100" height="38" rx="5" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
+      <text x="280" y="175" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">FAILED</text>
+      <text x="280" y="189" font-size="10" text-anchor="middle" fill="currentColor">执行失败</text>
+
+    <g stroke="#94a3b8" fill="none" stroke-width="1.4">
+      <path d="M110 34 H120 l-4 -4 m4 4 l-4 4 M220 34 H230 l-4 -4 m4 4 l-4 4"></path>
+      <path d="M155 53 V90 l-4 -5 m4 5 l4 -5 M185 90 V53 l-4 5 m4 -5 l4 5"></path>
+      <path d="M120 43 H60 V160 l-4 -5 m4 5 l4 -5 M220 43 H280 V160 l-4 -5 m4 5 l4 -5"></path>
+    </g>
+    <text x="108" y="75" font-size="9" fill="currentColor">需审批</text>
+    <text x="193" y="75" font-size="9" fill="currentColor">恢复</text>
+  </svg>
+```
 
 图2：简化的任务生命周期。实际状态转换应由业务规则严格约束。
 
@@ -162,6 +352,46 @@ while not task_finished:
 
 模型网关不是 Agent 的大脑，而是 Agent 访问模型能力的统一入口。
 
+```svg
+<svg viewBox="0 0 340 220" width="100%">
+    <rect x="95" y="5" width="150" height="34" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
+    <text x="170" y="26" text-anchor="middle" font-size="12" fill="currentColor">Agent Runtime</text>
+    <path d="M170 39 V58" stroke="#94a3b8"></path>
+    <rect x="10" y="58" width="320" height="95" rx="7" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
+    <text x="170" y="78" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Model Gateway</text>
+
+      <rect x="20" y="89" width="98" height="24" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".08"></rect>
+      <text x="69" y="105" text-anchor="middle" font-size="10" fill="currentColor">模型路由</text>
+
+      <rect x="121" y="89" width="98" height="24" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".08"></rect>
+      <text x="170" y="105" text-anchor="middle" font-size="10" fill="currentColor">额度管理</text>
+
+      <rect x="222" y="89" width="98" height="24" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".08"></rect>
+      <text x="271" y="105" text-anchor="middle" font-size="10" fill="currentColor">Usage 统计</text>
+
+      <rect x="20" y="118" width="98" height="24" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".08"></rect>
+      <text x="69" y="134" text-anchor="middle" font-size="10" fill="currentColor">重试降级</text>
+
+      <rect x="121" y="118" width="98" height="24" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".08"></rect>
+      <text x="170" y="134" text-anchor="middle" font-size="10" fill="currentColor">并发控制</text>
+
+      <rect x="222" y="118" width="98" height="24" rx="4" stroke="#94a3b8" fill="#94a3b8" fill-opacity=".08"></rect>
+      <text x="271" y="134" text-anchor="middle" font-size="10" fill="currentColor">协议适配</text>
+
+    <path d="M170 153 V169 H55 V184 M170 169 V184 M170 169 H285 V184" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="184" width="100" height="31" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="55" y="204" font-size="11" text-anchor="middle" fill="currentColor">OpenAI</text>
+
+      <rect x="120" y="184" width="100" height="31" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="204" font-size="11" text-anchor="middle" fill="currentColor">DeepSeek</text>
+
+      <rect x="235" y="184" width="100" height="31" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="285" y="204" font-size="11" text-anchor="middle" fill="currentColor">其他模型</text>
+
+  </svg>
+```
+
 图3：模型网关将模型资源治理与 Agent 业务决策解耦。
 
 结合之前 SuperAgent 大模型网关的设计，跨模型 Token 额度管理、Usage 统计、定时任务的 turnId 计费识别等能力，就属于这一类资源治理职责。
@@ -184,6 +414,43 @@ while not task_finished:
 ```
 
 系统不能直接执行，而应该依次完成工具注册检查、参数校验、身份授权、金额限制检查、审批验证和审计记录。
+
+```svg
+<svg viewBox="0 0 330 275" width="100%">
+
+      <rect x="20" y="5" width="205" height="31" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="122" y="25" text-anchor="middle" font-size="11" fill="currentColor">模型提出工具调用</text>
+      <path d="M122 36 V49 l-4 -5 m4 5 l4 -5" stroke="#0d9488" fill="none"></path>
+
+      <rect x="20" y="49" width="205" height="31" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="122" y="69" text-anchor="middle" font-size="11" fill="currentColor">检查工具是否注册</text>
+      <path d="M122 80 V93 l-4 -5 m4 5 l4 -5" stroke="#0d9488" fill="none"></path>
+      <path d="M225 64 H277" stroke="#dc2626" fill="none"></path>
+
+      <rect x="20" y="93" width="205" height="31" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="122" y="113" text-anchor="middle" font-size="11" fill="currentColor">校验参数与数据范围</text>
+      <path d="M122 124 V137 l-4 -5 m4 5 l4 -5" stroke="#0d9488" fill="none"></path>
+      <path d="M225 108 H277" stroke="#dc2626" fill="none"></path>
+
+      <rect x="20" y="137" width="205" height="31" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="122" y="157" text-anchor="middle" font-size="11" fill="currentColor">检查用户权限</text>
+      <path d="M122 168 V181 l-4 -5 m4 5 l4 -5" stroke="#0d9488" fill="none"></path>
+      <path d="M225 152 H277" stroke="#dc2626" fill="none"></path>
+
+      <rect x="20" y="181" width="205" height="31" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="122" y="201" text-anchor="middle" font-size="11" fill="currentColor">检查审批与业务规则</text>
+      <path d="M122 212 V225 l-4 -5 m4 5 l4 -5" stroke="#0d9488" fill="none"></path>
+      <path d="M225 196 H277" stroke="#dc2626" fill="none"></path>
+
+      <rect x="20" y="225" width="205" height="31" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="122" y="245" text-anchor="middle" font-size="11" fill="currentColor">执行工具并记录结果</text>
+
+    <path d="M277 64 V196" stroke="#dc2626" fill="none"></path>
+    <rect x="240" y="111" width="83" height="39" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".1"></rect>
+    <text x="281" y="126" text-anchor="middle" font-size="10" fill="currentColor">拒绝执行</text>
+    <text x="281" y="140" text-anchor="middle" font-size="9" fill="currentColor">或等待审批</text>
+  </svg>
+```
 
 权限检查不能只通过 Prompt 实现，因为 Prompt 并不是可靠的安全边界。
 
@@ -227,9 +494,35 @@ Agent 依赖的是模型能力接口，具体实现由系统启动时注入。
 
 **直接依赖**
 
+```svg
+<svg viewBox="0 0 160 155" width="100%">
+        <rect x="15" y="10" width="130" height="36" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+        <text x="80" y="32" text-anchor="middle" font-size="12" fill="currentColor">Agent</text>
+        <path d="M80 46 V103 l-4 -6 m4 6 l4 -6" stroke="#dc2626" fill="none"></path>
+        <text x="91" y="78" font-size="10" fill="currentColor">依赖</text>
+        <rect x="15" y="104" width="130" height="36" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+        <text x="80" y="126" text-anchor="middle" font-size="11" fill="currentColor">OpenAIModel</text>
+      </svg>
+```
+
 业务代码绑定具体供应商。
 
 **依赖抽象**
+
+```svg
+<svg viewBox="0 0 160 155" width="100%">
+        <rect x="15" y="5" width="130" height="29" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+        <text x="80" y="24" font-size="11" text-anchor="middle" fill="currentColor">Agent</text>
+        <path d="M80 34 V55 l-4 -5 m4 5 l4 -5" stroke="#0d9488" fill="none"></path>
+        <rect x="15" y="55" width="130" height="29" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"></rect>
+        <text x="80" y="74" font-size="11" text-anchor="middle" fill="currentColor">ModelPort</text>
+        <path d="M38 116 V99 H80 V84 M122 116 V99 H80" stroke="#94a3b8" stroke-dasharray="3 2" fill="none"></path>
+        <rect x="2" y="116" width="74" height="30" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+        <rect x="84" y="116" width="74" height="30" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+        <text x="39" y="135" text-anchor="middle" font-size="10" fill="currentColor">真实模型</text>
+        <text x="121" y="135" text-anchor="middle" font-size="10" fill="currentColor">Mock模型</text>
+      </svg>
+```
 
 具体实现可以独立替换。
 
@@ -255,9 +548,54 @@ Agent 依赖的是模型能力接口，具体实现由系统启动时注入。
 
 **模块化单体**
 
+```svg
+<svg viewBox="0 0 160 185" width="100%">
+        <rect x="5" y="5" width="150" height="175" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".04"></rect>
+        <text x="80" y="23" font-size="11" text-anchor="middle" fill="currentColor">一个部署进程</text>
+
+          <rect x="15" y="33" width="130" height="23" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+          <text x="80" y="48" font-size="10" text-anchor="middle" fill="currentColor">API</text>
+
+          <rect x="15" y="61" width="130" height="23" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+          <text x="80" y="76" font-size="10" text-anchor="middle" fill="currentColor">Agent Core</text>
+
+          <rect x="15" y="89" width="130" height="23" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+          <text x="80" y="104" font-size="10" text-anchor="middle" fill="currentColor">Model Gateway</text>
+
+          <rect x="15" y="117" width="130" height="23" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+          <text x="80" y="132" font-size="10" text-anchor="middle" fill="currentColor">Tool Executor</text>
+
+          <rect x="15" y="145" width="130" height="23" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
+          <text x="80" y="160" font-size="10" text-anchor="middle" fill="currentColor">Repository</text>
+
+      </svg>
+```
+
 模块独立，统一部署，通过进程内接口协作。
 
 **微服务架构**
+
+```svg
+<svg viewBox="0 0 160 185" width="100%">
+
+          <rect x="35" y="5" width="90" height="29" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+          <text x="80" y="23" text-anchor="middle" font-size="10" fill="currentColor">API</text>
+
+          <rect x="35" y="50" width="90" height="29" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+          <text x="80" y="68" text-anchor="middle" font-size="10" fill="currentColor">Agent Core</text>
+
+          <rect x="2" y="100" width="74" height="29" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+          <text x="39" y="118" text-anchor="middle" font-size="10" fill="currentColor">Gateway</text>
+
+          <rect x="84" y="100" width="74" height="29" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+          <text x="121" y="118" text-anchor="middle" font-size="10" fill="currentColor">Tools</text>
+
+          <rect x="35" y="151" width="90" height="29" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+          <text x="80" y="169" text-anchor="middle" font-size="10" fill="currentColor">Data Service</text>
+
+        <path d="M80 34 V50 M80 79 V90 H39 V100 M80 90 H121 V100 M39 129 V140 H80 V151 M121 129 V140 H80" stroke="#94a3b8" fill="none" stroke-dasharray="3 2"></path>
+      </svg>
+```
 
 模块分别部署，通过网络接口协作。
 
@@ -282,6 +620,64 @@ Agent 依赖的是模型能力接口，具体实现由系统启动时注入。
 用户输入：
 
 > 帮我申请采购20台笔记本电脑，总金额12万元。
+
+```svg
+<svg viewBox="0 0 350 330" width="100%">
+
+      <rect x="2" y="5" width="66" height="28" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".1"></rect>
+      <text x="35" y="23" font-size="10" text-anchor="middle" fill="currentColor">员工</text>
+      <path d="M35 33 V320" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="72" y="5" width="66" height="28" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".1"></rect>
+      <text x="105" y="23" font-size="10" text-anchor="middle" fill="currentColor">应用服务</text>
+      <path d="M105 33 V320" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="142" y="5" width="66" height="28" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".1"></rect>
+      <text x="175" y="23" font-size="10" text-anchor="middle" fill="currentColor">Agent</text>
+      <path d="M175 33 V320" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="212" y="5" width="66" height="28" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".1"></rect>
+      <text x="245" y="23" font-size="10" text-anchor="middle" fill="currentColor">工具执行器</text>
+      <path d="M245 33 V320" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="282" y="5" width="66" height="28" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".1"></rect>
+      <text x="315" y="23" font-size="10" text-anchor="middle" fill="currentColor">审批系统</text>
+      <path d="M315 33 V320" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <path d="M35 60 H105 l-5 -3 m5 3 l-5 3" stroke="#2563eb" fill="none"></path>
+      <rect x="8" y="45" width="125" height="12" fill="none"></rect>
+      <text x="70" y="54" text-anchor="middle" font-size="9" fill="currentColor">提交采购需求</text>
+
+      <path d="M105 100 H175 l-5 -3 m5 3 l-5 3" stroke="#2563eb" fill="none"></path>
+      <rect x="78" y="85" width="125" height="12" fill="none"></rect>
+      <text x="140" y="94" text-anchor="middle" font-size="9" fill="currentColor">创建任务并规划</text>
+
+      <path d="M175 140 H245 l-5 -3 m5 3 l-5 3" stroke="#2563eb" fill="none"></path>
+      <rect x="148" y="125" width="125" height="12" fill="none"></rect>
+      <text x="210" y="134" text-anchor="middle" font-size="9" fill="currentColor">请求创建采购单</text>
+
+      <path d="M245 180 H315 l-5 -3 m5 3 l-5 3" stroke="#2563eb" fill="none"></path>
+      <rect x="218" y="165" width="125" height="12" fill="none"></rect>
+      <text x="280" y="174" text-anchor="middle" font-size="9" fill="currentColor">检查规则并发起审批</text>
+
+      <path d="M315 220 H245 l5 -3 m-5 3 l5 3" stroke="#0d9488" fill="none"></path>
+      <rect x="218" y="205" width="125" height="12" fill="none"></rect>
+      <text x="280" y="214" text-anchor="middle" font-size="9" fill="currentColor">等待审批</text>
+
+      <path d="M245 250 H175 l5 -3 m-5 3 l5 3" stroke="#0d9488" fill="none"></path>
+      <rect x="148" y="235" width="125" height="12" fill="none"></rect>
+      <text x="210" y="244" text-anchor="middle" font-size="9" fill="currentColor">返回待审批状态</text>
+
+      <path d="M175 280 H105 l5 -3 m-5 3 l5 3" stroke="#0d9488" fill="none"></path>
+      <rect x="78" y="265" width="125" height="12" fill="none"></rect>
+      <text x="140" y="274" text-anchor="middle" font-size="9" fill="currentColor">暂停任务</text>
+
+      <path d="M105 310 H35 l5 -3 m-5 3 l5 3" stroke="#0d9488" fill="none"></path>
+      <rect x="8" y="295" width="125" height="12" fill="none"></rect>
+      <text x="70" y="304" text-anchor="middle" font-size="9" fill="currentColor">通知员工</text>
+
+  </svg>
+```
 
 图4：采购 Agent 在需要审批时暂停执行的简化时序。
 

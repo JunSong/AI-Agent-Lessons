@@ -133,6 +133,40 @@ if not user.is_admin:
 
 为了让模型更适合完成用户任务，现代对话模型通常会经过额外的后训练。
 
+```svg
+<svg viewBox="0 0 340 365" width="100%">
+
+      <rect x="15" y="5" width="310" height="52" rx="8" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">预训练 Pretraining</text>
+      <text x="170" y="43" text-anchor="middle" font-size="11" fill="currentColor">从大量语料学习语言与知识</text>
+
+      <rect x="15" y="79" width="310" height="52" rx="8" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="170" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#64748b">基础模型 Base Model</text>
+      <text x="170" y="117" text-anchor="middle" font-size="11" fill="currentColor">具备文本续写等基础能力</text>
+
+      <rect x="15" y="153" width="310" height="52" rx="8" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="170" y="173" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">指令微调 Instruction Tuning</text>
+      <text x="170" y="191" text-anchor="middle" font-size="11" fill="currentColor">学习任务指令与理想回答的关系</text>
+
+      <rect x="15" y="227" width="310" height="52" rx="8" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="170" y="247" text-anchor="middle" font-size="13" font-weight="bold" fill="#d97706">偏好优化 Preference Optimization</text>
+      <text x="170" y="265" text-anchor="middle" font-size="11" fill="currentColor">进一步改善回答行为与质量</text>
+
+      <rect x="15" y="301" width="310" height="52" rx="8" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="321" text-anchor="middle" font-size="13" font-weight="bold" fill="#0d9488">对话模型 Chat Model</text>
+      <text x="170" y="339" text-anchor="middle" font-size="11" fill="currentColor">更适合通过角色消息完成任务</text>
+
+      <path d="M170 57 V77 M165 72 L170 77 L175 72" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 131 V151 M165 146 L170 151 L175 146" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 205 V225 M165 220 L170 225 L175 220" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 279 V299 M165 294 L170 299 L175 294" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+  </svg>
+```
+
 典型的模型训练路线示意。并非所有模型都采用完全相同的训练流程。
 
 ### 3.2 指令微调是怎么回事？
@@ -260,6 +294,40 @@ model.generate("请帮我分析这个IT工单")
 
 负责按照模型约定格式组织消息的机制，通常称为 Chat Template，即对话模板。
 
+```svg
+<svg viewBox="0 0 340 360" width="100%">
+
+      <rect x="20" y="5" width="300" height="50" rx="8" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
+      <text x="170" y="24" font-size="13" font-weight="bold" text-anchor="middle" fill="#64748b">业务应用</text>
+      <text x="170" y="41" font-size="11" text-anchor="middle" fill="currentColor">构造结构化 Messages</text>
+
+      <rect x="20" y="76" width="300" height="50" rx="8" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
+      <text x="170" y="95" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">Chat Template</text>
+      <text x="170" y="112" font-size="11" text-anchor="middle" fill="currentColor">添加角色标记、消息边界</text>
+
+      <rect x="20" y="147" width="300" height="50" rx="8" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
+      <text x="170" y="166" font-size="13" font-weight="bold" text-anchor="middle" fill="#7c3aed">Tokenizer</text>
+      <text x="170" y="183" font-size="11" text-anchor="middle" fill="currentColor">将格式化文本转换为 Token ID</text>
+
+      <rect x="20" y="218" width="300" height="50" rx="8" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
+      <text x="170" y="237" font-size="13" font-weight="bold" text-anchor="middle" fill="#0d9488">Transformer</text>
+      <text x="170" y="254" font-size="11" text-anchor="middle" fill="currentColor">计算并预测下一个 Token</text>
+
+      <rect x="20" y="289" width="300" height="50" rx="8" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
+      <text x="170" y="308" font-size="13" font-weight="bold" text-anchor="middle" fill="#d97706">生成助手回答</text>
+      <text x="170" y="325" font-size="11" text-anchor="middle" fill="currentColor">解码生成的 Token 序列</text>
+
+      <path d="M170 55 V74 M165 69 L170 74 L175 69" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 126 V145 M165 140 L170 145 L175 140" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 197 V216 M165 211 L170 216 L175 211" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 268 V287 M165 282 L170 287 L175 282" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+  </svg>
+```
+
 结构化消息到模型输入的典型转换过程。
 
 ### 5.2 亲自体验 Chat Template
@@ -362,6 +430,10 @@ Assistant：你叫小明。
 - 每轮都重新提交全部历史。
 - 暂不计算消息格式额外开销。
 
+```chart
+{"chartType":"line","xKey":"turn","series":[{"dataKey":"input","label":"当轮输入 Token"}],"data":[{"turn":"第1轮","input":600},{"turn":"第2轮","input":1000},{"turn":"第3轮","input":1400},{"turn":"第4轮","input":1800},{"turn":"第5轮","input":2200},{"turn":"第6轮","input":2600},{"turn":"第7轮","input":3000},{"turn":"第8轮","input":3400},{"turn":"第9轮","input":3800},{"turn":"第10轮","input":4200}]}
+```
+
 第 10 轮请求的输入已经增长到 4200 Token，而前 10 轮累计输入为 24000 Token。
 
 这也是为什么上一课的上下文预算管理模块非常重要。
@@ -453,6 +525,40 @@ Assistant：你叫小明。
 即使模型经过训练，能够在很多情况下识别并拒绝冲突指令，也不能保证永远正确。
 
 企业系统应当采用分层防护。
+
+```svg
+<svg viewBox="0 0 340 370" width="100%">
+
+      <rect x="20" y="5" width="300" height="50" rx="8" fill="#64748b" fill-opacity=".08" stroke="#64748b" stroke-width="1"></rect>
+      <text x="170" y="24" font-size="13" font-weight="bold" text-anchor="middle" fill="#64748b">用户请求</text>
+      <text x="170" y="41" font-size="11" text-anchor="middle" fill="currentColor">来自员工或外部系统</text>
+
+      <rect x="20" y="78" width="300" height="50" rx="8" fill="#2563eb" fill-opacity=".08" stroke="#2563eb" stroke-width="1"></rect>
+      <text x="170" y="97" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">应用层消息管理</text>
+      <text x="170" y="114" font-size="11" text-anchor="middle" fill="currentColor">校验角色、组织可信指令</text>
+
+      <rect x="20" y="151" width="300" height="50" rx="8" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed" stroke-width="1"></rect>
+      <text x="170" y="170" font-size="13" font-weight="bold" text-anchor="middle" fill="#7c3aed">LLM 推理</text>
+      <text x="170" y="187" font-size="11" text-anchor="middle" fill="currentColor">理解任务、提出操作建议</text>
+
+      <rect x="20" y="224" width="300" height="50" rx="8" fill="#d97706" fill-opacity=".08" stroke="#d97706" stroke-width="2"></rect>
+      <text x="170" y="243" font-size="13" font-weight="bold" text-anchor="middle" fill="#d97706">独立权限校验</text>
+      <text x="170" y="260" font-size="11" text-anchor="middle" fill="currentColor">身份、RBAC、审批、参数检查</text>
+
+      <rect x="20" y="297" width="300" height="50" rx="8" fill="#0d9488" fill-opacity=".08" stroke="#0d9488" stroke-width="1"></rect>
+      <text x="170" y="316" font-size="13" font-weight="bold" text-anchor="middle" fill="#0d9488">企业业务系统</text>
+      <text x="170" y="333" font-size="11" text-anchor="middle" fill="currentColor">仅执行通过授权的操作</text>
+
+      <path d="M170 55 V76 M165 71 L170 76 L175 71" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 128 V149 M165 144 L170 149 L175 144" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 201 V222 M165 217 L170 222 L175 217" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+      <path d="M170 274 V295 M165 290 L170 295 L175 290" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+
+  </svg>
+```
 
 模型可以提出操作建议，但最终执行权由可信业务程序控制。
 
@@ -1103,6 +1209,65 @@ for window in [1000, 500, 300, 150]:
 ---
 
 ## 十六、本节知识全景图
+
+```svg
+<svg viewBox="0 0 340 445" width="100%">
+    <rect x="50" y="5" width="240" height="42" rx="8" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
+    <text x="170" y="31" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">Prompt 与角色消息</text>
+    <path d="M170 47 V62 H85 V78 M170 62 H255 V78" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="5" y="78" width="160" height="35" rx="6" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"></rect>
+      <text x="85" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">模型原理</text>
+
+      <rect x="175" y="78" width="160" height="35" rx="6" fill="#0d9488" fill-opacity=".15" stroke="#0d9488"></rect>
+      <text x="255" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#0d9488">工程实现</text>
+
+      <rect x="5" y="130" width="160" height="46" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="85" y="148" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">条件概率</text>
+      <text x="85" y="164" font-size="10" text-anchor="middle" fill="currentColor">Prompt 影响生成</text>
+
+      <rect x="5" y="192" width="160" height="46" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="85" y="210" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">指令微调</text>
+      <text x="85" y="226" font-size="10" text-anchor="middle" fill="currentColor">学习任务遵循能力</text>
+
+      <rect x="5" y="254" width="160" height="46" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="85" y="272" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Chat Template</text>
+      <text x="85" y="288" font-size="10" text-anchor="middle" fill="currentColor">角色与消息格式化</text>
+
+      <rect x="5" y="316" width="160" height="46" rx="6" fill="#2563eb" fill-opacity=".06" stroke="#2563eb"></rect>
+      <text x="85" y="334" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Tokenizer</text>
+      <text x="85" y="350" font-size="10" text-anchor="middle" fill="currentColor">转换为 Token ID</text>
+
+      <rect x="175" y="130" width="160" height="46" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="255" y="148" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">消息管理</text>
+      <text x="255" y="164" font-size="10" text-anchor="middle" fill="currentColor">角色、顺序、来源</text>
+
+      <rect x="175" y="192" width="160" height="46" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="255" y="210" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">历史管理</text>
+      <text x="255" y="226" font-size="10" text-anchor="middle" fill="currentColor">保存完整对话轮次</text>
+
+      <rect x="175" y="254" width="160" height="46" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="255" y="272" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">上下文预算</text>
+      <text x="255" y="288" font-size="10" text-anchor="middle" fill="currentColor">按需裁剪历史</text>
+
+      <rect x="175" y="316" width="160" height="46" rx="6" fill="#0d9488" fill-opacity=".06" stroke="#0d9488"></rect>
+      <text x="255" y="334" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">安全边界</text>
+      <text x="255" y="350" font-size="10" text-anchor="middle" fill="currentColor">独立认证与授权</text>
+
+      <path d="M85 113 V129 M255 113 V129" stroke="#94a3b8"></path>
+
+      <path d="M85 176 V192 M255 176 V192" stroke="#94a3b8"></path>
+
+      <path d="M85 238 V254 M255 238 V254" stroke="#94a3b8"></path>
+
+      <path d="M85 300 V316 M255 300 V316" stroke="#94a3b8"></path>
+
+    <path d="M85 362 V380 H170 V393 M255 362 V380 H170" stroke="#94a3b8" fill="none"></path>
+    <rect x="20" y="393" width="300" height="45" rx="8" fill="#d97706" fill-opacity=".1" stroke="#d97706"></rect>
+    <text x="170" y="412" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">可控的企业 LLM 应用</text>
+    <text x="170" y="428" text-anchor="middle" font-size="10" fill="currentColor">理解指令 · 管理上下文 · 保持安全边界</text>
+  </svg>
+```
 
 ## 十七、我们的企业 Agent 项目进展
 

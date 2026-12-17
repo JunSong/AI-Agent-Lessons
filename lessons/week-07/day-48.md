@@ -35,6 +35,71 @@ license: CC-BY-NC-SA-4.0
 
 如果没有统一的工具接入规范，每个 AI 应用可能都需要针对不同业务系统编写适配器。
 
+```svg
+<svg viewBox="0 0 350 290" width="100%">
+    <text x="175" y="18" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">传统的点对点集成</text>
+
+        <path d="M60 80 L35 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M60 80 L105 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M60 80 L175 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M60 80 L245 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M60 80 L315 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M175 80 L35 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M175 80 L105 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M175 80 L175 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M175 80 L245 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M175 80 L315 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M290 80 L35 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M290 80 L105 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M290 80 L175 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M290 80 L245 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+        <path d="M290 80 L315 205" stroke="#94a3b8" stroke-opacity=".65" fill="none"></path>
+
+      <rect x="5" y="35" width="110" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".12"></rect>
+      <text x="60" y="62" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">客服 Agent</text>
+
+      <rect x="120" y="35" width="110" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".12"></rect>
+      <text x="175" y="62" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">经营分析 Agent</text>
+
+      <rect x="235" y="35" width="110" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".12"></rect>
+      <text x="290" y="62" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">行政 Agent</text>
+
+    <rect x="99" y="125" width="152" height="34" rx="5" fill="#64748b"></rect>
+    <text x="175" y="146" font-size="11" text-anchor="middle" fill="white">各自开发接口适配逻辑</text>
+
+      <rect x="3" y="205" width="64" height="43" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".1"></rect>
+      <text x="35" y="231" font-size="11" text-anchor="middle" fill="currentColor">CRM</text>
+
+      <rect x="73" y="205" width="64" height="43" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".1"></rect>
+      <text x="105" y="231" font-size="11" text-anchor="middle" fill="currentColor">ERP</text>
+
+      <rect x="143" y="205" width="64" height="43" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".1"></rect>
+      <text x="175" y="231" font-size="11" text-anchor="middle" fill="currentColor">OA</text>
+
+      <rect x="213" y="205" width="64" height="43" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".1"></rect>
+      <text x="245" y="231" font-size="11" text-anchor="middle" fill="currentColor">工单</text>
+
+      <rect x="283" y="205" width="64" height="43" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".1"></rect>
+      <text x="315" y="231" font-size="11" text-anchor="middle" fill="currentColor">知识库</text>
+
+    <text x="175" y="275" font-size="11" text-anchor="middle" fill="currentColor">3 个应用 × 5 个系统 = 最多 15 组集成关系</text>
+  </svg>
+```
+
 图1：没有共享适配层时，AI 应用与业务系统之间可能形成复杂的集成关系。
 
 每个应用都可能需要重复解决接口参数转换、工具描述、工具发现、错误处理、连接管理等问题。
@@ -44,6 +109,78 @@ license: CC-BY-NC-SA-4.0
 它的特点是：**针对 AI 应用获取上下文和使用外部能力的需求，定义一套通用通信规范。**
 
 ### 2.2 引入 MCP 之后
+
+```svg
+<svg viewBox="0 0 350 330" width="100%">
+    <text x="175" y="18" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">基于 MCP 的标准化集成</text>
+
+      <rect x="5" y="32" width="110" height="38" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+      <text x="60" y="55" font-size="11" text-anchor="middle" fill="currentColor">客服 Agent</text>
+      <path d="M60 70 V84" stroke="#64748b"></path>
+      <rect x="10" y="84" width="100" height="33" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
+      <text x="60" y="104" font-size="11" text-anchor="middle" fill="currentColor">MCP 客户端层</text>
+      <path d="M60 117 V140" stroke="#64748b"></path>
+
+      <rect x="120" y="32" width="110" height="38" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+      <text x="175" y="55" font-size="11" text-anchor="middle" fill="currentColor">经营分析 Agent</text>
+      <path d="M175 70 V84" stroke="#64748b"></path>
+      <rect x="125" y="84" width="100" height="33" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
+      <text x="175" y="104" font-size="11" text-anchor="middle" fill="currentColor">MCP 客户端层</text>
+      <path d="M175 117 V140" stroke="#64748b"></path>
+
+      <rect x="235" y="32" width="110" height="38" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+      <text x="290" y="55" font-size="11" text-anchor="middle" fill="currentColor">行政 Agent</text>
+      <path d="M290 70 V84" stroke="#64748b"></path>
+      <rect x="240" y="84" width="100" height="33" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
+      <text x="290" y="104" font-size="11" text-anchor="middle" fill="currentColor">MCP 客户端层</text>
+      <path d="M290 117 V140" stroke="#64748b"></path>
+
+    <rect x="5" y="140" width="340" height="38" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
+    <text x="175" y="164" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">统一 MCP 协议规范（非中央服务）</text>
+
+      <path d="M35 178 V197" stroke="#64748b"></path>
+      <rect x="3" y="197" width="64" height="48" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="35" y="215" font-size="10" text-anchor="middle" fill="currentColor">CRM</text>
+      <text x="35" y="231" font-size="9" text-anchor="middle" fill="currentColor">MCP Server</text>
+      <path d="M35 245 V265" stroke="#64748b"></path>
+      <rect x="3" y="265" width="64" height="33" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="35" y="285" font-size="11" text-anchor="middle" fill="currentColor">CRM</text>
+
+      <path d="M105 178 V197" stroke="#64748b"></path>
+      <rect x="73" y="197" width="64" height="48" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="105" y="215" font-size="10" text-anchor="middle" fill="currentColor">ERP</text>
+      <text x="105" y="231" font-size="9" text-anchor="middle" fill="currentColor">MCP Server</text>
+      <path d="M105 245 V265" stroke="#64748b"></path>
+      <rect x="73" y="265" width="64" height="33" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="105" y="285" font-size="11" text-anchor="middle" fill="currentColor">ERP</text>
+
+      <path d="M175 178 V197" stroke="#64748b"></path>
+      <rect x="143" y="197" width="64" height="48" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="175" y="215" font-size="10" text-anchor="middle" fill="currentColor">OA</text>
+      <text x="175" y="231" font-size="9" text-anchor="middle" fill="currentColor">MCP Server</text>
+      <path d="M175 245 V265" stroke="#64748b"></path>
+      <rect x="143" y="265" width="64" height="33" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="175" y="285" font-size="11" text-anchor="middle" fill="currentColor">OA</text>
+
+      <path d="M245 178 V197" stroke="#64748b"></path>
+      <rect x="213" y="197" width="64" height="48" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="245" y="215" font-size="10" text-anchor="middle" fill="currentColor">工单</text>
+      <text x="245" y="231" font-size="9" text-anchor="middle" fill="currentColor">MCP Server</text>
+      <path d="M245 245 V265" stroke="#64748b"></path>
+      <rect x="213" y="265" width="64" height="33" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="245" y="285" font-size="11" text-anchor="middle" fill="currentColor">工单</text>
+
+      <path d="M315 178 V197" stroke="#64748b"></path>
+      <rect x="283" y="197" width="64" height="48" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="315" y="215" font-size="10" text-anchor="middle" fill="currentColor">知识库</text>
+      <text x="315" y="231" font-size="9" text-anchor="middle" fill="currentColor">MCP Server</text>
+      <path d="M315 245 V265" stroke="#64748b"></path>
+      <rect x="283" y="265" width="64" height="33" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="315" y="285" font-size="11" text-anchor="middle" fill="currentColor">知识库</text>
+
+    <text x="175" y="319" font-size="10" text-anchor="middle" fill="currentColor">统一通信方式，复用业务能力适配层</text>
+  </svg>
+```
 
 图2：不同 AI 应用通过统一协议接入不同业务能力。绿色区域代表共同遵守的协议，并不是一个实际部署的中心节点。
 
@@ -78,6 +215,54 @@ MCP 是一种开放协议，用于规范 AI 应用与外部工具、数据和上
 假设用户对企业客服 Agent 说：“帮我查询工单 T1 的处理状态。”
 
 整个过程可能涉及这些技术。
+
+```svg
+<svg viewBox="0 0 340 460" width="100%">
+
+      <rect x="45" y="5" width="250" height="48" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">用户</text>
+      <text x="170" y="40" font-size="10" text-anchor="middle" fill="currentColor">查询工单 T1</text>
+
+        <path d="M170 53 v15 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="45" y="68" width="250" height="48" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="170" y="86" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Agent / Host</text>
+      <text x="170" y="103" font-size="10" text-anchor="middle" fill="currentColor">组织上下文并控制执行</text>
+
+        <path d="M170 116 v15 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="45" y="131" width="250" height="48" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="170" y="149" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">LLM</text>
+      <text x="170" y="166" font-size="10" text-anchor="middle" fill="currentColor">Function Calling：提出工具调用</text>
+
+        <path d="M170 179 v15 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="45" y="194" width="250" height="48" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="170" y="212" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Host / MCP Client</text>
+      <text x="170" y="229" font-size="10" text-anchor="middle" fill="currentColor">权限检查并发送 MCP 请求</text>
+
+        <path d="M170 242 v15 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="45" y="257" width="250" height="48" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+      <text x="170" y="275" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">MCP Server</text>
+      <text x="170" y="292" font-size="10" text-anchor="middle" fill="currentColor">校验参数并调用业务接口</text>
+
+        <path d="M170 305 v15 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="45" y="320" width="250" height="48" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="170" y="338" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">工单 REST API</text>
+      <text x="170" y="355" font-size="10" text-anchor="middle" fill="currentColor">读取真实业务数据</text>
+
+        <path d="M170 368 v15 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="45" y="383" width="250" height="48" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="170" y="401" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">业务数据库</text>
+      <text x="170" y="418" font-size="10" text-anchor="middle" fill="currentColor">返回工单记录</text>
+
+    <path d="M295 407 H322 V94 H295" stroke="#16a34a" stroke-dasharray="4 3" fill="none"></path>
+    <text x="330" y="250" font-size="10" fill="#16a34a" transform="rotate(-90 330 250)" text-anchor="middle">工具结果经各层返回</text>
+  </svg>
+```
 
 图3：模型提出调用意图，Host 决定是否执行，MCP 负责标准化通信，业务 API 完成实际操作。
 
@@ -131,6 +316,46 @@ MCP Server 内部仍然可以调用原来的 HTTP API。
 ## 四、MCP 的技术架构
 
 ### 4.1 Host、Client、Server 分别是什么？
+
+```svg
+<svg viewBox="0 0 350 335" width="100%">
+    <rect x="5" y="5" width="340" height="190" rx="9" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".04"></rect>
+    <text x="175" y="26" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">MCP Host（AI 应用）</text>
+    <rect x="20" y="40" width="310" height="38" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
+    <text x="175" y="63" font-size="11" text-anchor="middle" fill="currentColor">LLM / Agent 控制循环</text>
+    <rect x="20" y="88" width="310" height="30" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="175" y="107" font-size="11" text-anchor="middle" fill="currentColor">上下文管理 · 授权 · 用户确认</text>
+
+      <path d="M65 118 V137" stroke="#64748b"></path>
+      <rect x="15" y="137" width="100" height="40" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+      <text x="65" y="161" font-size="11" text-anchor="middle" fill="currentColor">Client 1</text>
+      <path d="M65 177 V239" stroke="#64748b" stroke-width="1.5"></path>
+      <text x="65" y="218" font-size="9" text-anchor="middle" fill="currentColor">MCP</text>
+      <rect x="15" y="239" width="100" height="52" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+      <text x="65" y="259" font-size="11" text-anchor="middle" fill="currentColor">Server 1</text>
+      <text x="65" y="277" font-size="10" text-anchor="middle" fill="currentColor">工单系统</text>
+
+      <path d="M175 118 V137" stroke="#64748b"></path>
+      <rect x="125" y="137" width="100" height="40" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+      <text x="175" y="161" font-size="11" text-anchor="middle" fill="currentColor">Client 2</text>
+      <path d="M175 177 V239" stroke="#64748b" stroke-width="1.5"></path>
+      <text x="175" y="218" font-size="9" text-anchor="middle" fill="currentColor">MCP</text>
+      <rect x="125" y="239" width="100" height="52" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+      <text x="175" y="259" font-size="11" text-anchor="middle" fill="currentColor">Server 2</text>
+      <text x="175" y="277" font-size="10" text-anchor="middle" fill="currentColor">文件系统</text>
+
+      <path d="M285 118 V137" stroke="#64748b"></path>
+      <rect x="235" y="137" width="100" height="40" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+      <text x="285" y="161" font-size="11" text-anchor="middle" fill="currentColor">Client 3</text>
+      <path d="M285 177 V239" stroke="#64748b" stroke-width="1.5"></path>
+      <text x="285" y="218" font-size="9" text-anchor="middle" fill="currentColor">MCP</text>
+      <rect x="235" y="239" width="100" height="52" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+      <text x="285" y="259" font-size="11" text-anchor="middle" fill="currentColor">Server 3</text>
+      <text x="285" y="277" font-size="10" text-anchor="middle" fill="currentColor">知识库</text>
+
+    <text x="175" y="317" font-size="10" text-anchor="middle" fill="currentColor">一个 Host 可以管理多个独立的 Client 连接</text>
+  </svg>
+```
 
 **Host（宿主应用）**是用户实际使用的 AI 应用，负责组织模型调用、管理上下文、协调连接和控制安全策略。
 
@@ -324,9 +549,33 @@ MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
 
 **stdio**
 
+```svg
+<svg viewBox="0 0 150 145" width="100%">
+        <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client 进程</text>
+        <path d="M45 41 V96 l-4 -5 m4 5 l4 -5 M105 96 V41 l-4 5 m4 -5 l4 5" stroke="#64748b" fill="none"></path>
+        <text x="30" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdin</text>
+        <text x="122" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdout</text>
+        <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">Server 子进程</text>
+      </svg>
+```
+
 适合本地工具、IDE、CLI 和进程间通信。
 
 **Streamable HTTP**
+
+```svg
+<svg viewBox="0 0 150 145" width="100%">
+        <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client</text>
+        <path d="M75 41 V96" stroke="#64748b" stroke-dasharray="4 3"></path>
+        <rect x="32" y="55" width="86" height="25" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
+        <text x="75" y="71" font-size="10" text-anchor="middle" fill="currentColor">HTTP / SSE</text>
+        <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
+        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">远程 Server</text>
+      </svg>
+```
 
 适合远程部署、企业共享服务和网络访问。
 
@@ -337,6 +586,38 @@ stdio 模式下，客户端通常启动一个 Server 子进程，通过标准输
 Streamable HTTP 则通过 HTTP 进行通信，并可根据协议要求使用 SSE 流式传输。它不等同于早期独立的 HTTP+SSE 传输设计。
 
 ## 七、一次完整的 MCP 工具调用如何发生？
+
+```svg
+<svg viewBox="0 0 350 400" width="100%">
+    <rect x="10" y="5" width="110" height="34" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+    <text x="65" y="26" font-size="12" text-anchor="middle" fill="currentColor">MCP Client</text>
+    <rect x="230" y="5" width="110" height="34" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
+    <text x="285" y="26" font-size="12" text-anchor="middle" fill="currentColor">MCP Server</text>
+    <path d="M65 39 V380 M285 39 V380" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <text x="175" y="63" font-size="10" text-anchor="middle" fill="currentColor">initialize</text>
+      <path d="M65 73 H285 l-6 -4 m6 4 l-6 4" stroke="#3b82f6" fill="none" stroke-width="1.3"></path>
+
+      <text x="175" y="108" font-size="10" text-anchor="middle" fill="currentColor">版本与 capabilities</text>
+      <path d="M285 118 H65 l6 -4 m-6 4 l6 4" stroke="#16a34a" fill="none" stroke-width="1.3"></path>
+
+      <text x="175" y="153" font-size="10" text-anchor="middle" fill="currentColor">notifications/initialized</text>
+      <path d="M65 163 H285 l-6 -4 m6 4 l-6 4" stroke="#3b82f6" fill="none" stroke-width="1.3"></path>
+
+      <text x="175" y="198" font-size="10" text-anchor="middle" fill="currentColor">tools/list</text>
+      <path d="M65 208 H285 l-6 -4 m6 4 l-6 4" stroke="#3b82f6" fill="none" stroke-width="1.3"></path>
+
+      <text x="175" y="243" font-size="10" text-anchor="middle" fill="currentColor">工具名称、描述、Schema</text>
+      <path d="M285 253 H65 l6 -4 m-6 4 l6 4" stroke="#16a34a" fill="none" stroke-width="1.3"></path>
+
+      <text x="175" y="288" font-size="10" text-anchor="middle" fill="currentColor">tools/call</text>
+      <path d="M65 298 H285 l-6 -4 m6 4 l-6 4" stroke="#3b82f6" fill="none" stroke-width="1.3"></path>
+
+      <text x="175" y="333" font-size="10" text-anchor="middle" fill="currentColor">工具执行结果</text>
+      <path d="M285 343 H65 l6 -4 m-6 4 l6 4" stroke="#16a34a" fill="none" stroke-width="1.3"></path>
+
+  </svg>
+```
 
 图4：初始化、能力协商、工具发现、工具执行的简化时序图。
 
@@ -460,6 +741,57 @@ MCP 协议通信模拟器
 
 我们可以设计一个统一的 MCP 工具服务体系。
 
+```svg
+<svg viewBox="0 0 350 355" width="100%">
+
+      <rect x="5" y="5" width="110" height="35" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="60" y="27" font-size="11" text-anchor="middle" fill="currentColor">客服助手</text>
+      <path d="M60 40 V55" stroke="#64748b"></path>
+
+      <rect x="120" y="5" width="110" height="35" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="175" y="27" font-size="11" text-anchor="middle" fill="currentColor">运营助手</text>
+      <path d="M175 40 V55" stroke="#64748b"></path>
+
+      <rect x="235" y="5" width="110" height="35" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="290" y="27" font-size="11" text-anchor="middle" fill="currentColor">行政助手</text>
+      <path d="M290 40 V55" stroke="#64748b"></path>
+
+    <rect x="5" y="55" width="340" height="55" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+    <text x="175" y="76" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">企业 Agent Runtime</text>
+    <text x="175" y="95" font-size="10" text-anchor="middle" fill="currentColor">模型调用 · MCP Client · 工具筛选</text>
+    <path d="M175 110 V127" stroke="#64748b"></path>
+    <rect x="5" y="127" width="340" height="48" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="175" y="146" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">企业安全控制层</text>
+    <text x="175" y="163" font-size="10" text-anchor="middle" fill="currentColor">身份 · RBAC · 审批 · 限流 · 审计</text>
+
+      <path d="M60 175 V200" stroke="#64748b"></path>
+      <rect x="5" y="200" width="110" height="50" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+      <text x="60" y="220" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">工单 MCP</text>
+      <text x="60" y="237" font-size="9" text-anchor="middle" fill="currentColor">业务权限校验</text>
+      <path d="M60 250 V275" stroke="#64748b"></path>
+      <rect x="5" y="275" width="110" height="45" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="60" y="302" font-size="11" text-anchor="middle" fill="currentColor">工单 API</text>
+
+      <path d="M175 175 V200" stroke="#64748b"></path>
+      <rect x="120" y="200" width="110" height="50" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+      <text x="175" y="220" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">知识库 MCP</text>
+      <text x="175" y="237" font-size="9" text-anchor="middle" fill="currentColor">业务权限校验</text>
+      <path d="M175 250 V275" stroke="#64748b"></path>
+      <rect x="120" y="275" width="110" height="45" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="175" y="302" font-size="11" text-anchor="middle" fill="currentColor">文档存储</text>
+
+      <path d="M290 175 V200" stroke="#64748b"></path>
+      <rect x="235" y="200" width="110" height="50" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+      <text x="290" y="220" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">报表 MCP</text>
+      <text x="290" y="237" font-size="9" text-anchor="middle" fill="currentColor">业务权限校验</text>
+      <path d="M290 250 V275" stroke="#64748b"></path>
+      <rect x="235" y="275" width="110" height="45" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="290" y="302" font-size="11" text-anchor="middle" fill="currentColor">数据仓库</text>
+
+    <text x="175" y="344" font-size="10" text-anchor="middle" fill="currentColor">业务服务仍然保留最终的数据访问控制</text>
+  </svg>
+```
+
 ### 8.1 企业工具设计示例
 
 | 工具 | 功能 | 权限策略 |
@@ -477,6 +809,25 @@ Agent 不能因为发现了 `approve_expense` 工具，就认为自己有权批�
 ### 8.2 MCP 是否适合接入大模型网关？
 
 结合你此前研究的大模型网关，可以进一步理解两者的关系。
+
+```svg
+<svg viewBox="0 0 340 215" width="100%">
+    <rect x="95" y="5" width="150" height="35" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
+    <text x="170" y="27" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+    <path d="M170 40 V60 H85 V82 M170 60 H255 V82" stroke="#64748b" fill="none"></path>
+    <rect x="5" y="82" width="160" height="50" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+    <text x="85" y="102" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Model Gateway</text>
+    <text x="85" y="119" font-size="10" text-anchor="middle" fill="currentColor">模型路由 / Token 计费</text>
+    <rect x="175" y="82" width="160" height="50" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+    <text x="255" y="102" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">MCP 工具接入层</text>
+    <text x="255" y="119" font-size="10" text-anchor="middle" fill="currentColor">工具发现 / 调用控制</text>
+    <path d="M85 132 V160 M255 132 V160" stroke="#64748b"></path>
+    <rect x="5" y="160" width="160" height="38" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="85" y="183" font-size="11" text-anchor="middle" fill="currentColor">不同厂商的大模型</text>
+    <rect x="175" y="160" width="160" height="38" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="255" y="183" font-size="11" text-anchor="middle" fill="currentColor">企业 MCP Servers</text>
+  </svg>
+```
 
 Model Gateway 主要解决模型接入、路由、Token 额度、计费等问题。
 
@@ -546,6 +897,37 @@ MCP 的标准化能力越强，企业就越需要重视安全问题。
 包含 Client、Server、初始化、工具发现、工具调用及测试。
 
 ### 10.2 实验架构
+
+```svg
+<svg viewBox="0 0 340 185" width="100%">
+    <rect x="5" y="10" width="140" height="130" rx="7" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".07"></rect>
+    <text x="75" y="33" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Client 进程</text>
+
+      <text x="75" y="57" font-size="11" text-anchor="middle" fill="currentColor">subprocess.Popen</text>
+
+      <text x="75" y="78" font-size="11" text-anchor="middle" fill="currentColor">send()</text>
+
+      <text x="75" y="99" font-size="11" text-anchor="middle" fill="currentColor">JSON 编解码</text>
+
+      <text x="75" y="120" font-size="11" text-anchor="middle" fill="currentColor">测试断言</text>
+
+    <rect x="195" y="10" width="140" height="130" rx="7" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+    <text x="265" y="33" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Server 子进程</text>
+
+      <text x="265" y="57" font-size="11" text-anchor="middle" fill="currentColor">serve()</text>
+
+      <text x="265" y="78" font-size="11" text-anchor="middle" fill="currentColor">方法路由</text>
+
+      <text x="265" y="99" font-size="11" text-anchor="middle" fill="currentColor">参数校验</text>
+
+      <text x="265" y="120" font-size="11" text-anchor="middle" fill="currentColor">Mock 工单查询</text>
+
+    <path d="M145 55 H195 l-5 -4 m5 4 l-5 4 M195 105 H145 l5 -4 m-5 4 l5 4" stroke="#64748b" fill="none"></path>
+    <text x="170" y="46" font-size="9" text-anchor="middle" fill="currentColor">stdin</text>
+    <text x="170" y="96" font-size="9" text-anchor="middle" fill="currentColor">stdout</text>
+    <text x="170" y="165" font-size="11" text-anchor="middle" fill="currentColor">两个独立进程通过 JSON 消息通信</text>
+  </svg>
+```
 
 ### 10.3 完整源码
 
@@ -892,6 +1274,63 @@ MCP 基础知识测试
 提交并查看答案
 
 ## 十四、本节知识总结
+
+```svg
+<svg viewBox="0 0 350 325" width="100%">
+    <rect x="65" y="5" width="220" height="38" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+    <text x="175" y="28" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">MCP 知识结构</text>
+    <path d="M175 43 V55 H85 V70 M175 55 H265 V70" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="70" width="165" height="115" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".05"></rect>
+      <text x="87.5" y="90" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">架构组成</text>
+
+        <rect x="13" y="99" width="149" height="22" rx="4" fill="#3b82f6" fill-opacity=".09"></rect>
+        <text x="87.5" y="114" font-size="10" text-anchor="middle" fill="currentColor">Host：应用协调</text>
+
+        <rect x="13" y="125" width="149" height="22" rx="4" fill="#3b82f6" fill-opacity=".09"></rect>
+        <text x="87.5" y="140" font-size="10" text-anchor="middle" fill="currentColor">Client：协议通信</text>
+
+        <rect x="13" y="151" width="149" height="22" rx="4" fill="#3b82f6" fill-opacity=".09"></rect>
+        <text x="87.5" y="166" font-size="10" text-anchor="middle" fill="currentColor">Server：能力提供</text>
+
+      <rect x="180" y="70" width="165" height="115" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".05"></rect>
+      <text x="262.5" y="90" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">核心能力</text>
+
+        <rect x="188" y="99" width="149" height="22" rx="4" fill="#16a34a" fill-opacity=".09"></rect>
+        <text x="262.5" y="114" font-size="10" text-anchor="middle" fill="currentColor">Tools：工具</text>
+
+        <rect x="188" y="125" width="149" height="22" rx="4" fill="#16a34a" fill-opacity=".09"></rect>
+        <text x="262.5" y="140" font-size="10" text-anchor="middle" fill="currentColor">Resources：资源</text>
+
+        <rect x="188" y="151" width="149" height="22" rx="4" fill="#16a34a" fill-opacity=".09"></rect>
+        <text x="262.5" y="166" font-size="10" text-anchor="middle" fill="currentColor">Prompts：模板</text>
+
+      <rect x="5" y="195" width="165" height="115" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".05"></rect>
+      <text x="87.5" y="215" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">底层机制</text>
+
+        <rect x="13" y="224" width="149" height="22" rx="4" fill="#8b5cf6" fill-opacity=".09"></rect>
+        <text x="87.5" y="239" font-size="10" text-anchor="middle" fill="currentColor">JSON-RPC 2.0</text>
+
+        <rect x="13" y="250" width="149" height="22" rx="4" fill="#8b5cf6" fill-opacity=".09"></rect>
+        <text x="87.5" y="265" font-size="10" text-anchor="middle" fill="currentColor">初始化与能力协商</text>
+
+        <rect x="13" y="276" width="149" height="22" rx="4" fill="#8b5cf6" fill-opacity=".09"></rect>
+        <text x="87.5" y="291" font-size="10" text-anchor="middle" fill="currentColor">stdio / HTTP</text>
+
+      <rect x="180" y="195" width="165" height="115" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".05"></rect>
+      <text x="262.5" y="215" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">企业工程保障</text>
+
+        <rect x="188" y="224" width="149" height="22" rx="4" fill="#d97706" fill-opacity=".09"></rect>
+        <text x="262.5" y="239" font-size="10" text-anchor="middle" fill="currentColor">身份与权限</text>
+
+        <rect x="188" y="250" width="149" height="22" rx="4" fill="#d97706" fill-opacity=".09"></rect>
+        <text x="262.5" y="265" font-size="10" text-anchor="middle" fill="currentColor">参数与结果校验</text>
+
+        <rect x="188" y="276" width="149" height="22" rx="4" fill="#d97706" fill-opacity=".09"></rect>
+        <text x="262.5" y="291" font-size="10" text-anchor="middle" fill="currentColor">审计、预算、审批</text>
+
+  </svg>
+```
 
 学完本节课，希望你建立起一个完整的认知：
 

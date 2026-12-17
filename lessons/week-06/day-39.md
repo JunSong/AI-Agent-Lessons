@@ -37,6 +37,33 @@ license: CC-BY-NC-SA-4.0
 
 一个订单从创建到完成，可能经历以下状态：
 
+```svg
+<svg viewBox="0 0 340 270" width="100%">
+
+      <rect x="96" y="8" width="148" height="40" rx="7" fill="#3b82f615" stroke="#3b82f6"></rect>
+      <text x="170" y="33" font-size="13" text-anchor="middle" fill="currentColor">待支付</text>
+
+        <path d="M170 48 v26 m-5 -6 l5 6 l5 -6" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+
+      <rect x="96" y="76" width="148" height="40" rx="7" fill="#3b82f615" stroke="#3b82f6"></rect>
+      <text x="170" y="101" font-size="13" text-anchor="middle" fill="currentColor">已支付</text>
+
+        <path d="M170 116 v26 m-5 -6 l5 6 l5 -6" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+
+      <rect x="96" y="144" width="148" height="40" rx="7" fill="#3b82f615" stroke="#3b82f6"></rect>
+      <text x="170" y="169" font-size="13" text-anchor="middle" fill="currentColor">配送中</text>
+
+        <path d="M170 184 v26 m-5 -6 l5 6 l5 -6" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
+
+      <rect x="96" y="212" width="148" height="40" rx="7" fill="#16a34a18" stroke="#16a34a"></rect>
+      <text x="170" y="237" font-size="13" text-anchor="middle" fill="currentColor">已完成</text>
+
+    <text x="184" y="64" font-size="10" fill="currentColor">支付成功</text>
+    <text x="184" y="132" font-size="10" fill="currentColor">开始配送</text>
+    <text x="184" y="200" font-size="10" fill="currentColor">确认收货</text>
+  </svg>
+```
+
 传统订单系统通过明确的状态和状态转换规则维护业务连续性。
 
 服务器重启后，订单不会重新变成待支付，因为订单状态已经保存到了数据库。
@@ -154,6 +181,44 @@ Checkpoint 是任务执行过程中某个时刻的可恢复状态记录。
 
 ### 3.7 六个概念之间的关系
 
+```svg
+<svg viewBox="0 0 350 360" width="100%">
+    <rect x="100" y="8" width="150" height="40" rx="6" fill="#8b5cf618" stroke="#8b5cf6"></rect>
+    <text x="175" y="25" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Session</text>
+    <text x="175" y="39" font-size="10" text-anchor="middle" fill="currentColor">用户交互容器</text>
+    <path d="M175 48 V61 H85 V74 M175 61 H265 V74" stroke="#94a3b8" fill="none"></path>
+
+      <rect x="13" y="74" width="144" height="40" rx="6" fill="#3b82f615" stroke="#3b82f6"></rect>
+      <text x="85" y="90" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">Thread 1</text>
+      <text x="85" y="104" font-size="10" text-anchor="middle" fill="currentColor">退款功能</text>
+
+      <rect x="193" y="74" width="144" height="40" rx="6" fill="#3b82f615" stroke="#3b82f6"></rect>
+      <text x="265" y="90" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">Thread 2</text>
+      <text x="265" y="104" font-size="10" text-anchor="middle" fill="currentColor">故障排查</text>
+
+    <path d="M85 114 V138 M265 114 V138" stroke="#94a3b8"></path>
+
+      <rect x="13" y="138" width="144" height="34" rx="6" stroke="#64748b" fill="#64748b10"></rect>
+      <text x="85" y="159" font-size="12" text-anchor="middle" fill="currentColor">Turn 1</text>
+
+      <rect x="193" y="138" width="144" height="34" rx="6" stroke="#64748b" fill="#64748b10"></rect>
+      <text x="265" y="159" font-size="12" text-anchor="middle" fill="currentColor">Turn 2</text>
+
+    <path d="M85 172 V190 H175 V204" stroke="#94a3b8" fill="none"></path>
+    <rect x="100" y="204" width="150" height="36" rx="6" fill="#d9770615" stroke="#d97706"></rect>
+    <text x="175" y="226" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Run</text>
+    <path d="M175 240 V260 H85 V274 M175 260 H265 V274" stroke="#94a3b8" fill="none"></path>
+    <rect x="13" y="274" width="144" height="45" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+    <text x="85" y="292" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">Task State</text>
+    <text x="85" y="307" font-size="10" text-anchor="middle" fill="currentColor">当前任务状态</text>
+    <rect x="193" y="274" width="144" height="45" rx="6" fill="#0891b212" stroke="#0891b2"></rect>
+    <text x="265" y="292" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">Checkpoint</text>
+    <text x="265" y="307" font-size="10" text-anchor="middle" fill="currentColor">可恢复状态记录</text>
+    <path d="M157 296 H193" stroke="#94a3b8" stroke-dasharray="4 3"></path>
+    <text x="175" y="345" text-anchor="middle" font-size="10" fill="currentColor">Task State 可跨多个 Run 持续存在</text>
+  </svg>
+```
+
 本课程采用的概念模型，并非所有 Agent 框架统一遵循的数据结构。
 
 | 概念 | 解决的问题 |
@@ -198,6 +263,44 @@ Checkpoint 是任务执行过程中某个时刻的可恢复状态记录。
 ## 05. Agent 状态机如何运行？
 
 ### 5.1 常见的任务生命周期
+
+```svg
+<svg viewBox="0 0 350 340" width="100%">
+
+      <rect x="110" y="10" width="130" height="46" rx="7" fill="#64748b15" stroke="#64748b"></rect>
+      <text x="175" y="28" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">CREATED</text>
+      <text x="175" y="44" font-size="10" text-anchor="middle" fill="currentColor">已创建</text>
+
+      <rect x="110" y="90" width="130" height="46" rx="7" fill="#2563eb15" stroke="#2563eb"></rect>
+      <text x="175" y="108" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">RUNNING</text>
+      <text x="175" y="124" font-size="10" text-anchor="middle" fill="currentColor">执行中</text>
+
+      <rect x="5" y="180" width="130" height="46" rx="7" fill="#d9770615" stroke="#d97706"></rect>
+      <text x="70" y="198" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">WAITING</text>
+      <text x="70" y="214" font-size="10" text-anchor="middle" fill="currentColor">等待输入或审批</text>
+
+      <rect x="215" y="180" width="130" height="46" rx="7" fill="#dc262615" stroke="#dc2626"></rect>
+      <text x="280" y="198" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">FAILED</text>
+      <text x="280" y="214" font-size="10" text-anchor="middle" fill="currentColor">执行失败</text>
+
+      <rect x="110" y="278" width="130" height="46" rx="7" fill="#16a34a15" stroke="#16a34a"></rect>
+      <text x="175" y="296" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">SUCCEEDED</text>
+      <text x="175" y="312" font-size="10" text-anchor="middle" fill="currentColor">执行成功</text>
+
+    <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+      <path d="M175 56 V90 m-4 -6 l4 6 l4 -6"></path>
+      <path d="M130 136 L70 180 m2 -7 l-2 7 l8 -1"></path>
+      <path d="M220 136 L280 180 m-8 -1 l8 1 l-2 -7"></path>
+      <path d="M35 180 V112 H110 m-6 -4 l6 4 l-6 4"></path>
+      <path d="M315 180 V112 H240 m6 -4 l-6 4 l6 4"></path>
+      <path d="M175 136 V278 m-4 -6 l4 6 l4 -6"></path>
+    </g>
+    <text x="184" y="77" font-size="10" fill="currentColor">启动</text>
+    <text x="20" y="104" font-size="10" fill="currentColor">恢复</text>
+    <text x="292" y="104" font-size="10" fill="currentColor">重试</text>
+    <text x="184" y="252" font-size="10" fill="currentColor">全部完成</text>
+  </svg>
+```
 
 简化状态机。生产系统通常还需要取消、超时、部分完成等状态。
 
@@ -296,6 +399,37 @@ Snapshot 实现简单，读取效率高。Event Sourcing 能够提供更完整�
 
 执行过程如下：
 
+```svg
+<svg viewBox="0 0 350 295" width="100%">
+
+      <rect x="5" y="8" width="100" height="32" rx="5" stroke="#94a3b8" fill="#64748b12"></rect>
+      <text x="55" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Agent</text>
+      <path d="M55 40 V282" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="125" y="8" width="100" height="32" rx="5" stroke="#94a3b8" fill="#64748b12"></rect>
+      <text x="175" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">支付系统</text>
+      <path d="M175 40 V282" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+      <rect x="245" y="8" width="100" height="32" rx="5" stroke="#94a3b8" fill="#64748b12"></rect>
+      <text x="295" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">状态数据库</text>
+      <path d="M295 40 V282" stroke="#94a3b8" stroke-dasharray="4 4"></path>
+
+    <path d="M55 72 H175 l-6 -4 m6 4 l-6 4" stroke="#3b82f6" fill="none"></path>
+    <text x="115" y="64" font-size="10" text-anchor="middle" fill="currentColor">请求退款500元</text>
+    <path d="M175 110 H55 l6 -4 m-6 4 l6 4" stroke="#16a34a" fill="none"></path>
+    <text x="115" y="102" font-size="10" text-anchor="middle" fill="currentColor">退款成功</text>
+    <rect x="12" y="133" width="326" height="40" rx="5" fill="#dc262612" stroke="#dc2626"></rect>
+    <text x="175" y="149" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="bold">服务器崩溃</text>
+    <text x="175" y="163" text-anchor="middle" font-size="10" fill="currentColor">退款成功，但任务状态尚未更新</text>
+    <path d="M55 201 H295 l-6 -4 m6 4 l-6 4" stroke="#64748b" fill="none"></path>
+    <text x="175" y="193" font-size="10" text-anchor="middle" fill="currentColor">重启后读取任务状态</text>
+    <path d="M295 231 H55 l6 -4 m-6 4 l6 4" stroke="#64748b" fill="none"></path>
+    <text x="175" y="223" font-size="10" text-anchor="middle" fill="currentColor">状态显示：尚未完成退款</text>
+    <path d="M55 268 H175 l-6 -4 m6 4 l-6 4" stroke="#dc2626" stroke-width="2" fill="none"></path>
+    <text x="115" y="260" font-size="10" text-anchor="middle" fill="#dc2626">可能重复退款</text>
+  </svg>
+```
+
 这个问题的本质是：外部业务操作与本地状态更新不一定属于同一个原子事务。
 
 如果只是把 Agent 的状态保存到数据库，仍然无法彻底解决这个问题。
@@ -349,6 +483,40 @@ refund:order-10086:request-001
 ---
 
 ## 08. 企业级 Agent 状态管理架构
+
+```svg
+<svg viewBox="0 0 350 435" width="100%">
+    <rect x="85" y="8" width="180" height="34" rx="6" fill="#64748b12" stroke="#94a3b8"></rect>
+    <text x="175" y="29" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">用户 / 企业业务系统</text>
+    <path d="M175 42 V62" stroke="#94a3b8"></path>
+    <rect x="85" y="62" width="180" height="38" rx="6" fill="#3b82f615" stroke="#3b82f6"></rect>
+    <text x="175" y="85" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Session Manager</text>
+    <path d="M175 100 V120" stroke="#94a3b8"></path>
+    <rect x="55" y="120" width="240" height="42" rx="6" fill="#8b5cf615" stroke="#8b5cf6"></rect>
+    <text x="175" y="138" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Agent Runtime</text>
+    <text x="175" y="153" font-size="10" text-anchor="middle" fill="currentColor">执行循环与状态转换</text>
+    <path d="M175 162 V182 H85 V200 M175 182 H265 V200" stroke="#94a3b8" fill="none"></path>
+    <rect x="10" y="200" width="150" height="46" rx="6" fill="#16a34a12" stroke="#16a34a"></rect>
+    <text x="85" y="219" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">State Manager</text>
+    <text x="85" y="234" font-size="10" text-anchor="middle" fill="currentColor">任务状态与检查点</text>
+    <rect x="190" y="200" width="150" height="46" rx="6" fill="#d9770615" stroke="#d97706"></rect>
+    <text x="265" y="219" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Tool Executor</text>
+    <text x="265" y="234" font-size="10" text-anchor="middle" fill="currentColor">权限检查与幂等控制</text>
+    <path d="M85 246 V270 M265 246 V270" stroke="#94a3b8"></path>
+    <rect x="10" y="270" width="150" height="70" rx="6" fill="#16a34a08" stroke="#16a34a"></rect>
+    <text x="85" y="288" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">State Store</text>
+    <text x="85" y="306" font-size="10" text-anchor="middle" fill="currentColor">任务快照 / 版本</text>
+    <text x="85" y="322" font-size="10" text-anchor="middle" fill="currentColor">执行记录 / 检查点</text>
+    <rect x="190" y="270" width="150" height="70" rx="6" fill="#d9770608" stroke="#d97706"></rect>
+    <text x="265" y="288" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Business Services</text>
+    <text x="265" y="306" font-size="10" text-anchor="middle" fill="currentColor">工单 / 订单 / 审批</text>
+    <text x="265" y="322" font-size="10" text-anchor="middle" fill="currentColor">真实业务状态</text>
+    <path d="M85 340 V360 H265 V340 M175 360 V380" stroke="#94a3b8" fill="none"></path>
+    <rect x="65" y="380" width="220" height="42" rx="6" fill="#0891b212" stroke="#0891b2"></rect>
+    <text x="175" y="398" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Trace &amp; Audit</text>
+    <text x="175" y="413" font-size="10" text-anchor="middle" fill="currentColor">执行追踪、审计、故障排查</text>
+  </svg>
+```
 
 这里需要建立一个架构认知：Session Manager、State Manager 和 Context Manager 是三个不同的职责模块。
 
@@ -418,6 +586,54 @@ day39/
 其中 `agent.db` 会在程序运行时自动创建。
 
 ### 10.2 数据库设计
+
+```svg
+<svg viewBox="0 0 350 300" width="100%">
+    <rect x="10" y="10" width="158" height="200" rx="6" stroke="#3b82f6" fill="none"></rect>
+    <rect x="10" y="10" width="158" height="34" rx="6" fill="#3b82f620"></rect>
+    <text x="89" y="31" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">tasks</text>
+
+      <text x="20" y="65" font-size="11" fill="currentColor">PK  task_id</text>
+      <path d="M10 75 H168" stroke="#94a3b8" opacity=".25"></path>
+
+      <text x="20" y="94" font-size="11" fill="currentColor">status</text>
+      <path d="M10 104 H168" stroke="#94a3b8" opacity=".25"></path>
+
+      <text x="20" y="123" font-size="11" fill="currentColor">next_step</text>
+      <path d="M10 133 H168" stroke="#94a3b8" opacity=".25"></path>
+
+      <text x="20" y="152" font-size="11" fill="currentColor">version</text>
+      <path d="M10 162 H168" stroke="#94a3b8" opacity=".25"></path>
+
+      <text x="20" y="181" font-size="11" fill="currentColor">updated_at</text>
+      <path d="M10 191 H168" stroke="#94a3b8" opacity=".25"></path>
+
+    <rect x="190" y="10" width="150" height="230" rx="6" stroke="#16a34a" fill="none"></rect>
+    <rect x="190" y="10" width="150" height="34" rx="6" fill="#16a34a20"></rect>
+    <text x="265" y="31" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">step_results</text>
+
+      <text x="200" y="65" font-size="11" fill="currentColor">FK  task_id</text>
+      <path d="M190 75 H340" stroke="#94a3b8" opacity=".25"></path>
+
+      <text x="200" y="94" font-size="11" fill="currentColor">PK  step_index *</text>
+      <path d="M190 104 H340" stroke="#94a3b8" opacity=".25"></path>
+
+      <text x="200" y="123" font-size="11" fill="currentColor">step_name</text>
+      <path d="M190 133 H340" stroke="#94a3b8" opacity=".25"></path>
+
+      <text x="200" y="152" font-size="11" fill="currentColor">result_json</text>
+      <path d="M190 162 H340" stroke="#94a3b8" opacity=".25"></path>
+
+      <text x="200" y="181" font-size="11" fill="currentColor">created_at</text>
+      <path d="M190 191 H340" stroke="#94a3b8" opacity=".25"></path>
+
+    <path d="M168 61 H190" stroke="#94a3b8" stroke-width="1.5"></path>
+    <text x="175" y="53" font-size="9" fill="currentColor">1</text>
+    <text x="180" y="76" font-size="9" fill="currentColor">N</text>
+    <text x="265" y="221" font-size="9" text-anchor="middle" fill="currentColor">* task_id + step_index 联合主键</text>
+    <text x="175" y="270" font-size="11" text-anchor="middle" fill="currentColor">每个任务拥有多个步骤执行记录</text>
+  </svg>
+```
 
 `tasks` 保存任务的最新状态，`step_results` 保存已提交的步骤结果。
 
@@ -1002,6 +1218,12 @@ WHERE task_id = ?
 
 **Agent Session & State Management**
 让任务具有连续性、可恢复性和可控性
+
+```svg
+<svg viewBox="0 0 340 28" width="100%" height="28px">
+    <path d="M170 0 V14 H85 V28 M170 14 H255 V28" stroke="currentColor" opacity=".4" fill="none"></path>
+  </svg>
+```
 
 **核心概念**
 

@@ -58,6 +58,44 @@ Python 工程实践
 
 因此，我们需要将一次模型问答升级为一个有明确执行过程的研究工作流。
 
+```svg
+<svg viewBox="0 0 340 270" width="100%">
+    <text x="80" y="18" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">普通 LLM 问答</text>
+    <text x="255" y="18" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">研究工作流</text>
+
+      <rect x="10" y="34" width="140" height="38" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="80" y="57" font-size="12" text-anchor="middle" fill="currentColor">用户问题</text>
+      <path d="M80 72 v37 l-4 -6 m4 6 l4 -6" stroke="#64748b" fill="none"></path>
+
+      <rect x="10" y="109" width="140" height="38" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="80" y="132" font-size="12" text-anchor="middle" fill="currentColor">LLM</text>
+      <path d="M80 147 v37 l-4 -6 m4 6 l4 -6" stroke="#64748b" fill="none"></path>
+
+      <rect x="10" y="184" width="140" height="38" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+      <text x="80" y="207" font-size="12" text-anchor="middle" fill="currentColor">直接生成答案</text>
+
+      <rect x="185" y="34" width="140" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
+      <text x="255" y="53" font-size="11" text-anchor="middle" fill="currentColor">任务规划</text>
+      <path d="M255 64 v14 l-3 -4 m3 4 l3 -4" stroke="#0d9488" fill="none"></path>
+
+      <rect x="185" y="78" width="140" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
+      <text x="255" y="97" font-size="11" text-anchor="middle" fill="currentColor">并发收集资料</text>
+      <path d="M255 108 v14 l-3 -4 m3 4 l3 -4" stroke="#0d9488" fill="none"></path>
+
+      <rect x="185" y="122" width="140" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
+      <text x="255" y="141" font-size="11" text-anchor="middle" fill="currentColor">证据校验</text>
+      <path d="M255 152 v14 l-3 -4 m3 4 l3 -4" stroke="#0d9488" fill="none"></path>
+
+      <rect x="185" y="166" width="140" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
+      <text x="255" y="185" font-size="11" text-anchor="middle" fill="currentColor">报告生成</text>
+      <path d="M255 196 v14 l-3 -4 m3 4 l3 -4" stroke="#0d9488" fill="none"></path>
+
+      <rect x="185" y="210" width="140" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
+      <text x="255" y="229" font-size="11" text-anchor="middle" fill="currentColor">人工审核</text>
+
+  </svg>
+```
+
 图1：研究工作流增加了可检查的中间步骤，使研究过程更容易验证和恢复。
 
 ## 三、项目需求与边界
@@ -77,6 +115,58 @@ Python 工程实践
 本节课的最小实现采用本地模拟资料和确定性报告生成器，不调用真实模型。这样可以先验证工作流本身是否可靠，再逐步接入 LLM、GitHub API 和 MCP。
 
 ## 四、技术架构设计
+
+```svg
+<svg viewBox="0 0 350 490" width="100%">
+    <rect x="95" y="5" width="160" height="35" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
+    <text x="175" y="27" font-size="12" text-anchor="middle" fill="currentColor">用户 / CLI / Web API</text>
+    <path d="M175 40 V59" stroke="#64748b"></path>
+    <rect x="45" y="59" width="260" height="50" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+    <text x="175" y="79" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Workflow Orchestrator</text>
+    <text x="175" y="96" font-size="10" text-anchor="middle" fill="currentColor">工作流编排、任务调度、状态控制</text>
+    <path d="M175 109 V130" stroke="#64748b"></path>
+    <rect x="95" y="130" width="160" height="38" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
+    <text x="175" y="153" font-size="12" text-anchor="middle" fill="currentColor">Planner 任务规划</text>
+    <path d="M175 168 V182 H60 V199 M175 182 V199 M175 182 H290 V199" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="199" width="110" height="52" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="60" y="219" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Research Worker</text>
+      <text x="60" y="237" font-size="11" text-anchor="middle" fill="currentColor">技术架构</text>
+      <path d="M60 251 V270 H175" stroke="#64748b" fill="none"></path>
+
+      <rect x="120" y="199" width="110" height="52" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="175" y="219" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Research Worker</text>
+      <text x="175" y="237" font-size="11" text-anchor="middle" fill="currentColor">维护情况</text>
+      <path d="M175 251 V270 H175" stroke="#64748b" fill="none"></path>
+
+      <rect x="235" y="199" width="110" height="52" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
+      <text x="290" y="219" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Research Worker</text>
+      <text x="290" y="237" font-size="11" text-anchor="middle" fill="currentColor">许可证</text>
+      <path d="M290 251 V270 H175" stroke="#64748b" fill="none"></path>
+
+    <path d="M175 270 V289" stroke="#64748b"></path>
+
+      <rect x="65" y="289" width="220" height="48" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="175" y="308" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Evidence Validator</text>
+      <text x="175" y="325" font-size="10" text-anchor="middle" fill="currentColor">证据结构与完整性校验</text>
+      <path d="M175 337 v17" stroke="#64748b"></path>
+
+      <rect x="65" y="354" width="220" height="48" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
+      <text x="175" y="373" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Report Generator</text>
+      <text x="175" y="390" font-size="10" text-anchor="middle" fill="currentColor">组织研究结论与来源</text>
+      <path d="M175 402 v17" stroke="#64748b"></path>
+
+      <rect x="65" y="419" width="220" height="48" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+      <text x="175" y="438" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Human Review</text>
+      <text x="175" y="455" font-size="10" text-anchor="middle" fill="currentColor">人工审核与最终确认</text>
+
+    <rect x="5" y="120" width="65" height="58" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="37" y="143" font-size="11" text-anchor="middle" fill="currentColor">SQLite</text>
+    <text x="37" y="160" font-size="10" text-anchor="middle" fill="currentColor">状态存储</text>
+    <path d="M37 120 V84 H45" stroke="#d97706" stroke-dasharray="4 3" fill="none"></path>
+    <text x="175" y="486" font-size="10" text-anchor="middle" fill="currentColor">教学架构：工具层后续可接入 MCP 或普通 API</text>
+  </svg>
+```
 
 ### 4.1 各模块的职责
 
@@ -140,6 +230,18 @@ await human_review(report)
 
 ---
 
+```svg
+<svg viewBox="0 0 340 205" width="100%">
+    <text x="5" y="16" font-size="12" font-weight="bold" fill="currentColor">串行执行</text>
+
+    <text x="5" y="84" font-size="12" font-weight="bold" fill="currentColor">并发执行</text>
+
+    <path d="" stroke="#94a3b8" stroke-dasharray="4 3"></path>
+    <text x="5" y="200" font-size="10" fill="currentColor">0 秒</text>
+    <text x="335" y="200" font-size="10" text-anchor="end" fill="currentColor"> 秒</text>
+  </svg>
+```
+
 串行耗时
 s
 
@@ -170,6 +272,46 @@ results = await asyncio.gather(
 ## 七、状态机与断点恢复
 
 ### 7.1 研究任务的生命周期
+
+```svg
+<svg viewBox="0 0 350 345" width="100%">
+
+      <rect x="25" y="5" width="170" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="110" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">PENDING</text>
+      <text x="110" y="39" font-size="10" text-anchor="middle" fill="currentColor">等待执行</text>
+      <path d="M110 50 v22 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="25" y="72" width="170" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="110" y="90" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">RUNNING</text>
+      <text x="110" y="106" font-size="10" text-anchor="middle" fill="currentColor">正在研究</text>
+      <path d="M110 117 v22 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="25" y="139" width="170" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="110" y="157" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">VALIDATING</text>
+      <text x="110" y="173" font-size="10" text-anchor="middle" fill="currentColor">证据校验</text>
+      <path d="M110 184 v22 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="25" y="206" width="170" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
+      <text x="110" y="224" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">REVIEW</text>
+      <text x="110" y="240" font-size="10" text-anchor="middle" fill="currentColor">等待人工审核</text>
+      <path d="M110 251 v22 l-4 -5 m4 5 l4 -5" stroke="#64748b" fill="none"></path>
+
+      <rect x="25" y="273" width="170" height="45" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
+      <text x="110" y="291" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">COMPLETED</text>
+      <text x="110" y="307" font-size="10" text-anchor="middle" fill="currentColor">审核通过</text>
+
+    <rect x="235" y="106" width="105" height="45" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+    <text x="287" y="124" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">FAILED</text>
+    <text x="287" y="140" font-size="10" text-anchor="middle" fill="currentColor">执行失败</text>
+    <path d="M195 94 H215 V128 H235 M195 161 H215 V128" stroke="#dc2626" fill="none"></path>
+    <path d="M287 106 V70 H195" stroke="#64748b" stroke-dasharray="4 3" fill="none"></path>
+    <text x="269" y="63" font-size="10" text-anchor="middle" fill="currentColor">恢复 / 重试</text>
+    <rect x="235" y="206" width="105" height="45" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
+    <text x="287" y="225" font-size="12" text-anchor="middle" fill="currentColor">REJECTED</text>
+    <text x="287" y="241" font-size="10" text-anchor="middle" fill="currentColor">审核拒绝</text>
+    <path d="M195 228 H235" stroke="#d97706"></path>
+  </svg>
+```
 
 图3：研究工作流的目标状态机。最小实践只实现其中的部分状态与人工批准路径。
 
@@ -821,6 +963,55 @@ FastAPI、任务队列、RBAC、审计、监控
 特别需要注意，当前示例没有防止两个进程同时恢复同一个任务。生产环境应使用任务锁、租约或数据库原子状态转换来解决这个问题。
 
 ## 十六、第7周知识复盘
+
+```svg
+<svg viewBox="0 0 350 370" width="100%">
+    <rect x="80" y="5" width="190" height="38" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
+    <text x="175" y="28" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">Agent 工作流工程</text>
+    <path d="M175 43 V58 H85 V70 M175 58 H265 V70" stroke="#64748b" fill="none"></path>
+
+      <rect x="5" y="70" width="165" height="96" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".05"></rect>
+      <text x="87.5" y="90" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">执行控制</text>
+
+        <rect x="13" y="100" width="149" height="24" rx="4" fill="#3b82f6" fill-opacity=".09"></rect>
+        <text x="87.5" y="116" font-size="10" text-anchor="middle" fill="currentColor">Day43 工作流编排</text>
+
+        <rect x="13" y="129" width="149" height="24" rx="4" fill="#3b82f6" fill-opacity=".09"></rect>
+        <text x="87.5" y="145" font-size="10" text-anchor="middle" fill="currentColor">Day44 并发与异步</text>
+
+      <rect x="180" y="70" width="165" height="96" rx="6" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".05"></rect>
+      <text x="262.5" y="90" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">工程基础</text>
+
+        <rect x="188" y="100" width="149" height="24" rx="4" fill="#8b5cf6" fill-opacity=".09"></rect>
+        <text x="262.5" y="116" font-size="10" text-anchor="middle" fill="currentColor">Day45 框架与无框架</text>
+
+        <rect x="188" y="129" width="149" height="24" rx="4" fill="#8b5cf6" fill-opacity=".09"></rect>
+        <text x="262.5" y="145" font-size="10" text-anchor="middle" fill="currentColor">Day46 状态持久化</text>
+
+      <rect x="5" y="185" width="165" height="96" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".05"></rect>
+      <text x="87.5" y="205" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">能力扩展</text>
+
+        <rect x="13" y="215" width="149" height="24" rx="4" fill="#0d9488" fill-opacity=".09"></rect>
+        <text x="87.5" y="231" font-size="10" text-anchor="middle" fill="currentColor">Day47 多 Agent 协作</text>
+
+        <rect x="13" y="244" width="149" height="24" rx="4" fill="#0d9488" fill-opacity=".09"></rect>
+        <text x="87.5" y="260" font-size="10" text-anchor="middle" fill="currentColor">Day48 MCP 协议</text>
+
+      <rect x="180" y="185" width="165" height="96" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".05"></rect>
+      <text x="262.5" y="205" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">综合应用</text>
+
+        <rect x="188" y="215" width="149" height="24" rx="4" fill="#d97706" fill-opacity=".09"></rect>
+        <text x="262.5" y="231" font-size="10" text-anchor="middle" fill="currentColor">Day49 研究工作流</text>
+
+        <rect x="188" y="244" width="149" height="24" rx="4" fill="#d97706" fill-opacity=".09"></rect>
+        <text x="262.5" y="260" font-size="10" text-anchor="middle" fill="currentColor">证据、恢复、人工审核</text>
+
+    <path d="M85 281 V300 H175 M265 281 V300 H175 V315" stroke="#64748b" fill="none"></path>
+    <rect x="40" y="315" width="270" height="45" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"></rect>
+    <text x="175" y="334" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">可控制、可恢复的 Agent 系统</text>
+    <text x="175" y="350" font-size="10" text-anchor="middle" fill="currentColor">下一阶段：企业业务系统集成</text>
+  </svg>
+```
 
 经过前7周的学习，你应该逐步建立起这样的工程认知：
 

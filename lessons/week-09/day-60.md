@@ -80,6 +80,54 @@ LLM 动态决策
 
 沙箱（Sandbox）是一种受限制的执行环境。它通过隔离资源、限制权限和控制访问范围，使不可信程序只能在指定边界内运行。
 
+```svg
+<svg viewBox="0 0 340 310" width="100%">
+    <rect x="5" y="5" width="330" height="300" rx="12" stroke="#94a3b8" fill="#64748b" fill-opacity=".04"></rect>
+    <text x="20" y="27" font-size="12" font-weight="600" fill="currentColor">宿主机 Host</text>
+    <rect x="20" y="42" width="185" height="246" rx="9" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 3" fill="#16a34a" fill-opacity=".05"></rect>
+    <text x="112" y="63" font-size="13" font-weight="600" text-anchor="middle" fill="#16a34a">沙箱执行边界</text>
+    <rect x="37" y="78" width="151" height="43" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".1"></rect>
+    <text x="112" y="96" font-size="12" text-anchor="middle" fill="currentColor">Agent 生成的代码</text>
+    <text x="112" y="111" font-size="10" text-anchor="middle" fill="currentColor">受限进程</text>
+    <path d="M112 121 V140" stroke="#16a34a" stroke-width="1.5"></path>
+
+      <rect x="37" y="140" width="151" height="34" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+      <text x="112" y="161" font-size="11" text-anchor="middle" fill="currentColor">任务输入文件（只读）</text>
+
+      <rect x="37" y="184" width="151" height="34" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+      <text x="112" y="205" font-size="11" text-anchor="middle" fill="currentColor">任务输出目录（可写）</text>
+
+      <rect x="37" y="228" width="151" height="34" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+      <text x="112" y="249" font-size="11" text-anchor="middle" fill="currentColor">受限 CPU / 内存</text>
+
+      <rect x="225" y="48" width="100" height="34" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
+      <text x="275" y="69" font-size="11" text-anchor="middle" fill="currentColor">系统文件</text>
+      <path d="M207 65 H224" stroke="#dc2626" stroke-dasharray="3 2"></path>
+      <path d="M211 60 L219 70 M219 60 L211 70" stroke="#dc2626" stroke-width="1.5"></path>
+
+      <rect x="225" y="96" width="100" height="34" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
+      <text x="275" y="117" font-size="11" text-anchor="middle" fill="currentColor">生产数据库</text>
+      <path d="M207 113 H224" stroke="#dc2626" stroke-dasharray="3 2"></path>
+      <path d="M211 108 L219 118 M219 108 L211 118" stroke="#dc2626" stroke-width="1.5"></path>
+
+      <rect x="225" y="144" width="100" height="34" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
+      <text x="275" y="165" font-size="11" text-anchor="middle" fill="currentColor">其他租户文件</text>
+      <path d="M207 161 H224" stroke="#dc2626" stroke-dasharray="3 2"></path>
+      <path d="M211 156 L219 166 M219 156 L211 166" stroke="#dc2626" stroke-width="1.5"></path>
+
+      <rect x="225" y="192" width="100" height="34" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
+      <text x="275" y="213" font-size="11" text-anchor="middle" fill="currentColor">外部网络</text>
+      <path d="M207 209 H224" stroke="#dc2626" stroke-dasharray="3 2"></path>
+      <path d="M211 204 L219 214 M219 204 L211 214" stroke="#dc2626" stroke-width="1.5"></path>
+
+      <rect x="225" y="240" width="100" height="34" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
+      <text x="275" y="261" font-size="11" text-anchor="middle" fill="currentColor">宿主机凭据</text>
+      <path d="M207 257 H224" stroke="#dc2626" stroke-dasharray="3 2"></path>
+      <path d="M211 252 L219 262 M219 252 L211 262" stroke="#dc2626" stroke-width="1.5"></path>
+
+  </svg>
+```
+
 沙箱允许任务访问必要资源，同时限制对其他资源的访问。
 
 ### 3.1 沙箱需要限制哪些能力？
@@ -177,6 +225,28 @@ Namespace 是 Linux 内核提供的一种资源视图隔离机制。
 
 例如，两个容器中的程序可能都认为自己是 PID 1，但它们在宿主机上的实际进程编号不同。
 
+```svg
+<svg viewBox="0 0 340 215" width="100%">
+    <rect x="5" y="5" width="330" height="205" rx="10" stroke="#94a3b8" fill="#64748b" fill-opacity=".04"></rect>
+    <text x="170" y="25" font-size="12" text-anchor="middle" fill="currentColor">宿主机 Linux Kernel</text>
+
+      <rect x="15" y="40" width="145" height="120" rx="8" stroke="#2563eb" fill="#2563eb" fill-opacity=".06"></rect>
+      <text x="87" y="60" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">容器 A</text>
+      <rect x="30" y="73" width="115" height="32" rx="5" stroke="#2563eb" fill="none"></rect>
+      <text x="87" y="93" font-size="12" text-anchor="middle" fill="currentColor">内部 PID = 1</text>
+      <text x="87" y="130" font-size="11" text-anchor="middle" fill="currentColor">宿主 PID 1024</text>
+
+      <rect x="180" y="40" width="145" height="120" rx="8" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".06"></rect>
+      <text x="252" y="60" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">容器 B</text>
+      <rect x="195" y="73" width="115" height="32" rx="5" stroke="#7c3aed" fill="none"></rect>
+      <text x="252" y="93" font-size="12" text-anchor="middle" fill="currentColor">内部 PID = 1</text>
+      <text x="252" y="130" font-size="11" text-anchor="middle" fill="currentColor">宿主 PID 2048</text>
+
+    <rect x="15" y="174" width="310" height="25" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".1"></rect>
+    <text x="170" y="191" font-size="11" text-anchor="middle" fill="currentColor">共享宿主机内核</text>
+  </svg>
+```
+
 Namespace 改变进程能够看到的资源视图，但并没有为每个容器创建独立内核。
 
 ### 4.3 Cgroups
@@ -248,6 +318,52 @@ Linux Kernel
 
 对于企业 Agent 系统，选择沙箱技术时，不能只考虑能不能运行代码，还需要考虑隔离强度、启动延迟、兼容性、资源成本和基础设施限制。
 
+```svg
+<svg viewBox="0 0 350 295" width="100%">
+
+      <text x="60" y="18" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">普通容器</text>
+      <rect x="5" y="30" width="110" height="230" rx="7" stroke="#94a3b8" fill="none"></rect>
+
+        <rect x="12" y="42" width="96" height="42" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".09"></rect>
+        <text x="60" y="67" font-size="11" text-anchor="middle" fill="currentColor">应用程序</text>
+
+        <rect x="12" y="94" width="96" height="42" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
+        <text x="60" y="119" font-size="11" text-anchor="middle" fill="currentColor">容器运行时</text>
+
+        <rect x="12" y="146" width="96" height="42" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".09"></rect>
+        <text x="60" y="171" font-size="11" text-anchor="middle" fill="currentColor">宿主内核</text>
+
+      <text x="175" y="18" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">gVisor</text>
+      <rect x="120" y="30" width="110" height="230" rx="7" stroke="#94a3b8" fill="none"></rect>
+
+        <rect x="127" y="42" width="96" height="42" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".09"></rect>
+        <text x="175" y="67" font-size="11" text-anchor="middle" fill="currentColor">应用程序</text>
+
+        <rect x="127" y="94" width="96" height="42" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".09"></rect>
+        <text x="175" y="119" font-size="11" text-anchor="middle" fill="currentColor">Sentry</text>
+
+        <rect x="127" y="146" width="96" height="42" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".09"></rect>
+        <text x="175" y="171" font-size="11" text-anchor="middle" fill="currentColor">宿主内核</text>
+
+      <text x="290" y="18" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">MicroVM</text>
+      <rect x="235" y="30" width="110" height="230" rx="7" stroke="#94a3b8" fill="none"></rect>
+
+        <rect x="242" y="42" width="96" height="42" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".09"></rect>
+        <text x="290" y="67" font-size="11" text-anchor="middle" fill="currentColor">应用程序</text>
+
+        <rect x="242" y="94" width="96" height="42" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".09"></rect>
+        <text x="290" y="119" font-size="11" text-anchor="middle" fill="currentColor">Guest Kernel</text>
+
+        <rect x="242" y="146" width="96" height="42" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".09"></rect>
+        <text x="290" y="171" font-size="11" text-anchor="middle" fill="currentColor">VMM</text>
+
+        <rect x="242" y="198" width="96" height="42" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".09"></rect>
+        <text x="290" y="223" font-size="11" text-anchor="middle" fill="currentColor">宿主内核</text>
+
+    <text x="175" y="282" font-size="11" text-anchor="middle" fill="currentColor">简化架构示意，省略部分运行时与硬件组件</text>
+  </svg>
+```
+
 | 技术 | 核心原理 | 主要优点 | 主要局限 |
 |---|---|---|---|
 | 普通进程隔离 | OS 用户及进程权限 | 简单、开销低 | 不适合单独承载任意不可信代码 |
@@ -303,6 +419,38 @@ Docker 可以作为构建沙箱的重要基础，但不能简单地认为启动�
 
 在 Agent 系统中，可以从五个维度理解它。
 
+```svg
+<svg viewBox="0 0 340 295" width="100%">
+    <g stroke="#94a3b8" fill="none">
+      <path d="M170 110 V65 M110 140 L75 115 M230 140 L265 115 M125 185 L80 225 M215 185 L260 225"></path>
+    </g>
+    <rect x="105" y="110" width="130" height="75" rx="12" stroke="#2563eb" fill="#2563eb" fill-opacity=".1"></rect>
+    <text x="170" y="142" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">最小权限</text>
+    <text x="170" y="162" text-anchor="middle" font-size="10" fill="currentColor">Least Privilege</text>
+
+      <rect x="110" y="5" width="120" height="58" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="170" y="28" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">工具范围</text>
+      <text x="170" y="47" font-size="10" text-anchor="middle" fill="currentColor">允许调用什么</text>
+
+      <rect x="5" y="65" width="120" height="58" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="65" y="88" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">数据范围</text>
+      <text x="65" y="107" font-size="10" text-anchor="middle" fill="currentColor">允许读取什么</text>
+
+      <rect x="215" y="65" width="120" height="58" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="275" y="88" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">操作范围</text>
+      <text x="275" y="107" font-size="10" text-anchor="middle" fill="currentColor">读 / 写 / 删除</text>
+
+      <rect x="15" y="225" width="120" height="58" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="75" y="248" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">时间范围</text>
+      <text x="75" y="267" font-size="10" text-anchor="middle" fill="currentColor">授权何时失效</text>
+
+      <rect x="205" y="225" width="120" height="58" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="265" y="248" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">资源范围</text>
+      <text x="265" y="267" font-size="10" text-anchor="middle" fill="currentColor">CPU / 内存 / 网络</text>
+
+  </svg>
+```
+
 例如，一个负责生成月度报表的 Agent：
 
 | 权限项目 | 合理配置 |
@@ -319,6 +467,63 @@ Docker 可以作为构建沙箱的重要基础，但不能简单地认为启动�
 最小权限不只是减少工具数量，而是限制每个工具在每一次任务中能够产生的实际影响。
 
 ## 七、企业 Agent 沙箱参考架构
+
+```svg
+<svg viewBox="0 0 350 610" width="100%">
+    <defs>
+      <marker id="a60" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
+    </defs>
+
+      <rect x="45" y="5" width="260" height="52" rx="7" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="175" y="26" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">用户任务</text>
+      <text x="175" y="43" font-size="10" text-anchor="middle" fill="currentColor">生成销售分析报表</text>
+      <path d="M175 57 V75" stroke="#94a3b8" marker-end="url(#a60)"></path>
+
+      <rect x="45" y="75" width="260" height="52" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="175" y="96" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Agent Runtime / LLM</text>
+      <text x="175" y="113" font-size="10" text-anchor="middle" fill="currentColor">提出工具调用请求</text>
+      <path d="M175 127 V145" stroke="#94a3b8" marker-end="url(#a60)"></path>
+
+      <rect x="45" y="145" width="260" height="52" rx="7" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="175" y="166" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Policy Engine</text>
+      <text x="175" y="183" font-size="10" text-anchor="middle" fill="currentColor">身份、任务、工具与参数授权</text>
+      <path d="M175 197 V215" stroke="#94a3b8" marker-end="url(#a60)"></path>
+
+      <rect x="45" y="215" width="260" height="52" rx="7" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+      <text x="175" y="236" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">Sandbox Manager</text>
+      <text x="175" y="253" font-size="10" text-anchor="middle" fill="currentColor">创建受限执行环境</text>
+      <path d="M175 267 V285" stroke="#94a3b8" marker-end="url(#a60)"></path>
+
+    <rect x="12" y="285" width="326" height="155" rx="9" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 3" fill="#16a34a" fill-opacity=".04"></rect>
+    <text x="175" y="304" font-size="12" font-weight="600" text-anchor="middle" fill="#16a34a">任务级 Sandbox</text>
+
+      <rect x="23" y="320" width="100" height="55" rx="6" stroke="#94a3b8" fill="none"></rect>
+      <text x="73" y="342" font-size="12" text-anchor="middle" fill="currentColor">输入目录</text>
+      <text x="73" y="359" font-size="10" text-anchor="middle" fill="currentColor">只读</text>
+
+      <rect x="125" y="320" width="100" height="55" rx="6" stroke="#94a3b8" fill="none"></rect>
+      <text x="175" y="342" font-size="12" text-anchor="middle" fill="currentColor">代码执行</text>
+      <text x="175" y="359" font-size="10" text-anchor="middle" fill="currentColor">受限进程</text>
+
+      <rect x="227" y="320" width="100" height="55" rx="6" stroke="#94a3b8" fill="none"></rect>
+      <text x="277" y="342" font-size="12" text-anchor="middle" fill="currentColor">输出目录</text>
+      <text x="277" y="359" font-size="10" text-anchor="middle" fill="currentColor">可写</text>
+
+    <rect x="23" y="389" width="304" height="36" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".06"></rect>
+    <text x="175" y="411" font-size="11" text-anchor="middle" fill="currentColor">CPU / 内存 / 网络 / 时间限制</text>
+    <path d="M175 440 V459" stroke="#94a3b8" marker-end="url(#a60)"></path>
+
+      <rect x="45" y="459" width="260" height="55" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="175" y="482" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">结果校验与安全审计</text>
+      <text x="175" y="500" font-size="10" text-anchor="middle" fill="currentColor">检查产物、记录执行状态</text>
+      <path d="M175 514 V535" stroke="#94a3b8" marker-end="url(#a60)"></path>
+
+      <rect x="45" y="535" width="260" height="55" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="175" y="558" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">销毁沙箱与回收授权</text>
+      <text x="175" y="576" font-size="10" text-anchor="middle" fill="currentColor">清理临时资源、返回结果</text>
+
+  </svg>
+```
 
 这里有一个重要的架构决策：模型只负责提出执行请求，不负责决定自己的最终权限。
 
@@ -831,3 +1036,39 @@ Docker 配置仍然需要结合宿主机内核安全、运行时版本、镜像�
 本次未在线逐页核验上述资料，也未核实各项目截至今日的最新版本。课程以相对稳定的底层技术原理为主，不涉及具体模型 SDK。
 
 ## 十七、本课知识结构
+
+```svg
+<svg viewBox="0 0 350 350" width="100%">
+    <g stroke="#94a3b8" fill="none">
+      <path d="M140 140 L75 65 M210 140 L275 65 M110 175 H100 M240 175 H250 M140 210 L75 280 M210 210 L275 280"></path>
+    </g>
+    <rect x="105" y="140" width="140" height="70" rx="10" stroke="#2563eb" fill="#2563eb" fill-opacity=".09"></rect>
+    <text x="175" y="169" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Agent 执行安全</text>
+    <text x="175" y="190" text-anchor="middle" font-size="11" fill="currentColor">Sandbox + PoLP</text>
+
+      <rect x="5" y="5" width="140" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="75" y="29" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">内核隔离</text>
+      <text x="75" y="48" font-size="10" text-anchor="middle" fill="currentColor">Namespace / Seccomp</text>
+
+      <rect x="205" y="5" width="140" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="275" y="29" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">资源限制</text>
+      <text x="275" y="48" font-size="10" text-anchor="middle" fill="currentColor">Cgroups / Timeout</text>
+
+      <rect x="2" y="145" width="98" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="51" y="169" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">最小权限</text>
+      <text x="51" y="188" font-size="10" text-anchor="middle" fill="currentColor">任务级授权</text>
+
+      <rect x="250" y="145" width="98" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="299" y="169" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">工具限制</text>
+      <text x="299" y="188" font-size="10" text-anchor="middle" fill="currentColor">白名单</text>
+
+      <rect x="5" y="280" width="140" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="75" y="304" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">沙箱选型</text>
+      <text x="75" y="323" font-size="10" text-anchor="middle" fill="currentColor">容器 / VM / WASM</text>
+
+      <rect x="205" y="280" width="140" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="275" y="304" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">生命周期</text>
+      <text x="275" y="323" font-size="10" text-anchor="middle" fill="currentColor">创建 / 执行 / 回收</text>
+
+  </svg>
+```

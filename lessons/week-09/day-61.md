@@ -344,6 +344,65 @@ if amount > 1000:
 
 ## 五、企业 Agent 输出校验架构
 
+```svg
+<svg viewBox="0 0 350 580" width="100%">
+    <defs>
+      <marker id="a61" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
+    </defs>
+
+      <rect x="10" y="5" width="235" height="53" rx="7" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="127" y="26" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">用户任务</text>
+      <text x="127" y="44" font-size="10" text-anchor="middle" fill="currentColor">分析员工报销申请</text>
+      <path d="M127 58 V75" stroke="#94a3b8" marker-end="url(#a61)"></path>
+
+      <rect x="10" y="75" width="235" height="53" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="127" y="96" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">LLM / Agent Runtime</text>
+      <text x="127" y="114" font-size="10" text-anchor="middle" fill="currentColor">生成结构化审批建议</text>
+      <path d="M127 128 V145" stroke="#94a3b8" marker-end="url(#a61)"></path>
+
+      <rect x="10" y="145" width="235" height="53" rx="7" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="127" y="166" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">Parser + Schema Validator</text>
+      <text x="127" y="184" font-size="10" text-anchor="middle" fill="currentColor">解析与结构校验</text>
+      <path d="M127 198 V215" stroke="#94a3b8" marker-end="url(#a61)"></path>
+      <path d="M245 171 H295" stroke="#dc2626" stroke-dasharray="4 3"></path>
+
+      <rect x="10" y="215" width="235" height="53" rx="7" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
+      <text x="127" y="236" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">Business Validator</text>
+      <text x="127" y="254" font-size="10" text-anchor="middle" fill="currentColor">业务规则与制度检查</text>
+      <path d="M127 268 V285" stroke="#94a3b8" marker-end="url(#a61)"></path>
+      <path d="M245 241 H295" stroke="#dc2626" stroke-dasharray="4 3"></path>
+
+      <rect x="10" y="285" width="235" height="53" rx="7" stroke="#0891b2" fill="#0891b2" fill-opacity=".07"></rect>
+      <text x="127" y="306" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">Grounding Validator</text>
+      <text x="127" y="324" font-size="10" text-anchor="middle" fill="currentColor">与可信业务数据核对</text>
+      <path d="M127 338 V355" stroke="#94a3b8" marker-end="url(#a61)"></path>
+      <path d="M245 311 H295" stroke="#dc2626" stroke-dasharray="4 3"></path>
+
+      <rect x="10" y="355" width="235" height="53" rx="7" stroke="#d97706" fill="#d97706" fill-opacity=".07"></rect>
+      <text x="127" y="376" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">Security Policy</text>
+      <text x="127" y="394" font-size="10" text-anchor="middle" fill="currentColor">权限与敏感信息检查</text>
+      <path d="M127 408 V425" stroke="#94a3b8" marker-end="url(#a61)"></path>
+      <path d="M245 381 H295" stroke="#dc2626" stroke-dasharray="4 3"></path>
+
+      <rect x="10" y="425" width="235" height="53" rx="7" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
+      <text x="127" y="446" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">Human Approval</text>
+      <text x="127" y="464" font-size="10" text-anchor="middle" fill="currentColor">按风险策略进行人工审批</text>
+      <path d="M127 478 V495" stroke="#94a3b8" marker-end="url(#a61)"></path>
+      <path d="M245 451 H295" stroke="#dc2626" stroke-dasharray="4 3"></path>
+
+      <rect x="10" y="495" width="235" height="53" rx="7" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+      <text x="127" y="516" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">Business Execution</text>
+      <text x="127" y="534" font-size="10" text-anchor="middle" fill="currentColor">重新授权、执行与审计</text>
+
+    <path d="M295 171 V451" stroke="#dc2626" stroke-dasharray="4 3"></path>
+    <rect x="257" y="252" width="85" height="75" rx="7" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
+    <text x="299" y="274" font-size="11" font-weight="600" text-anchor="middle" fill="#dc2626">校验失败</text>
+    <text x="299" y="293" font-size="10" text-anchor="middle" fill="currentColor">拒绝 / 重试</text>
+    <text x="299" y="310" font-size="10" text-anchor="middle" fill="currentColor">人工处理</text>
+    <text x="175" y="571" font-size="10" text-anchor="middle" fill="currentColor">审计日志应贯穿整个处理过程</text>
+  </svg>
+```
+
 这个架构最重要的设计原则是：**所有安全关键的校验必须在可信执行层实施，而不是由模型自行决定是否通过。**
 
 模型可以辅助发现问题，但不能成为安全规则的唯一裁判。
@@ -852,6 +911,44 @@ JSON 语法与重复字段
 
 现在我们可以把输出校验机制集成进去。
 
+```svg
+<svg viewBox="0 0 350 430" width="100%">
+    <defs>
+      <marker id="loop61" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
+    </defs>
+
+      <rect x="80" y="5" width="190" height="42" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="175" y="31" font-size="12" text-anchor="middle" fill="currentColor">加载任务与可信数据</text>
+      <path d="M175 47 V65" stroke="#94a3b8" marker-end="url(#loop61)"></path>
+
+      <rect x="80" y="65" width="190" height="42" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="175" y="91" font-size="12" text-anchor="middle" fill="currentColor">调用 LLM</text>
+      <path d="M175 107 V125" stroke="#94a3b8" marker-end="url(#loop61)"></path>
+
+      <rect x="80" y="125" width="190" height="42" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
+      <text x="175" y="151" font-size="12" text-anchor="middle" fill="currentColor">校验模型输出</text>
+      <path d="M175 167 V185" stroke="#94a3b8" marker-end="url(#loop61)"></path>
+
+    <path d="M175 185 L235 220 L175 255 L115 220 Z" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></path>
+    <text x="175" y="224" font-size="11" text-anchor="middle" fill="currentColor">校验通过？</text>
+    <path d="M175 255 V286" stroke="#16a34a" marker-end="url(#loop61)"></path>
+    <text x="187" y="273" font-size="10" fill="#16a34a">是</text>
+    <rect x="80" y="286" width="190" height="42" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".07"></rect>
+    <text x="175" y="312" font-size="12" text-anchor="middle" fill="currentColor">审批或返回安全结果</text>
+    <path d="M115 220 H60 V248" stroke="#dc2626" marker-end="url(#loop61)"></path>
+    <text x="88" y="211" font-size="10" fill="#dc2626">否</text>
+    <rect x="5" y="248" width="110" height="42" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".07"></rect>
+    <text x="60" y="265" font-size="10" text-anchor="middle" fill="currentColor">可修复且</text>
+    <text x="60" y="280" font-size="10" text-anchor="middle" fill="currentColor">预算充足？</text>
+    <path d="M5 269 H1 V86 H80" stroke="#d97706" fill="none" stroke-dasharray="4 3" marker-end="url(#loop61)"></path>
+    <text x="28" y="76" font-size="10" fill="#d97706">重试</text>
+    <path d="M60 290 V365 H110" stroke="#dc2626" fill="none" marker-end="url(#loop61)"></path>
+    <rect x="110" y="345" width="160" height="42" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".07"></rect>
+    <text x="190" y="371" font-size="12" text-anchor="middle" fill="currentColor">终止或人工复核</text>
+    <text x="175" y="418" font-size="10" text-anchor="middle" fill="currentColor">所有阶段记录 Trace 与校验结果</text>
+  </svg>
+```
+
 对应的伪代码：
 
 ```python
@@ -969,6 +1066,42 @@ LLM-as-a-Judge 指使用另一个模型对原模型的输出进行评价。
 提交答案
 
 ## 十五、本课知识结构
+
+```svg
+<svg viewBox="0 0 350 345" width="100%">
+    <g stroke="#94a3b8" fill="none">
+      <path d="M135 135 L80 65 M215 135 L270 65 M110 175 H98 M240 175 H252 M135 215 L80 275 M215 215 L270 275"></path>
+    </g>
+    <rect x="105" y="135" width="140" height="80" rx="12" stroke="#2563eb" fill="#2563eb" fill-opacity=".09"></rect>
+    <text x="175" y="168" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">Agent 输出校验</text>
+    <text x="175" y="189" text-anchor="middle" font-size="10" fill="currentColor">Output Validation</text>
+
+      <rect x="5" y="5" width="140" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="75" y="29" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">语法与结构</text>
+      <text x="75" y="48" font-size="10" text-anchor="middle" fill="currentColor">JSON / Schema</text>
+
+      <rect x="205" y="5" width="140" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="275" y="29" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">约束解码</text>
+      <text x="275" y="48" font-size="10" text-anchor="middle" fill="currentColor">生成阶段控制</text>
+
+      <rect x="2" y="145" width="98" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="51" y="169" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">事实校验</text>
+      <text x="51" y="188" font-size="10" text-anchor="middle" fill="currentColor">可信数据</text>
+
+      <rect x="250" y="145" width="98" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="299" y="169" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">业务校验</text>
+      <text x="299" y="188" font-size="10" text-anchor="middle" fill="currentColor">确定性规则</text>
+
+      <rect x="5" y="275" width="140" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="75" y="299" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">失败处理</text>
+      <text x="75" y="318" font-size="10" text-anchor="middle" fill="currentColor">重试 / 拒绝 / 降级</text>
+
+      <rect x="205" y="275" width="140" height="60" rx="8" stroke="#94a3b8" fill="#64748b" fill-opacity=".06"></rect>
+      <text x="275" y="299" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">安全与授权</text>
+      <text x="275" y="318" font-size="10" text-anchor="middle" fill="currentColor">权限 / 人工审批</text>
+
+  </svg>
+```
 
 ## 十六、参考资料
 
