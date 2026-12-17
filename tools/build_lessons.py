@@ -359,8 +359,9 @@ def extract_questions(n):
         items = []
         for obj in objs:
             fields = {}
-            for fm in re.finditer(r'(\w+)\s*:\s*("(?:[^"\\]|\\.)*"|\[[^\]]*\]|-?[\d.]+)', obj):
-                k, v = fm.group(1), fm.group(2)
+            # 键名可能带引号（同一课里 "q"/"o" 与 q/o 混写），统一去掉引号再判字段名
+            for fm in re.finditer(r'("?\w+"?)\s*:\s*("(?:[^"\\]|\\.)*"|\[[^\]]*\]|-?[\d.]+)', obj):
+                k, v = fm.group(1).strip('"'), fm.group(2)
                 if v.startswith('"'):
                     try: val = json.loads(v)
                     except Exception: val = v.strip('"')
@@ -708,9 +709,10 @@ if (window.katex) {{
 </html>
 '''
 
-def qa_html(qs):
+def qa_items(qs):
+    """问答条目片段（不含外层区块），供插入正文自测章节。"""
     if not qs: return ''
-    parts = ['<section class="quiz"><h2>课后自测 · 问答与解析</h2>']
+    parts = []
     for idx, q in enumerate(qs, 1):
         a = q['answer']
         opts = q['options']
@@ -725,8 +727,30 @@ def qa_html(qs):
             f'<p class="opts">{options_html}</p>'
             f'<p class="ans"><b>答案：{html.escape(str(correct))}</b>'
             + (f'<br>解析：{html.escape(str(q["why"])).strip()}' if q['why'] else '') + '</p></div>')
-    parts.append('</section>')
     return '\n'.join(parts)
+
+def qa_html(qs):
+    """独立问答区块（找不到正文自测章节时的兜底，保留自己的标题）。"""
+    items = qa_items(qs)
+    if not items: return ''
+    return '<section class="quiz"><h2>课后自测 · 问答与解析</h2>\n' + items + '\n</section>'
+
+def inject_quiz(body_html, qs):
+    """把问答放回正文「课后自测」章节，替换 DIL 组件降级后的残片文字。
+
+    正文标题形如 <h2 ...>十一、课后知识自测</h2>，其后原交互组件被压成
+    「提交并查看答案」之类的孤立文字。返回 (新正文, 兜底 quiz HTML)。
+    仅当残片是纯文本时才替换，避免误伤已有富内容。
+    """
+    if not qs: return body_html, qa_html(qs)
+    m = re.search(r'(<h2[^>]*>[^<]*自测[^<]*</h2>)([\s\S]*?)(?=<h2\b|<hr\b|\Z)', body_html)
+    if not m: return body_html, qa_html(qs)
+    residue = m.group(2)
+    if any(t in residue for t in ('<div', '<figure', '<section', '<pre', '<svg', '<table')):
+        return body_html, qa_html(qs)
+    cut = m.start(1) + len(m.group(1))
+    block = '\n<section class="quiz">\n' + qa_items(qs) + '\n</section>\n'
+    return body_html[:cut] + block + body_html[m.end():], ''
 
 def build_one(l, out_dir):
     n = l['n']; w = l['w']; title = l['title']
@@ -779,6 +803,7 @@ def build_one(l, out_dir):
              'item': SITE + '/#week-' + str(w)},
             {'@type': 'ListItem', 'position': 3, 'name': h1, 'item': url}]},
     }
+    body_html, quiz_html = inject_quiz(render_md(body_md), qs)
     page = PAGE.format(
         title=html.escape(h1), site_name='AI Agent 从零到企业实战',
         desc=html.escape(desc, quote=True), canonical=url, css=CSS,
@@ -786,8 +811,8 @@ def build_one(l, out_dir):
         w=w, week_name=html.escape(WEEK_NAMES.get(w, '')), n=n,
         h1=html.escape(h1), level=html.escape(meta.get('level', l.get('level', '入门'))),
         cost=html.escape(meta.get('api_cost', l.get('api_cost', '0 元'))),
-        author=AUTHOR, tldr=tldr, body=render_md(body_md),
-        quiz=qa_html(qs), prev_link=prev_link, next_link=next_link,
+        author=AUTHOR, tldr=tldr, body=body_html,
+        quiz=quiz_html, prev_link=prev_link, next_link=next_link,
         reader=SITE + '/reader.html#day-' + str(n),
         md_rel=html.escape(os.path.basename(l['file'])),
         license_url=SITE + '/CONTENT_LICENSE.md',
