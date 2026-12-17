@@ -9,11 +9,9 @@
 """
 import os, re, json, shutil
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.path.dirname(_HERE) if os.path.basename(_HERE) == 'tools' else _HERE
-# 仓库内运行时：dil_to_md.js 直接产出到 data/lessons_md/
-SRC = os.path.join(BASE, 'data', 'lessons_md')
-ROOT = BASE                        # 仓库根
+BASE = os.path.dirname(os.path.abspath(__file__))
+SRC = '/tmp/opensrc_md'
+ROOT = os.path.join(BASE, 'AI-Agent-Lessons')
 
 WEEKS = {
     1: '大模型基础', 2: 'Prompt 与工具调用', 3: 'Agent 基础与控制循环',
@@ -368,7 +366,7 @@ KEEP_ON_REBUILD = {'.git', '.gitignore', 'LICENSE', 'CONTENT_LICENSE.md',
                    'COMMERCIAL-LICENSE.md', 'assets',
                    # 构建工具链与离线资源：由人工维护，重建时不能删
                    'tools', 'data', 'vendor', 'package.json',
-                   '.github'}
+                   '.github', 'docs'}
 
 
 def main():
@@ -537,11 +535,31 @@ def write_readme(c, total_chars):
         '以及可用时标注的 `duration` / `environment` / `api_cost` / `level`，',
         '并统一标注 `license: CC-BY-NC-SA-4.0`。',
         '',
+        '## 在线阅读',
+        '',
+        '**https://junsong.github.io/AI-Agent-Lessons/**',
+        '',
+        '交互式阅读器由本仓库的构建链自动生成并部署（GitHub Actions → Pages）。',
+        '它是**单文件、零外部请求**的 HTML，可直接下载到本地离线使用：',
+        '滑块可拖动、自测题可作答、图表与公式完整渲染、代码块带行号与语法高亮。',
+        '',
         '## 怎么开始',
         '',
-        '1. 从 [Day 01](lessons/week-01/day-01.md) 开始顺序阅读，或按上面大纲挑周次切入。',
+        '1. 打开 [在线阅读器](https://junsong.github.io/AI-Agent-Lessons/reader.html)，',
+        '   或从 [Day 01](lessons/week-01/day-01.md) 开始顺序阅读。',
         '2. 用 Obsidian 打开 `lessons/` 作为库，或用任意 Markdown 阅读器打开单篇。',
         '3. 想自定义学习路径，改 `curriculum.yaml`（删减课次、调整周次、改写标题）。',
+        '',
+        '## 本地构建',
+        '',
+        '```bash',
+        'npm install                 # 安装构建依赖（KaTeX / highlight.js / esbuild）',
+        'python3 tools/build_reader.py dist/reader.html   # 生成交互式阅读器',
+        'node tools/dil_to_md.js && python3 tools/build_opensource.py   # 重新生成 Markdown 课文',
+        '```',
+        '',
+        '`vendor/` 下的离线资源已随仓库提交，因此构建无需联网。',
+        '需要升级第三方资源时，执行 `python3 tools/build_vendor.py` 重新生成。',
         '',
         '## 赞赏',
         '',
