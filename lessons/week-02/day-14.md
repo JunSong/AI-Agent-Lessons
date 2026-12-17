@@ -7,9 +7,22 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 14 课：实战：从零开发一个能够调用天气和计算器的 AI 助理
-包含 YAML 元数据、Mermaid 图解、源码及课后作业
-**Python 实战源码**
-已实际运行，5 项测试通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-badge">W2 · Day7</span><div class="d-caption">预计65分钟 · 第二周综合实战</div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>14 / 84（16.7%）</strong></p></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>本课 Markdown 讲义</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、源码及课后作业</div><p class="d-p"><a href="sandbox:/mnt/data/Day14-天气与计算器助理.md" target="_blank" rel="noopener">下载 Markdown 文档</a></p></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实战源码</strong></p><div class="d-caption">已实际运行，5 项测试通过</div><p class="d-p"><a href="sandbox:/mnt/data/day14.py" target="_blank" rel="noopener">下载 day14.py</a></p></div></div>
+```
+
 经过前两周的学习，我们已经接触了大模型、Token、Prompt、结构化输出、Tool Calling、错误处理和模型评测。
 
 今天，我们把这些相对独立的知识串联起来，开发一个具备工具调用能力的 AI 助理原型。
@@ -226,25 +239,21 @@ license: CC-BY-NC-SA-4.0
 
 Tool Registry · 已注册工具
 
-**weather**
-查询天气
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;"></span></div>
+```
 
-允许
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;"></span></div>
+```
 
-**calculator**
-执行数学运算
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;"></span></div>
+```
 
-允许
-
-**delete_database**
-删除数据库
-
-未注册
-
-**execute_shell**
-执行系统命令
-
-未注册
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;"></span></div>
+```
 
 模型生成的工具名称必须经过白名单检查，不能直接转换成任意函数或系统命令执行。
 
@@ -326,31 +335,45 @@ Tool Calling 实验台
 
 ## 四、编程实践：实现最小工具调用助理
 
-Python 3.11+
-标准库
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span class="d-badge">Python 3.11+</span><span class="d-badge">标准库</span><span class="d-badge">无需 API Key</span></div>
+```
 
 本次采用纯 Python 实现，不引入 LangChain、LangGraph、FastAPI 等框架。这样可以更清楚地看到工具调用背后的工程原理。
 
 ### 4.1 项目架构
 
-**CLI 交互层**
-接收用户输入，展示结果
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:38px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**Assist 助理控制层**
-协调模型与工具，处理错误
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:38px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**Model Adapter 模型接口**
-当前使用 Mock，未来替换真实 LLM
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:38px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**Tool Executor 工具执行层**
-工具白名单、参数校验、执行
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:38px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-Weather
-模拟天气数据
-
-Calculator
-真实数学计算
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:var(--d-code-bg);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <span class="d-icon" style="font-size:1.5em;">🌤️</span>
+        Weather
+        <div class="d-caption">模拟天气数据</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:var(--d-code-bg);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <span class="d-icon" style="font-size:1.5em;">🧮</span>
+        Calculator
+        <div class="d-caption">真实数学计算</div>
+      </div>
+    </div></div>
+```
 
 ### 4.2 创建项目
 
@@ -541,7 +564,9 @@ python3 day14.py
 
 预期交互效果如下：
 
-day14-assistant — Terminal
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#ef4444;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-box d-dot" style="background:#eab308;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-box d-dot" style="background:#22c55e;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div style="flex:1;min-width:4px"></div><span style="color:#94a3b8;font-size:.86em;">day14-assistant — Terminal</span></div>
+```
 
 ---
 
@@ -578,13 +603,23 @@ $ python3 day14.py
 
 当前架构中的 Mock 模型可以替换为真实模型适配器。
 
-**Mock Model**
-固定测试数据
-无需 API Key
-
-**真实 LLM API**
-自然语言理解
-通常需要 API Key
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🧪</span>
+        <strong>Mock Model</strong>
+        <div class="d-caption">固定测试数据</div>
+        <div class="d-caption">无需 API Key</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🧠</span>
+        <strong>真实 LLM API</strong>
+        <div class="d-caption">自然语言理解</div>
+        <div class="d-caption">通常需要 API Key</div>
+      </div>
+    </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 300 38" height="38px">
@@ -658,33 +693,34 @@ assert not assist(
 
 ### 7.2 本次实际测试结果
 
-实际执行测试
-5 / 5 通过
-Python 3.13.5 · 无第三方依赖
-
-```svg
-<svg viewBox="0 0 100 100" width="90px" height="90px">
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">实际执行测试</div><div class="d-title" style="font-size:1.55em">5 / 5 通过</div><div class="d-caption">Python 3.13.5 · 无第三方依赖</div></div><svg viewBox="0 0 100 100" width="90px" height="90px">
       <circle cx="50" cy="50" r="39" fill="none" stroke="#16a34a" stroke-width="9"></circle>
       <text x="50" y="55" text-anchor="middle" font-size="23" font-weight="bold" fill="currentColor">100%</text>
-    </svg>
+    </svg></div>
 ```
 
 ---
 
-计算器返回正确结果
-通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption">通过</div></div>
+```
 
-天气返回 Mock 来源
-通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption">通过</div></div>
+```
 
-拒绝未知工具
-通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption">通过</div></div>
+```
 
-拒绝布尔类型计算参数
-通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption">通过</div></div>
+```
 
-拒绝未知城市
-通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption">通过</div></div>
+```
 
 配套测试共五项断言，按上文步骤创建文件后可自行执行验证。这个结果证明了当前有限测试范围内的代码行为符合预期，但不能证明它已经达到生产环境的安全要求。
 
@@ -694,48 +730,63 @@ Python 3.13.5 · 无第三方依赖
 
 目前的程序只有一次模型调用、一次工具执行，然后返回结果。
 
-**本课的工具助理**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <strong>本课的工具助理</strong>
 
-接收请求
+          <div class="d-box d-border d-center" style="width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">接收请求</span>
+          </div>
+          <span class="d-icon" style="color:var(--d-t2);">↓</span>
 
-模型选择工具
+          <div class="d-box d-border d-center" style="width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">模型选择工具</span>
+          </div>
+          <span class="d-icon" style="color:var(--d-t2);">↓</span>
 
-执行工具
+          <div class="d-box d-border d-center" style="width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">执行工具</span>
+          </div>
+          <span class="d-icon" style="color:var(--d-t2);">↓</span>
 
-返回结果
+          <div class="d-box d-border d-center" style="width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">返回结果</span>
+          </div>
 
-单次工具调用
-
-**具备循环的 Agent**
-
-```svg
-<svg viewBox="0 0 155 240" width="100%">
+        <div class="d-caption">单次工具调用</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <strong>具备循环的 Agent</strong>
+        <svg viewBox="0 0 155 240" width="100%">
 
             <rect x="5" y="3" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <text x="62" y="23" text-anchor="middle" fill="currentColor" font-size="11">接收目标</text>
+            <span style="">接收目标</span>
             <path d="M62 35 V48" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="48" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <text x="62" y="68" text-anchor="middle" fill="currentColor" font-size="11">分析与规划</text>
+            <span style="">分析与规划</span>
             <path d="M62 80 V93" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="93" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <text x="62" y="113" text-anchor="middle" fill="currentColor" font-size="11">执行工具</text>
+            <span style="">执行工具</span>
             <path d="M62 125 V138" stroke="currentColor" stroke-opacity=".5"></path>
 
             <rect x="5" y="138" width="114" height="32" rx="6" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <text x="62" y="158" text-anchor="middle" fill="currentColor" font-size="11">观察执行结果</text>
+            <span style="">观察执行结果</span>
 
           <path d="M119 154 H144 V64 H119" stroke="#0d9488" stroke-width="1.8" fill="none"></path>
           <path d="M125 60 L119 64 L125 68" stroke="#0d9488" fill="none"></path>
-          <text x="137" y="110" text-anchor="middle" fill="#0d9488" font-size="10" transform="rotate(-90 137 110)">继续迭代</text>
+          <span style="">继续迭代</span>
           <path d="M62 170 V195" stroke="currentColor" stroke-opacity=".5"></path>
           <rect x="5" y="195" width="114" height="32" rx="6" fill="#0d9488"></rect>
-          <text x="62" y="215" text-anchor="middle" fill="#fff" font-size="11">完成或终止任务</text>
+          <span style="">完成或终止任务</span>
         </svg>
+        <div class="d-caption">多步骤观察与执行</div>
+      </div>
+    </div></div>
 ```
-
-多步骤观察与执行
 
 例如，用户提出一个更复杂的需求：
 
@@ -835,9 +886,9 @@ Python 3.13.5 · 无第三方依赖
 
 ## 十三、课后自测与答案
 
-第14课知识测试
-
-/5
+```widget
+<div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第14课知识测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5</div></div>
+```
 
 提交并查看答案解析
 

@@ -364,11 +364,15 @@ Docker 构建缓存模拟器
 
 ---
 
-模拟构建耗时
-秒
-
-复用缓存步骤
-/ 5
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">模拟构建耗时</div>
+      <div class="d-title" style="font-size:1.55em"> 秒</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">复用缓存步骤</div>
+      <div class="d-title" style="font-size:1.55em"> / 5</div>
+    </div></div>
+```
 
 时间为教学模拟数据，并非真实 Docker 性能测试。
 
@@ -508,10 +512,21 @@ Docker Compose 可以使用一个 YAML 文件描述多个服务、网络、数�
 
 - 使用独立 Named Volume
 
-****
-Agent API
-
-条
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="color:var(--d-t2);">📦</span>
+        ****
+        <div class="d-caption">Agent API</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">🗄️</span>
+        <div class="d-title" style="font-size:1.28em"> 条</div>
+        <div class="d-caption"></div>
+      </div>
+    </div></div>
+```
 
 删除容器并重新创建
 
@@ -1155,31 +1170,27 @@ api_key = Path(
 
 ## 十二、生产环境的部署演进
 
-**阶段一：本地开发**
-
-Python + SQLite + Mock Model
-验证业务逻辑与任务执行流程。
-
----
-
-**阶段二：容器化部署**
-
-Docker + Compose + Named Volume
-实现可重复构建、启动和环境配置。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💻</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段一：本地开发</strong></p><div class="d-caption">Python + SQLite + Mock Model</div><p class="d-p">验证业务逻辑与任务执行流程。</p></div></div>
+```
 
 ---
 
-**阶段三：企业单机或多服务部署**
-
-PostgreSQL + Redis + Broker + Registry
-引入可靠任务系统、数据库备份和服务治理。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📦</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段二：容器化部署</strong></p><div class="d-caption">Docker + Compose + Named Volume</div><p class="d-p">实现可重复构建、启动和环境配置。</p></div></div>
+```
 
 ---
 
-**阶段四：规模化部署**
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🖥️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段三：企业单机或多服务部署</strong></p><div class="d-caption">PostgreSQL + Redis + Broker + Registry</div><p class="d-p">引入可靠任务系统、数据库备份和服务治理。</p></div></div>
+```
 
-Kubernetes 等容器编排平台
-根据实际规模引入自动调度、弹性伸缩、滚动发布和高可用。
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔗</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段四：规模化部署</strong></p><div class="d-caption">Kubernetes 等容器编排平台</div><p class="d-p">根据实际规模引入自动调度、弹性伸缩、滚动发布和高可用。</p></div></div>
+```
 
 并不是所有企业 Agent 都需要 Kubernetes。对于规模较小、并发有限的内部系统，经过安全加固、备份和监控的单机 Compose 部署，也可能满足实际业务需求。
 

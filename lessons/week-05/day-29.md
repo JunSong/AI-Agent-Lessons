@@ -7,6 +7,16 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 29 课：Embedding：计算机如何理解文本的语义？
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day1｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>29 / 84</strong></p></div>
+```
+
+34.5% · 正式进入企业知识库技术
+
 从今天开始，我们将进入 AI Agent 开发中非常重要的一个领域：RAG（检索增强生成）。
 
 在正式学习 RAG 之前，我们需要解决一个基础问题：**计算机如何判断两段文字表达的意思是否相近？**
@@ -71,15 +81,35 @@ Embedding 提供了另一种解决思路：将文本映射到数值向量空间�
 员工搜索
 **我的笔记本电脑坏了怎么办？**
 
-**精确关键词搜索**
-比较文字是否匹配
-
-**未找到匹配文档**
-
-**Embedding 检索**
-比较向量语义关系
-
-**办公设备维修申请流程**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box" style="">
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <strong>精确关键词搜索</strong>
+          <div class="d-caption">比较文字是否匹配</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-center" style="background:#dc26260c;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+          <span class="d-icon" style="color:#dc2626;">🔍</span>
+          <strong>未找到匹配文档</strong>
+        </div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box" style="">
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <strong>Embedding 检索</strong>
+          <div class="d-caption">比较向量语义关系</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-center" style="background:#16a34a0c;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+          <span class="d-icon" style="color:#16a34a;">📄</span>
+          <strong>办公设备维修申请流程</strong>
+        </div>
+      </div>
+    </div></div>
+```
 
 原理示意：实际检索结果取决于模型、文档内容及检索策略。
 
@@ -170,35 +200,29 @@ Embedding 通常翻译为**嵌入**或**向量嵌入**。
 
 理解技术的发展过程，有助于我们理解为什么现代 Embedding 模型采用现在的架构。
 
-早期方法
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption"></div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
+```
 
-**One-hot Encoding**
-使用独立编号表示词语，无法直接体现语义关系。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption"></div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
+```
 
-2013
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption"></div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
+```
 
-**Word2Vec**
-通过上下文预测学习词语的稠密向量。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption"></div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
+```
 
-2014
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption"></div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
+```
 
-**GloVe**
-利用全局词语共现统计学习词向量。
-
-2018
-
-**BERT**
-利用上下文生成动态的 Token 表示。
-
-2019
-
-**Sentence-BERT**
-针对句子级语义相似度和检索任务优化。
-
-现代应用
-
-**文本与多模态 Embedding**
-支持文档、代码、图片及跨语言检索等任务。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption"></div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
+```
 
 ### 3.1 One-hot Encoding：让计算机认识文字
 
@@ -245,21 +269,29 @@ Embedding 通常翻译为**嵌入**或**向量嵌入**。
 
 Word2Vec 两种经典训练方式
 
-**CBOW**
-通过上下文预测中心词
-我 · 吃了 · 一个
-
-神经网络
-
-苹果
-
-**Skip-gram**
-通过中心词预测上下文
-苹果
-
-神经网络
-
-我 · 吃了 · 一个
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <strong>CBOW</strong>
+        <div class="d-caption">通过上下文预测中心词</div>
+        <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">我 · 吃了 · 一个</div>
+        <span class="d-icon">↓</span>
+        <div class="d-box d-border d-center" style="width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">神经网络</div>
+        <span class="d-icon">↓</span>
+        <div class="d-box d-center" style="background:#16a34a15;width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">苹果</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <strong>Skip-gram</strong>
+        <div class="d-caption">通过中心词预测上下文</div>
+        <div class="d-box d-center" style="background:#2563eb15;width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">苹果</div>
+        <span class="d-icon">↓</span>
+        <div class="d-box d-border d-center" style="width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">神经网络</div>
+        <span class="d-icon">↓</span>
+        <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">我 · 吃了 · 一个</div>
+      </div>
+    </div></div>
+```
 
 通过预测任务不断更新模型参数，训练过程中产生可用于表示词语的向量。
 
@@ -291,11 +323,9 @@ Transformer 的注意力机制允许一个 Token 的内部表示结合其他 Tok
 
 相同文字，不同上下文表示
 
-我
-
-吃了
-
-苹果
+```widget
+<div class="d-row" style="justify-content:center;gap:calc(var(--d-unit)*2);"></div>
+```
 
 ```svg
 <svg viewBox="0 0 300 45" width="100%">
@@ -310,15 +340,17 @@ Transformer 的注意力机制允许一个 Token 的内部表示结合其他 Tok
 ```
 
 Transformer 上下文编码
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **水果相关表示**
 [0.82, 0.15, …]
 
-苹果
-
-发布
-
-手机
+```widget
+<div class="d-row" style="justify-content:center;gap:calc(var(--d-unit)*2);"></div>
+```
 
 ```svg
 <svg viewBox="0 0 300 45" width="100%">
@@ -333,6 +365,10 @@ Transformer 上下文编码
 ```
 
 Transformer 上下文编码
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **科技公司相关表示**
 [0.21, 0.89, …]
@@ -356,29 +392,85 @@ Transformer 上下文编码
 01 · 原始文本
 **笔记本电脑坏了怎么办**
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 02 · Tokenizer 分词与编码
 
-笔记本
-
-电脑
-
-坏了
-
-怎么办
+```widget
+<div class="d-row" style="flex-wrap:wrap;justify-content:center;"><div class="d-box" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">笔记本</span></div><div class="d-box" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">电脑</span></div><div class="d-box" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">坏了</span></div><div class="d-box" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">怎么办</span></div></div>
+```
 
 示意 Token IDs：[1024, 2087, 516, 892]
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 03 · 初始 Token Embedding
+
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
+```
+
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
+```
+
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
+```
+
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
+```
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **04 · Transformer 编码器**
 注意力机制 · 前馈网络 · 上下文特征
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 05 · 上下文相关的 Token 表示
+
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
+```
+
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
+```
+
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
+```
+
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
+```
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **06 · Pooling 聚合**
 将多个 Token 表示转换为一个文本表示
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 07 · 输出向量（可选归一化）
+
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.8);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.6);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.4);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.7);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.3);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.5);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.8);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.4);height:24px;border-radius:4px;flex:1 1 0%;"></div></div>
+```
 
 [0.32, -0.18, 0.56, …]
 
@@ -463,39 +555,27 @@ $$
 
 Mean Pooling 计算示意
 
-Token 1
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">Token </div></div>
+```
 
-0.2
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">Token </div></div>
+```
 
-0.4
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">Token </div></div>
+```
 
-0.6
-
-Token 2
-
-0.4
-
-0.6
-
-0.8
-
-Token 3
-
-0.6
-
-0.8
-
-1.0
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 分别计算每一列的平均值
 
-文本向量
-
-**0.4**
-
-**0.6**
-
-**0.8**
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">文本向量</div><div class="d-box d-col d-center" style="background:rgba(22,163,74,0.18000000000000002);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>0.4</strong></p></div><div class="d-box d-col d-center" style="background:rgba(22,163,74,0.27);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>0.6</strong></p></div><div class="d-box d-col d-center" style="background:rgba(22,163,74,0.36000000000000004);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>0.8</strong></p></div></div>
+```
 
 真实模型还可能使用 CLS Token Pooling、Last Token Pooling、加权池化等方法。平均池化时通常还需要利用 Attention Mask 排除填充 Token。
 
@@ -609,20 +689,31 @@ $$
 
 虽然两者都可以采用 Transformer 架构，但它们的主要任务不同。
 
-**Embedding 模型**
-输入文本
-
-语义编码
-
-输出数值向量
-
-**生成式 LLM**
-输入文本
-
-生成 Token
-
-请提交设备维修工单。
-输出生成内容
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>Embedding 模型</strong>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">输入文本</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#2563eb15;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">语义编码</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-row" style="gap:calc(var(--d-unit)*1);">
+        <div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.3);height:28px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.7);height:28px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.4);height:28px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.9);height:28px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.2);height:28px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.6);height:28px;border-radius:4px;flex:1 1 0%;"></div>
+      </div>
+      <div class="d-caption">输出数值向量</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>生成式 LLM</strong>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">输入文本</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#9333ea15;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">生成 Token</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">请提交设备维修工单。</span></div>
+      <div class="d-caption">输出生成内容</div>
+    </div>
+  </div></div>
+```
 
 | 对比维度 | Embedding 模型 | 生成式 LLM |
 |---|---|---|
@@ -647,9 +738,21 @@ $$
 阶段一：离线建立索引
 企业内部文档
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 文本清洗与分块
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 Embedding 模型
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **向量索引**
 向量 + 文档ID + 权限元数据
@@ -659,11 +762,27 @@ Embedding 模型
 阶段二：在线查询
 员工提出问题
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 兼容的 Embedding 编码
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 授权范围内的向量检索
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 LLM 根据检索资料生成回答
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 回答员工问题并附资料来源
 
@@ -1051,45 +1170,45 @@ Embedding 并不是万能的。
 Embedding
 将对象映射为数值向量表示
 
-**表示方法**
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:20px;border-radius:999px;"></div><p class="d-p">****</p></div>
+```
 
-One-hot
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
-静态词向量
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:20px;border-radius:999px;"></div><p class="d-p">****</p></div>
+```
 
-上下文向量
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
-**模型原理**
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:20px;border-radius:999px;"></div><p class="d-p">****</p></div>
+```
 
-Tokenizer
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
-Transformer
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:20px;border-radius:999px;"></div><p class="d-p">****</p></div>
+```
 
-Pooling
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
-**训练机制**
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:20px;border-radius:999px;"></div><p class="d-p">****</p></div>
+```
 
-正负样本
-
-对比学习
-
-损失函数
-
-**企业应用**
-
-语义检索
-
-RAG
-
-Agent记忆
-
-**工程约束**
-
-权限控制
-
-版本管理
-
-成本评测
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
 今天最重要的认知是：Embedding 模型不是把文本简单地翻译成数字，而是学习一种适合特定任务的数值表示方式。
 

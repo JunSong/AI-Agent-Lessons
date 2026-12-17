@@ -284,20 +284,25 @@ GitHub Actions 的工作流语法还支持通过 `permissions` 控制任务令�
 
 企业 Agent 的发布验证应当覆盖以下层次。
 
-L5 · 发布与运行验证
-健康检查、灰度、回滚能力
+```widget
+<div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;"></span><div class="d-caption"></div></div></div>
+```
 
-L4 · 安全评测
-越权、Prompt Injection、敏感数据
+```widget
+<div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;"></span><div class="d-caption"></div></div></div>
+```
 
-L3 · Agent 行为评测
-任务成功率、幻觉、工具选择
+```widget
+<div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;"></span><div class="d-caption"></div></div></div>
+```
 
-L2 · 集成测试
-模型适配器、工具、数据库
+```widget
+<div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;"></span><div class="d-caption"></div></div></div>
+```
 
-L1 · 单元测试
-函数、状态机、参数校验
+```widget
+<div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;"></span><div class="d-caption"></div></div></div>
+```
 
 其中，安全测试与关键业务约束不应简单地参与平均分计算。
 

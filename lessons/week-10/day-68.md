@@ -155,37 +155,36 @@ Prefill 阶段能够对已知输入进行较高程度的并行处理，而传统
 
 普通聊天应用可能只需要调用一次模型，但 Agent 通常需要多次调用。
 
-**用户提出任务**
-查询上个月的销售异常
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**LLM：分析任务**
-输入 2,000 / 输出 200 Token
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-¥0.0056
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**工具：查询数据库**
-执行只读 SQL
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-¥0.0020
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**LLM：分析查询结果**
-输入 6,000 / 输出 500 Token
-
-¥0.0160
-
-**工具：查询历史报表**
-读取业务数据
-
-¥0.0020
-
-**LLM：生成最终报告**
-输入 9,000 / 输出 1,000 Token
-
-¥0.0260
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-单任务直接调用成本¥0.0516
+```widget
+<div class="d-row" style=""><span style="font-weight:600;">单任务直接调用成本</span><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">¥0.0516</div></div>
+```
+
 使用前述教学价格及假设工具费用计算。
 
 注意第二次、第三次模型调用的输入越来越长。
@@ -556,10 +555,9 @@ $$
   </svg>
 ```
 
-平均延迟1.95 s
-P501 s
-P951 s
-P9920 s
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">平均延迟</div><div class="d-title" style="font-size:1.28em">1.95 s</div></div><div class="d-grid-item"><div class="d-caption">P50</div><div class="d-title" style="font-size:1.28em">1 s</div></div><div class="d-grid-item"><div class="d-caption">P95</div><div class="d-title" style="font-size:1.28em">1 s</div></div><div class="d-grid-item"><div class="d-caption">P99</div><div class="d-title" style="font-size:1.28em">20 s</div></div></div>
+```
 
 采用最近秩法计算分位数。
 
@@ -706,9 +704,9 @@ $$
 
 ## 十、代码实践：实现 Agent 成本与性能评估器
 
-Python 3.11+
-标准库
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 标准库</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 本课先使用 Mock 数据实现统计逻辑，不引入真实模型 SDK，避免把学习重点放在接口配置上。
 
@@ -853,10 +851,9 @@ p99_ms: 20000
 
 小数末尾的显示形式可能有所不同。
 
-任务成功率90%
-总模型费用¥3.20
-成功任务成本¥0.0356
-P99 延迟20 s
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item"><div class="d-box d-card" style=""><div class="d-caption">任务成功率</div><div class="d-title" style="font-size:1.55em">90%</div></div></div><div class="d-grid-item"><div class="d-box d-card" style=""><div class="d-caption">总模型费用</div><div class="d-title" style="font-size:1.55em">¥3.20</div></div></div><div class="d-grid-item"><div class="d-box d-card" style=""><div class="d-caption">成功任务成本</div><div class="d-title" style="font-size:1.55em">¥0.0356</div></div></div><div class="d-grid-item"><div class="d-box d-card" style=""><div class="d-caption">P99 延迟</div><div class="d-title" style="font-size:1.55em">20 s</div></div></div></div>
+```
 
 以上是根据固定 Mock 数据推导的预期结果，不是本次实际执行 Python 得到的测试报告。
 

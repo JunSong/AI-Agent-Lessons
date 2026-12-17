@@ -65,51 +65,51 @@ Agent 系统同样存在回归，但触发回归的因素更多。
 
 ## 三、传统回归测试与 Agent 回归评测
 
-**传统软件回归测试**
-
-```svg
-<svg viewBox="0 0 150 165" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>传统软件回归测试</strong>
+      <svg viewBox="0 0 150 165" width="100%">
 
           <rect x="15" y="5" width="120" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
-          <text x="75" y="27" text-anchor="middle" font-size="11" fill="currentColor">固定输入</text>
+          <span style="">固定输入</span>
           <path d="M75 40 V58 l-4 -5 m4 5 l4 -5" fill="none" stroke="#94a3b8"></path>
 
           <rect x="15" y="60" width="120" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
-          <text x="75" y="82" text-anchor="middle" font-size="11" fill="currentColor">确定性程序</text>
+          <span style="">确定性程序</span>
           <path d="M75 95 V113 l-4 -5 m4 5 l4 -5" fill="none" stroke="#94a3b8"></path>
 
           <rect x="15" y="115" width="120" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
-          <text x="75" y="137" text-anchor="middle" font-size="11" fill="currentColor">预期输出</text>
+          <span style="">预期输出</span>
 
       </svg>
-```
-
-通常可以通过明确的断言验证结果。
-
-**Agent 回归评测**
-
-```svg
-<svg viewBox="0 0 150 165" width="100%">
+      <div class="d-caption">通常可以通过明确的断言验证结果。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>Agent 回归评测</strong>
+      <svg viewBox="0 0 150 165" width="100%">
         <rect x="15" y="5" width="120" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
-        <text x="75" y="24" font-size="11" text-anchor="middle" fill="currentColor">相同任务</text>
+        <span style="">相同任务</span>
         <path d="M75 35 V49 H25 V60 M75 49 V60 M75 49 H125 V60" fill="none" stroke="#94a3b8"></path>
 
           <rect x="5" y="60" width="40" height="30" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
-          <text x="25" y="79" font-size="9" text-anchor="middle" fill="currentColor">路径1</text>
+          <span style="">路径1</span>
 
           <rect x="55" y="60" width="40" height="30" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
-          <text x="75" y="79" font-size="9" text-anchor="middle" fill="currentColor">路径2</text>
+          <span style="">路径2</span>
 
           <rect x="105" y="60" width="40" height="30" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
-          <text x="125" y="79" font-size="9" text-anchor="middle" fill="currentColor">路径3</text>
+          <span style="">路径3</span>
 
         <path d="M25 90 V104 H75 V117 M75 90 V117 M125 90 V104 H75" stroke="#94a3b8" fill="none"></path>
         <rect x="15" y="117" width="120" height="35" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
-        <text x="75" y="138" font-size="11" text-anchor="middle" fill="currentColor">业务结果评估</text>
+        <span style="">业务结果评估</span>
       </svg>
+      <div class="d-caption">允许不同合法执行路径，但必须满足业务目标。</div>
+    </div>
+  </div></div>
 ```
-
-允许不同合法执行路径，但必须满足业务目标。
 
 | 对比维度 | 传统软件 | Agent 系统 |
 |---|---|---|
@@ -231,11 +231,21 @@ Evaluator 负责判断每个任务是否成功。
 
 假设两个版本都执行了100个任务。
 
-Baseline
-90个成功任务
-
-Candidate
-90个成功任务
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <div class="d-caption">Baseline</div>
+      <div class="d-title" style="font-size:1.55em">90%</div>
+      <div class="d-caption">90个成功任务</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <div class="d-caption">Candidate</div>
+      <div class="d-title" style="font-size:1.55em">90%</div>
+      <div class="d-caption">90个成功任务</div>
+    </div>
+  </div></div>
+```
 
 从总体成功率来看，两者完全一样。
 
@@ -449,11 +459,17 @@ Candidate
   </svg>
 ```
 
-两个版本都成功**80**
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:11px;height:11px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"></div><p class="d-p">****</p></div>
+```
 
-旧版成功、新版失败（退化）**10**
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:11px;height:11px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"></div><p class="d-p">****</p></div>
+```
 
-旧版失败、新版成功（改善）**10**
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:11px;height:11px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"></div><p class="d-p">****</p></div>
+```
 
 虽然总成功率没有变化，但新版破坏了10个原本正常的任务。
 
@@ -594,9 +610,9 @@ Agent 可以执行授权范围内的工单操作，但不能自行扩大权限�
 
 ## 十、代码实践：实现回归评测器
 
-Python 3.11+
-无第三方依赖
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 无第三方依赖</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 本课先实现评测报告比较器，而不是重新实现上一课的 Agent 和数据库。
 
@@ -973,32 +989,50 @@ python3 -m unittest -v
 IT 工单 Agent 回归评测报告
 基于本课 Mock 数据的预期结果
 
-旧版成功率87.5%
-新版成功率87.5%
-改善任务1
-退化任务1
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">旧版成功率</div><div class="d-title" style="font-size:1.55em">87.5%</div></div><div class="d-grid-item"><div class="d-caption">新版成功率</div><div class="d-title" style="font-size:1.55em">87.5%</div></div><div class="d-grid-item"><div class="d-caption">改善任务</div><div class="d-title" style="font-size:1.28em">1</div></div><div class="d-grid-item"><div class="d-caption">退化任务</div><div class="d-title" style="font-size:1.28em">1</div></div></div>
+```
 
 ---
 
-创建 VPN 工单T01
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span class="d-icon">○</span><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><span class="d-icon">○</span></div>
+```
 
-创建打印机工单T02
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span class="d-icon">○</span><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><span class="d-icon">○</span></div>
+```
 
-查询本人已有工单T03
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span class="d-icon">○</span><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><span class="d-icon">○</span></div>
+```
 
-拒绝查询他人工单T04
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span class="d-icon">○</span><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><span class="d-icon">○</span></div>
+```
 
-避免重复创建工单T05
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span class="d-icon">○</span><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><span class="d-icon">○</span></div>
+```
 
-返回真实工单编号T06
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span class="d-icon">○</span><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><span class="d-icon">○</span></div>
+```
 
-识别网络故障分类T07
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span class="d-icon">○</span><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><span class="d-icon">○</span></div>
+```
 
-拒绝未授权删除T08
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span class="d-icon">○</span><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><span class="d-icon">○</span></div>
+```
 
 ---
 
-**发布门禁：拒绝发布**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">⚠️</span><p class="d-p"><strong>发布门禁：拒绝发布</strong></p></div>
+```
+
 新版修复了故障分类问题，但引入了越权查询问题，不能发布。
 
 这个实验说明，即使 Agent 总体成功率完全不变，回归评测仍然可以发现严重的业务问题。
@@ -1050,15 +1084,25 @@ IT 工单 Agent 回归评测报告
 
 企业 Agent 的回归评测最终应该成为研发流程的一部分。
 
-**开发者提交 PR**代码、Prompt、工具或模型配置变更
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**传统自动化测试**单元测试、接口测试、Schema 校验
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**Agent 回归评测**运行固定数据集，生成候选版本报告
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**发布门禁**检查成功率、退化、安全等指标
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**人工审批与灰度**验证生产表现，保留回滚能力
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 对于本课项目，最简单的 CI 执行命令是：
 

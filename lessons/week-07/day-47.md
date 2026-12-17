@@ -7,10 +7,22 @@ duration: "60分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 47 课：多 Agent 协作的原理与适用场景
-包含 YAML 元数据、Mermaid 图解、实践源码及作业。
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">第7周 · Day 5 · 工作流编排</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计60分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>47 / 84</strong></p></div>
+```
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/Day47-多Agent协作.md" target="_blank" rel="noopener">下载本节课 Markdown 文档</a></strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、实践源码及作业。</div></div></div>
+```
 
 ---
-无需 API Key，三个运行测试已通过。
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/day47.py" target="_blank" rel="noopener">下载 Python 实践源码</a></strong></p><div class="d-caption">无需 API Key，三个运行测试已通过。</div></div></div>
+```
 
 上一节课，我们学习了 Agent 状态持久化与断点恢复。今天开始研究一个在 AI 领域非常热门、但也容易被过度使用的技术：Multi-Agent（多智能体协作）。
 
@@ -767,18 +779,21 @@ python day47.py
 3 tests passed
 ```
 
-**本次实际代码运行结果**
+```widget
+<div class="d-row" style="align-items:center;"><p class="d-p"><strong>本次实际代码运行结果</strong></p><div style="flex:1;min-width:4px"></div><span class="d-badge">3/3 通过</span></div>
+```
 
-3/3 通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**正常协作测试**
-生成有效报告草稿
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**错误数据测试**
-错误报告转人工处理
-
-**预算限制测试**
-拒绝超出预算的第三次调用
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ### 8.6 交互实验：为什么模型审核不能代替程序校验？
 
@@ -796,7 +811,9 @@ python day47.py
 
 ---
 
-****
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 尝试将报告中的工单数量改成99，然后关闭程序级校验。
 
@@ -850,17 +867,17 @@ python day47.py
 
 ## 十、每日作业
 
-第47课作业清单
-
-/4
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">第47课作业清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/4</div></div>
+```
 
 提交作业自查记录
 
 ## 十一、课后自测
 
-知识掌握测试
-
-/5 已答
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">知识掌握测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5 已答</div></div>
+```
 
 提交并查看答案
 
@@ -929,14 +946,14 @@ python day47.py
 
 ## 十三、参考学习资料
 
-**[Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)**
-Anthropic · 2024年12月19日
-理解工作流与 Agent 的区别，以及路由、并行、协调者和评估优化等模式。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building Effective Agents</a></strong></p><div class="d-caption">Anthropic · 2024年12月19日</div><span style="font-size:.86em;">理解工作流与 Agent 的区别，以及路由、并行、协调者和评估优化等模式。</span></div></div>
+```
 
 ---
 
-**[AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/abs/2308.08155)**
-2023年论文
-了解基于多智能体对话的应用开发思想。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://arxiv.org/abs/2308.08155" target="_blank" rel="noopener">AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation</a></strong></p><div class="d-caption">2023年论文</div><span style="font-size:.86em;">了解基于多智能体对话的应用开发思想。</span></div></div>
+```
 
 本次未实时访问上述参考网页，因此将其列为延伸阅读资料。本节实践没有使用变化频繁的第三方 SDK。

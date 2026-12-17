@@ -7,15 +7,24 @@ duration: "65 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 54 课：审批链：让 Agent 安全执行高风险操作
-企业业务系统集成
-**54 / 84（64.3%）**
+```widget
+<div class="d-row" style=""><span style="font-weight:600;">第 8 周 · Day 5</span><div style="flex:1;min-width:4px"></div><div class="d-caption">企业业务系统集成</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>54 / 84（64.3%）</strong></p></div>
+```
 
 预计学习时间：65 分钟
 
-**本课 Markdown 讲义**
-包含 YAML 元数据、Mermaid 流程图、完整源码、作业及答案
-**本课 Python 实践源码**
-已实际运行，6 项自动化测试全部通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>本课 Markdown 讲义</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 流程图、完整源码、作业及答案</div><p class="d-p"><a href="sandbox:/mnt/data/Day54-审批链.md" target="_blank" rel="noopener">下载 Day54-审批链.md</a></p></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>本课 Python 实践源码</strong></p><div class="d-caption">已实际运行，6 项自动化测试全部通过</div><p class="d-p"><a href="sandbox:/mnt/data/approval.py" target="_blank" rel="noopener">下载 approval.py</a></p></div></div>
+```
+
 前两节课，我们分别学习了 RBAC 权限控制与租户隔离。
 
 但即使一个 Agent 已经通过身份认证、角色授权和租户检查，也不意味着它可以直接执行所有业务操作。
@@ -52,14 +61,30 @@ RBAC 解决的是某个人是否具备执行某类操作的资格，而审批解
 **身份认证 Authentication**
 你是谁？
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **权限控制 RBAC**
 你有资格发起退款吗？
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **租户隔离 Tenant Isolation**
 这是你所在企业的订单吗？
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **业务审批 Approval**
 这笔具体的退款是否被批准？
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **工具执行 Tool Execution**
 重新校验并执行已批准的操作
@@ -153,17 +178,30 @@ RBAC 解决的是某个人是否具备执行某类操作的资格，而审批解
 
 以退款为例：
 
-**申请人**
-客服人员
-发起退款
-
-**审批人**
-财务主管
-批准或拒绝
-
-**执行者**
-受控服务
-执行退款
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+    <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon" style="color:var(--d-t2);">🎧</span>
+      <strong>申请人</strong>
+      <div class="d-caption">客服人员</div>
+      <span style="font-size:.86em;">发起退款</span>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon" style="color:var(--d-t2);">👤</span>
+      <strong>审批人</strong>
+      <div class="d-caption">财务主管</div>
+      <span style="font-size:.86em;">批准或拒绝</span>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon" style="color:var(--d-t2);">🖥️</span>
+      <strong>执行者</strong>
+      <div class="d-caption">受控服务</div>
+      <span style="font-size:.86em;">执行退款</span>
+    </div>
+  </div></div>
+```
 
 如果同一个主体可以创建申请、批准申请、执行申请，那么审批机制就可能失去应有的约束作用。
 
@@ -198,13 +236,21 @@ RBAC 解决的是某个人是否具备执行某类操作的资格，而审批解
 
 但执行之前，金额被修改成了 10000 元。如果执行器只检查申请是否已经批准，就可能造成严重损失。
 
-审批时的金额
-¥100
-已批准
-
-实际执行金额
-¥10,000
-参数已变化
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <div class="d-caption">审批时的金额</div>
+        <div class="d-title" style="font-size:1.28em">¥100</div>
+        <span style="color:#16a34a;font-size:.86em;"><span class="d-icon">✅</span> 已批准</span>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <div class="d-caption">实际执行金额</div>
+        <div class="d-title" style="font-size:1.28em">¥10,000</div>
+        <span style="color:#dc2626;font-size:.86em;"><span class="d-icon">❌</span> 参数已变化</span>
+      </div>
+    </div></div>
+```
 
 ---
 
@@ -272,27 +318,59 @@ Agent 可以理解用户需求、查询订单、整理退款理由、创建退�
 
 **客户退款请求**
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **Agent Runtime**
 理解需求 · 查询订单 · 提出退款申请
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **审批工作流服务**
 持久化申请 · 计算审批策略
 
-**人工审批**
-可信审批人
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-**审批数据库**
-状态及业务参数
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">👤</span>
+        <strong>人工审批</strong>
+        <div class="d-caption">可信审批人</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+        <strong>审批数据库</strong>
+        <div class="d-caption">状态及业务参数</div>
+      </div>
+    </div></div>
+```
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **受控业务执行器**
 状态检查 · 参数校验 · 幂等控制
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **支付系统 API**
 实际产生业务副作用
 
 ---
 
-**全链路审计与异常恢复**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">📋</span><p class="d-p"><strong>全链路审计与异常恢复</strong></p></div>
+```
 
 这个架构的关键在于，Agent Runtime 与实际业务执行器之间存在一个独立的审批控制边界。
 
@@ -303,7 +381,9 @@ Agent 可以理解用户需求、查询订单、整理退款理由、创建退�
 退款申请 REFUND-001
 ¥50.00
 
-申请状态
+```widget
+<div class="d-row" style=""><div class="d-caption">申请状态</div><div style="flex:1;min-width:4px"></div><span style="font-weight:600;"></span></div>
+```
 
 当前操作身份
 
@@ -315,18 +395,27 @@ Agent 可以理解用户需求、查询订单、整理退款理由、创建退�
 
 - 可信内部执行服务
 
-批准申请
-
-拒绝申请
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b1">批准申请</button>
+    </div><div class="d-grid-item">
+      <button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b2">拒绝申请</button>
+    </div></div>
+```
 
 执行退款
 
 ---
 
-实际退款次数
-
-累计退款金额
-¥
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">实际退款次数</div>
+      <div class="d-title" style="font-size:1.28em"></div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">累计退款金额</div>
+      <div class="d-title" style="font-size:1.28em">¥</div>
+    </div></div>
+```
 
 重置实验
 纯教学模拟，不连接真实支付系统。
@@ -335,9 +424,9 @@ Agent 可以理解用户需求、查询订单、整理退款理由、创建退�
 
 ## 四、代码实践：实现最小审批执行层
 
-Python 3.11+
-SQLite
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🗄️</span> SQLite</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 本节课使用 Python 标准库，不引入 Agent 框架。先掌握审批系统的核心原理，再考虑如何与真实模型和企业 API 集成。
 
@@ -634,42 +723,39 @@ python3 --version
 python3 approval.py -v
 ```
 
-本次实际测试通过率
-Python 3.13.5 · 耗时 0.009 秒
-
-```svg
-<svg viewBox="0 0 90 90" size="88px">
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">本次实际测试通过率</div><div class="d-title" style="font-size:1.55em">100%</div><div class="d-caption">Python 3.13.5 · 耗时 0.009 秒</div></div><svg viewBox="0 0 90 90" size="88px">
       <circle cx="45" cy="45" r="36" fill="none" stroke="#16a34a" stroke-width="8"></circle>
       <text x="45" y="43" text-anchor="middle" font-size="19" font-weight="600" fill="currentColor">6/6</text>
       <text x="45" y="57" text-anchor="middle" font-size="10" fill="currentColor">通过</text>
-    </svg>
+    </svg></div>
 ```
 
 ---
 
-拒绝未审批申请执行
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-拒绝跨租户审批
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-拒绝普通申请人自行审批
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
-
-拒绝已驳回申请执行
-
-PASS
-
-正常审批执行及重复执行防护
-
-PASS
-
-拒绝非法退款金额
-
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
 本次测试结果来自实际运行，而不是根据代码推测的预期结果。
 

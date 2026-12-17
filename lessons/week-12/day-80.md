@@ -13,13 +13,19 @@ W12 Day3 · AI Agent 从零到企业实战 · 2026年12月16日
 
 今天的实践代码已实际运行验证，源码以代码块形式给出，请按上文步骤创建文件。
 
-**第80课 Markdown 课程文档**
-包含理论、Mermaid 图解、完整源码、测试及作业
+```widget
+<div class="d-row" style="align-items:center;"><p class="d-p"><strong>课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">80 / 84</div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>第80课 Markdown 课程文档</strong></p><div class="d-caption">包含理论、Mermaid 图解、完整源码、测试及作业</div></div><button class="d-btn d-btn-outline" type="button" >下载</button></div>
+```
 
 ---
 
-**OpsAgent 实践工程包**
-Markdown + Python 源码 + 单元测试
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🗂️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>OpsAgent 实践工程包</strong></p><div class="d-caption">Markdown + Python 源码 + 单元测试</div></div><button class="d-btn d-btn-outline" type="button" >下载</button></div>
+```
 
 ## 一、学习目标
 
@@ -204,27 +210,21 @@ RAG 不需要每次都重新训练大模型，而是将检索到的相关知识�
 
 这类数据适合通过业务工具调用实时获取。
 
-**知识库**
-
-应该怎么做？
-
-RAG / Search
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>知识库</strong></p><div class="d-caption">应该怎么做？</div></div><span style="font-size:.86em;">RAG / Search</span></div>
+```
 
 ---
 
-**业务数据库**
-
-记录了什么？
-
-SQL / API
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">🗄️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>业务数据库</strong></p><div class="d-caption">记录了什么？</div></div><span style="font-size:.86em;">SQL / API</span></div>
+```
 
 ---
 
-**实时业务系统**
-
-现在发生了什么？
-
-Tool Calling
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">📈</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>实时业务系统</strong></p><div class="d-caption">现在发生了什么？</div></div><span style="font-size:.86em;">Tool Calling</span></div>
+```
 
 三类数据并不是完全独立的。例如，业务 API 背后也可能连接数据库。但对于 Agent 的架构设计而言，区分它们的数据用途、时效性和访问方式非常重要。
 
@@ -410,24 +410,21 @@ class Evidence:
 
 ### 6.2 一个完整的证据集合
 
-**K1 · 知识库证据**
-
-连接超时：检查连接池和连接释放逻辑。
-
-用途：提供排查方法
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">📖</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>K1 · 知识库证据</strong></p><p class="d-p">连接超时：检查连接池和连接释放逻辑。</p><div class="d-caption">用途：提供排查方法</div></div></div>
+```
 
 ---
 
-**T1 · 历史工单证据**
-
-历史连接超时：曾发现连接未释放。
-
-用途：提供可能的原因
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🕰️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>T1 · 历史工单证据</strong></p><p class="d-p">历史连接超时：曾发现连接未释放。</p><div class="d-caption">用途：提供可能的原因</div></div></div>
+```
 
 ---
 
-**M1 · 模拟监控证据**
-连接池使用率 · 模拟数据
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">📈</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>M1 · 模拟监控证据</strong></p><div class="d-title" style="font-size:1.55em">100%</div><div class="d-caption">连接池使用率 · 模拟数据</div></div></div>
+```
 
 基于这三条证据，Agent 可以生成如下分析：
 
@@ -527,16 +524,17 @@ Python 官方文档建议通过 SQL 参数绑定传递变量，而不是使用�
 
 检索关键词
 
-正常关键词
-模拟 SQL 注入
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><button class="d-btn d-btn-outline" type="button"  data-bsid="b1">正常关键词</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b2">模拟 SQL 注入</button></div>
+```
 
 - 模拟监控接口超时
 
 ---
 
-**权限校验通过**
-
-租户
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">🛡️</span><p class="d-p"><strong>权限校验通过</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">租户 </div></div>
+```
 
 mock_metrics · M1
 **连接池使用率 %**
@@ -549,8 +547,9 @@ mock_metrics · M1
 
 ## 八、代码实践：实现 OpsAgent 数据集成层
 
-**本次源码已实际运行**
-Python 3.13.5 · SQLite 3.46.1 · 7项单元测试全部通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>本次源码已实际运行</strong></p><div class="d-caption">Python 3.13.5 · SQLite 3.46.1 · 7项单元测试全部通过</div></div></div>
+```
 
 ### 8.1 实践环境
 
@@ -868,45 +867,39 @@ class Tests(unittest.TestCase):
 python3 -m unittest -v
 ```
 
-本次实际测试结果
-7 / 7 通过
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">本次实际测试结果</div><div class="d-title" style="font-size:1.55em">7 / 7 通过</div></div><span class="d-icon" style="color:#16a34a;">✅</span></div>
+```
 
 ---
 
-正常证据收集
-test_normal
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-跨租户隔离
-test_tenant
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-未授权服务拒绝
-test_denied
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-SQL 注入输入按字面处理
-test_literal
-
-PASS
-
-监控接口超时处理
-test_timeout
-
-PASS
-
-只读连接保护
-test_readonly
-
-PASS
-
-空关键词参数校验
-test_empty
-
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
 ---
 

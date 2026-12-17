@@ -763,24 +763,21 @@ python3 task_queue.py status
 
 预期最终状态：
 
-**生成月度报告**
-req-001· 执行 1次
-
-SUCCEEDED
-
----
-
-**模拟临时失败**
-req-002· 执行 2次
-
-SUCCEEDED
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"> · 执行  次</div></div><span style="font-size:.86em;font-weight:600;"></span></div>
+```
 
 ---
 
-**模拟持续失败**
-req-003· 执行 3次
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"> · 执行  次</div></div><span style="font-size:.86em;font-weight:600;"></span></div>
+```
 
-FAILED
+---
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"> · 执行  次</div></div><span style="font-size:.86em;font-weight:600;"></span></div>
+```
 
 根据源码逻辑推导的预期结果，并非本次实际运行记录。
 

@@ -8,12 +8,21 @@ license: CC-BY-NC-SA-4.0
 ---
 # 第 84 课：最终答辩与后续学习路线图
 W12 Day7 · AI Agent 从零到企业实战 · 2026年12月16日
+
+```widget
+<div class="d-row" style="align-items:center;"><p class="d-p"><strong>课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.55em">84 / 84</div></div>
+```
+
 固定课程全部推送完毕。课程推送完成不等于学习、作业及项目验收完成。
 
-**第84课 Markdown 课程文档**
-包含 YAML 元数据、Mermaid 架构图、实践源码及课后作业
-**企业 Agent 验收门禁源码**
-Python · 无第三方依赖 · 已执行5项测试
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>第84课 Markdown 课程文档</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 架构图、实践源码及课后作业</div><p class="d-p"><a href="sandbox:/mnt/data/day84/Day84-最终答辩与后续路线图.md" target="_blank" rel="noopener">下载 Markdown 文档</a></p></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>企业 Agent 验收门禁源码</strong></p><div class="d-caption">Python · 无第三方依赖 · 已执行5项测试</div><p class="d-p"><a href="sandbox:/mnt/data/day84/defense.py" target="_blank" rel="noopener">下载 defense.py</a></p></div></div>
+```
+
 今天是整个12周课程的最后一课。
 
 从第一课认识人工智能，到理解大语言模型，再到工具调用、Agent 控制循环、RAG、记忆、任务编排、企业安全、评测和部署，我们已经覆盖了企业 Agent 开发所需要的主要知识领域。
@@ -36,47 +45,33 @@ Python · 无第三方依赖 · 已执行5项测试
 
 ## 二、回顾12周知识体系
 
-第一阶段：理解模型
-
-W1 · 大语言模型基础
-
-W2 · Prompt 与工具调用
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box" style="width:5px;padding:0;margin:0;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;"></span></div></div>
+```
 
 ---
 
-第二阶段：构建 Agent
-
-W3 · Agent 原理
-
-W4 · Agent 工程实现
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box" style="width:5px;padding:0;margin:0;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;"></span></div></div>
+```
 
 ---
 
-第三阶段：扩展能力
-
-W5 · RAG 与知识库
-
-W6 · 记忆与任务规划
-
-W7 · 工作流与多 Agent
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box" style="width:5px;padding:0;margin:0;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;"></span></div></div>
+```
 
 ---
 
-第四阶段：企业工程化
-
-W8 · 企业业务系统集成
-
-W9 · Agent 安全
-
-W10 · 评测与可观测性
-
-W11 · 架构与生产部署
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box" style="width:5px;padding:0;margin:0;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;"></span></div></div>
+```
 
 ---
 
-第五阶段：综合实战
-
-W12 · 企业 Agent 项目交付
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box" style="width:5px;padding:0;margin:0;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;"></span></div></div>
+```
 
 这12周的知识不是彼此独立的技术点，而是一层一层建立起来的系统能力。
 
@@ -279,21 +274,29 @@ W12 · 企业 Agent 项目交付
 
 ### 6.2 明确业务边界
 
-允许执行
-- 查询授权监控数据
-- 检索历史工单
-- 分析故障原因
-- 生成故障报告
-- 建议进一步检查
-- 请求人工介入
-
-禁止自行执行
-- 重启生产数据库
-- 删除生产数据
-- 修改用户权限
-- 跨租户读取数据
-- 绕过审批机制
-- 隐藏执行失败
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <span style="color:#16a34a;font-weight:600;"><span class="d-icon">✅</span> 允许执行</span>
+      - 查询授权监控数据
+      - 检索历史工单
+      - 分析故障原因
+      - 生成故障报告
+      - 建议进一步检查
+      - 请求人工介入
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <span style="color:#dc2626;font-weight:600;"><span class="d-icon">⚠️</span> 禁止自行执行</span>
+      - 重启生产数据库
+      - 删除生产数据
+      - 修改用户权限
+      - 跨租户读取数据
+      - 绕过审批机制
+      - 隐藏执行失败
+    </div>
+  </div></div>
+```
 
 ### 6.3 当前项目能否上线？
 
@@ -324,14 +327,15 @@ RAG 与数据质量：0/10
 
 ## 八、生产上线的强制门禁
 
-**生产上线验收清单**
-
-/10
+```widget
+<div class="d-row" style=""><p class="d-p"><strong>生产上线验收清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">/10</div></div>
+```
 
 ---
 
-****
-勾选仅代表你的自评记录，不能替代真实测试证据和正式审批。
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption">勾选仅代表你的自评记录，不能替代真实测试证据和正式审批。</div></div></div>
+```
 
 ---
 
@@ -435,21 +439,21 @@ if __name__ == "__main__":
 
 ### 9.3 理解程序的三个决策
 
-**BLOCK — 阻断发布**
-
-安全门禁未通过、缺失安全证据或存在未解决的严重缺陷。
-
----
-
-**HOLD — 暂停发布**
-
-样本不足、评测数据无效或质量没有达到要求。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>BLOCK — 阻断发布</strong></p><p class="d-p">安全门禁未通过、缺失安全证据或存在未解决的严重缺陷。</p></div></div>
+```
 
 ---
 
-**REVIEW — 提交人工审核**
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#d97706;">⏸️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>HOLD — 暂停发布</strong></p><p class="d-p">样本不足、评测数据无效或质量没有达到要求。</p></div></div>
+```
 
-教学程序的门禁条件已经满足，但仍然需要人工审批，不代表自动上线。
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">📋</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>REVIEW — 提交人工审核</strong></p><p class="d-p">教学程序的门禁条件已经满足，但仍然需要人工审批，不代表自动上线。</p></div></div>
+```
 
 ### 9.4 实际运行
 
@@ -469,8 +473,9 @@ python3 defense.py
 | 仅有10个评测样本 | HOLD | <text color="success">PASS</text> |
 | 成功率94% | HOLD | <text color="success">PASS</text> |
 
-5 / 5
-模拟验收门禁测试全部通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box" style=""><div class="d-title" style="font-size:1.28em">5 / 5</div><div class="d-caption">模拟验收门禁测试全部通过</div></div></div>
+```
 这里的100个样本和95%成功率是教学阈值，不是通用的生产标准。实际系统还需要验证评测数据的代表性、报告完整性、发布版本绑定、输入 Schema 和审批者身份。
 
 模拟报告中的布尔值也不能作为真实的安全验收证据。
@@ -594,33 +599,33 @@ $$
 
 ## 十三、后续值得深入研究的技术方向
 
-**Context Engineering（上下文工程）**
-
-深入理解上下文选择、动态组装、压缩、记忆检索和长任务的信息管理。
-
----
-
-**Agent Harness**
-
-研究模型之外的运行时、任务控制、工具管理、检查点、执行环境和反馈机制。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🧠</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Context Engineering（上下文工程）</strong></p><p class="d-p">深入理解上下文选择、动态组装、压缩、记忆检索和长任务的信息管理。</p></div></div>
+```
 
 ---
 
-**Model Gateway**
-
-深入模型路由、额度管理、Token 计费、故障转移、缓存与可观测性。
-
----
-
-**Agent Security**
-
-研究沙箱、能力授权、数据隔离、Prompt Injection 和工具供应链安全。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🔗</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent Harness</strong></p><p class="d-p">研究模型之外的运行时、任务控制、工具管理、检查点、执行环境和反馈机制。</p></div></div>
+```
 
 ---
 
-**Agent Evaluation**
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🖥️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Model Gateway</strong></p><p class="d-p">深入模型路由、额度管理、Token 计费、故障转移、缓存与可观测性。</p></div></div>
+```
 
-研究任务轨迹评测、失败归因、工具调用准确率、评测数据集和持续回归。
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent Security</strong></p><p class="d-p">研究沙箱、能力授权、数据隔离、Prompt Injection 和工具供应链安全。</p></div></div>
+```
+
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">📊</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent Evaluation</strong></p><p class="d-p">研究任务轨迹评测、失败归因、工具调用准确率、评测数据集和持续回归。</p></div></div>
+```
 
 结合你之前参与的 SuperAgent 大模型网关开发，我建议将 Model Gateway 和 Agent Harness 作为后续重点研究方向。这两个方向与你已有的软件工程经验和实际项目有较好的衔接，也能帮助你从 Agent 应用开发进一步深入到 Agent 基础设施开发。
 
@@ -688,11 +693,19 @@ $$
 
 AI Agent 从零到企业实战
 
-12
-学习周次
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-title" style="font-size:1.55em">12</div>
+      <span style="color:var(--d-t2);font-size:.86em;">学习周次</span>
+    </div><div class="d-grid-item">
+      <div class="d-title" style="font-size:1.55em">84</div>
+      <span style="color:var(--d-t2);font-size:.86em;">固定课次</span>
+    </div><div class="d-grid-item">
+      <div class="d-title" style="font-size:1.55em">100%</div>
+      <span style="color:var(--d-t2);font-size:.86em;">推送进度</span>
+    </div></div>
+```
 
-84
-固定课次
 ---
 
 从理解大模型，到构建企业级 Agent 系统

@@ -7,6 +7,16 @@ duration: "75分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 49 课：周实战：构建研究与总结 Agent 工作流
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">第7周 · Day 7 · 综合项目实践</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：75分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>49 / 84</strong></p></div>
+```
+
+课程推送进度 58.33%，不代表实际学习完成度。
+
 今天是第7周的综合实战课。我们不再单独学习某个技术概念，而是将工作流编排、异步并发、状态持久化、多 Agent 协作和 MCP 工具接入等知识组合起来。
 
 本次项目选择一个你比较熟悉的业务场景：**AI 开源项目研究与技术选型助手。** 未来可以将它扩展为开源项目调研、技术选型分析、企业竞品研究，甚至自动化内容选题系统。
@@ -19,21 +29,21 @@ license: CC-BY-NC-SA-4.0
 
 **学习时间分配**
 
-需求分析与架构设计
+```widget
+<div class="d-row" style="align-items:center;"><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"> 分钟</div></div>
+```
 
-15分钟
+```widget
+<div class="d-row" style="align-items:center;"><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"> 分钟</div></div>
+```
 
-核心运行原理
+```widget
+<div class="d-row" style="align-items:center;"><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"> 分钟</div></div>
+```
 
-20分钟
-
-Python 工程实践
-
-30分钟
-
-测试与课后练习
-
-10分钟
+```widget
+<div class="d-row" style="align-items:center;"><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"> 分钟</div></div>
+```
 
 ## 二、为什么研究任务不能只调用一次 LLM？
 
@@ -370,21 +380,33 @@ results = await asyncio.gather(
 
 Project A 使用 Python 开发，采用 MIT 许可证。
 
-**事实 A**
-主要开发语言为 Python
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
----
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+        <strong>事实 A</strong>
+        <span style="font-size:.86em;">主要开发语言为 Python</span>
+        <hr class="d-divider"/>
+        <div class="d-caption">证据来源</div>
+        <span style="font-size:.86em;">仓库语言统计、源码</span>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+        <strong>事实 B</strong>
+        <span style="font-size:.86em;">采用 MIT 许可证</span>
+        <hr class="d-divider"/>
+        <div class="d-caption">证据来源</div>
+        <span style="font-size:.86em;">仓库 LICENSE 文件</span>
+      </div>
+    </div></div>
+```
 
-证据来源
-仓库语言统计、源码
-
-**事实 B**
-采用 MIT 许可证
-
----
-
-证据来源
-仓库 LICENSE 文件
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **证据记录**
 
@@ -901,55 +923,56 @@ Research: license
 
 ---
 
-工作流状态
+```widget
+<div class="d-row" style=""><div class="d-caption">工作流状态</div><div style="flex:1;min-width:4px"></div><p class="d-p">****</p></div>
+```
 
-****
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">累计模拟工具调用</div>
+      <div class="d-title" style="font-size:1.28em"> 次</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">已保存研究结果</div>
+      <div class="d-title" style="font-size:1.28em"> / 3</div>
+    </div></div>
+```
 
-累计模拟工具调用
-次
-
-已保存研究结果
-/ 3
-
-**研究任务已完成**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>研究任务已完成</strong></p></div>
+```
 
 重置实验
 教学模拟，不连接实际数据库或模型服务。恢复操作只重新执行失败的研究任务。
 
 ## 十四、如何扩展成真正的企业 Research Agent？
 
-1
-
-**阶段一：最小工作流**
-Mock 数据、SQLite、异步任务、人工审核
-
----
-
-2
-
-**阶段二：真实工具接入**
-GitHub API、网页检索、MCP Client
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-3
-
-**阶段三：引入模型能力**
-动态规划、资料理解、报告生成
-
----
-
-4
-
-**阶段四：研究质量保障**
-来源验证、事实核查、冲突检测、评测
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-5
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**阶段五：企业服务化**
-FastAPI、任务队列、RBAC、审计、监控
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
+
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 不要一开始就搭建多个 Agent、引入多个框架和几十个工具。
 
@@ -1033,17 +1056,17 @@ FastAPI、任务队列、RBAC、审计、监控
 
 ## 十七、课后作业
 
-第49课作业验收清单
-
-/6
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">第49课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/6</div></div>
+```
 
 提交作业自查记录
 
 ## 十八、课后自测
 
-第7周综合知识测试
-
-/5 已答
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">第7周综合知识测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5 已答</div></div>
+```
 
 提交并查看答案
 

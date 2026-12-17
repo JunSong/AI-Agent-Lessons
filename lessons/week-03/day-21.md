@@ -7,6 +7,14 @@ duration: "75 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 21 课：周综合项目：从零实现任务分解 Agent
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W3 · Day7｜Agent 核心原理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计 75 分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>21 / 84</strong></p></div>
+```
+
 课程已推进至25% · 第三周收官 · 实际学习进度待确认
 
 经过前三周的学习，我们已经接触了大语言模型、Prompt、Tool Calling、Agent 控制循环、状态机、工具注册中心、失败重试和终止条件。
@@ -51,13 +59,29 @@ license: CC-BY-NC-SA-4.0
   </svg>
 ```
 
-获取工单
-
-统计分类
-
-识别风险
-
-生成报告
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+          <span style="font-size:.86em;font-weight:600;">获取工单</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">◆</span>
+          <span style="font-size:.86em;font-weight:600;">统计分类</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">⚠️</span>
+          <span style="font-size:.86em;font-weight:600;">识别风险</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">📄</span>
+          <span style="font-size:.86em;font-weight:600;">生成报告</span>
+        </div>
+      </div></div>
+```
 
 将抽象的业务目标转换为可执行的子任务
 
@@ -167,11 +191,9 @@ license: CC-BY-NC-SA-4.0
 
 **方式一：Plan-and-Execute（先规划，再执行）**
 
-制定计划
-
-执行任务
-
-最终结果
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">制定计划</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行任务</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">最终结果</span></div></div>
+```
 
 适合目标明确、任务之间存在清晰依赖关系的场景。计划容易审查，但可能无法适应执行过程中出现的新情况。
 
@@ -199,11 +221,9 @@ license: CC-BY-NC-SA-4.0
 
 **方式三：Plan-and-Replan（规划与动态调整）**
 
-初始计划
-
-执行反馈
-
-调整计划
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">初始计划</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行反馈</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">调整计划</span></div></div>
+```
 
 结合整体规划与局部调整能力，适合较复杂的企业任务，但需要更严格的状态管理和预算控制。
 
@@ -224,13 +244,19 @@ license: CC-BY-NC-SA-4.0
 
 Agent 需要自动完成统计与风险识别。
 
-工单总数
-6
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">工单总数</div>
+      <div class="d-title" style="font-size:1.55em">6</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">高风险工单</div>
+      <div class="d-title" style="font-size:1.55em">2</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">高风险占比</div>
+      <div class="d-title" style="font-size:1.55em">33.3%</div>
+    </div></div>
+```
 
-高风险工单
-2
-
-高风险占比
 ---
 
 投诉类型分布
@@ -264,37 +290,71 @@ Task Agent Runtime v0.1
 **用户任务 / CLI**
 输入业务目标
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **Planner 规划器**
 Mock Planner / 可替换的 LLM Planner
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **Plan Validator**
 任务ID · 工具白名单 · 依赖关系 · DAG校验
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 Executor 执行器
 
-依赖调度
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">依赖调度</span></div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">状态转换</span></div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">有限重试</span></div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行预算</span></div>
+        </div></div>
+```
 
-状态转换
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
+```
 
-有限重试
-
-执行预算
-
-**Tool Registry**
-工具注册与调用
-
-**State Store**
-SQLite 状态持久化
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">🔧</span>
+        <strong>Tool Registry</strong>
+        <div class="d-caption">工具注册与调用</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">🗄️</span>
+        <strong>State Store</strong>
+        <div class="d-caption">SQLite 状态持久化</div>
+      </div>
+    </div></div>
+```
 
 ---
 
-工单查询工具
-
-分类统计工具
-
-风险识别工具
-
-报告生成工具
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">工单查询工具</span></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">分类统计工具</span></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">风险识别工具</span></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">报告生成工具</span></div>
+      </div></div>
+```
 
 规划与执行分离，所有工具调用经过可信程序控制。
 
@@ -343,25 +403,33 @@ touch test_agent.py
 
 项目结构如下：
 
-**day21-task-agent/**
+```widget
+<div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>day21-task-agent/</strong></p></div>
+```
 
-tools.py
-工具注册与业务逻辑
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div></div>
+```
 
-planner.py
-任务规划与合法性校验
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div></div>
+```
 
-executor.py
-任务调度、重试与状态保存
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div></div>
+```
 
-main.py
-CLI 入口
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div></div>
+```
 
-test_agent.py
-自动化测试
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div></div>
+```
 
-agent.db
-运行后自动生成
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div></div>
+```
 
 ### 8.2 实现业务工具
 
@@ -951,11 +1019,21 @@ OK
 
 从架构上看，接入真实模型时，我们只需要替换 Planner。
 
-**Mock Planner**
-固定任务计划
-
-**LLM Planner**
-动态生成计划
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">🧪</span>
+        <strong>Mock Planner</strong>
+        <div class="d-caption">固定任务计划</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">🧠</span>
+        <strong>LLM Planner</strong>
+        <div class="d-caption">动态生成计划</div>
+      </div>
+    </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 38" width="100%">
@@ -966,7 +1044,15 @@ OK
 **统一任务计划结构**
 list[Task]
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 Plan Validator
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **同一个 Executor**
 不因模型更换而改变安全控制
@@ -1043,27 +1129,40 @@ W3 · Day15—Day21
   </svg>
 ```
 
-**认知基础**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **认知基础**
 
-Agent 定义
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Agent 定义</span></div>
 
-工作流与Agent
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">工作流与Agent</span></div>
 
-**执行机制**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **执行机制**
 
-控制循环
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">控制循环</span></div>
 
-状态机
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">状态机</span></div>
 
-工具注册
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">工具注册</span></div>
 
-**可靠性**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **可靠性**
 
-失败重试
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">失败重试</span></div>
 
-终止条件
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">终止条件</span></div>
 
-任务分解
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">任务分解</span></div>
+
+        </div>
+      </div></div>
+```
 
 经过第三周，你应该能够从软件架构的角度理解 Agent，而不只是把它看作一个能够聊天的大模型。
 

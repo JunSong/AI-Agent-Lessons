@@ -30,25 +30,33 @@ Agent 则引入了一个具有概率性的决策组件——大语言模型。
 
 **模型拥有提出行动建议的能力，但不天然拥有执行行动的权限。**
 
-**不安全的架构**
-用户请求
-
-LLM / Agent
-
-直接执行工具
-
-企业业务系统
-模型决策直接影响业务系统。
-
-**安全加固后的架构**
-用户请求
-
-LLM / Agent
-
-安全执行网关
-
-企业业务系统
-模型提出建议，可信代码决定是否执行。
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box" style="">
+        <strong>不安全的架构</strong>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">LLM / Agent</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:#dc2626;">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">直接执行工具</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">企业业务系统</div>
+        <div class="d-caption">模型决策直接影响业务系统。</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box" style="">
+        <strong>安全加固后的架构</strong>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">LLM / Agent</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">安全执行网关</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">企业业务系统</div>
+        <div class="d-caption">模型提出建议，可信代码决定是否执行。</div>
+      </div>
+    </div></div>
+```
 
 ### 2.1 什么是纵深防御？
 
@@ -189,36 +197,71 @@ LLM / Agent
 
 ### 4.1 安全决策流程
 
-接收模型工具调用建议
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
 
-校验可信身份与角色
+```widget
+<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
 
-失败则拒绝
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
 
-校验工具是否在白名单内
+```widget
+<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
 
-失败则拒绝
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
 
-校验参数及租户范围
+```widget
+<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
 
-失败则拒绝
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
 
-检查任务调用预算
+```widget
+<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
 
-失败则拒绝
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
 
-执行受限工具
+```widget
+<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
 
-校验输出字段
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
 
-记录审计并返回结果
+```widget
+<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+```
 
 ## 五、最小可运行项目
 
-Python 3.11+
-SQLite
-无第三方依赖
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🗄️</span> SQLite</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 无第三方依赖</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 本课使用 Python 标准库和 SQLite，不引入 Agent 框架。模型部分使用 Mock，以便独立验证安全机制。
 
@@ -550,22 +593,29 @@ sqlite3.connect(uri, uri=True)
 **数据最小化演示**
 数据库原始记录
 
-id
-1
+```widget
+<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;"></span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span class="d-icon">○</span></div>
+```
 
-tenant_id
-company_a
+```widget
+<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;"></span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span class="d-icon">○</span></div>
+```
 
-title
-Printer offline
+```widget
+<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;"></span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span class="d-icon">○</span></div>
+```
 
-status
-open
+```widget
+<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;"></span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span class="d-icon">○</span></div>
+```
 
-phone
-TEST_PHONE_A
+```widget
+<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;"></span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span class="d-icon">○</span></div>
+```
 
-SQL 字段白名单
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><p class="d-p">SQL 字段白名单</p></div>
+```
 
 id: 1
 title: Printer offline
@@ -931,53 +981,44 @@ OK
 
 ## 十四、第9周知识复盘
 
-57
-
-**Prompt Injection**
-理解不可信上下文带来的风险
-
----
-
-58
-
-**工具与权限隔离**
-模型决策与实际执行分离
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-59
-
-**敏感数据与 PII**
-控制敏感信息的读取与传播
-
----
-
-60
-
-**沙箱与最小权限**
-限制工具能够造成的影响
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-61
-
-**输出校验**
-不直接信任模型生成结果
-
----
-
-62
-
-**红队测试**
-主动验证安全边界
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-63
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**企业 Agent 安全加固**
-整合安全控制与测试体系
+---
 
-本课
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
+
+---
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
+
+---
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 第9周需要建立的核心工程认知是：企业 Agent 的安全不是依靠某一个模型、某一段 Prompt 或某一个安全组件实现的，而是由整个系统架构共同保障的。

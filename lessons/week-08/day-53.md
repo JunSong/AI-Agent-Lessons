@@ -7,8 +7,13 @@ duration: "70 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 53 课：租户隔离：如何防止企业 Agent 跨租户数据泄露
-企业业务系统集成
-**53 / 84（63.1%）**
+```widget
+<div class="d-row" style=""><span style="font-weight:600;">第 8 周 · Day 4</span><div style="flex:1;min-width:4px"></div><div class="d-caption">企业业务系统集成</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>53 / 84（63.1%）</strong></p></div>
+```
 
 预计学习时间：70 分钟
 
@@ -30,14 +35,27 @@ license: CC-BY-NC-SA-4.0
 
 假设你开发了一套企业 Agent SaaS 平台，同时为三家公司提供服务。
 
-**A 公司**
-员工 / 业务数据
-
-**B 公司**
-员工 / 业务数据
-
-**C 公司**
-员工 / 业务数据
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon">🏢</span>
+          **A 公司**
+          <div class="d-caption">员工 / 业务数据</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon">🏢</span>
+          **B 公司**
+          <div class="d-caption">员工 / 业务数据</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon">🏢</span>
+          **C 公司**
+          <div class="d-caption">员工 / 业务数据</div>
+        </div>
+      </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 330 32" width="100%">
@@ -49,14 +67,31 @@ license: CC-BY-NC-SA-4.0
 **共享企业 Agent 平台**
 模型网关 · Agent Runtime · 工具执行层
 
-**Tenant A**
-独立数据边界
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-**Tenant B**
-独立数据边界
-
-**Tenant C**
-独立数据边界
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+          **Tenant A**
+          <div class="d-caption">独立数据边界</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+          **Tenant B**
+          <div class="d-caption">独立数据边界</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+          **Tenant C**
+          <div class="d-caption">独立数据边界</div>
+        </div>
+      </div></div>
+```
 
 共享计算资源，不代表共享数据访问权限。
 
@@ -143,14 +178,31 @@ Agent 增加了数据访问路径的数量，但并没有改变基本的安全�
 
 共享应用服务
 
-**DB_A**
-独立数据库
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-**DB_B**
-独立数据库
-
-**DB_C**
-独立数据库
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+          <span class="d-icon">🗄️</span>
+          **DB_A**
+          <div class="d-caption">独立数据库</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+          <span class="d-icon">🗄️</span>
+          **DB_B**
+          <div class="d-caption">独立数据库</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+          <span class="d-icon">🗄️</span>
+          **DB_C**
+          <div class="d-caption">独立数据库</div>
+        </div>
+      </div></div>
+```
 
 每个租户拥有独立的数据库，应用根据可信的租户身份选择对应的数据库连接。
 
@@ -158,19 +210,31 @@ Agent 增加了数据访问路径的数量，但并没有改变基本的安全�
 
 ### 3.2 独立 Schema（Schema per Tenant）
 
-**共享数据库实例**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:1.25em;">🗄️</span><p class="d-p"><strong>共享数据库实例</strong></p></div>
+```
 
-schema_a
-users
-tickets
-
-schema_b
-users
-tickets
-
-schema_c
-users
-tickets
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span style="font-weight:600;">schema_a</span>
+          <div class="d-box" style="background:var(--d-code-bg);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">users</span></div>
+          <div class="d-box" style="background:var(--d-code-bg);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">tickets</span></div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span style="font-weight:600;">schema_b</span>
+          <div class="d-box" style="background:var(--d-code-bg);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">users</span></div>
+          <div class="d-box" style="background:var(--d-code-bg);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">tickets</span></div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span style="font-weight:600;">schema_c</span>
+          <div class="d-box" style="background:var(--d-code-bg);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">users</span></div>
+          <div class="d-box" style="background:var(--d-code-bg);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">tickets</span></div>
+        </div>
+      </div></div>
+```
 
 多个租户共享一个数据库，但使用不同的 Schema。相比独立数据库，这种方案减少了部分基础设施成本，但仍需要管理 Schema 迁移、数据库权限和连接上下文。
 
@@ -224,37 +288,77 @@ C
 **可信租户上下文 TenantContext**
 tenant_id · user_id · permissions
 
-业务数据库
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-行级隔离、资源归属
-
-RAG 知识库
-
-命名空间、检索过滤
-
-Agent 记忆
-
-租户与用户归属
-
-缓存系统
-
-租户级缓存 Key
-
-工具执行层
-
-租户凭据与授权
-
-会话系统
-
-会话所有权检查
-
-模型网关
-
-租户额度与计费
-
-审计日志
-
-租户归属与查询权限
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-row" style="">
+            <span class="d-icon" style="color:var(--d-t2);">🗄️</span>
+            <span style="font-weight:600;">业务数据库</span>
+          </div>
+          <div class="d-caption">行级隔离、资源归属</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-row" style="">
+            <span class="d-icon" style="color:var(--d-t2);">📖</span>
+            <span style="font-weight:600;">RAG 知识库</span>
+          </div>
+          <div class="d-caption">命名空间、检索过滤</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-row" style="">
+            <span class="d-icon" style="color:var(--d-t2);">🧠</span>
+            <span style="font-weight:600;">Agent 记忆</span>
+          </div>
+          <div class="d-caption">租户与用户归属</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-row" style="">
+            <span class="d-icon" style="color:var(--d-t2);">📚</span>
+            <span style="font-weight:600;">缓存系统</span>
+          </div>
+          <div class="d-caption">租户级缓存 Key</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-row" style="">
+            <span class="d-icon" style="color:var(--d-t2);">🔧</span>
+            <span style="font-weight:600;">工具执行层</span>
+          </div>
+          <div class="d-caption">租户凭据与授权</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-row" style="">
+            <span class="d-icon" style="color:var(--d-t2);">💬</span>
+            <span style="font-weight:600;">会话系统</span>
+          </div>
+          <div class="d-caption">会话所有权检查</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-row" style="">
+            <span class="d-icon" style="color:var(--d-t2);">◆</span>
+            <span style="font-weight:600;">模型网关</span>
+          </div>
+          <div class="d-caption">租户额度与计费</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-row" style="">
+            <span class="d-icon" style="color:var(--d-t2);">📋</span>
+            <span style="font-weight:600;">审计日志</span>
+          </div>
+          <div class="d-caption">租户归属与查询权限</div>
+        </div>
+      </div></div>
+```
 
 ### 4.1 SQL 数据隔离
 
@@ -351,9 +455,9 @@ Agent 不可以自行决定当前用户属于哪个租户，不可以通过修�
 
 ## 六、代码实践：实现租户隔离执行层
 
-Python 3.11+
-SQLite
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🗄️</span> SQLite</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 预计用时：25 分钟。使用 Python 标准库，无须安装第三方依赖。
 
@@ -717,11 +821,23 @@ COMMIT;
 第一层：API 身份认证
 确定可信租户身份
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 第二层：Agent 工具授权
 检查工具、角色及资源范围
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 第三层：Repository 数据访问
 强制附加租户条件
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 第四层：数据库 RLS
 进一步限制可访问的数据行

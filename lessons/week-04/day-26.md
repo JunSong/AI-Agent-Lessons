@@ -7,7 +7,20 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 26 课：Agent 日志与 Trace
-包含 YAML 元数据、Mermaid 图示、理论、源码、作业及答案
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day5｜Agent 工程开发</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>26 / 84</strong></p></div>
+```
+
+31.0% · 从能够运行的 Agent 走向可观测的 Agent
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>本课 Markdown 文档</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图示、理论、源码、作业及答案</div><p class="d-p"><a href="sandbox:/mnt/data/Day26-Agent日志与Trace.md" target="_blank" rel="noopener">下载 Day26-Agent日志与Trace.md</a></p></div></div>
+```
+
 上一节课，我们学习了文件与网页检索工具，让 Agent 具备了获取外部知识的能力。
 
 但随着 Agent 能够调用的工具越来越多，系统也会变得越来越复杂。
@@ -41,45 +54,55 @@ license: CC-BY-NC-SA-4.0
 
 Agent 则可能根据用户问题、模型判断以及工具返回结果，动态选择下一步操作。
 
-传统应用
-用户请求
-
-Controller
-
-Service
-
-Database
-
-返回结果
-相对明确的执行路径
-
-Agent 应用
-用户请求
-
-LLM 判断
-
-```svg
-<svg viewBox="0 0 150 25" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box" style="">
+        <div class="d-title" style="font-size:1.14em">传统应用</div>
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">Controller</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">Service</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">Database</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">返回结果</div>
+        <div class="d-caption">相对明确的执行路径</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box" style="">
+        <div class="d-title" style="font-size:1.14em">Agent 应用</div>
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-center" style="background:#0d948815;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">LLM 判断</div>
+        <svg viewBox="0 0 150 25" width="100%">
           <path d="M75 0 V12 H25 V25 M75 12 H125 V25 M75 12 V25" stroke="currentColor" fill="none" opacity=".6"></path>
         </svg>
-```
+        <div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);">
 
-检索
+            <div class="d-grid-item">
+              <div class="d-box d-center" style="background:var(--d-panel2);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">检索</span></div>
+            </div>
 
-API
+            <div class="d-grid-item">
+              <div class="d-box d-center" style="background:var(--d-panel2);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">API</span></div>
+            </div>
 
-计算
+            <div class="d-grid-item">
+              <div class="d-box d-center" style="background:var(--d-panel2);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">计算</span></div>
+            </div>
 
-```svg
-<svg viewBox="0 0 150 25" width="100%">
+        </div>
+        <svg viewBox="0 0 150 25" width="100%">
           <path d="M25 0 V12 H125 V0 M75 0 V25" stroke="currentColor" fill="none" opacity=".6"></path>
         </svg>
+        <div class="d-box d-center" style="background:#0d948815;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">LLM 再次判断</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">继续调用或结束</div>
+        <div class="d-caption">动态执行路径与循环</div>
+      </div>
+    </div></div>
 ```
-
-LLM 再次判断
-
-继续调用或结束
-动态执行路径与循环
 
 同样一个用户问题，Agent 可能只调用一次模型，也可能调用多次模型和多个工具。
 
@@ -116,26 +139,33 @@ Observability
   </svg>
 ```
 
-**Logs**
-日志
-
----
-
-发生了什么？
-
-**Metrics**
-指标
-
----
-
-整体运行得怎样？
-
-**Traces**
-链路追踪
-
----
-
-请求经历了什么？
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#2563eb10;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">📄</span>
+        <strong>Logs</strong>
+        <div class="d-caption">日志</div>
+        <hr class="d-divider"/>
+        <span style="font-size:.86em;">发生了什么？</span>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#0d948810;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">📊</span>
+        <strong>Metrics</strong>
+        <div class="d-caption">指标</div>
+        <hr class="d-divider"/>
+        <span style="font-size:.86em;">整体运行得怎样？</span>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#9333ea10;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">🔀</span>
+        <strong>Traces</strong>
+        <div class="d-caption">链路追踪</div>
+        <hr class="d-divider"/>
+        <span style="font-size:.86em;">请求经历了什么？</span>
+      </div>
+    </div></div>
+```
 
 ### 3.1 Logs：日志
 
@@ -162,15 +192,21 @@ Observability
 
 企业 Agent 监控面板 · 模拟数据
 
-今日请求量
-12,580
-
-请求成功率
-P95 响应延迟
-4.8s
-
-Token 总消耗
-8.42M
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-caption">今日请求量</div>
+      <div class="d-title" style="font-size:1.55em">12,580</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">请求成功率</div>
+      <div class="d-title" style="font-size:1.55em">98.6%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">P95 响应延迟</div>
+      <div class="d-title" style="font-size:1.55em">4.8s</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">Token 总消耗</div>
+      <div class="d-title" style="font-size:1.55em">8.42M</div>
+    </div></div>
+```
 
 ---
 
@@ -221,14 +257,24 @@ trace_id = T001
   </svg>
 ```
 
-模型判断
-S002
-
-检索工具
-S003
-
-模型生成
-S004
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">模型判断</span>
+          <div class="d-caption">S002</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">检索工具</span>
+          <div class="d-caption">S003</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">模型生成</span>
+          <div class="d-caption">S004</div>
+        </div>
+      </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 30" width="100%">
@@ -236,8 +282,14 @@ S004
   </svg>
 ```
 
-文件读取
-S005
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box" style=""></div></div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#0d948815;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <span style="font-size:.86em;">文件读取</span>
+        <div class="d-caption">S005</div>
+      </div>
+    </div><div class="d-grid-item"><div class="d-box" style=""></div></div></div>
+```
 
 一条 Trace 可以包含多个 Span，Span 之间可以存在父子关系。
 
@@ -271,31 +323,29 @@ S005
 **Session：会话 S001**
 用户与 Agent 的多轮交互
 
-**Trace T001**
+```widget
+<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
+```
 
-查询报销标准
+```widget
+<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"></div>
+```
 
-模型判断
+```widget
+<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
+```
 
-文件检索
+```widget
+<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"></div>
+```
 
-生成答案
+```widget
+<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
+```
 
-**Trace T002**
-
-查询年假制度
-
-模型判断
-
-制度检索
-
-生成答案
-
-**Trace T003**
-
-总结两项制度
-
-模型生成
+```widget
+<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"></div>
+```
 
 一个会话可以包含多次请求，每次请求可以包含多个操作。
 
@@ -457,20 +507,25 @@ time.perf_counter()
 
 失败请求的执行链路
 
-**Agent 接收请求**
-创建 Trace ID
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**模型判断**
-决定查询差旅制度
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**文件读取工具**
-FileNotFoundError
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**模型生成答案**
-未执行
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**返回降级结果**
-当前证据不足，无法确认报销标准
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 通过 Trace，开发者可以快速判断：
 
@@ -499,33 +554,43 @@ Agent 的日志与传统应用日志相比，可能包含更多敏感信息。
 
 例如完整 Prompt、客户合同、企业制度、API Key、数据库查询结果以及用户身份信息。
 
-**建议记录**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box" style="">
+        <div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span> <strong>建议记录</strong></div>
 
-Trace ID
+          <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Trace ID</span></div>
 
-Span ID
+          <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Span ID</span></div>
 
-操作名称
+          <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">操作名称</span></div>
 
-执行耗时
+          <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行耗时</span></div>
 
-状态与错误类型
+          <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">状态与错误类型</span></div>
 
-Token 用量
+          <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Token 用量</span></div>
 
-**不应默认记录**
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box" style="">
+        <div class="d-row" style=""><span class="d-icon" style="color:#dc2626;">⚠️</span> <strong>不应默认记录</strong></div>
 
-API Key
+          <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">API Key</span></div>
 
-访问令牌
+          <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">访问令牌</span></div>
 
-完整用户 Prompt
+          <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">完整用户 Prompt</span></div>
 
-客户隐私信息
+          <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">客户隐私信息</span></div>
 
-企业文件正文
+          <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">企业文件正文</span></div>
 
-未脱敏的异常原文
+          <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">未脱敏的异常原文</span></div>
+
+      </div>
+    </div></div>
+```
 
 更安全的做法是采用字段允许列表，只记录明确允许的字段，而不是将所有数据记录下来之后再尝试删除敏感内容。
 
@@ -708,8 +773,14 @@ if __name__ == "__main__":
 ### 9.5 启动与测试
 
 按上文步骤创建代码文件后。
-Agent 与 Span 追踪模块
-自动化测试源码
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/trace_demo.py" target="_blank" rel="noopener">trace_demo.py</a></strong></p><div class="d-caption">Agent 与 Span 追踪模块</div></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/test_trace.py" target="_blank" rel="noopener">test_trace.py</a></strong></p><div class="d-caption">自动化测试源码</div></div></div>
+```
 
 将两个文件放在同一个目录下，执行：
 
@@ -843,36 +914,35 @@ class Tests(unittest.TestCase):
 python3 -m unittest -v
 ```
 
-源码实际测试通过
-本次课程生成环境中已执行测试
-
-2/2
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-title" style="font-size:1.14em">源码实际测试通过</div><div class="d-caption">本次课程生成环境中已执行测试</div></div><div class="d-title" style="font-size:1.55em">2/2</div></div>
+```
 
 ---
 
-正常执行链路测试
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
-异常执行链路测试
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
-Trace ID 一致性检查
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
-PASS
-
-Span 父子关系检查
-
-PASS
-
-敏感异常内容检查
-
-PASS
-
-失败后停止生成检查
-
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
 2个测试方法包含上述多项断言。测试耗时约0.002秒。
 
@@ -890,14 +960,26 @@ PASS
 
 **Agent 应用层**
 
-LLM调用
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">LLM调用</span></div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">工具执行</span></div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">业务API</span></div>
+        </div></div>
+```
 
-工具执行
-
-业务API
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **Instrumentation · 埋点层**
 生成 Logs、Metrics、Traces
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **OpenTelemetry Collector**
 接收、处理、导出遥测数据
@@ -908,14 +990,27 @@ LLM调用
   </svg>
 ```
 
-日志存储
-Loki / ELK
-
-指标存储
-Prometheus
-
-链路存储
-Tempo / Jaeger
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+          <span style="font-size:.86em;font-weight:600;">日志存储</span>
+          <div class="d-caption">Loki / ELK</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+          <span style="font-size:.86em;font-weight:600;">指标存储</span>
+          <div class="d-caption">Prometheus</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+          <span style="font-size:.86em;font-weight:600;">链路存储</span>
+          <div class="d-caption">Tempo / Jaeger</div>
+        </div>
+      </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 30" width="100%">
@@ -1000,35 +1095,48 @@ Observability
   </svg>
 ```
 
-**日志**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **日志**
 
-结构化JSON
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">结构化JSON</span></div>
 
-事件时间
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">事件时间</span></div>
 
-异常类型
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">异常类型</span></div>
 
-敏感数据保护
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">敏感数据保护</span></div>
 
-**链路追踪**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **链路追踪**
 
-Trace ID
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Trace ID</span></div>
 
-Span ID
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Span ID</span></div>
 
-父子关系
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">父子关系</span></div>
 
-执行耗时
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行耗时</span></div>
 
-**运行指标**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **运行指标**
 
-请求成功率
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">请求成功率</span></div>
 
-P95延迟
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">P95延迟</span></div>
 
-Token消耗
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Token消耗</span></div>
 
-工具失败率
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">工具失败率</span></div>
+
+        </div>
+      </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 30" width="100%">
@@ -1043,18 +1151,21 @@ Token消耗
 
 ## 十五、参考资料
 
-**[OpenTelemetry — Traces](https://opentelemetry.io/docs/concepts/signals/traces/)**
-Trace、Span 与分布式链路追踪的基础概念。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://opentelemetry.io/docs/concepts/signals/traces/" target="_blank" rel="noopener">OpenTelemetry — Traces</a></strong></p><div class="d-caption">Trace、Span 与分布式链路追踪的基础概念。</div></div></div>
+```
 
 ---
 
-**[Python 3.11 — contextlib](https://docs.python.org/3.11/library/contextlib.html)**
-上下文管理器与 contextmanager 装饰器。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/contextlib.html" target="_blank" rel="noopener">Python 3.11 — contextlib</a></strong></p><div class="d-caption">上下文管理器与 contextmanager 装饰器。</div></div></div>
+```
 
 ---
 
-**[Python 3.11 — time.perf_counter](https://docs.python.org/3.11/library/time.html#time.perf_counter)**
-高精度时间间隔测量。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/time.html#time.perf_counter" target="_blank" rel="noopener">Python 3.11 — time.perf_counter</a></strong></p><div class="d-caption">高精度时间间隔测量。</div></div></div>
+```
 
 本课采用稳定的 Python 标准库，没有引入变化频繁的第三方 SDK。以上官方资料为理论参考与延伸阅读，本次未实时打开网页逐项核验，不将其描述为最新版本调研结果。
 

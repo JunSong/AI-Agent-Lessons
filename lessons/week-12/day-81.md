@@ -11,6 +11,10 @@ W12 Day4 · AI Agent 从零到企业实战 · 2026年12月16日
 
 上一课，我们实现了 OpsAgent 的企业知识库与业务系统集成模块。今天，我们将数据访问、模型适配、任务编排、输出校验、人工审核等能力串联起来，构建一个端到端的企业运维 Agent 教学原型。
 
+```widget
+<div class="d-row" style="align-items:center;"><p class="d-p"><strong>课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">81 / 84</div></div>
+```
+
 ## 一、学习目标
 
 预计学习时间：75分钟。
@@ -335,7 +339,9 @@ OpsAgent 执行模拟器
 
 ---
 
-重置
+```widget
+<div class="d-row" style=""><button class="d-btn d-btn-block" type="button"  data-bsid="b1"></button><button class="d-btn d-btn-outline" type="button"  data-bsid="b2">重置</button></div>
+```
 
 通过这个实验，你应该能够理解：模型输出错误不一定意味着整个系统失控。只要模型外围存在独立的验证机制和明确的终止条件，系统就可以拒绝错误结果。
 
@@ -407,31 +413,27 @@ def model(question, evidence) -> str:
 
 ### 8.1 四个不同层次的校验
 
-01
-
-**语法校验**
-是否是合法 JSON？
-
----
-
-02
-
-**结构校验**
-字段、类型、长度是否符合约定？
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-03
-
-**证据校验**
-事实声明是否得到对应证据支持？
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-04
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**业务安全校验**
-是否越权、泄露信息或触发危险操作？
+---
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 今天的原型采用一种非常严格但简单的证据验证方法：要求事实声明与监控证据的原始文本完全一致。
 
@@ -441,8 +443,9 @@ def model(question, evidence) -> str:
 
 ## 九、代码实践：实现端到端 OpsAgent
 
-**本次核心代码已实际运行**
-Python 3.13.5 · 6项单元测试全部通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>本次核心代码已实际运行</strong></p><div class="d-caption">Python 3.13.5 · 6项单元测试全部通过</div></div></div>
+```
 
 ### 9.1 实践环境
 
@@ -719,40 +722,35 @@ python3 agent.py
 
 本次编写并实际执行了6项测试。
 
-实际测试结果
-6 / 6 通过
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">实际测试结果</div><div class="d-title" style="font-size:1.55em">6 / 6 通过</div></div><span class="d-icon" style="color:#16a34a;">✅</span></div>
+```
 
 ---
 
-正常任务与人工审核
-test_normal
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-未授权服务访问拒绝
-test_denied
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-非法输出与有限重试
-test_invalid
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
-
-伪造证据拒绝
-test_forged
-
-PASS
-
-审核权限与重复审核
-test_review
-
-PASS
-
-监控超时与部分结果
-test_partial
-
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
 ---
 
@@ -838,14 +836,17 @@ def test_forged(self):
 
 这里需要区分三个工程成熟度阶段。
 
-**阶段一：可运行原型**
-验证核心业务链路和确定性控制逻辑
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**阶段二：可交付 MVP**
-真实模型、API、持久化、认证与基础评测
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**阶段三：生产级系统**
-完整安全验收、监控、容量、灰度和回滚
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 今天达到的是可运行教学原型，而不是已经能够上线的生产级企业 Agent。
 

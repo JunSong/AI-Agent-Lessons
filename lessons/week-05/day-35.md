@@ -7,6 +7,12 @@ duration: "75分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 35 课：周实践：构建企业知识库问答系统
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>35 / 84</strong></p></div>
+```
+
+41.67% · 课程推送进度，不代表实际学习完成度
+
 过去六节课，我们分别学习了 Embedding、向量相似度、Chunking、向量数据库、RAG 和引用溯源。
 
 今天不再孤立地学习某个技术概念，而是站在企业软件开发者的角度，将这些知识串联起来，理解如何从零搭建一个能够解决实际业务问题的知识库问答系统。
@@ -47,20 +53,36 @@ license: CC-BY-NC-SA-4.0
 
 RAG 的价值就在于连接这两种能力。
 
-**传统搜索**
-返回相关文件
-
-员工自行阅读和理解
-
-**纯 LLM**
-直接生成答案
-
-缺少企业内部事实
-
-**RAG 系统**
-检索证据再回答
-
-结合内部知识与语言能力
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <span class="d-icon" style="color:var(--d-t2);">🔍</span>
+        <strong>传统搜索</strong>
+        <div class="d-caption">返回相关文件</div>
+        <div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">员工自行阅读和理解</span>
+        </div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <span class="d-icon" style="color:var(--d-t2);">🧠</span>
+        <strong>纯 LLM</strong>
+        <div class="d-caption">直接生成答案</div>
+        <div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">缺少企业内部事实</span>
+        </div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <span class="d-icon" style="color:#16a34a;">🗄️</span>
+        <strong>RAG 系统</strong>
+        <div class="d-caption">检索证据再回答</div>
+        <div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">结合内部知识与语言能力</span>
+        </div>
+      </div>
+    </div></div>
+```
 
 需要注意，RAG 不是把所有企业文档交给大模型，也不是让大模型永久记住企业知识，而是在每次请求时，动态检索相关资料并提供给模型。
 
@@ -68,44 +90,80 @@ RAG 的价值就在于连接这两种能力。
 
 企业知识库问答系统架构
 
-**知识入库链路**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>知识入库链路</strong></div>
 
-企业原始文档
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">企业原始文档</span></div>
 
-文档解析与清洗
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">文档解析与清洗</span></div>
 
-Chunking 文档分块
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Chunking 文档分块</span></div>
 
-Embedding 向量化
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Embedding 向量化</span></div>
 
-保存权限与版本信息
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">保存权限与版本信息</span></div>
 
-**在线问答链路**
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>在线问答链路</strong></div>
 
-用户提出问题
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">用户提出问题</span></div>
 
-身份认证与授权
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">身份认证与授权</span></div>
 
-问题向量化
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">问题向量化</span></div>
 
-检索相关知识
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">检索相关知识</span></div>
 
-构建证据上下文
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">构建证据上下文</span></div>
+
+    </div></div>
+```
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div style="flex:1;min-width:4px"></div><span class="d-icon">↑</span></div>
+```
 
 **知识存储层**
 原文 · 向量索引 · 元数据 · 文档版本
 
-授权检索结果进入生成阶段
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">授权检索结果进入生成阶段</div></div>
+```
 
 **LLM Generator**
 依据证据生成候选答案
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **Answer Validator**
 引用校验 · 事实校验 · 业务规则
 
-返回答案与引用
-
-拒答或人工确认
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="color:#16a34a;">✅</span>
+        返回答案与引用
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="color:#d97706;">⚠️</span>
+        拒答或人工确认
+      </div>
+    </div></div>
+```
 
 ---
 
@@ -158,7 +216,9 @@ Embedding 向量化
 
 报销须提供有效发票。
 
-按业务语义分块
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">按业务语义分块</div></div>
+```
 
 C1· 知识片段
 **普通员工住宿上限400元/晚**
@@ -172,7 +232,9 @@ C3· 知识片段
 **报销须提供有效发票**
 [0.23, 0.91, 0.32, …]
 
-身份过滤与相似度检索
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">身份过滤与相似度检索</div></div>
+```
 
 用户问题
 普通员工出差住宿可以报销多少钱？
@@ -182,7 +244,9 @@ C3· 知识片段
 检索证据
 C1：普通员工住宿上限400元/晚。
 
-生成与验证
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">生成与验证</div></div>
+```
 
 **普通员工住宿报销上限为400元/晚。**
 
@@ -633,15 +697,31 @@ python3 demo.py
 
 企业制度更新过程
 
-旧版 V2
-300元
-停止参与现行制度检索
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <div class="d-caption">旧版 V2</div>
+        <div class="d-title" style="font-size:1.55em">300元</div>
+        <span style="color:var(--d-t2);font-size:.86em;">停止参与现行制度检索</span>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <div class="d-caption">新版 V3</div>
+        <div class="d-title" style="font-size:1.55em">400元</div>
+        <span style="color:#16a34a;font-size:.86em;">现行有效</span>
+      </div>
+    </div></div>
+```
 
-新版 V3
-400元
-现行有效
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 更新知识库及索引
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 同一个 LLM
 无需重新训练，即可获得更新后的证据
@@ -652,21 +732,21 @@ python3 demo.py
 
 假设系统检索到了如下证据。
 
-失效的住宿制度
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
-0.98
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
-其他租户住宿制度
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
-0.97
-
-当前有效住宿制度
-
-0.96
-
-高管住宿制度
-
-0.94
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
 构造的教学数据：相关性最高的文档不一定具有业务适用性。
 
@@ -767,19 +847,42 @@ $$
 
 用户提出业务任务
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **Agent 控制层**
 任务理解 · 规划 · 工具选择 · 状态管理
 
-根据任务选择工具
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">根据任务选择工具</div></div>
+```
 
-**RAG**
-查询知识
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;color:#16a34a;">📖</span>
+        <strong>RAG</strong>
+        <div class="d-caption">查询知识</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+        <strong>SQL</strong>
+        <div class="d-caption">查询数据</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🔌</span>
+        <strong>API</strong>
+        <div class="d-caption">执行业务</div>
+      </div>
+    </div></div>
+```
 
-**SQL**
-查询数据
-
-**API**
-执行业务
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 验证结果 · 必要时人工审批
 
@@ -848,29 +951,45 @@ RAG 主要解决的是知识获取问题，Agent 主要解决的是任务执行�
   </svg>
 ```
 
-**知识表示**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **知识表示**
 
-Day29 · Embedding
+            <span style="font-size:.86em;">Day29 · Embedding</span>
 
-Day30 · 向量相似度
+            <span style="font-size:.86em;">Day30 · 向量相似度</span>
 
-**知识管理**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **知识管理**
 
-Day31 · Chunking
+            <span style="font-size:.86em;">Day31 · Chunking</span>
 
-Day32 · 向量数据库
+            <span style="font-size:.86em;">Day32 · 向量数据库</span>
 
-**知识应用**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **知识应用**
 
-Day33 · RAG 检索与生成
+            <span style="font-size:.86em;">Day33 · RAG 检索与生成</span>
 
-Day34 · 引用溯源与幻觉
+            <span style="font-size:.86em;">Day34 · 引用溯源与幻觉</span>
 
-**工程集成**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **工程集成**
 
-Day35 · 企业知识库项目
+            <span style="font-size:.86em;">Day35 · 企业知识库项目</span>
 
-权限、版本、测试与验证
+            <span style="font-size:.86em;">权限、版本、测试与验证</span>
+
+        </div>
+      </div></div>
+```
 
 第五周最重要的收获，不是学会调用某个向量数据库，而是理解企业知识如何被组织、检索、授权、使用和验证。
 

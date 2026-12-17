@@ -6,14 +6,22 @@ title: "流式响应与错误处理"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 12 课：流式响应与错误处理
-学习时间
-**75 分钟**
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W2 · Day 5 · AI Agent 从零到企业实战</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>12 / 84 课</strong></p></div>
+```
 
-学习难度
-**基础进阶**
-
-实践项目
-**可靠的流式模型客户端**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+    <div class="d-caption">学习时间</div>
+    <strong>75 分钟</strong>
+  </div><div class="d-grid-item">
+    <div class="d-caption">学习难度</div>
+    <strong>基础进阶</strong>
+  </div><div class="d-grid-item">
+    <div class="d-caption">实践项目</div>
+    <strong>可靠的流式模型客户端</strong>
+  </div></div>
+```
 
 上一课，我们实现了 Tool Calling Runtime，让大模型能够通过受控的工具执行器访问外部系统。
 
@@ -271,9 +279,13 @@ id":"IT-
 
 当前参数缓冲区
 
-尚未收到参数完成事件，禁止执行工具
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">⏱️</span><p class="d-p">尚未收到参数完成事件，禁止执行工具</p></div>
+```
 
-重新开始
+```widget
+<div class="d-row" style=""><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b1">重新开始</button><button class="d-btn d-btn-block" type="button"  data-bsid="b2"></button></div>
+```
 
 这里有一个非常重要的原则：
 

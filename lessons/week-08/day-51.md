@@ -7,6 +7,16 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 51 课：企业业务 API：如何让 Agent 调用真实业务系统
+```widget
+<div class="d-row" style=""><div class="d-caption">第8周 · Day 2 · 企业业务系统集成</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：70分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>51 / 84</strong></p></div>
+```
+
+课程推送进度为60.71%，不代表实际学习完成度。
+
 上一节课，我们解决了 Agent 如何安全访问企业数据库的问题。今天进一步解决如何让 Agent 与企业现有业务系统交互的问题。
 
 你有软件开发经验，因此今天不会花大量时间介绍 HTTP 和 REST API 的基础语法，而是重点讲解传统业务 API 接入 Agent 后，为什么需要重新设计调用边界、权限控制、异常处理和执行机制。
@@ -403,12 +413,19 @@ Idempotency-Key: action-20261214-001
 固定业务操作标识
 `action-001`
 
-API 请求次数
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">API 请求次数</div>
+      <div class="d-title" style="font-size:1.55em"></div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">实际创建工单数量</div>
+      <div class="d-title" style="font-size:1.55em"></div>
+    </div></div>
+```
 
-实际创建工单数量
-
-发送 / 重试请求
-重置
+```widget
+<div class="d-row" style=""><button class="d-btn d-btn-block" type="button"  data-bsid="b1">发送 / 重试请求</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b2"><span class="d-icon">🔄</span> 重置</button></div>
+```
 
 这是教学模拟器，不会调用真实企业系统。
 
@@ -1279,9 +1296,9 @@ Content-Type: application/json
 
 ## 十六、课后自测
 
-企业业务 API 知识测试
-
-/5
+```widget
+<div class="d-row" style=""><div class="d-title" style="font-size:1.14em">企业业务 API 知识测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5</div></div>
+```
 
 提交并查看答案
 

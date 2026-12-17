@@ -3,20 +3,29 @@ lesson: 3
 week: 1
 day: 3
 title: "Token、Tokenizer 与上下文窗口"
-duration: "75 分钟"
-api_cost: "0 元"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 03 课：Token、Tokenizer 与上下文窗口
-2026 年 12 月 12 日 · 大模型基础篇
-预计学习时间
-**75 分钟**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-badge">W1 · Day 3</span><div class="d-caption">2026 年 12 月 12 日 · 大模型基础篇</div></div>
+```
 
-实践语言
-**Python 3.11+**
+```widget
+<div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">课程推送进度（非学习完成进度）</div><p class="d-p"><strong>3 / 84</strong></p></div>
+```
 
-API 费用
-**0 元**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">预计学习时间</div>
+      <strong>75 分钟</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">实践语言</div>
+      <strong>Python 3.11+</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">API 费用</div>
+      <strong>0 元</strong>
+    </div></div>
+```
 
 上一节课，我们从零实现了一个 Bigram 语言模型，理解了大语言模型如何通过预测下一个 Token 生成文本。
 
@@ -133,36 +142,21 @@ print(len(text.encode("utf-8")))
 原始文本：你好AI
 Unicode 字符 · 4 个
 
-你
-
-好
-
-A
-
-I
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">你</p></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">好</p></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">A</p></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">I</p></div></div>
+```
 
 UTF-8 字节 · 8 个
 
-E4
-
-BD
-
-A0
-
-E5
-
-A5
-
-BD
-
-41
-
-49
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">E4</span></div><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">BD</span></div><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">A0</span></div><div class="d-box d-col d-center" style="background:#0d948820;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">E5</span></div><div class="d-box d-col d-center" style="background:#0d948820;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">A5</span></div><div class="d-box d-col d-center" style="background:#0d948820;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">BD</span></div><div class="d-box d-col d-center" style="background:#d9770620;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">41</span></div><div class="d-box d-col d-center" style="background:#d9770620;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">49</span></div></div>
+```
 
 一种可能的 Token 切分 · 2 个
 
-你好
-AI
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">你好</p></div><div class="d-box d-col d-center" style="background:#0d948820;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">AI</p></div></div>
+```
 
 最后一行为假设的分词结果，不代表某个真实模型的实测数据。
 
@@ -188,7 +182,9 @@ OpenAI 的开源 Tokenizer 项目 tiktoken 就采用了 BPE 编码，并支持�
 示例文本：unhappiness
 方案 A：单词级分词
 
-unhappiness
+```widget
+<div class="d-row" style=""><div class="d-box d-border" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">unhappiness</p></div></div>
+```
 
 序列短，但需要处理大量不同单词。
 
@@ -196,27 +192,9 @@ unhappiness
 
 方案 B：字符级分词
 
-u
-
-n
-
-h
-
-a
-
-p
-
-p
-
-i
-
-n
-
-e
-
-s
-
-s
+```widget
+<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">u</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">n</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">h</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">a</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">p</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">p</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">i</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">n</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">e</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">s</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">s</p></div></div>
+```
 
 基础词表较小，但输入序列变长。
 
@@ -224,11 +202,9 @@ s
 
 方案 C：子词级分词
 
-un
-
-happi
-
-ness
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-border" style="background:#0d948820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">un</p></div><div class="d-box d-border" style="background:#0d948820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">happi</p></div><div class="d-box d-border" style="background:#0d948820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">ness</p></div></div>
+```
 
 在词表规模和序列长度之间寻找平衡。此切分为示意。
 
@@ -286,12 +262,15 @@ n e w       × 3
 
 出现次数最多的是 `l + o` 和 `o + w`，均为 7 次。假设我们使用固定的字典序规则处理并列情况，那么先合并 `l + o`。
 
-**BPE 训练过程模拟器**
-/ 4 次合并
+```widget
+<div class="d-row" style="align-items:center;justify-content:between;"><p class="d-p"><strong>BPE 训练过程模拟器</strong></p><div class="d-caption"> / 4 次合并</div></div>
+```
 
 已经学习的合并规则（按优先级排序）
 
-上一步
+```widget
+<div class="d-row" style=""><button class="d-btn d-btn-outline" type="button"  data-bsid="b1">上一步</button><button class="d-btn d-btn-block" type="button"  data-bsid="b2"></button></div>
+```
 
 经过四次合并，我们得到四条新的合并规则。
 
@@ -522,8 +501,10 @@ $$
 
 在标准全注意力机制中，序列里的不同位置需要计算相互之间的关联。
 
-```svg
-<svg viewBox="0 0 150 150" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <svg viewBox="0 0 150 150" width="100%">
 
               <rect x="15" y="15" width="27" height="27" rx="3" fill="#2563eb" fill-opacity="0.65"></rect>
 
@@ -558,13 +539,12 @@ $$
               <rect x="105" y="105" width="27" height="27" rx="3" fill="#2563eb" fill-opacity="0.65"></rect>
 
         </svg>
-```
-
-**4 个 Token**
-10 个因果注意力位置对
-
-```svg
-<svg viewBox="0 0 150 150" width="100%">
+        <strong>4 个 Token</strong>
+        <div class="d-caption">10 个因果注意力位置对</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <svg viewBox="0 0 150 150" width="100%">
 
               <rect x="15" y="15" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
 
@@ -695,10 +675,11 @@ $$
               <rect x="120" y="120" width="13" height="13" rx="1.5" fill="#2563eb" fill-opacity="0.65"></rect>
 
         </svg>
+        <strong>8 个 Token</strong>
+        <div class="d-caption">36 个因果注意力位置对</div>
+      </div>
+    </div></div>
 ```
-
-**8 个 Token**
-36 个因果注意力位置对
 
 图 6-1：标准因果全注意力的有效位置对。灰色区域表示被因果掩码屏蔽的位置。
 
@@ -722,35 +703,17 @@ KV Cache 的作用，就是缓存历史 Token 在注意力层中的 Key 和 Valu
 
 **不使用 KV Cache（概念示意）**
 
-第 1轮
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第  轮</div></div></div>
+```
 
-1
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第  轮</div></div></div>
+```
 
-2
-
-3
-
-第 2轮
-
-1
-
-2
-
-3
-
-4
-
-第 3轮
-
-1
-
-2
-
-3
-
-4
-
-5
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第  轮</div></div></div>
+```
 
 橙色：重新计算对应位置的 K/V。
 
@@ -758,35 +721,17 @@ KV Cache 的作用，就是缓存历史 Token 在注意力层中的 Key 和 Valu
 
 **使用 KV Cache（概念示意）**
 
-第 1轮
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第  轮</div></div></div>
+```
 
-1
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第  轮</div></div></div>
+```
 
-2
-
-3
-
-第 2轮
-
-1
-
-2
-
-3
-
-4
-
-第 3轮
-
-1
-
-2
-
-3
-
-4
-
-5
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第  轮</div></div></div>
+```
 
 绿色：复用历史 K/V。新 Token 仍需要与相关历史位置进行注意力计算。
 
@@ -813,13 +758,21 @@ $$
 单条序列，假设每个注意力头维度为 128。
 GiB
 
-序列长度
-
-模型层数
-
-KV 注意力头
-
-缓存精度
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <span class="d-label">序列长度</span>
+      <select class="d-select" data-sid="c1"><option value="4096">4,096</option><option value="8192">8,192</option><option value="32768">32,768</option><option value="131072">131,072</option></select>
+    </div><div class="d-grid-item">
+      <span class="d-label">模型层数</span>
+      <select class="d-select" data-sid="c2"><option value="16">16 层</option><option value="32">32 层</option><option value="64">64 层</option></select>
+    </div><div class="d-grid-item">
+      <span class="d-label">KV 注意力头</span>
+      <select class="d-select" data-sid="c3"><option value="1">1</option><option value="8">8</option><option value="32">32</option></select>
+    </div><div class="d-grid-item">
+      <span class="d-label">缓存精度</span>
+      <select class="d-select" data-sid="c4"><option value="1">8-bit</option><option value="2">16-bit</option><option value="4">32-bit</option></select>
+    </div></div>
+```
 
 理论估算，不包含模型权重、临时张量、量化元数据、内存分配开销等，也不代表具体模型的实测显存。
 

@@ -10,15 +10,23 @@ license: CC-BY-NC-SA-4.0
 
 这一课，我们进一步解决一个企业 Agent 开发中的核心问题：**如何让大模型具备调用工具的能力，同时又不能滥用这些能力？**
 
-**W9 Day2 · 企业 Agent 安全体系**
-预计学习：60分钟
+```widget
+<div class="d-row" style=""><p class="d-p"><strong>W9 Day2 · 企业 Agent 安全体系</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">58 / 84 课</div></div>
+```
 
-**Markdown 课程讲义**
-YAML 元数据、Mermaid 图解、理论、源码及作业
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度：69.05%</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习：60分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Markdown 课程讲义</strong></p><div class="d-caption">YAML 元数据、Mermaid 图解、理论、源码及作业</div><p class="d-p"><a href="sandbox:/mnt/data/Day58-工具与权限隔离.md" target="_blank" rel="noopener">下载 Day58-工具与权限隔离.md</a></p></div></div>
+```
+
 ---
 
-**Python 实践源码**
-无需 API Key，7项自动化测试通过
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实践源码</strong></p><div class="d-caption">无需 API Key，7项自动化测试通过</div><p class="d-p"><a href="sandbox:/mnt/data/day58.py" target="_blank" rel="noopener">下载 day58.py</a></p></div></div>
+```
 
 ## 一、学习目标
 
@@ -38,33 +46,69 @@ YAML 元数据、Mermaid 图解、理论、源码及作业
 
 但是在 Agent 系统中，调用哪个工具、什么时候调用、传入什么参数，可能由大模型根据当前上下文动态决定。
 
-**传统软件**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>传统软件</strong>
 
-用户请求
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">用户请求</span>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-固定业务逻辑
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">固定业务逻辑</span>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-权限校验
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">权限校验</span>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-指定业务函数
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">指定业务函数</span>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-执行结果
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">执行结果</span>
+        </div>
 
-开发者预先定义调用路径。
+      <div class="d-caption">开发者预先定义调用路径。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>Agent 系统</strong>
 
-**Agent 系统**
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">用户请求</span>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-用户请求
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">LLM 动态决策</span>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-LLM 动态决策
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">提出工具调用</span>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-提出工具调用
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">独立权限校验</span>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-独立权限校验
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">受控工具执行</span>
+        </div>
 
-受控工具执行
-
-模型决定调用建议，程序决定是否执行。
+      <div class="d-caption">模型决定调用建议，程序决定是否执行。</div>
+    </div>
+  </div></div>
+```
 
 这意味着，Agent 的工具调用具有更强的灵活性，但也引入了新的不确定性。
 
@@ -104,17 +148,35 @@ LLM 动态决策
 **LLM**
 提出工具调用请求
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **Agent Runtime**
 解析工具名称与参数
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **Authorization Layer**
 独立权限控制层
 
-授权通过
-执行工具
-
-授权失败
-拒绝并审计
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <span class="d-icon" style="color:#16a34a;">↓</span>
+        <div class="d-caption">授权通过</div>
+        <div class="d-box d-border d-center" style="width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">执行工具</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <span class="d-icon" style="color:#dc2626;">↓</span>
+        <div class="d-caption">授权失败</div>
+        <div class="d-box d-border d-center" style="width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">拒绝并审计</div>
+      </div>
+    </div></div>
+```
 
 真正的业务执行发生在工具执行层。
 
@@ -178,23 +240,63 @@ Agent Runtime 可以根据任务需要，只向模型提供一部分工具。
 
 **企业工具注册中心**
 
-订单查询
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">📦</span>
+          <span style="font-size:.86em;">订单查询</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">📊</span>
+          <span style="font-size:.86em;">报表查询</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">✉️</span>
+          <span style="font-size:.86em;">邮件发送</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">👛</span>
+          <span style="font-size:.86em;">订单退款</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">👤</span>
+          <span style="font-size:.86em;">用户删除</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">🔍</span>
+          <span style="font-size:.86em;">知识检索</span>
+        </div>
+      </div></div>
+```
 
-报表查询
-
-邮件发送
-
-订单退款
-
-用户删除
-
-知识检索
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 根据任务与权限筛选
 
-订单查询
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-知识检索
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;color:#16a34a;">📦</span>
+        订单查询
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;color:#16a34a;">🔍</span>
+        知识检索
+      </div>
+    </div></div>
+```
 
 当前客服 Agent 可见的工具
 
@@ -372,25 +474,35 @@ $$
 
 该企业服务两个不同的商家：
 
-**租户 A**
-
----
-
-订单编号
-**100**
-订单状态
-已发货
-所属商家：A
-
-**租户 B**
-
----
-
-订单编号
-**100**
-订单状态
-待处理
-所属商家：B
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <div class="d-row" style="">
+        <span class="d-icon" style="font-size:1.5em;">🏢</span>
+        <strong>租户 A</strong>
+      </div>
+      <hr class="d-divider"/>
+      <div class="d-caption">订单编号</div>
+      <strong>100</strong>
+      <div class="d-caption">订单状态</div>
+      已发货
+      <div class="d-caption">所属商家：A</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <div class="d-row" style="">
+        <span class="d-icon" style="font-size:1.5em;">🏢</span>
+        <strong>租户 B</strong>
+      </div>
+      <hr class="d-divider"/>
+      <div class="d-caption">订单编号</div>
+      <strong>100</strong>
+      <div class="d-caption">订单状态</div>
+      待处理
+      <div class="d-caption">所属商家：B</div>
+    </div>
+  </div></div>
+```
 
 两个租户可能拥有相同的订单编号，但它们属于不同的数据空间。
 
@@ -417,23 +529,35 @@ def read_order(context, order_id):
 
 模型只负责提供订单编号。
 
-**可信认证上下文**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <strong>可信认证上下文</strong>
+        <hr class="d-divider"/>
+        <span style="font-size:.86em;">tenant_id = A</span>
+        <span style="font-size:.86em;">role = analyst</span>
+        <div class="d-caption">由服务端建立</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <strong>不可信模型参数</strong>
+        <hr class="d-divider"/>
+        <span style="font-size:.86em;">order_id = 100</span>
+        <div class="d-caption">由模型生成，必须校验</div>
+      </div>
+    </div></div>
+```
 
----
-
-tenant_id = A
-role = analyst
-由服务端建立
-
-**不可信模型参数**
-
----
-
-order_id = 100
-由模型生成，必须校验
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **工具执行器**
 合并可信身份与合法业务参数
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **查询租户 A 的订单 100**
 已发货
@@ -461,9 +585,9 @@ order_id = 100
 
 ## 七、代码实践：实现工具权限执行器
 
-Python 3.11+
-无第三方依赖
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 无第三方依赖</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 今天我们暂时不引入新的框架，也不连接真实大模型。
 
@@ -630,46 +754,42 @@ python3 day58.py -v
 
 本次已在 Python 3.13.5 环境中实际运行测试。
 
-实际自动化测试结果
-7 / 7 通过
-运行状态：OK
-
-```svg
-<svg viewBox="0 0 80 80" size="80px">
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">实际自动化测试结果</div><div class="d-title" style="font-size:1.55em">7 / 7 通过</div><div class="d-caption">运行状态：OK</div></div><svg viewBox="0 0 80 80" size="80px">
       <circle cx="40" cy="40" r="32" fill="none" stroke="#16a34a" stroke-width="6"></circle>
       <text x="40" y="45" font-size="17" font-weight="600" text-anchor="middle" fill="currentColor">100%</text>
-    </svg>
+    </svg></div>
 ```
 
 ---
 
-正常订单查询
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-不同租户数据隔离
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-伪造租户参数拒绝
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-未授权写操作拒绝
-
-PASS
-
-任务权限限制
-
-PASS
-
-角色权限限制
-
-PASS
-
-异常调用结构拒绝
-
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
 这七项测试验证了当前示例的基本授权逻辑，但不能证明它已经达到生产级安全标准。
 
@@ -683,11 +803,9 @@ PASS
 
 **单层权限控制**
 
-Agent
-
-权限层失效
-
-高权限数据库
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Agent</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">权限层失效</span></div><span class="d-icon" style="color:#dc2626;">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">高权限数据库</span></div></div>
+```
 
 单点安全控制失效可能影响底层业务数据。
 
@@ -695,11 +813,9 @@ Agent
 
 **多层权限控制**
 
-Agent
-
-权限层失效
-
-只读数据库
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Agent</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">权限层失效</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:#16a34a;">🛡️</span><span style="font-size:.86em;">只读数据库</span></div></div>
+```
 
 底层权限仍然可以阻止写操作，但读取和泄露风险依然需要控制。
 

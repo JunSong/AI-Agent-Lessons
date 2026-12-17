@@ -3,15 +3,25 @@ lesson: 7
 week: 1
 day: 7
 title: "从零实现 LLM 问答 CLI"
-duration: "75 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 07 课：从零实现 LLM 问答 CLI
-开发语言
-**Python**
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W1 · Day 7 · 第一周综合实践</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>7 / 84 课</strong></p></div>
+```
 
-实际单元测试
-7 / 7 通过
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">预计学习时间</div>
+      <strong>75 分钟</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">开发语言</div>
+      <strong>Python</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">实际单元测试</div>
+      <div class="d-title" style="font-size:1.14em">7 / 7 通过</div>
+    </div></div>
+```
 
 今天是第一周的最后一节课。我们将前六节课的知识整合起来，开发一个真正可以运行、具备基础工程能力的大模型应用。
 
@@ -143,7 +153,9 @@ CLI 是 Command Line Interface，即命令行界面。
 
 最终运行效果如下：
 
-IT Assistant · Mock 演示
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#ef4444;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-box d-dot" style="background:#eab308;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-box d-dot" style="background:#22c55e;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div style="flex:1;min-width:4px"></div><div class="d-caption">IT Assistant · Mock 演示</div></div>
+```
 
 ---
 
@@ -162,35 +174,61 @@ $ python cli.py --provider mock
 
 **本课实现**
 
-命令行多轮问答
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
-真实模型与 Mock 模型切换
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
-上下文窗口预算检查
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
-历史消息自动裁剪
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
-SQLite 会话持久化
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
-结构化应用响应
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
-Token 与教学成本统计
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
-异常处理与自动化测试
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
 ---
 
 **暂不实现**
 
-自主调用外部工具
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;"></span></div>
+```
 
-自动执行企业业务操作
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;"></span></div>
+```
 
-多用户权限与租户隔离
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;"></span></div>
+```
 
-生产级并发额度控制
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;"></span></div>
+```
 
-企业知识库检索
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;"></span></div>
+```
 
 暂时不加入 LangChain、LangGraph 等框架，因为现阶段最重要的是理解这些框架将来会帮我们解决什么问题。
 
@@ -271,6 +309,10 @@ Developer
 User
 公司 VPN 连接不上怎么办？
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 Assistant
 请检查网络连接。
 
@@ -295,6 +337,10 @@ Assistant · 历史消息
 
 User · 当前问题
 然后呢？
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 Assistant
 请继续检查 VPN 客户端配置。
@@ -352,27 +398,19 @@ $$
 
 裁剪前
 
-系统
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第1轮</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第2轮</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第3轮</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">当前</span></div></div>
+```
 
-第1轮
-
-第2轮
-
-第3轮
-
-当前
-
-移除最早的完整问答
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">移除最早的完整问答</div></div>
+```
 
 裁剪后
 
-系统
-
-第2轮
-
-第3轮
-
-当前
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第2轮</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第3轮</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">当前</span></div></div>
+```
 
 为什么按照完整轮次裁剪，而不是任意删除单条消息？
 
@@ -457,35 +495,25 @@ turns · 对话轮次表
 
 ---
 
-id
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;font-weight:600;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"></div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div></div>
+```
 
-INTEGER
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;font-weight:600;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"></div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div></div>
+```
 
-主键
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;font-weight:600;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"></div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div></div>
+```
 
-question
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;font-weight:600;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"></div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div></div>
+```
 
-TEXT
-
-用户问题
-
-answer
-
-TEXT
-
-模型回答
-
-input
-
-INTEGER
-
-输入用量
-
-output
-
-INTEGER
-
-输出用量
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;font-weight:600;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"></div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div></div>
+```
 
 当前数据库文件对应一个教学会话。
 
@@ -566,13 +594,15 @@ INTEGER
 ## 十一、动手实践
 
 ### 11.1 实践源码说明
-**cli.py**
-完整可运行的 CLI 主程序
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>cli.py</strong></p><div class="d-caption">完整可运行的 CLI 主程序</div></div><button class="d-btn d-btn-outline" type="button" >下载</button></div>
+```
 
 ---
 
-**test_cli.py**
-7 项自动化测试
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>test_cli.py</strong></p><div class="d-caption">7 项自动化测试</div></div><button class="d-btn d-btn-outline" type="button" >下载</button></div>
+```
 
 ### 11.2 项目目录
 
@@ -823,11 +853,19 @@ VPN
 }
 ```
 
-两轮累计模拟用量
-319 Token
-
-两轮累计教学费用
-$0.000998
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <div class="d-caption">两轮累计模拟用量</div>
+      <div class="d-title" style="font-size:1.55em">319 Token</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <div class="d-caption">两轮累计教学费用</div>
+      <div class="d-title" style="font-size:1.55em">$0.000998</div>
+    </div>
+  </div></div>
+```
 
 ### 13.1 验证持久化
 
@@ -944,45 +982,39 @@ python3 -m unittest -v
 
 本次已经实际执行测试，结果如下。
 
-7 项测试全部通过
-Python 3.13.5 · SQLite 内存数据库
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-title" style="font-size:1.28em">7 项测试全部通过</div><div class="d-caption">Python 3.13.5 · SQLite 内存数据库</div></div></div>
+```
 
 ---
 
-test_budget
-预算不足时拒绝请求
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✓</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✓</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-test_cost
-成本计算正确
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✓</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✓</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-test_failure
-模型失败不写入历史
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✓</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✓</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-test_history
-多轮对话保留上下文
-
-PASS
-
-test_limit
-超出上下文预算时拒绝
-
-PASS
-
-test_resume
-重新创建控制器后恢复历史
-
-PASS
-
-test_trim
-自动裁剪过长历史
-
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✓</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
 ### 15.1 为什么测试比模型回答更重要？
 
@@ -1218,68 +1250,58 @@ if q == "/stats":
     <text x="170" y="333" font-size="10" text-anchor="middle" fill="currentColor">会话 · 模型适配 · 预算 · 持久化 · 测试</text>
   </svg>
 ```
-W01
 
-大模型基础
+```widget
+<div class="d-row" style="align-items:center;"><p class="d-p"><strong>12 周课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">8.33%</div></div>
+```
 
-7/7
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;">○</span><div class="d-caption">W</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-W02
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;">○</span><div class="d-caption">W</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-Prompt 与工具调用
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;">○</span><div class="d-caption">W</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-0/7
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;">○</span><div class="d-caption">W</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-W03
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;">○</span><div class="d-caption">W</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-Agent 核心原理
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;">○</span><div class="d-caption">W</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-0/7
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;">○</span><div class="d-caption">W</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-W04
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;">○</span><div class="d-caption">W</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-Agent 服务开发
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;">○</span><div class="d-caption">W</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-0/7
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;">○</span><div class="d-caption">W</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-W05
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;">○</span><div class="d-caption">W</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-RAG 知识库
-
-0/7
-
-W06
-
-记忆与规划
-
-0/7
-
-W07
-
-工作流与多 Agent
-
-0/7
-
-W08
-
-企业业务集成
-
-0/7
-
-W09
-
-安全加固
-
-0/7
-评测与可观测性
-
-0/7
-生产部署
-
-0/7
-企业综合项目
-
-0/7
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;">○</span><div class="d-caption">W</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
 第一周课程内容已全部推送，但这不代表第一周的学习和作业已经完成。
 

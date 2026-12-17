@@ -3,15 +3,25 @@ lesson: 8
 week: 2
 day: 1
 title: "Prompt Engineering——提示词设计的基本原则"
-duration: "65 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 08 课：Prompt Engineering——提示词设计的基本原则
-学习难度
-**基础进阶**
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W2 · Day 1 · Prompt 与工具调用</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>08 / 84 课</strong></p></div>
+```
 
-实践项目
-**IT 工单助手**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+    <div class="d-caption">预计学习时间</div>
+    <strong>65 分钟</strong>
+  </div><div class="d-grid-item">
+    <div class="d-caption">学习难度</div>
+    <strong>基础进阶</strong>
+  </div><div class="d-grid-item">
+    <div class="d-caption">实践项目</div>
+    <strong>IT 工单助手</strong>
+  </div></div>
+```
 
 第一周我们已经学习了大模型的生成原理、上下文窗口、角色消息、结构化输出和模型 API，并实现了一个多轮问答 CLI。
 
@@ -133,16 +143,34 @@ Prompt 是已有上下文的一部分。
 
 Prompt A：苹果是一种
 
-水果
-植物
-公司
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
 ---
 
 Prompt B：从科技行业角度看，苹果是一种类型的
 
-公司
-品牌
-水果
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
 概率为教学假设，候选项为词语级简化示意，并非真实模型的 Token 概率测量。
 
 在 Transformer 模型中，输入内容经过 Tokenization、向量表示和多层神经网络计算。注意力机制使模型能够利用上下文中的相关信息，最终影响后续 Token 的概率分布。
@@ -195,35 +223,29 @@ Prompt B：从科技行业角度看，苹果是一种类型的
 
 这是今天最重要的知识点。
 
-01
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**Role · 角色**
-明确模型在当前系统中的职责
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-02
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**Task · 任务**
-明确需要完成什么工作
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-03
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**Context · 上下文**
-提供完成任务所需的业务知识
-
-04
-
-**Constraints · 约束**
-明确允许、禁止和异常处理规则
-
-05
-
-**Input · 输入**
-明确本次需要处理的数据
-
-06
-
-**Output · 输出**
-明确结果格式与验收条件
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 这是本课程采用的教学设计模板，不是行业强制标准。实际项目可以根据任务复杂程度增减组成部分。
 
@@ -750,27 +772,27 @@ Python 会将非空字符串 `"false"` 判断为真，从而产生错误的业�
 
 所以我们必须区分：
 
-**语法合法**
-
-能否解析为 JSON
-
----
-
-**结构合法**
-
-字段与数据类型是否正确
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>语法合法</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">能否解析为 JSON</div></div>
+```
 
 ---
 
-**业务合法**
-
-是否符合企业规则
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>结构合法</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">字段与数据类型是否正确</div></div>
+```
 
 ---
 
-**语义正确**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>业务合法</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">是否符合企业规则</div></div>
+```
 
-是否真实理解了故障
+---
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p"><strong>语义正确</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">是否真实理解了故障</div></div>
+```
 
 前三层可以在相当程度上通过确定性程序检查。第四层通常需要标注样本、模型评测或人工审核。
 

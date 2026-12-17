@@ -7,11 +7,20 @@ duration: "60分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 55 课：审计日志：让企业 Agent 的每一次操作都有迹可循
-包含 YAML 元数据、Mermaid 图示、源码及作业
+```widget
+<div class="d-row" style=""><p class="d-p"><strong>W8 Day6 · 企业业务系统集成</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">55 / 84 课</div></div>
+```
+
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Markdown 课程讲义</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图示、源码及作业</div><p class="d-p"><a href="sandbox:/mnt/data/Day55-审计日志.md" target="_blank" rel="noopener">下载 Day55-审计日志.md</a></p></div></div>
+```
+
 ---
 
-**Python 实践源码**
-无需 API Key，已实际运行，5项测试通过
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实践源码</strong></p><div class="d-caption">无需 API Key，已实际运行，5项测试通过</div><p class="d-p"><a href="sandbox:/mnt/data/audit55.py" target="_blank" rel="noopener">下载 audit55.py</a></p></div></div>
+```
+
 上一课，我们学习了审批链，解决了 Agent 能否执行某一次高风险业务操作的问题。
 
 但是，假如某天企业发现一笔异常退款，应该如何调查？
@@ -38,32 +47,39 @@ license: CC-BY-NC-SA-4.0
 
 而 Agent 的执行路径具有一定的不确定性。同样一个用户请求，Agent 可能选择不同的工具、生成不同的参数，甚至经过不同的执行步骤。
 
-**传统软件**
-用户请求
-
-固定业务逻辑
-
-业务 API
-执行路径通常预先定义
-
-**Agent 系统**
-用户请求
-
-LLM 动态决策
-
-```svg
-<svg viewBox="0 0 140 25" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>传统软件</strong>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">固定业务逻辑</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+      <div class="d-box d-border d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">业务 API</div>
+      <div class="d-caption">执行路径通常预先定义</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>Agent 系统</strong>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">LLM 动态决策</div>
+      <svg viewBox="0 0 140 25" width="100%">
         <path d="M70 0 V10 H22 V25 M70 10 V25 M70 10 H118 V25" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
       </svg>
+      <div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);">
+
+          <div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">查询</span></div></div>
+
+          <div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">退款</span></div></div>
+
+          <div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">工单</span></div></div>
+
+      </div>
+      <div class="d-caption">执行路径由模型与控制程序共同决定</div>
+    </div>
+  </div></div>
 ```
-
-查询
-
-退款
-
-工单
-
-执行路径由模型与控制程序共同决定
 
 因此，企业 Agent 不仅需要记录程序是否正常运行，还需要记录它实际做出了哪些业务操作、操作是否获得授权，以及最终产生了什么结果。
 
@@ -80,7 +96,9 @@ LLM 动态决策
 
 例如，一次订单查询操作可以同时产生三种记录。
 
-**应用日志**
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">⌨️</span><p class="d-p"><strong>应用日志</strong></p></div>
+```
 
 INFO OrderService initialized
 
@@ -88,31 +106,35 @@ INFO Query completed in 82ms
 
 ---
 
-**链路追踪**
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">🔀</span><p class="d-p"><strong>链路追踪</strong></p></div>
+```
 
-Agent 请求
+```widget
+<div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:13px;border-radius:4px;"></div></div><div class="d-caption">ms</div></div>
+```
 
-920ms
+```widget
+<div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:13px;border-radius:4px;"></div></div><div class="d-caption">ms</div></div>
+```
 
-↳ LLM 决策
+```widget
+<div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:13px;border-radius:4px;"></div></div><div class="d-caption">ms</div></div>
+```
 
-650ms
+```widget
+<div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:13px;border-radius:4px;"></div></div><div class="d-caption">ms</div></div>
+```
 
-↳ 权限检查
-
-12ms
-
-↳ 订单查询
-
-82ms
-
-↳ 结果生成
-
-160ms
+```widget
+<div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:13px;border-radius:4px;"></div></div><div class="d-caption">ms</div></div>
+```
 
 ---
 
-**审计日志**
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">🛡️</span><p class="d-p"><strong>审计日志</strong></p></div>
+```
 
 操作人user-001
 
@@ -214,15 +236,23 @@ operation_id 始终保持不变
   </svg>
 ```
 
-**第一次调用**
-trace_id: T001
-operation_id: OP-001
-网络超时
-
-**第二次调用**
-trace_id: T002
-operation_id: OP-001
-确认执行结果
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <strong>第一次调用</strong>
+        <div class="d-caption">trace_id: T001</div>
+        <div class="d-caption">operation_id: OP-001</div>
+        <span style="color:#dc2626;font-size:.86em;">网络超时</span>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <strong>第二次调用</strong>
+        <div class="d-caption">trace_id: T002</div>
+        <div class="d-caption">operation_id: OP-001</div>
+        <span style="color:#16a34a;font-size:.86em;">确认执行结果</span>
+      </div>
+    </div></div>
+```
 
 重试可以属于不同 Trace，但仍然是同一个业务操作；具体 Trace 划分取决于系统设计。
 
@@ -374,7 +404,9 @@ $$
 
 ---
 
-本地哈希链校验
+```widget
+<div class="d-row" style=""><span style="font-weight:600;">本地哈希链校验</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;"></span></div>
+```
 
 这是原理模拟，真实 SHA-256 计算将在 Python 实践中完成。
 
@@ -390,10 +422,16 @@ $$
 Event 1 → Event 2 → Event 3
 当前链头：H3，记录数：3
 
-定期签名并保存检查点
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">定期签名并保存检查点</div></div>
+```
 
 **独立可信存储**
 保存签名、链头、记录数及时间
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **独立校验服务**
 比较实际日志与可信检查点
@@ -455,9 +493,9 @@ Agent 可以理解查询需求、选择只读工具、生成查询参数并整�
 
 ## 五、代码实践：实现最小审计系统
 
-Python 3.11+
-SQLite
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🗄️</span> SQLite</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 今天先不接入真实大模型，而是使用固定事件模拟 Agent 工具执行层，重点学习审计事件写入和完整性校验。
 
@@ -648,39 +686,35 @@ python3 audit55.py -v
 
 完整源码包含五项自动化测试。
 
-本次实际运行结果
-5 / 5 通过
-Python 3.13.5 · 0.004 秒
-
-```svg
-<svg viewBox="0 0 90 90" size="84px">
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">本次实际运行结果</div><div class="d-title" style="font-size:1.55em">5 / 5 通过</div><div class="d-caption">Python 3.13.5 · 0.004 秒</div></div><svg viewBox="0 0 90 90" size="84px">
       <circle cx="45" cy="45" r="36" fill="none" stroke="#16a34a" stroke-width="7"></circle>
       <text x="45" y="43" font-size="18" font-weight="600" text-anchor="middle" fill="currentColor">100%</text>
       <text x="45" y="57" font-size="10" text-anchor="middle" fill="currentColor">测试通过</text>
-    </svg>
+    </svg></div>
 ```
 
 ---
 
-正常追加与哈希链校验
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-检测事件内容篡改
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-检测中间记录删除
-
-PASS
-
-拒绝非法事件结果
-
-PASS
-
-验证尾部删除无法被本地哈希链发现
-
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
 第五项测试尤其重要。它通过并不意味着系统能够检测尾部删除，而是证明了当前实现确实存在这一已知局限。
 
@@ -723,11 +757,9 @@ Agent 系统处理的数据可能包含企业机密、用户隐私、模型提�
 
 ### 6.3 审计系统的生产架构
 
-Agent 服务
-
-权限服务
-
-业务服务
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">🖥️</span><span style="font-size:.86em;font-weight:600;">Agent 服务</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">🖥️</span><span style="font-size:.86em;font-weight:600;">权限服务</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">🖥️</span><span style="font-size:.86em;font-weight:600;">业务服务</span></div></div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 28" width="100%">
@@ -738,14 +770,36 @@ Agent 服务
 **审计事件采集层**
 统一 Schema · 字段过滤 · 身份校验
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **可靠事件投递**
 Outbox · 消息队列 · 重试与去重
 
-**审计存储**
-追加写入 · 完整性保护
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-**可信检查点**
-独立存储 · 签名校验
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+        <strong>审计存储</strong>
+        <div class="d-caption">追加写入 · 完整性保护</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🛡️</span>
+        <strong>可信检查点</strong>
+        <div class="d-caption">独立存储 · 签名校验</div>
+      </div>
+    </div></div>
+```
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **安全审计与分析平台**
 检索 · 异常检测 · 告警 · 合规分析

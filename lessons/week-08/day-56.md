@@ -9,7 +9,9 @@ license: CC-BY-NC-SA-4.0
 # 第 56 课：周项目：实现只读企业运营 Agent
 本课是第八周的综合实践课。我们将把 SQL 数据访问、企业业务 API、RBAC 权限控制、租户隔离、审批链、审计日志这六项知识串联起来，构建一个具备基础安全控制的企业运营 Agent。
 
-**W8 Day7 · 企业业务系统集成**
+```widget
+<div class="d-row" style=""><p class="d-p"><strong>W8 Day7 · 企业业务系统集成</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">56 / 84 课</div></div>
+```
 
 ## 一、学习目标
 
@@ -38,33 +40,43 @@ license: CC-BY-NC-SA-4.0
 
 ### 2.1 项目的功能边界
 
-**允许的能力**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <div class="d-row" style="">
+        <span class="d-icon" style="color:#16a34a;">✅</span>
+        <strong>允许的能力</strong>
+      </div>
+      <hr class="d-divider"/>
+      查询销售数据
 
----
+      查询订单状态
 
-查询销售数据
+      查询库存信息
 
-查询订单状态
+      生成运营摘要
 
-查询库存信息
+      解释业务指标
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <div class="d-row" style="">
+        <span class="d-icon" style="color:#dc2626;">⚠️</span>
+        <strong>禁止的能力</strong>
+      </div>
+      <hr class="d-divider"/>
+      修改订单
 
-生成运营摘要
+      执行退款
 
-解释业务指标
+      删除业务数据
 
-**禁止的能力**
+      跨租户查询
 
----
-
-修改订单
-
-执行退款
-
-删除业务数据
-
-跨租户查询
-
-自行提升权限
+      自行提升权限
+    </div>
+  </div></div>
+```
 
 本课先实现销售额查询这一条完整链路，其他查询能力留作扩展作业。
 
@@ -177,25 +189,33 @@ license: CC-BY-NC-SA-4.0
 
 ### 3.2 Prompt 约束与程序约束的区别
 
-**不安全的设计**
-用户请求
-
-LLM + 安全提示词
-
-任意 SQL 执行器
-
-企业数据库
-安全性依赖模型是否遵守指令。
-
-**受控的设计**
-用户请求
-
-LLM 选择工具
-
-独立权限控制
-
-受控只读查询
-即使模型产生错误指令，程序仍可拒绝。
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>不安全的设计</strong>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">LLM + 安全提示词</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">任意 SQL 执行器</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">企业数据库</div>
+      <span style="color:#dc2626;font-size:.86em;">安全性依赖模型是否遵守指令。</span>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>受控的设计</strong>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">LLM 选择工具</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">独立权限控制</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">受控只读查询</div>
+      <span style="color:#16a34a;font-size:.86em;">即使模型产生错误指令，程序仍可拒绝。</span>
+    </div>
+  </div></div>
+```
 
 对于企业 Agent，我们应当把模型视为一个具有语言理解和决策能力、但输出不完全可信的组件。
 
@@ -249,17 +269,27 @@ get_inventory_summary()
 
 正确做法是从认证上下文获取租户信息。
 
-**可信身份上下文**
-认证服务提供
-actor: user-001
-tenant: A
-role: analyst
-
-**模型输出**
-需要校验的数据
-tool: sales.read
-tenant: B
-非法额外参数
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;color:#16a34a;">🛡️</span>
+        <strong>可信身份上下文</strong>
+        <div class="d-caption">认证服务提供</div>
+        <span style="font-size:.86em;">actor: user-001</span>
+        <span style="font-size:.86em;">tenant: A</span>
+        <span style="font-size:.86em;">role: analyst</span>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🤖</span>
+        <strong>模型输出</strong>
+        <div class="d-caption">需要校验的数据</div>
+        <span style="font-size:.86em;">tool: sales.read</span>
+        <span style="font-size:.86em;">tenant: B</span>
+        <span style="color:#dc2626;font-size:.86em;">非法额外参数</span>
+      </div>
+    </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 35" width="100%">
@@ -346,12 +376,13 @@ $$
 
 ## 六、代码实践：从零实现运营 Agent
 
-Python 3.11+
-SQLite
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🗄️</span> SQLite</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
-**完整项目源码**
-包含 Mock 模型、权限控制、数据查询及8项自动化测试
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>完整项目源码</strong></p><div class="d-caption">包含 Mock 模型、权限控制、数据查询及8项自动化测试</div><p class="d-p"><a href="sandbox:/mnt/data/day56.py" target="_blank" rel="noopener">下载 day56.py</a></p></div></div>
+```
 
 ### 6.1 项目数据设计
 
@@ -365,13 +396,13 @@ SQLite
 
 **各租户销售额**
 
-A公司
+```widget
+<div class="d-row" style=""><div class="d-box" style="width:50px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="height:26px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">¥</span></div>
+```
 
-¥125
-
-B公司
-
-¥900
+```widget
+<div class="d-row" style=""><div class="d-box" style="width:50px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="height:26px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">¥</span></div>
+```
 
 A公司的用户不应获得 B 公司的销售数据，也不应获得未经授权的全公司汇总数据。
 
@@ -620,50 +651,46 @@ python3 day56.py -v
 
 本次已实际运行完整源码。
 
-实际自动化测试结果
-8 / 8 通过
-Python 3.13.5 · 耗时 0.004 秒
-
-```svg
-<svg viewBox="0 0 90 90" size="80px">
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">实际自动化测试结果</div><div class="d-title" style="font-size:1.55em">8 / 8 通过</div><div class="d-caption">Python 3.13.5 · 耗时 0.004 秒</div></div><svg viewBox="0 0 90 90" size="80px">
       <circle cx="45" cy="45" r="36" stroke="#16a34a" stroke-width="7" fill="none"></circle>
       <text x="45" y="49" text-anchor="middle" font-size="19" font-weight="600" fill="currentColor">100%</text>
-    </svg>
+    </svg></div>
 ```
 
 ---
 
-A公司销售额查询正确
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-B公司数据独立查询
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-guest 角色越权拒绝
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-未知工具拒绝
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
-
-模型额外租户参数拒绝
-
-PASS
-
-数据库删除操作被阻止
-
-PASS
-
-授权与执行审计事件关联
-
-PASS
-
-数据库故障正确记录
-
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
 这里的 100% 仅代表本次编写的八项测试全部通过，不代表系统已经不存在安全漏洞。
 

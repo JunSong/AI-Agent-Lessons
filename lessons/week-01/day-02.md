@@ -3,20 +3,29 @@ lesson: 2
 week: 1
 day: 2
 title: "大语言模型究竟是如何生成文字的？"
-duration: "75 分钟"
-api_cost: "0 元"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 02 课：大语言模型究竟是如何生成文字的？
-2026 年 12 月 12 日 · 大模型基础篇
-预计学习时间
-**75 分钟**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-badge">W1 · Day 2</span><div class="d-caption">2026 年 12 月 12 日 · 大模型基础篇</div></div>
+```
 
-学习难度
-**基础进阶**
+```widget
+<div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">课程推送进度</div><span style="font-size:.86em;font-weight:600;">2 / 84（2.38%）</span></div>
+```
 
-API 费用
-**0 元**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">预计学习时间</div>
+      <strong>75 分钟</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">学习难度</div>
+      <strong>基础进阶</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">API 费用</div>
+      <strong>0 元</strong>
+    </div></div>
+```
 
 上一节课，我们认识了人工智能、机器学习、深度学习、大语言模型以及 Agent 之间的关系。
 

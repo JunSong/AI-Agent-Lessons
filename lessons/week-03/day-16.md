@@ -7,6 +7,13 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 16 课：工作流与 Agent 的本质区别
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W3 · Day2｜Agent 核心原理｜预计学习时间：70分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>16 / 84</strong></p></div>
+```
 上一课，我们认识了 Agent 的核心组成：目标、观察、决策、行动、状态和终止条件。
 
 今天要解决一个在企业 AI 系统架构设计中非常重要的问题：
@@ -123,68 +130,68 @@ AI Workflow：紫色节点使用大模型，但整体执行顺序仍由程序控
 
 这是本节课最重要的知识点。
 
-**Workflow**
-
-```svg
-<svg viewBox="0 0 160 250" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <strong>Workflow</strong>
+        <svg viewBox="0 0 160 250" width="100%">
           <rect x="8" y="5" width="144" height="42" rx="7" fill="#2563eb"></rect>
-          <text x="80" y="22" text-anchor="middle" fill="white" font-size="12">开发人员</text>
-          <text x="80" y="36" text-anchor="middle" fill="white" font-size="10">预定义流程</text>
+          <span style="">开发人员</span>
+          <span style="">预定义流程</span>
           <path d="M80 47 V65" stroke="#94a3b8"></path>
 
             <rect x="24" y="65" width="112" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <text x="80" y="85" text-anchor="middle" fill="currentColor" font-size="12">步骤 A</text>
+            <span style="">步骤 A</span>
             <path d="M80 97 V111" stroke="#94a3b8"></path>
 
             <rect x="24" y="111" width="112" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <text x="80" y="131" text-anchor="middle" fill="currentColor" font-size="12">步骤 B</text>
+            <span style="">步骤 B</span>
             <path d="M80 143 V157" stroke="#94a3b8"></path>
 
             <rect x="24" y="157" width="112" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <text x="80" y="177" text-anchor="middle" fill="currentColor" font-size="12">步骤 C</text>
+            <span style="">步骤 C</span>
             <path d="M80 189 V203" stroke="#94a3b8"></path>
 
             <rect x="24" y="203" width="112" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb" stroke-opacity=".5"></rect>
-            <text x="80" y="223" text-anchor="middle" fill="currentColor" font-size="12">结束</text>
+            <span style="">结束</span>
 
         </svg>
-```
-
-程序决定下一步执行什么。
-
-**Agent**
-
-```svg
-<svg viewBox="0 0 160 250" width="100%">
+        <div class="d-caption">程序决定下一步执行什么。</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <strong>Agent</strong>
+        <svg viewBox="0 0 160 250" width="100%">
           <rect x="8" y="5" width="144" height="42" rx="7" fill="#64748b"></rect>
-          <text x="80" y="22" text-anchor="middle" fill="white" font-size="12">用户目标</text>
-          <text x="80" y="36" text-anchor="middle" fill="white" font-size="10">权限与约束</text>
+          <span style="">用户目标</span>
+          <span style="">权限与约束</span>
           <path d="M80 47 V65" stroke="#94a3b8"></path>
           <rect x="15" y="65" width="130" height="36" rx="6" fill="#7c3aed"></rect>
-          <text x="80" y="87" text-anchor="middle" fill="white" font-size="12">模型动态决策</text>
+          <span style="">模型动态决策</span>
           <path d="M80 101 V117 H27 V130 M80 117 V130 M80 117 H133 V130" stroke="#94a3b8" fill="none"></path>
 
             <rect x="4" y="130" width="46" height="32" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
-            <text x="27" y="150" text-anchor="middle" fill="currentColor" font-size="10">工具A</text>
+            <span style="">工具A</span>
             <path d="M27 162 V178 H80" stroke="#94a3b8" fill="none"></path>
 
             <rect x="57" y="130" width="46" height="32" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
-            <text x="80" y="150" text-anchor="middle" fill="currentColor" font-size="10">工具B</text>
+            <span style="">工具B</span>
             <path d="M80 162 V178 H80" stroke="#94a3b8" fill="none"></path>
 
             <rect x="110" y="130" width="46" height="32" rx="5" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
-            <text x="133" y="150" text-anchor="middle" fill="currentColor" font-size="10">工具C</text>
+            <span style="">工具C</span>
             <path d="M133 162 V178 H80" stroke="#94a3b8" fill="none"></path>
 
           <rect x="25" y="178" width="110" height="32" rx="6" fill="#64748b" fill-opacity=".13"></rect>
-          <text x="80" y="198" text-anchor="middle" fill="currentColor" font-size="12">观察反馈</text>
+          <span style="">观察反馈</span>
           <path d="M135 194 H155 V83 H145" stroke="#7c3aed" stroke-width="1.5" fill="none"></path>
           <path d="M80 210 V224" stroke="#94a3b8"></path>
-          <text x="80" y="240" text-anchor="middle" fill="currentColor" font-size="11">满足终止条件后结束</text>
+          <span style="">满足终止条件后结束</span>
         </svg>
+        <div class="d-caption">模型参与决定下一步执行什么。</div>
+      </div>
+    </div></div>
 ```
-
-模型参与决定下一步执行什么。
 
 ---
 
@@ -226,19 +233,27 @@ while not should_stop(state):
 
 ### 3.2 四种系统的自主程度
 
-**L0· 传统工作流**
+```widget
+<div class="d-row" style=""><p class="d-p"><strong> · </strong></p></div>
+```
 
 程序控制流程，不依赖模型。
 
-**L1· AI 工作流**
+```widget
+<div class="d-row" style=""><p class="d-p"><strong> · </strong></p></div>
+```
 
 模型处理局部任务，程序控制执行路径。
 
-**L2· 受控 Agent**
+```widget
+<div class="d-row" style=""><p class="d-p"><strong> · </strong></p></div>
+```
 
 模型动态选择工具，程序严格限制权限和预算。
 
-**L3· 高自主性 Agent**
+```widget
+<div class="d-row" style=""><p class="d-p"><strong> · </strong></p></div>
+```
 
 模型可在更大的任务范围内规划、调整和执行。
 
@@ -433,7 +448,9 @@ $$
 
 ## 七、编程实践：实现两个版本的退款调查系统
 
-Python 3.11+ · 无第三方依赖 · 无需 API Key
+```widget
+<div class="d-row" style=""><div class="d-caption">Python 3.11+ · 无第三方依赖 · 无需 API Key</div></div>
+```
 
 本课重点是架构对比，因此暂时使用 Mock 决策模块，不引入真实模型 SDK。
 
@@ -900,9 +917,9 @@ Workflow、LLM 与 Agent 的职责分工
 
 ## 十四、课后自测
 
-第16课知识测试
-
-/5
+```widget
+<div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第16课知识测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5</div></div>
+```
 
 提交并查看答案解析
 

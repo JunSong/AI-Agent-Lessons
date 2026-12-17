@@ -7,6 +7,16 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 50 课：SQL 与数据访问：让 Agent 安全地查询企业数据库
+```widget
+<div class="d-row" style=""><div class="d-caption">第8周 · Day 1 · 企业业务系统集成</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计65分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>50 / 84</strong></p></div>
+```
+
+59.52% 为课程推送进度，不代表实际学习完成度。
+
 从今天开始，我们正式进入企业 Agent 系统集成阶段。
 
 前面七周解决的主要是如何让 Agent 具备智能、记忆、工具调用、任务规划和工作流执行能力。接下来要解决的问题是：**如何让 Agent 真正参与企业业务，同时不破坏企业原有的安全与权限体系。**
@@ -99,7 +109,15 @@ Text-to-SQL，即将自然语言转换为结构化查询语言 SQL。
 自然语言输入
 **统计2026年12月已经支付的订单总金额。**
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **LLM + 数据库 Schema**
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 生成的 SQL 示例
 
@@ -786,29 +804,33 @@ def query_orders(auth, request):
 
 这里刻意将参数分成两部分。
 
-**auth**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+      <strong>auth</strong>
 
-可信服务端身份
+      <div class="d-caption">可信服务端身份</div>
+      <hr class="d-divider"/>
+      用户 ID
 
----
+      租户 ID
 
-用户 ID
+      业务权限
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+      <strong>request</strong>
 
-租户 ID
+      <div class="d-caption">不可信模型输出</div>
+      <hr class="d-divider"/>
+      查询指标
 
-业务权限
+      开始日期
 
-**request**
-
-不可信模型输出
-
----
-
-查询指标
-
-开始日期
-
-结束日期
+      结束日期
+    </div>
+  </div></div>
+```
 
 这是企业 Agent 工具设计中的一个重要原则：**业务参数与安全上下文必须分离。**
 
@@ -1203,9 +1225,9 @@ finally:
 
 ## 十五、课后自测
 
-SQL 与数据访问知识测试
-
-/5
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">SQL 与数据访问知识测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5</div></div>
+```
 
 提交并查看答案
 

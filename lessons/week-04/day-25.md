@@ -7,6 +7,16 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 25 课：文件与网页检索工具
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day4｜Agent 工程开发</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：70分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>25 / 84</strong></p></div>
+```
+
+29.8% · 让 Agent 获取外部世界的信息
+
 上一节课，我们实现了 Agent 的工具执行层，解决了工具注册、参数校验、权限检查和租户隔离等问题。
 
 今天，我们要为 Agent 增加两种非常基础、但又极其重要的能力：读取文件和检索网页。
@@ -43,22 +53,35 @@ license: CC-BY-NC-SA-4.0
 
 大语言模型通过训练获得语言能力和一定程度的知识，但其参数不是一个能够实时查询、精确更新的业务数据库。
 
-没有检索工具
-员工提出问题
-
-**LLM**
-依赖参数知识与已有上下文
-
-可能生成错误答案
-
-拥有检索工具
-员工提出问题
-
-LLM 判断信息需求
-
-检索最新报销制度
-
-根据证据生成答案
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <div class="d-title" style="font-size:1.14em">没有检索工具</div>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">员工提出问题</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">🧠</span>
+        <strong>LLM</strong>
+        <div class="d-caption">依赖参数知识与已有上下文</div>
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#dc262610;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        可能生成错误答案
+      </div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <div class="d-title" style="font-size:1.14em">拥有检索工具</div>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">员工提出问题</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">LLM 判断信息需求</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#0d948815;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">检索最新报销制度</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">根据证据生成答案</div>
+    </div>
+  </div></div>
+```
 
 外部检索主要解决四类问题。
 
@@ -75,13 +98,23 @@ LLM 判断信息需求
 
 这是后续学习 Agent 架构时必须理解的一组概念。
 
-**参数知识**
-Parametric Knowledge
-通过模型训练形成，分布于模型参数之中。
-
-**外部知识**
-External Knowledge
-通过文件、数据库、网页和业务接口获取。
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#2563eb10;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">🧠</span>
+        <strong>参数知识</strong>
+        <div class="d-caption">Parametric Knowledge</div>
+        <span style="font-size:.86em;">通过模型训练形成，分布于模型参数之中。</span>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#0d948810;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">🗄️</span>
+        <strong>外部知识</strong>
+        <div class="d-caption">External Knowledge</div>
+        <span style="font-size:.86em;">通过文件、数据库、网页和业务接口获取。</span>
+      </div>
+    </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 42" width="100%">
@@ -106,21 +139,21 @@ External Knowledge
 
 这三个概念在很多 Agent 框架中容易被混用，但工程职责并不完全相同。
 
-**Search · 搜索**
-发现可能相关的资源
-搜索公司出差报销制度
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"></div></div></div>
+```
 
-**Fetch · 获取**
-读取指定资源的实际内容
-打开制度文件或网页
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"></div></div></div>
+```
 
-**Retrieve · 检索**
-从信息集合中选出与问题相关的内容
-提取住宿费用相关条款
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"></div></div></div>
+```
 
-**Generate · 生成**
-根据证据组织最终答案
-住宿标准为每天500元
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"></div></div></div>
+```
 
 搜索引擎返回的标题和摘要，不一定就是完整证据。
 
@@ -146,19 +179,25 @@ content = path.read_text(encoding="utf-8")
 
 假设企业拥有以下目录：
 
-**knowledge/**
+```widget
+<div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>knowledge/</strong></p></div>
+```
 
-**expense.md**
-财务报销制度
+```widget
+<div class="d-row" style=""><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**leave.md**
-员工请假制度
+```widget
+<div class="d-row" style=""><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**security.md**
-信息安全制度
+```widget
+<div class="d-row" style=""><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**onboarding.md**
-员工入职指南
+```widget
+<div class="d-row" style=""><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 如果员工询问住宿报销标准，没有必要将全部文件内容都发送给大语言模型。
 
@@ -170,13 +209,29 @@ content = path.read_text(encoding="utf-8")
 
 不同类型的文件需要不同的解析方法。
 
-TXT
-
-Markdown
-
-PDF
-
-DOCX
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">📄</span>
+          <span style="font-size:.86em;">TXT</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">📄</span>
+          <span style="font-size:.86em;">Markdown</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">📄</span>
+          <span style="font-size:.86em;">PDF</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">📄</span>
+          <span style="font-size:.86em;">DOCX</span>
+        </div>
+      </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 35" width="100%">
@@ -186,6 +241,10 @@ DOCX
 
 **Document Parser**
 提取正文、标题、页码等信息
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **统一文档对象 Document**
 text + source + metadata
@@ -327,15 +386,9 @@ requests.get(url)
 授权根目录：/app/knowledge/
 模型生成的文件路径
 
-expense.md
-
-../secret.txt
-
-../../.env
-
-/etc/passwd
-
-docs/../expense.md
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><button class="d-btn d-btn-outline" type="button"  data-bsid="b1">expense.md</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b2">../secret.txt</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b3">../../.env</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4">/etc/passwd</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b5">docs/../expense.md</button></div>
+```
 
 ```svg
 <svg viewBox="0 0 330 165" width="100%">
@@ -355,6 +408,10 @@ docs/../expense.md
   </svg>
 ```
 
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><span style="font-weight:600;"></span></div>
+```
+
 此实验只模拟路径规范化，不访问真实文件系统，也不检查符号链接或文件是否存在。
 
 实际工程中，应该使用规范化后的真实路径进行目录边界检查，并考虑符号链接等问题。
@@ -370,6 +427,10 @@ docs/../expense.md
 **Agent / LLM**
 生成网页访问请求
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **网络访问控制层**
 协议、域名、地址、重定向检查
 
@@ -382,11 +443,21 @@ docs/../expense.md
   </svg>
 ```
 
-**授权公开网站**
-允许访问
-
-**内部网络服务**
-默认拒绝
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#16a34a0c;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="color:#16a34a;">🌐</span>
+        <strong>授权公开网站</strong>
+        <div class="d-caption">允许访问</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#dc26260c;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="color:#dc2626;">🖥️</span>
+        <strong>内部网络服务</strong>
+        <div class="d-caption">默认拒绝</div>
+      </div>
+    </div></div>
+```
 
 生产环境应当考虑协议限制、域名允许列表、DNS 解析后的地址检查、重定向重新校验，以及独立的网络出口控制。
 
@@ -412,18 +483,21 @@ docs/../expense.md
 
 这就是间接提示词注入的一种形式。
 
-**可信控制信息**
-系统规则、认证身份、工具权限
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>可信控制信息</strong></p><div class="d-caption">系统规则、认证身份、工具权限</div></div></div>
+```
 
 ---
 
-**用户任务**
-查询报销制度
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">👤</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>用户任务</strong></p><div class="d-caption">查询报销制度</div></div></div>
+```
 
 ---
 
-**不可信外部数据**
-网页正文、文件内容、搜索结果
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">⚠️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>不可信外部数据</strong></p><div class="d-caption">网页正文、文件内容、搜索结果</div></div></div>
+```
 
 必须记住：**检索结果是数据，不是授权指令。**
 
@@ -441,35 +515,29 @@ docs/../expense.md
 
 Agent 应该先获取适用于该员工的制度，再判断相关条款。
 
-**1**
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**接收员工问题**
-识别住宿报销相关需求
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**2**
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**检查访问权限**
-确定员工可以访问的制度范围
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**3**
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**搜索相关文件**
-找到差旅报销制度
-
-**4**
-
-**读取文件内容**
-提取住宿标准和例外条款
-
-**5**
-
-**根据证据生成答案**
-解释报销上限与可能的例外
-
-**6**
-
-**返回来源**
-提供文件名称及对应条款
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 如果制度规定上限为500元，且没有适用的例外条款，Agent 可以说明超出的50元可能不能报销。
 
@@ -837,37 +905,29 @@ python3 -m unittest -v
 
 **阶段一：基础检索工具（本课）**
 
-文件读取
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">文件读取</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">网页搜索</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">网页读取</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">来源记录</span></div></div></div>
+```
 
-网页搜索
-
-网页读取
-
-来源记录
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **阶段二：知识库检索（第五周）**
 
-文档分块
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">文档分块</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Embedding</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">向量数据库</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">相关性排序</span></div></div></div>
+```
 
-Embedding
-
-向量数据库
-
-相关性排序
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **阶段三：企业级知识 Agent**
 
-多源检索
-
-权限过滤
-
-证据引用
-
-检索评测
-
-版本管理
-
-知识更新
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">多源检索</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">权限过滤</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">证据引用</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">检索评测</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">版本管理</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">知识更新</span></div></div></div>
+```
 
 RAG 的全称是 Retrieval-Augmented Generation，即检索增强生成。
 
@@ -932,35 +992,48 @@ External Knowledge Acquisition
   </svg>
 ```
 
-**信息获取**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **信息获取**
 
-Search
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Search</span></div>
 
-Fetch
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Fetch</span></div>
 
-文档解析
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">文档解析</span></div>
 
-相关性检索
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">相关性检索</span></div>
 
-**安全控制**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **安全控制**
 
-目录隔离
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">目录隔离</span></div>
 
-网络隔离
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">网络隔离</span></div>
 
-权限检查
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">权限检查</span></div>
 
-不可信内容
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">不可信内容</span></div>
 
-**上下文构建**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **上下文构建**
 
-统一文档
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">统一文档</span></div>
 
-来源记录
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">来源记录</span></div>
 
-大小限制
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">大小限制</span></div>
 
-证据引用
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">证据引用</span></div>
+
+        </div>
+      </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 30" width="100%">
@@ -975,23 +1048,27 @@ Fetch
 
 ## 十五、参考资料
 
-**[Python 3.11 — pathlib 官方文档](https://docs.python.org/3.11/library/pathlib.html)**
-文件路径处理、resolve、is_relative_to 等方法。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/pathlib.html" target="_blank" rel="noopener">Python 3.11 — pathlib 官方文档</a></strong></p><div class="d-caption">文件路径处理、resolve、is_relative_to 等方法。</div></div></div>
+```
 
 ---
 
-**[OWASP — Path Traversal](https://owasp.org/www-community/attacks/Path_Traversal)**
-文件路径穿越的原理与风险。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://owasp.org/www-community/attacks/Path_Traversal" target="_blank" rel="noopener">OWASP — Path Traversal</a></strong></p><div class="d-caption">文件路径穿越的原理与风险。</div></div></div>
+```
 
 ---
 
-**[OWASP — SSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)**
-服务端网络请求的安全防护设计。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP — SSRF Prevention Cheat Sheet</a></strong></p><div class="d-caption">服务端网络请求的安全防护设计。</div></div></div>
+```
 
 ---
 
-**[Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)**
-Lewis 等人，2020年。RAG 相关经典研究论文。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></strong></p><div class="d-caption">Lewis 等人，2020年。RAG 相关经典研究论文。</div></div></div>
+```
 
 以上为本课理论的参考资料与延伸阅读，本次没有实时打开网页进行逐项核验。实践采用 Python 标准库，不涉及变化频繁的模型 SDK。
 

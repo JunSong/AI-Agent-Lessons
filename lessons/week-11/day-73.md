@@ -92,8 +92,9 @@ license: CC-BY-NC-SA-4.0
 
 ### 3.1 关系型数据库：保存业务事实
 
-**PostgreSQL**
-关系型数据库 · 企业业务事实的主要存储
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style=""><p class="d-p">**</p><p class="d-p">**</p><div class="d-caption">关系型数据库 · 企业业务事实的主要存储</div></div></div>
+```
 
 关系型数据库的核心优势并不只是能够执行 SQL，而是能够通过事务、约束、索引和并发控制维护业务数据的正确性。
 
@@ -239,11 +240,9 @@ WHERE title = '员工报销制度';
 
 命令：要求执行某个操作
 
-API
-
-GenerateReport
-
-Worker
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">API</p></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:2 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">GenerateReport</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Worker</p></div></div>
+```
 
 ---
 
@@ -387,6 +386,10 @@ def create_task(prompt):
 
 ---
 
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"></div>
+```
+
 改变执行顺序，并不能从根本上消除两个系统之间的故障窗口。
 
 ## 五、Transactional Outbox：事务发件箱模式
@@ -526,14 +529,24 @@ CREATE TABLE inbox (
 
 假设 Agent 执行一次任务，调用模型后产生以下用量：
 
-输入 Token
-2,400
-
-输出 Token
-600
-
-总消耗
-3,000
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+      <div class="d-caption">输入 Token</div>
+      <div class="d-title" style="font-size:1.28em">2,400</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+      <div class="d-caption">输出 Token</div>
+      <div class="d-title" style="font-size:1.28em">600</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+      <div class="d-caption">总消耗</div>
+      <div class="d-title" style="font-size:1.28em">3,000</div>
+    </div>
+  </div></div>
+```
 
 模型网关需要更新用户的月度额度、记录消费账本、通知统计系统，并支持后续审计。
 
@@ -918,31 +931,27 @@ python3 demo.py
 
 应该根据真实需求逐步演进。
 
-**阶段一：原型验证**
-
-Python + SQLite + 本地文件
-验证 Agent 能否解决真实业务问题。
-
----
-
-**阶段二：小规模企业应用**
-
-PostgreSQL + pgvector + 对象存储
-支持多用户、持久化、知识库和文件管理。按需求引入任务执行组件。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💻</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段一：原型验证</strong></p><div class="d-caption">Python + SQLite + 本地文件</div><p class="d-p">验证 Agent 能否解决真实业务问题。</p></div></div>
+```
 
 ---
 
-**阶段三：分布式企业平台**
-
-增加 Redis、消息中间件、独立 Worker
-解决并发、异步任务、限流和服务解耦问题。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🖥️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段二：小规模企业应用</strong></p><div class="d-caption">PostgreSQL + pgvector + 对象存储</div><p class="d-p">支持多用户、持久化、知识库和文件管理。按需求引入任务执行组件。</p></div></div>
+```
 
 ---
 
-**阶段四：规模化治理**
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔗</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段三：分布式企业平台</strong></p><div class="d-caption">增加 Redis、消息中间件、独立 Worker</div><p class="d-p">解决并发、异步任务、限流和服务解耦问题。</p></div></div>
+```
 
-按需引入 CDC、专业检索集群、可观测性平台
-解决吞吐量、可靠性、灾难恢复及运维治理问题。
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📈</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段四：规模化治理</strong></p><div class="d-caption">按需引入 CDC、专业检索集群、可观测性平台</div><p class="d-p">解决吞吐量、可靠性、灾难恢复及运维治理问题。</p></div></div>
+```
 
 ### 常见消息技术对比
 

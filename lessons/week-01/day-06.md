@@ -6,14 +6,22 @@ title: "模型 API 与成本管理"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 06 课：模型 API 与成本管理
-学习时间
-**75 分钟**
+```widget
+<div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">W1 · Day 6 · 大模型基础篇</div><p class="d-p"><strong>6 / 84 课</strong></p></div>
+```
 
-学习难度
-**入门进阶**
-
-Mock 实验费用
-**0 元**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">学习时间</div>
+      <strong>75 分钟</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">学习难度</div>
+      <strong>入门进阶</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">Mock 实验费用</div>
+      <strong>0 元</strong>
+    </div></div>
+```
 
 前五节课，我们分别学习了 AI 基础知识、大模型生成原理、Token 与上下文窗口、Prompt 与角色消息，以及结构化输出。
 
@@ -403,11 +411,15 @@ Agent 完成一个任务时，可能需要进行任务规划、工具选择、�
 {"chartType":"bar","xKey":"step","series":[{"dataKey":"input","label":"输入 Token"},{"dataKey":"output","label":"输出 Token"}],"data":[{"step":"任务规划","input":2000,"output":500},{"step":"工具选择","input":3000,"output":300},{"step":"结果分析","input":5000,"output":800},{"step":"失败重试","input":6000,"output":600},{"step":"最终总结","input":8000,"output":1000}]}
 ```
 
-模型调用次数
-5 次
-
-累计消耗
-27,200 Token
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">模型调用次数</div>
+      <div class="d-title" style="font-size:1.28em">5 次</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">累计消耗</div>
+      <div class="d-title" style="font-size:1.28em">27,200 Token</div>
+    </div></div>
+```
 
 每次调用模型，都可能需要重新传入系统指令、历史消息和工具结果。
 
@@ -429,29 +441,25 @@ Agent 完成一个任务时，可能需要进行任务规划、工具选择、�
 
 请求 1
 
-系统指令
-
-固定知识
-
-用户问题 A
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统指令</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">固定知识</span></div><div class="d-box d-col" style="background:#d97706;border-radius:4px;flex:2 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;"></span></div></div>
+```
 
 请求 2
 
-系统指令
-
-固定知识
-
-用户问题 B
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统指令</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">固定知识</span></div><div class="d-box d-col" style="background:#d97706;border-radius:4px;flex:2 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;"></span></div></div>
+```
 
 请求 3
 
-系统指令
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统指令</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">固定知识</span></div><div class="d-box d-col" style="background:#d97706;border-radius:4px;flex:2 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;"></span></div></div>
+```
 
-固定知识
-
-用户问题 C
-
-相同前缀可能复用已有计算结果
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">↑</span><span style="color:#16a34a;font-size:.86em;">相同前缀可能复用已有计算结果</span></div>
+```
 
 Prompt Caching 的一种常见实现思路是复用相同输入前缀对应的推理中间状态，从而减少重复计算。
 
@@ -1343,35 +1351,33 @@ assert total_cost == Decimal("0.0336")
 
 ## 十八、课程累计进度
 
-Day 01
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-AI、机器学习与深度学习
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 02
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-大语言模型如何生成文字
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 03
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Token 与上下文窗口
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 04
-
-提示词与角色消息
-
-Day 05
-
-结构化输出 JSON
-
-Day 06
-
-模型 API 与成本管理
-
-本课
-
-Day 07
-
-项目：LLM 问答 CLI
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
 ---
 

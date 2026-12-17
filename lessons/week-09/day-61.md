@@ -18,8 +18,13 @@ license: CC-BY-NC-SA-4.0
 
 **结构正确不代表内容正确，内容正确也不代表操作已经获得授权。**
 
-**W9 Day5 · 企业 Agent 安全体系**
-预计学习：65分钟
+```widget
+<div class="d-row" style=""><p class="d-p"><strong>W9 Day5 · 企业 Agent 安全体系</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">61 / 84 课</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度：72.62%</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习：65分钟</div></div>
+```
 
 ## 一、学习目标
 
@@ -43,29 +48,47 @@ license: CC-BY-NC-SA-4.0
 
 区别在于，传统前端通常根据用户输入和预定义程序生成数据，而大模型根据上下文进行概率性的内容生成。
 
-**传统业务系统**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>传统业务系统</strong>
 
-用户输入
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">用户输入</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-前端程序
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">前端程序</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-后端参数校验
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">后端参数校验</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-业务规则校验
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">业务规则校验</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-业务执行
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">业务执行</span></div>
 
-**Agent 业务系统**
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>Agent 业务系统</strong>
 
-用户任务
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">用户任务</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-LLM 生成结果
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">LLM 生成结果</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-模型输出校验
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">模型输出校验</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-业务与权限校验
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">业务与权限校验</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-业务执行
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">业务执行</span></div>
+
+    </div>
+  </div></div>
+```
 
 从工程角度看，模型输出应当遵循与外部接口输入类似的安全原则。
 
@@ -93,35 +116,69 @@ LLM 生成结果
 **LLM 原始输出**
 不可信数据
 
-01
-**语法校验**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-weight:600;"></span><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
+```
 
 能否被正确解析？
 
-02
-**Schema 校验**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-weight:600;"></span><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
+```
 
 字段、类型、枚举是否符合约定？
 
-03
-**业务规则校验**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-weight:600;"></span><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
+```
 
 是否符合企业制度和业务约束？
 
-04
-**事实与语义校验**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-weight:600;"></span><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
+```
 
 内容是否有可信数据支撑？
 
-05
-**安全与权限校验**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-weight:600;"></span><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
+```
 
 是否泄露数据或提出越权操作？
 
-06
-**人工审批**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-weight:600;"></span><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
+```
 
 高风险操作是否得到明确授权？
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **允许进入后续业务流程**
 实际执行时仍需重新检查必要条件
@@ -250,18 +307,23 @@ if amount > 1000:
 
 两个数字都是合法整数，也都低于1000元，但是900元并不是真实申请金额。
 
-可信业务系统
-¥800
-原始报销金额
-
-模型生成结果
-¥900
-格式正确，但事实错误
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">可信业务系统</div>
+      <div class="d-title" style="font-size:1.55em">¥800</div>
+      <div class="d-caption">原始报销金额</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">模型生成结果</div>
+      <div class="d-title" style="font-size:1.55em">¥900</div>
+      <div class="d-caption">格式正确，但事实错误</div>
+    </div></div>
+```
 
 ---
 
-**事实校验失败**
-模型生成金额与可信业务记录不一致。
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.5em;color:#dc2626;">❌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>事实校验失败</strong></p><div class="d-caption">模型生成金额与可信业务记录不一致。</div></div></div>
+```
 
 事实校验通常需要依赖外部可信数据，例如数据库记录、业务 API、经过授权的知识库文档或者原始申请材料。
 
@@ -491,9 +553,9 @@ Agent 的职责是分析申请并生成审批建议。
 
 ## 八、代码实践：实现企业 Agent 输出校验器
 
-Python 3.11+
-无第三方依赖
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 无第三方依赖</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 本课先使用 Python 标准库实现校验器，以便理解底层逻辑，而不是直接依赖 Pydantic 等框架。
 
@@ -866,29 +928,29 @@ python3 -m unittest -v
 
 ### 9.2 测试覆盖范围
 
-正常业务
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">项</span></div>
+```
 
-1项
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">项</span></div>
+```
 
-JSON 语法与重复字段
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">项</span></div>
+```
 
-2项
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">项</span></div>
+```
 
-严格类型校验
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">项</span></div>
+```
 
-2项
-
-事实一致性
-
-2项
-
-未知权限字段
-
-1项
-
-企业业务规则
-
-2项
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">项</span></div>
+```
 
 ---
 

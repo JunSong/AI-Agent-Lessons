@@ -7,6 +7,14 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 31 课：文档分块 Chunking：为什么不能直接把整篇文档向量化？
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day3｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>31 / 84</strong></p></div>
+```
+
 前两节课，我们学习了 Embedding 和向量相似度，解决了如何将文本转换成向量，以及如何比较向量之间的相关性。
 
 但在真正开发企业知识库时，我们还会遇到一个非常重要的问题：
@@ -103,42 +111,33 @@ Embedding 模型也有自己的最大输入 Token 数量。超过限制的文本
 整篇向量化与分块向量化
 方案 A：整篇文档只生成一个向量
 
-考勤
-
-休假
-
-报销
-
-晋升
-
-离职
-
-**一个综合向量**
-多个主题混合表达
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col" style="border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><div class="d-box d-center" style="background:#2563eb20;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">考勤</span></div><div class="d-box d-center" style="background:#16a34a20;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">休假</span></div><div class="d-box d-center" style="background:#d9770620;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">报销</span></div><div class="d-box d-center" style="background:#9333ea20;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">晋升</span></div><div class="d-box d-center" style="background:#dc262620;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">离职</span></div></div><span class="d-icon">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon">🔢</span><p class="d-p"><strong>一个综合向量</strong></p><div class="d-caption">多个主题混合表达</div></div></div>
+```
 
 ---
 
 方案 B：每个内容片段独立生成向量
 
-考勤
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-border d-col d-center" style="border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Vector </span></div></div>
+```
 
-Vector 1
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-border d-col d-center" style="border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Vector </span></div></div>
+```
 
-休假
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-border d-col d-center" style="border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Vector </span></div></div>
+```
 
-Vector 2
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-border d-col d-center" style="border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Vector </span></div></div>
+```
 
-报销
-
-Vector 3
-
-晋升
-
-Vector 4
-
-离职
-
-Vector 5
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-border d-col d-center" style="border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Vector </span></div></div>
+```
 
 分块使检索系统有机会定位更具体的主题，但不保证一定提高检索质量。
 
@@ -164,20 +163,25 @@ Vector 5
 
 分块过小：规则与条件被拆散
 
-1
-员工因公出差，住宿费按城市等级执行。
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption"></div><div class="d-box d-border d-col" style="border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-2
-一线城市每晚最高600元，
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption"></div><div class="d-box d-border d-col" style="border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-3
-二线城市每晚最高400元。
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption"></div><div class="d-box d-border d-col" style="border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-4
-超过标准的费用须提前获得部门负责人审批，
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption"></div><div class="d-box d-border d-col" style="border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-5
-否则超出部分原则上不予报销。
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption"></div><div class="d-box d-border d-col" style="border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
 ---
 
@@ -217,9 +221,9 @@ Vector 5
   </svg>
 ```
 
-潜在检索质量
-索引记录数量
-单块上下文开销
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#2563eb;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">潜在检索质量</div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#d97706;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">索引记录数量</div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#9333ea;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">单块上下文开销</div></div></div>
+```
 
 概念趋势示意图，并非真实基准测试结果。实际曲线需要通过业务数据测量。
 
@@ -429,17 +433,33 @@ separators = [
 
 原始文档
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 优先按段落拆分
 
-**长度符合要求**
-保留内容块
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
-**长度超出限制**
-使用下一级分隔符
-
-按句子继续拆分
-
-仍超长则进一步拆分
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#16a34a15;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <strong>长度符合要求</strong>
+        <div class="d-caption">保留内容块</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#d9770615;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <strong>长度超出限制</strong>
+        <div class="d-caption">使用下一级分隔符</div>
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">按句子继续拆分</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">仍超长则进一步拆分</div>
+    </div></div>
+```
 
 部分实现还会合并相邻短片段，以尽量接近目标 Chunk Size。
 
@@ -457,23 +477,27 @@ separators = [
 
 员工每年享有带薪年假。
 
-相邻语义相似度 0.92
+```widget
+<div class="d-row" style="align-items:center;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">相邻语义相似度 </div></div>
+```
 
 年假天数根据工作年限确定。
 
-相邻语义相似度 0.88
+```widget
+<div class="d-row" style="align-items:center;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">相邻语义相似度 </div></div>
+```
 
 申请年假须提前提交审批。
 
----
-
-相似度 0.19· 候选切分点
-
----
+```widget
+<div class="d-row" style="align-items:center;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">相邻语义相似度 </div></div>
+```
 
 公司电脑由IT部门统一采购。
 
-相邻语义相似度 0.94
+```widget
+<div class="d-row" style="align-items:center;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">相邻语义相似度 </div></div>
+```
 
 员工可通过工单申请设备。
 
@@ -492,14 +516,27 @@ separators = [
 **Parent：差旅住宿报销制度**
 完整业务规则与上下文
 
-Child 1：一线城市住宿标准
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div></div>
+```
 
-Child 2：二线城市住宿标准
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div></div>
+```
 
-Child 3：超额报销审批条件
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div></div>
+```
 
-通过 Parent ID 获取完整规则
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↑</span><div class="d-caption">通过 Parent ID 获取完整规则</div></div>
+```
+
 命中 Child 2 的向量
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↑</span></div>
+```
 
 用户：二线城市住宿报销上限是多少？
 
@@ -529,33 +566,33 @@ Child 3：超额报销审批条件
 
 不同文档类型往往需要不同的分块策略。
 
-**Markdown / Word**
-优先按照标题、章节、段落切分。
-保留标题路径，避免正文失去主题信息。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-**PDF 文档**
-先进行版面解析，再识别段落、表格和章节。
-避免页眉、页脚、双栏排版破坏阅读顺序。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-**Excel / CSV**
-按表格结构、记录或业务实体组织。
-保留列名、单位和记录之间的关联。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-**程序源代码**
-优先按照函数、类、模块等语法结构切分。
-保留必要的类型定义、依赖和调用关系。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-**FAQ / 客服问答**
-将一个完整的问题与答案作为基本内容单元。
-避免将问题和对应答案拆开。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
@@ -571,23 +608,47 @@ Child 3：超额报销审批条件
 
 企业知识库文档入库流水线
 
-PDF
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;">📄</span>PDF</div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;">📄</span>Word</div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;">📋</span>Excel</div>
+      </div></div>
+```
 
-Word
-
-Excel
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **文档解析与清洗**
 提取正文、表格、章节结构
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **文档版本与权限识别**
 有效日期、部门、租户、访问范围
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **Chunking 分块处理**
 保留完整业务规则和来源位置
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **Embedding 向量化**
 使用统一的模型与版本配置
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **向量索引与元数据存储**
 向量、正文、来源、权限、版本
@@ -976,70 +1037,70 @@ Chunking 文档分块
 
 **产生原因**
 
-模型长度限制
-
-语义表达粒度
-
-上下文成本
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
 **核心参数**
 
-Chunk Size
-
-Overlap
-
-Stride
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
 **分块策略**
 
-固定长度
-
-滑动窗口
-
-递归分块
-
-语义分块
-
-父子检索
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
 **工程设计**
 
-来源定位
-
-稳定标识
-
-版本管理
-
-权限隔离
-
-增量更新
-
-去重
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
 **质量评测**
 
-原文覆盖率
-
-Hit@K
-
-成本与延迟
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
 将前三节课串联起来，我们已经逐步构建了 RAG 系统的数据处理基础。
 
 **原始企业文档**
 知识来源
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+```
+
 **Chunking · 第31课**
 拆分知识单元
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+```
 
 **Embedding · 第29课**
 生成语义向量
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+```
+
 **向量数据库 · 第32课**
 存储和索引向量
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+```
+
 **向量相似度 · 第30课**
 检索与排序
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+```
 
 **RAG · 第33课**
 结合检索证据生成答案

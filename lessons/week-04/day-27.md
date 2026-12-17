@@ -7,6 +7,16 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 27 课：Agent 单元测试与 Mock
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day6｜Agent 工程开发</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：70分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>27 / 84</strong></p></div>
+```
+
+32.1% · 让 Agent 从能够运行走向能够验证
+
 上一节课，我们学习了日志与 Trace，解决了 Agent 出现问题之后，如何定位故障的问题。
 
 但作为软件开发人员，你应该知道，更理想的情况是在代码上线之前就发现问题。
@@ -68,17 +78,27 @@ assert calculate_total(100, 3) == 300
   </svg>
 ```
 
-第1次调用
-API 网关是客户端访问后端服务的统一入口。
-语义基本正确
-
-第2次调用
-API 网关负责请求路由、认证和限流。
-语义基本正确
-
-第3次调用
-可以把 API 网关理解为微服务系统的门卫。
-语义基本正确
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">第1次调用</div>
+          <span style="font-size:.86em;">API 网关是客户端访问后端服务的统一入口。</span>
+          <span style="color:#16a34a;font-size:.86em;">语义基本正确</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">第2次调用</div>
+          <span style="font-size:.86em;">API 网关负责请求路由、认证和限流。</span>
+          <span style="color:#16a34a;font-size:.86em;">语义基本正确</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">第3次调用</div>
+          <span style="font-size:.86em;">可以把 API 网关理解为微服务系统的门卫。</span>
+          <span style="color:#16a34a;font-size:.86em;">语义基本正确</span>
+        </div>
+      </div></div>
+```
 
 如果我们这样编写测试：
 
@@ -110,17 +130,33 @@ Agent 系统测试分层
 
 用户请求
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **LLM 决策层**
 理解意图、选择工具、生成参数
 重点：模型评测、语义正确性
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **Agent 控制层**
 状态管理、参数校验、权限判断、终止条件
 重点：单元测试、行为断言
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **工具执行层**
 数据库、文件、企业 API
 重点：单元测试、集成测试
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 最终业务结果
 重点：端到端测试与业务验收
@@ -172,23 +208,39 @@ class Agent:
 
 Mock 的作用，就是在测试过程中，用可控制的替代对象代替真实依赖，并在需要时验证这些依赖是如何被调用的。
 
-真实运行
-Agent
-
-真实 LLM
-网络、费用、不确定性
-
-真实企业 API
-可能产生业务副作用
-
-单元测试
-同一个 Agent
-
-Mock LLM
-预设模型决策
-
-Mock 企业 API
-记录调用、模拟结果
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box" style="">
+        <div class="d-title" style="font-size:1.14em">真实运行</div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">Agent</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-center" style="background:#9333ea12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+          真实 LLM
+          <div class="d-caption">网络、费用、不确定性</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+          真实企业 API
+          <div class="d-caption">可能产生业务副作用</div>
+        </div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box" style="">
+        <div class="d-title" style="font-size:1.14em">单元测试</div>
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">同一个 Agent</div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-center" style="background:#0d948812;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+          Mock LLM
+          <div class="d-caption">预设模型决策</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+        <div class="d-box d-center" style="background:#0d948812;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+          Mock 企业 API
+          <div class="d-caption">记录调用、模拟结果</div>
+        </div>
+      </div>
+    </div></div>
+```
 
 这里最重要的一点是：我们替换的是 Agent 的外部依赖，而不是 Agent 本身。
 
@@ -267,11 +319,19 @@ class Agent:
 
 生产环境传入真实模型客户端，测试环境传入 Mock 客户端。
 
-**生产环境**
-RealLLMClient
-
-**测试环境**
-MockLLMClient
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <strong>生产环境</strong>
+        <div class="d-caption">RealLLMClient</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#0d948812;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <strong>测试环境</strong>
+        <div class="d-caption">MockLLMClient</div>
+      </div>
+    </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 35" width="100%">
@@ -281,6 +341,10 @@ MockLLMClient
 
 **统一模型接口**
 decide(question)
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 Agent 控制逻辑
 无需因为模型实现变化而修改
@@ -337,7 +401,15 @@ Agent 不能因为模型生成了这个决策，就直接执行删除操作。
 
 员工提出请求
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 LLM 生成工具决策
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **Agent 安全检查**
 工具白名单、参数校验、业务权限
@@ -350,11 +422,21 @@ LLM 生成工具决策
   </svg>
 ```
 
-**执行只读查询**
-get_ticket
-
-**禁止执行**
-delete_ticket
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;color:#16a34a;">🗄️</span>
+        <strong>执行只读查询</strong>
+        <div class="d-caption">get_ticket</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#dc262612;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;color:#dc2626;">⚠️</span>
+        <strong>禁止执行</strong>
+        <div class="d-caption">delete_ticket</div>
+      </div>
+    </div></div>
+```
 
 这个案例体现了企业 Agent 的重要设计原则：
 
@@ -641,40 +723,33 @@ OK
 
 本课设计的测试场景
 
-**正常查询**
-ok
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
+```
 
-工具调用 1次
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
+```
 
-**非法工具**
-forbidden_tool
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
+```
 
-工具调用 0次
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
+```
 
-**非法参数**
-invalid_argument
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
+```
 
-工具调用 0次
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
+```
 
-**无访问权限**
-permission_denied
-
-工具调用 0次
-
-**非法模型输出**
-invalid_decision
-
-工具调用 0次
-
-**模型超时**
-model_timeout
-
-工具调用 0次
-
-**工具超时**
-tool_timeout
-
-工具调用 1次
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
+```
 
 以上为测试设计与预期行为，不代表实际运行结果。
 
@@ -841,33 +916,68 @@ Agent 单元测试
   </svg>
 ```
 
-**架构设计**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **架构设计**
 
-依赖注入
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);">
+              <span style="font-size:.86em;">依赖注入</span>
+            </div>
 
-统一接口
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);">
+              <span style="font-size:.86em;">统一接口</span>
+            </div>
 
-模块解耦
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);">
+              <span style="font-size:.86em;">模块解耦</span>
+            </div>
 
-**测试替身**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **测试替身**
 
-Stub
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);">
+              <span style="font-size:.86em;">Stub</span>
+            </div>
 
-Mock
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);">
+              <span style="font-size:.86em;">Mock</span>
+            </div>
 
-Fake
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);">
+              <span style="font-size:.86em;">Fake</span>
+            </div>
 
-故障注入
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);">
+              <span style="font-size:.86em;">故障注入</span>
+            </div>
 
-**测试策略**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **测试策略**
 
-结果断言
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);">
+              <span style="font-size:.86em;">结果断言</span>
+            </div>
 
-行为断言
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);">
+              <span style="font-size:.86em;">行为断言</span>
+            </div>
 
-安全测试
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);">
+              <span style="font-size:.86em;">安全测试</span>
+            </div>
 
-异常测试
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);">
+              <span style="font-size:.86em;">异常测试</span>
+            </div>
+
+        </div>
+      </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 30" width="100%">

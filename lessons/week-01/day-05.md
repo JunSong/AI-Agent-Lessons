@@ -3,16 +3,25 @@ lesson: 5
 week: 1
 day: 5
 title: "结构化输出 JSON——让大模型真正接入业务程序"
-duration: "75 分钟"
-api_cost: "0 元"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 05 课：结构化输出 JSON——让大模型真正接入业务程序
-学习难度
-**入门进阶**
+```widget
+<div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">W1 · Day 5 · 大模型基础篇</div><p class="d-p"><strong>5 / 84 课</strong></p></div>
+```
 
-必需 API 费用
-**0 元**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">预计学习时间</div>
+      <strong>75 分钟</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">学习难度</div>
+      <strong>入门进阶</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">必需 API 费用</div>
+      <strong>0 元</strong>
+    </div></div>
+```
 
 上一节课，我们学习了 Prompt、角色消息和 Chat Template，解决了如何将业务指令传递给大语言模型的问题。
 
@@ -202,10 +211,9 @@ JSON Schema 是一种用于描述和验证 JSON 数据结构的规范。
 
 **工单 JSON 校验实验室**
 
-正确示例
-语法错误
-结构错误
-业务错误
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><button class="d-btn d-btn-outline" type="button"  data-bsid="b1">正确示例</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b2">语法错误</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b3">结构错误</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4">业务错误</button></div>
+```
 
 执行校验
 
@@ -491,25 +499,21 @@ $$
 
 因此，需要区分四个不同层次的正确性。
 
-01
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**语法正确性**
-是否能够解析为合法 JSON？
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-02
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**结构正确性**
-是否符合 Schema 和数据类型？
-
-03
-
-**业务正确性**
-是否符合企业业务规则？
-
-04
-
-**事实正确性**
-内容是否与真实业务数据一致？
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 Structured Outputs 主要解决前两个层次的问题。
 
@@ -1432,27 +1436,33 @@ def validate_evidence(description, evidence):
 
 ## 十七、企业 Agent 项目累计进度
 
-Day 01
-AI 与企业应用基础
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 02
-Bigram 语言模型
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 03
-Tokenizer 与上下文预算
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 04
-消息管理与 Chat Template
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 05
-结构化输出与业务校验
-本课
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 06
-模型 API 客户端与成本管理
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 07
-完整 LLM 问答 CLI
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
 ---
 

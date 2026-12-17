@@ -7,6 +7,12 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 38 课：上下文压缩：如何让 Agent 用更少的 Token 完成复杂任务？
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>38 / 84</strong></p></div>
+```
+
+45.24% · 推送进度不代表实际学习完成度
+
 上一课，我们解决了 Agent 如何跨会话保存和读取记忆的问题。
 
 但即使拥有一个容量几乎不受限制的数据库，Agent 仍然面临另一个问题：**大语言模型每次能够处理的信息是有限的，而且处理信息需要付出计算成本。**
@@ -88,17 +94,31 @@ Agent 开始工作。
 
 Agent 的模型输入构成
 
-**系统指令**
-角色、规则、安全边界
-**用户任务**
-当前目标与明确要求
-**长期记忆**
-相关偏好与历史经验
-**历史对话**
-此前的讨论与模型输出
-**工具调用结果**
-源码、日志、搜索结果、数据库记录
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;">%</span></div>
+```
+
 比例为教学示例。在复杂工具型 Agent 中，工具返回结果往往是上下文膨胀的重要来源。
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **Tokenizer → Transformer → 输出 Token**
 
@@ -116,10 +136,11 @@ $$
 
 其中 $n$是序列长度。
 
-**8个 Token**
-
-```svg
-<svg viewBox="0 0 120 120" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>8个 Token</strong>
+      <svg viewBox="0 0 120 120" width="100%">
 
             <rect x="1" y="1" width="13" height="13" rx="1" fill="#3b82f6" opacity="0.7"></rect>
 
@@ -250,14 +271,12 @@ $$
             <rect x="106" y="106" width="13" height="13" rx="1" fill="#3b82f6" opacity="0.7"></rect>
 
       </svg>
-```
-
-36个因果注意力位置
-
-**16个 Token**
-
-```svg
-<svg viewBox="0 0 120 120" width="100%">
+      <div class="d-caption">36个因果注意力位置</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>16个 Token</strong>
+      <svg viewBox="0 0 120 120" width="100%">
 
             <rect x="0.5" y="0.5" width="6.5" height="6.5" fill="#3b82f6" opacity="0.7"></rect>
 
@@ -772,9 +791,10 @@ $$
             <rect x="113" y="113" width="6.5" height="6.5" fill="#3b82f6" opacity="0.7"></rect>
 
       </svg>
+      <div class="d-caption">136个因果注意力位置</div>
+    </div>
+  </div></div>
 ```
-
-136个因果注意力位置
 
 因果注意力示意：序列长度增加一倍，注意力位置数量接近增加四倍。
 
@@ -867,15 +887,15 @@ $$
 
 10
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 压缩后：只保留最近4条
 
-7
-
-8
-
-9
-
-10
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*2);"><div class="d-box d-border d-col d-center" style="background:#3b82f626;height:38px;border-radius:4px;flex:1 1 0%;text-align:center;"><p class="d-p">7</p></div><div class="d-box d-border d-col d-center" style="background:#3b82f626;height:38px;border-radius:4px;flex:1 1 0%;text-align:center;"><p class="d-p">8</p></div><div class="d-box d-border d-col d-center" style="background:#3b82f626;height:38px;border-radius:4px;flex:1 1 0%;text-align:center;"><p class="d-p">9</p></div><div class="d-box d-border d-col d-center" style="background:#3b82f626;height:38px;border-radius:4px;flex:1 1 0%;text-align:center;"><p class="d-p">10</p></div></div>
+```
 
 这种方法实现简单、成本低，适合短期闲聊、上下文依赖较弱的任务。
 
@@ -888,10 +908,17 @@ $$
 **原始历史 · 20,000 Token**
 讨论过程、代码分析、失败尝试、工具结果、用户反馈
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **历史摘要 · 1,500 Token**
 已完成退款接口设计；数据库迁移尚未执行；测试失败原因是订单状态校验；下一步修复状态转换逻辑。
 
-示例压缩率
+```widget
+<div class="d-row" style=""><div class="d-caption">示例压缩率</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>92.5%</strong></p></div>
+```
+
 摘要压缩适合自然语言讨论和长任务历史，但属于有损压缩。
 
 模型可能遗漏重要细节、错误归纳事实，甚至引入原始记录中不存在的内容。
@@ -947,6 +974,10 @@ INFO: Initializing environment...
 PASS: test_order_creation
 FAIL: test_refund_invalid_status
 ……大量其他日志……
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **进入模型的工具结果**
 测试总数：120；通过：119；失败：1。
@@ -1066,45 +1097,72 @@ Context Manager 是 Agent 应用层的基础设施，不是模型本身的一部
 
 ### 7.1 压缩前后对比
 
-压缩前
-100,000
-Token
-
-压缩后
-18,000
-Token
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">压缩前</div>
+      <div class="d-title" style="font-size:1.55em">100,000</div>
+      <div class="d-caption">Token</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">压缩后</div>
+      <div class="d-title" style="font-size:1.55em">18,000</div>
+      <div class="d-caption">Token</div>
+    </div></div>
+```
 
 **项目规则**
 
-4,000
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
+```
 
-4,000
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
+```
 
 **任务状态**
 
-6,000
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
+```
 
-2,000
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
+```
 
 **历史讨论**
 
-30,000
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
+```
 
-3,000
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
+```
 
 **源码与日志**
 
-50,000
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
+```
 
-5,000
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
+```
 
 **近期消息**
 
-10,000
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
+```
 
-4,000
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
+```
 
-模拟输入长度减少比例**82%**
+```widget
+<div class="d-row" style=""><div class="d-caption">模拟输入长度减少比例</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>82%</strong></p></div>
+```
+
 以上为教学模拟数据，不是实际模型性能测试结果。
 
 压缩后，Agent 仍然知道要做什么、已经做了什么、有哪些限制，以及下一步应该执行什么。
@@ -1627,11 +1685,23 @@ ContextManager(
 原始记录
 退款金额超过500元，必须人工审批。
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 第一次摘要
 大额退款需要人工审批。
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 第二次摘要
 部分退款需要审批。
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 第三次摘要
 退款流程支持审批。
@@ -1715,41 +1785,65 @@ ContextManager(
 
 ## 14. 上下文压缩的常见失败模式
 
-**关键约束丢失**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
+```
 
 摘要遗漏禁止修改某个接口的要求。
 
-将权威规则放入独立受保护区域。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+```
 
-**摘要幻觉**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
+```
 
 模型错误声称所有测试已经通过。
 
-测试状态从真实执行结果获取，保存证据引用。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+```
 
-**工具调用协议破坏**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
+```
 
 删除工具调用消息，却保留对应的工具结果。
 
-按照完整工具调用与响应组进行裁剪。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+```
 
-**持续重复压缩**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
+```
 
 每次调用都触发摘要，形成额外成本和延迟。
 
-设置提前触发阈值、目标预算和冷却策略。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+```
 
-**提示词注入持久化**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
+```
 
 将恶意工具输出总结为未来应执行的指令。
 
-摘要作为不可信数据，禁止提升其权限。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+```
 
-**固定信息本身过大**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
+```
 
 系统规则和当前任务已经超过上下文预算。
 
-明确失败，拆分任务或调整模型容量。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+```
 
 当前实践代码仅处理普通文本消息，没有实现真实模型 API 中的工具调用消息分组。因此不能直接将它用于生产级 Tool Calling Agent。
 
@@ -1812,57 +1906,139 @@ ContextManager(
   </svg>
 ```
 
-**为什么需要**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **为什么需要**
 
-窗口容量限制
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">窗口容量限制</span>
+            </div>
 
-推理成本与延迟
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">推理成本与延迟</span>
+            </div>
 
-信息相关性
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">信息相关性</span>
+            </div>
 
-**底层机制**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **底层机制**
 
-Transformer 注意力
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">Transformer 注意力</span>
+            </div>
 
-Token 预算
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">Token 预算</span>
+            </div>
 
-KV Cache 区别
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">KV Cache 区别</span>
+            </div>
 
-**压缩技术**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **压缩技术**
 
-滑动窗口
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">滑动窗口</span>
+            </div>
 
-历史摘要
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">历史摘要</span>
+            </div>
 
-结构化状态
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">结构化状态</span>
+            </div>
 
-工具结果裁剪
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">工具结果裁剪</span>
+            </div>
 
-**信息保护**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **信息保护**
 
-权威规则独立保存
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">权威规则独立保存</span>
+            </div>
 
-近期消息保留
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">近期消息保留</span>
+            </div>
 
-原始证据引用
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">原始证据引用</span>
+            </div>
 
-**工程实现**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **工程实现**
 
-Context Manager
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">Context Manager</span>
+            </div>
 
-压缩触发机制
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">压缩触发机制</span>
+            </div>
 
-预算校验与异常处理
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">预算校验与异常处理</span>
+            </div>
 
-**质量评测**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **质量评测**
 
-任务成功率
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">任务成功率</span>
+            </div>
 
-关键约束保留率
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">关键约束保留率</span>
+            </div>
 
-事实一致性
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">事实一致性</span>
+            </div>
 
-净成本节省
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">净成本节省</span>
+            </div>
+
+        </div>
+      </div></div>
+```
 
 本课最重要的认知是：**优秀的 Agent 不是记住所有信息，而是在正确的时间，将正确的信息提供给模型，同时确保重要约束不因压缩而消失。**
 

@@ -7,6 +7,16 @@ duration: "75分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 28 课：构建个人 Agent API 服务
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day7｜第四周综合实践</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：75分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>28 / 84</strong></p></div>
+```
+
+33.3% · 从独立功能走向完整的 Agent 服务
+
 经过前面四周的学习，我们已经接触了大语言模型、提示词、工具调用、Agent 控制循环、状态机、模型适配层、工具执行层、日志追踪以及单元测试。
 
 但掌握这些独立知识点，并不意味着我们已经具备开发完整 Agent 系统的能力。
@@ -55,11 +65,24 @@ print(result)
 
 如果每个系统都独立实现一套 Agent，就会产生大量重复开发工作。
 
-Web 管理后台
-
-移动端应用
-
-其他业务系统
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">🖥️</span>
+          <span style="font-size:.86em;">Web 管理后台</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">◆</span>
+          <span style="font-size:.86em;">移动端应用</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">🔗</span>
+          <span style="font-size:.86em;">其他业务系统</span>
+        </div>
+      </div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 40" width="100%">
@@ -70,14 +93,32 @@ Web 管理后台
 **统一 Agent API 服务**
 HTTP / JSON
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **Agent 核心能力**
 模型决策 · 工具调用 · 状态控制
 
-大语言模型
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
-企业业务 API
-
-数据库
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">大语言模型</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">企业业务 API</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">数据库</span>
+        </div>
+      </div></div>
+```
 
 通过服务化，我们可以让多个客户端共享同一套 Agent 能力，同时统一管理模型配置、权限、成本、日志和版本。
 
@@ -110,23 +151,25 @@ HTTP / JSON
 **客户端**
 CLI / Web / 企业应用
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **L1 · API 接入层**
 
-FastAPI
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">FastAPI</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">参数校验</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">身份认证</span></div></div></div>
+```
 
-参数校验
-
-身份认证
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **L2 · Agent 控制层**
 
-任务理解
-
-控制循环
-
-权限判断
-
-终止条件
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">任务理解</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">控制循环</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">权限判断</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">终止条件</span></div></div></div>
+```
 
 ```svg
 <svg viewBox="0 0 320 35" width="100%">
@@ -134,21 +177,31 @@ FastAPI
   </svg>
 ```
 
-**L3 · 模型适配层**
-统一 Model 接口
-Mock / 真实 LLM
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border" style="background:#0d948812;border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <strong>L3 · 模型适配层</strong>
+        <div class="d-box" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);">统一 Model 接口</div>
+        <div class="d-box" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);">Mock / 真实 LLM</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="background:#d9770612;border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <strong>L4 · 工具执行层</strong>
+        <div class="d-box" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);">工具注册与校验</div>
+        <div class="d-box" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);">工单 / 知识库</div>
+      </div>
+    </div></div>
+```
 
-**L4 · 工具执行层**
-工具注册与校验
-工单 / 知识库
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **L5 · 基础设施层**
 
-SQLite
-
-日志 Trace
-
-配置管理
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">SQLite</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">日志 Trace</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">配置管理</span></div></div></div>
+```
 
 横切能力：安全控制、自动化测试、可观测性
 
@@ -203,23 +256,29 @@ class Model(Protocol):
 
 ### 4.2 技术选型
 
-**Python 3.11+**
-Agent 核心逻辑与模型适配
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**FastAPI**
-HTTP API、请求参数校验
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**SQLite**
-本地工单与知识数据存储
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**unittest / TestClient**
-自动化测试与接口验证
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**logging**
-请求级日志与 Trace ID
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**MockModel**
-无需 API Key 的确定性决策模拟
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 本课暂时不引入 LangChain、LangGraph 等 Agent 框架。我们先理解框架需要解决的问题，后面再学习框架本身。
 
@@ -1046,35 +1105,45 @@ OK
 
 当前工程能力评估
 
-HTTP API 接口
-已提供基础实现
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-模型接口抽象
-已提供基础实现
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-工具注册与白名单
-已提供基础实现
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-基础数据访问权限
-已提供基础实现
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-请求级 Trace
-已提供基础实现
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-真实模型适配
-后续实现
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-多步骤任务循环
-后续实现
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-企业 RBAC 与租户隔离
-后续实现
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-持久化记忆与任务恢复
-后续实现
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-生产部署与监控
-后续实现
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
 此处评价的是本课提供的源码设计范围，并非已经通过测试的生产能力。
 
@@ -1082,49 +1151,49 @@ HTTP API 接口
 
 例如，未来的企业级架构可以这样演进：
 
-第4周
-**基础 Agent API**
-接口、模型、工具、权限、测试
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
 ```svg
 <svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
 ```
 
-第5周
-**知识库 Agent**
-Embedding、向量检索、RAG
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
 ```svg
 <svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
 ```
 
-第6周
-**多轮任务 Agent**
-记忆、规划、会话状态
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
 ```svg
 <svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
 ```
 
-第7周
-**工作流 Agent**
-编排、并发、MCP
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
 ```svg
 <svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
 ```
 
-第8—9周
-**企业安全 Agent**
-认证、租户隔离、审计、安全防护
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
 ```svg
 <svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
 ```
 
-第10—12周
-**生产级 Agent 系统**
-评测、部署、监控、业务验收
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
 ---
 

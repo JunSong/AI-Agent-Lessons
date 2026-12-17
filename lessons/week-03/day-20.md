@@ -7,6 +7,13 @@ duration: "70 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 20 课：失败重试与终止条件：防止 Agent 失控
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W3 · Day6｜Agent 核心原理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计 70 分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>20 / 84</strong></p></div>
+```
 
 上一节课，我们学习了工具注册中心、Schema 和工具执行层。现在，Agent 已经具备了发现工具、选择工具和执行工具的基础能力。
 
@@ -89,13 +96,23 @@ Agent 调用知识库检索工具，但是知识库服务暂时不可用。模�
 
 这里还需要区分两个不同层面的重试。
 
-**技术性重试**
-由程序控制
-工具参数正确，但服务暂时不可用，使用相同请求重新尝试。
-
-**决策性重试**
-由模型参与
-工具选择错误、查询条件不合理，需要根据反馈重新制定行动。
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon">🔄</span>
+      <strong>技术性重试</strong>
+      <div class="d-caption">由程序控制</div>
+      工具参数正确，但服务暂时不可用，使用相同请求重新尝试。
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon">🧠</span>
+      <strong>决策性重试</strong>
+      <div class="d-caption">由模型参与</div>
+      工具选择错误、查询条件不合理，需要根据反馈重新制定行动。
+    </div>
+  </div></div>
+```
 
 技术性重试不一定需要再次调用模型。这样可以减少 Token 消耗，并且让错误处理更加确定。
 
@@ -359,17 +376,33 @@ Idempotency-Key: ticket-task-1001
 **创建工单请求**
 携带稳定的 Idempotency-Key
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **检查幂等记录**
 
-不存在
-
-执行业务操作
-原子保存执行记录
-
-已成功且参数一致
-
-返回已有结果
-不重复写入
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <span class="d-icon" style="color:var(--d-t2);">↓</span>
+        <div class="d-caption">不存在</div>
+        <div class="d-box d-border d-center" style="width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          执行业务操作
+          <div class="d-caption">原子保存执行记录</div>
+        </div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <span class="d-icon" style="color:var(--d-t2);">↓</span>
+        <div class="d-caption">已成功且参数一致</div>
+        <div class="d-box d-border d-center" style="width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          返回已有结果
+          <div class="d-caption">不重复写入</div>
+        </div>
+      </div>
+    </div></div>
+```
 
 生产环境还需要处理并发请求、相同幂等键但不同参数、执行中状态以及事务一致性。
 
@@ -932,49 +965,122 @@ OK
 
 **用户 / 企业业务系统**
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 Agent Controller
 
-任务状态机
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">任务状态机</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">最大执行步数</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">Token 预算</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">任务时间预算</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">重复行为检测</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">取消与终止</span>
+          </div>
+        </div></div>
+```
 
-最大执行步数
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
+```
 
-Token 预算
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">🧠</span>
+        <strong>LLM Adapter</strong>
+        <div class="d-caption">模型决策</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">🔧</span>
+        <strong>Tool Registry</strong>
+        <div class="d-caption">工具发现</div>
+      </div>
+    </div></div>
+```
 
-任务时间预算
-
-重复行为检测
-
-取消与终止
-
-**LLM Adapter**
-模型决策
-
-**Tool Registry**
-工具发现
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 Tool Executor
 
-参数校验
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">参数校验</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">权限控制</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">请求超时</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">有限重试</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">幂等保护</span>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <span style="font-size:.86em;">人工审批</span>
+          </div>
+        </div></div>
+```
 
-权限控制
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-请求超时
-
-有限重试
-
-幂等保护
-
-人工审批
-
-业务 API
-
-数据库
-
-外部工具
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.25em;">🖥️</span>
+          <span style="font-size:.86em;">业务 API</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.25em;">🗄️</span>
+          <span style="font-size:.86em;">数据库</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.25em;">🔌</span>
+          <span style="font-size:.86em;">外部工具</span>
+        </div>
+      </div></div>
+```
 
 ---
 
-**横向保障：日志 · Trace · 审计 · 指标监控**
+```widget
+<div class="d-row" style="flex-wrap:wrap;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">📈</span><p class="d-p"><strong>横向保障：日志 · Trace · 审计 · 指标监控</strong></p></div>
+```
 
 这里需要特别关注多层重试叠加的问题。
 
@@ -1035,29 +1141,60 @@ Tool Executor
   </svg>
 ```
 
-**故障恢复**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **故障恢复**
 
-失败分类
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">失败分类</span>
+            </div>
 
-指数退避
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">指数退避</span>
+            </div>
 
-随机抖动
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">随机抖动</span>
+            </div>
 
-**执行安全**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **执行安全**
 
-幂等性
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">幂等性</span>
+            </div>
 
-请求超时
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">请求超时</span>
+            </div>
 
-权限审批
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">权限审批</span>
+            </div>
 
-**终止保护**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          **终止保护**
 
-任务预算
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">任务预算</span>
+            </div>
 
-循环检测
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">循环检测</span>
+            </div>
 
-主动取消
+            <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">主动取消</span>
+            </div>
+
+        </div>
+      </div></div>
+```
 
 学习完今天的课程，你应该逐渐认识到，Agent 开发并不是简单地把大模型、Prompt 和工具拼接起来。
 

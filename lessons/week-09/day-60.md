@@ -14,8 +14,13 @@ license: CC-BY-NC-SA-4.0
 
 **我们不能保证 Agent 永远不犯错，但可以限制它犯错之后所造成的影响。**
 
-**W9 Day4 · 企业 Agent 安全体系**
-预计学习：65分钟
+```widget
+<div class="d-row" style=""><p class="d-p"><strong>W9 Day4 · 企业 Agent 安全体系</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">60 / 84 课</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度：71.43%</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习：65分钟</div></div>
+```
 
 ## 一、学习目标
 
@@ -33,29 +38,43 @@ license: CC-BY-NC-SA-4.0
 
 而在 Agent 系统中，模型可以根据任务动态选择工具、生成参数，甚至生成待执行的代码。
 
-**传统软件**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>传统软件</strong>
 
-用户输入
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">用户输入</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-预定义业务逻辑
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">预定义业务逻辑</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-固定业务函数
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">固定业务函数</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-执行结果
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行结果</span></div>
 
-执行路径主要由开发者决定。
+      <div class="d-caption">执行路径主要由开发者决定。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>Agent 系统</strong>
 
-**Agent 系统**
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">用户输入</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-用户输入
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">LLM 动态决策</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-LLM 动态决策
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">生成工具调用参数</span></div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 
-生成工具调用参数
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">工具执行结果</span></div>
 
-工具执行结果
-
-部分执行路径由模型动态决定。
+      <div class="d-caption">部分执行路径由模型动态决定。</div>
+    </div>
+  </div></div>
+```
 
 传统应用也存在动态执行和安全漏洞，但 Agent 引入了一个新的不确定性来源：模型生成的决策。
 
@@ -173,11 +192,28 @@ LLM 动态决策
 
 它需要通过操作系统提供的系统调用（System Call），请求内核完成相关操作。
 
-Python 程序
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">📜</span>
+          <span style="font-size:.86em;">Python 程序</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">📜</span>
+          <span style="font-size:.86em;">Node.js 程序</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">📜</span>
+          <span style="font-size:.86em;">Agent 工具</span>
+        </div>
+      </div></div>
+```
 
-Node.js 程序
-
-Agent 工具
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **系统调用接口**
 open / read / write / socket / execve
@@ -187,11 +223,28 @@ open / read / write / socket / execve
 **操作系统内核 Kernel**
 权限检查、资源调度、内存管理
 
-磁盘
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-内存
-
-网络
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">◆</span>
+          <span style="font-size:.86em;">磁盘</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">◆</span>
+          <span style="font-size:.86em;">内存</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:1.5em;">🔗</span>
+          <span style="font-size:.86em;">网络</span>
+        </div>
+      </div></div>
+```
 
 例如，当 Python 执行：
 
@@ -285,17 +338,37 @@ Capabilities 将部分传统 root 特权拆分成更细粒度的能力，例如�
 
 **不可信 Agent 代码**
 
-Namespace
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-weight:600;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
+```
+
 控制能看到什么资源
 
-Cgroups
+```widget
+<div class="d-row" style=""><span style="font-weight:600;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
+```
+
 控制能使用多少资源
 
-Seccomp
+```widget
+<div class="d-row" style=""><span style="font-weight:600;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
+```
+
 限制可以发起哪些系统调用
 
-Capabilities / LSM
+```widget
+<div class="d-row" style=""><span style="font-weight:600;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
+```
+
 限制特权及资源访问
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 Linux Kernel
 
@@ -543,22 +616,23 @@ Agent 可以提出一个结构化工具请求：
 
 执行层根据预定义的权限策略读取当前任务目录中的文件，计算结果并返回。
 
-**sales.csv**
-3条销售记录
+```widget
+<div class="d-row" style=""><span class="d-icon">📊</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>sales.csv</strong></p><div class="d-caption">3条销售记录</div></div></div>
+```
 
 ---
 
-商品 A
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:15px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">元</span></div>
+```
 
-200元
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:15px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">元</span></div>
+```
 
-商品 B
-
-500元
-
-商品 C
-
-400元
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:15px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">元</span></div>
+```
 
 ---
 
@@ -575,9 +649,9 @@ Agent 可以提出一个结构化工具请求：
 
 ## 九、代码实践：实现最小权限工具执行器
 
-Python 3.11+
-无第三方依赖
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 无第三方依赖</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 今天的实践分为两个层次：先实现应用层的受限工具执行器，再理解如何在操作系统层部署真正的隔离环境。
 
@@ -922,11 +996,18 @@ Docker 配置仍然需要结合宿主机内核安全、运行时版本、镜像�
 
 ---
 
-已授权
-
-多余权限
-
-缺失权限
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">已授权</div>
+      <div class="d-title" style="font-size:1.28em"></div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">多余权限</div>
+      <div class="d-title" style="font-size:1.28em"></div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">缺失权限</div>
+      <div class="d-title" style="font-size:1.28em"></div>
+    </div></div>
+```
 
 缺少完成任务所需的权限。
 
@@ -936,27 +1017,59 @@ Docker 配置仍然需要结合宿主机内核安全、运行时版本、镜像�
 
 沙箱不仅要能够创建，还必须能够被可靠回收。
 
-**Pending**
+```widget
+<div class="d-row" style=""><span class="d-icon">○</span><p class="d-p">****</p></div>
+```
 
 等待任务调度
 
-**Provisioning**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style=""><span class="d-icon">○</span><p class="d-p">****</p></div>
+```
 
 创建隔离环境、注入最小权限
 
-**Running**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style=""><span class="d-icon">○</span><p class="d-p">****</p></div>
+```
 
 执行任务、监控资源
 
-**Validating**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style=""><span class="d-icon">○</span><p class="d-p">****</p></div>
+```
 
 检查输出产物
 
-**Cleaning**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style=""><span class="d-icon">○</span><p class="d-p">****</p></div>
+```
 
 回收凭据、清理临时资源
 
-**Destroyed**
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style=""><span class="d-icon">○</span><p class="d-p">****</p></div>
+```
 
 执行环境已销毁
 

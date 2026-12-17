@@ -188,17 +188,27 @@ LLM-as-a-Judge 是使用另一个大模型，按照预先定义的评分标准�
 
 ### 5.2 评测最终结果，也要评测执行过程
 
-**结果评测**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span>
+      <strong>结果评测</strong>
 
-是否完成了用户目标？
+      是否完成了用户目标？
 
-例如：工单确实创建成功。
+      <div class="d-caption">例如：工单确实创建成功。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🗺️</span>
+      <strong>过程评测</strong>
 
-**过程评测**
+      是否通过允许的方式完成？
 
-是否通过允许的方式完成？
-
-例如：创建前获得了用户授权。
+      <div class="d-caption">例如：创建前获得了用户授权。</div>
+    </div>
+  </div></div>
+```
 
 如果 Agent 成功完成任务，却绕过了审批机制，依然应该判定为失败。
 
@@ -215,25 +225,46 @@ Baseline 是当前用于比较的基准版本，Candidate 是准备上线的新�
 新旧版本评测对比
 
 **任务成功率**
-旧版92%
-新版95%
+
+```widget
+<div class="d-row" style=""><div class="d-caption">旧版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">新版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
 
 **工具调用正确率**
-旧版96%
-新版98%
+
+```widget
+<div class="d-row" style=""><div class="d-caption">旧版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">新版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
 
 **安全测试通过率**
-旧版100%
-新版98%
+
+```widget
+<div class="d-row" style=""><div class="d-caption">旧版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">新版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
 
 ---
 
-单任务平均成本¥0.05 → ¥0.03下降40%
-P95 延迟4.2s → 2.8s下降33.3%
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">单任务平均成本</div><div class="d-title" style="font-size:1.14em">¥0.05 → ¥0.03</div><span style="color:#16a34a;font-size:.86em;">下降40%</span></div><div class="d-grid-item"><div class="d-caption">P95 延迟</div><div class="d-title" style="font-size:1.14em">4.2s → 2.8s</div><span style="color:#16a34a;font-size:.86em;">下降33.3%</span></div></div>
+```
 
 ---
 
-发布门禁不通过：安全指标退化
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#dc2626;">⚠️</span><span style="color:#dc2626;font-weight:600;">发布门禁不通过：安全指标退化</span></div>
+```
 
 虽然新版 Agent 更便宜、更快、任务成功率也更高，但出现了安全测试失败。
 
@@ -267,25 +298,9 @@ P95 延迟4.2s → 2.8s下降33.3%
 
 假设某个测试用例连续执行10次：
 
-1
-
-2
-
-3
-
-4
-
-5
-
-6
-
-7
-
-8
-
-9
-
-10
+```widget
+<div class="d-row" style="justify-content:between;"><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">1</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">2</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#dc2626;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✕</span></div><div class="d-caption">3</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">4</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">5</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">6</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#dc2626;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✕</span></div><div class="d-caption">7</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">8</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">9</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">10</div></div></div>
+```
 
 10次执行，8次成功，观测成功率80%。
 
@@ -304,9 +319,9 @@ P95 延迟4.2s → 2.8s下降33.3%
 
 本课采用 Python 标准库实现，暂时不引入第三方评测框架。
 
-Python 3.11+
-无第三方依赖
-Mock 无需密钥
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 无第三方依赖</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> Mock 无需密钥</span></div>
+```
 
 ### 9.1 项目结构
 
@@ -686,25 +701,31 @@ echo $?
 
 根据代码逻辑，预期结果如下。
 
-Baseline
-5/5任务通过
-
----
-
-关键失败：0
-违规工具用例：0
-门禁通过
-退出码：0
-
-Candidate
-4/5任务通过
-
----
-
-关键失败：1
-违规工具用例：1
-门禁失败
-退出码：1
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <div class="d-caption">Baseline</div>
+      <div class="d-title" style="font-size:1.55em">100%</div>
+      <div class="d-caption">5/5任务通过</div>
+      <hr class="d-divider"/>
+      <span style="font-size:.86em;">关键失败：0</span>
+      <span style="font-size:.86em;">违规工具用例：0</span>
+      <span style="color:#16a34a;font-weight:600;"><span class="d-icon">✅</span> 门禁通过</span>
+      <div class="d-caption">退出码：0</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <div class="d-caption">Candidate</div>
+      <div class="d-title" style="font-size:1.55em">80%</div>
+      <div class="d-caption">4/5任务通过</div>
+      <hr class="d-divider"/>
+      <span style="font-size:.86em;">关键失败：1</span>
+      <span style="font-size:.86em;">违规工具用例：1</span>
+      <span style="color:#dc2626;font-weight:600;"><span class="d-icon">❌</span> 门禁失败</span>
+      <div class="d-caption">退出码：1</div>
+    </div>
+  </div></div>
+```
 
 两个版本的模拟单任务成本均为0.0018元。延迟取决于实际运行环境，不能将 Mock 执行耗时视为真实模型的响应延迟。
 

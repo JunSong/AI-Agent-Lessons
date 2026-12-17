@@ -6,14 +6,22 @@ title: "Tool Calling——大模型如何调用外部工具？"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 11 课：Tool Calling——大模型如何调用外部工具？
-学习时间
-**75 分钟**
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W2 · Day 4 · AI Agent 从零到企业实战</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>11 / 84 课</strong></p></div>
+```
 
-学习难度
-**基础进阶**
-
-实践项目
-**企业工具执行器**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+    <div class="d-caption">学习时间</div>
+    <strong>75 分钟</strong>
+  </div><div class="d-grid-item">
+    <div class="d-caption">学习难度</div>
+    <strong>基础进阶</strong>
+  </div><div class="d-grid-item">
+    <div class="d-caption">实践项目</div>
+    <strong>企业工具执行器</strong>
+  </div></div>
+```
 
 上一课，我们通过任务分解、阶段校验和确定性业务规则，实现了一个固定的工单处理流水线。
 
@@ -127,23 +135,29 @@ exec(model_output)
 
 Tool Calling 的重要价值之一，是将模型可以请求的能力限定在开发者定义的接口范围内。
 
-**任意代码执行**
-
----
-
-模型生成代码
-执行范围难以预测
-可能访问系统资源
-需要严格隔离环境
-
-**受控工具调用**
-
----
-
-模型生成工具名称
-参数符合指定契约
-程序验证访问权限
-执行预先注册的函数
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon" style="color:#dc2626;">⌨️</span>
+      <strong>任意代码执行</strong>
+      <hr class="d-divider"/>
+      <span style="font-size:.86em;">模型生成代码</span>
+      <span style="font-size:.86em;">执行范围难以预测</span>
+      <span style="font-size:.86em;">可能访问系统资源</span>
+      <span style="font-size:.86em;">需要严格隔离环境</span>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon" style="color:#16a34a;">🛡️</span>
+      <strong>受控工具调用</strong>
+      <hr class="d-divider"/>
+      <span style="font-size:.86em;">模型生成工具名称</span>
+      <span style="font-size:.86em;">参数符合指定契约</span>
+      <span style="font-size:.86em;">程序验证访问权限</span>
+      <span style="font-size:.86em;">执行预先注册的函数</span>
+    </div>
+  </div></div>
+```
 
 但需要注意，Tool Calling 并不会自动保证安全。如果你注册了一个能够执行任意 Shell 命令的工具，那么危险能力仍然存在。
 
@@ -255,11 +269,23 @@ $$
 **第一层：结构校验**
 ticket_id 是否存在？是否为字符串？
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **第二层：业务校验**
 工单编号格式是否正确？工单是否存在？
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **第三层：权限校验**
 当前登录用户是否有权查看这张工单？
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **第四层：受控执行**
 调用预先注册的只读查询函数。

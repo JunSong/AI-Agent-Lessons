@@ -13,6 +13,98 @@ license: CC-BY-NC-SA-4.0
 
 **企业为什么要开发 Agent？什么业务值得使用 Agent？又如何证明开发出来的 Agent 能够为企业创造价值？**
 
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">课程推送进度</div><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">78 / 84</div></div>
+```
+
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W1</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W2</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W3</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W4</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W5</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W6</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W7</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W8</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W9</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W10</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W11</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#2563eb;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">📖</span>
+          </div>
+          <div class="d-caption">W12</div>
+        </div>
+      </div></div>
+```
+
 ## 一、学习目标
 
 | 学习目标 | 时间 |
@@ -189,23 +281,45 @@ $$
 
 ### 4.2 企业 Agent 的收益来源
 
-**效率提升**
-减少人工处理时间
-
-**成本降低**
-减少重复劳动与返工
-
-**收入增长**
-提升转化率与服务能力
-
-**损失减少**
-降低错误与风险事件
-
-**体验改善**
-缩短客户等待时间
-
-**知识沉淀**
-减少组织知识流失
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-icon">⏱️</span>
+          **效率提升**
+          <div class="d-caption">减少人工处理时间</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-icon">👛</span>
+          **成本降低**
+          <div class="d-caption">减少重复劳动与返工</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-icon">◆</span>
+          **收入增长**
+          <div class="d-caption">提升转化率与服务能力</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-icon">🛡️</span>
+          **损失减少**
+          <div class="d-caption">降低错误与风险事件</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-icon">👥</span>
+          **体验改善**
+          <div class="d-caption">缩短客户等待时间</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box" style="">
+          <span class="d-icon">🗄️</span>
+          **知识沉淀**
+          <div class="d-caption">减少组织知识流失</div>
+        </div>
+      </div></div>
+```
 
 其中有些收益容易货币化，有些则需要长期观察。
 
@@ -957,31 +1071,27 @@ python3 -m unittest -v
 
 以下四个场景都可以作为毕业项目候选。
 
-**企业IT运维工单Agent**
-
-查询监控、检索故障知识库、分析原因、生成处理方案。
-RAG + Tool Calling + 审批· 难度：较高
-
----
-
-**企业客服工单Agent**
-
-理解客户诉求、查询订单、检索售后政策、生成回复建议。
-RAG + 业务API + 人工审核· 难度：中等
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"> · 难度：</div></div></div>
+```
 
 ---
 
-**企业运营分析Agent**
-
-查询经营数据、分析异常、生成运营报告。
-SQL + 数据工具 + Agent· 难度：较高
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"> · 难度：</div></div></div>
+```
 
 ---
 
-**企业内部知识助手**
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"> · 难度：</div></div></div>
+```
 
-检索制度、回答员工问题、提供可追溯的知识来源。
-RAG + RBAC + 引用溯源· 难度：中等
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"> · 难度：</div></div></div>
+```
 
 考虑到你已经具备软件开发经验，我建议优先选择**企业 IT 运维工单 Agent**。
 

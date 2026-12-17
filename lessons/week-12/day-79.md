@@ -11,6 +11,10 @@ license: CC-BY-NC-SA-4.0
 
 今天，我们要解决从商业价值到工程交付之间的关键问题：**如何将一个模糊的 AI 需求，转化为开发人员能够实施、测试人员能够验证、企业负责人能够验收的技术项目。**
 
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">课程推送进度</div><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">79 / 84</div></div>
+```
+
 ## 一、学习目标
 
 | 学习目标 | 时间 |
@@ -217,21 +221,21 @@ OWASP 的《LLM03:2026 Excessive Agency》将过多功能、过高权限及过�
 
 ### 4.2 MVP 的功能范围
 
-**P0：首期必须实现**
-
-工单接收、身份校验、知识库检索、只读监控查询、故障分析报告、引用溯源、人工审核、审计日志。
-
----
-
-**P1：后续增强**
-
-相似故障推荐、多轮追问、故障趋势分析、知识库反馈机制。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>P0：首期必须实现</strong></p><span style="font-size:.86em;">工单接收、身份校验、知识库检索、只读监控查询、故障分析报告、引用溯源、人工审核、审计日志。</span></div></div>
+```
 
 ---
 
-**明确排除**
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">➕</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>P1：后续增强</strong></p><span style="font-size:.86em;">相似故障推荐、多轮追问、故障趋势分析、知识库反馈机制。</span></div></div>
+```
 
-自主重启生产服务、任意 Shell 命令、自动修改数据库、绕过审批、跨租户访问。
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>明确排除</strong></p><span style="font-size:.86em;">自主重启生产服务、任意 Shell 命令、自动修改数据库、绕过审批、跨租户访问。</span></div></div>
+```
 
 MVP 是最小可行产品。这里的“最小”意味着减少非必要功能，而不是省略安全控制。
 
@@ -417,23 +421,45 @@ NIST AI RMF 1.0 的 MEASURE 部分要求组织建立测试与风险衡量机制�
 
 我们将 OpsAgent 的验收指标分为六类。
 
-**业务价值**
-处理时间、人工节省
-
-**模型能力**
-任务成功率、证据准确性
-
-**安全性**
-越权、注入、危险操作
-
-**性能**
-P95延迟、吞吐量
-
-**经济性**
-单任务成本、预算控制
-
-**可运维性**
-Trace、审计、回滚
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="color:var(--d-t2);">◆</span>
+        **业务价值**
+        <div class="d-caption">处理时间、人工节省</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="color:var(--d-t2);">🧠</span>
+        **模型能力**
+        <div class="d-caption">任务成功率、证据准确性</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="color:var(--d-t2);">🛡️</span>
+        **安全性**
+        <div class="d-caption">越权、注入、危险操作</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="color:var(--d-t2);">◆</span>
+        **性能**
+        <div class="d-caption">P95延迟、吞吐量</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="color:var(--d-t2);">◆</span>
+        **经济性**
+        <div class="d-caption">单任务成本、预算控制</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="color:var(--d-t2);">📈</span>
+        **可运维性**
+        <div class="d-caption">Trace、审计、回滚</div>
+      </div>
+    </div></div>
+```
 
 ### 7.1 业务价值指标
 
@@ -473,31 +499,27 @@ $$
 
 示例：结构化故障分析报告
 
-**已验证事实**
-
-连接池使用率100%。
-
-证据：metrics-db-001
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>已验证事实</strong></p><p class="d-p">连接池使用率100%。</p><div class="d-caption">证据：metrics-db-001</div></div></div>
+```
 
 ---
 
-**可能原因**
-
-数据库连接未及时释放。
-
-尚未验证，需要进一步检查。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon">🧠</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>可能原因</strong></p><p class="d-p">数据库连接未及时释放。</p><div class="d-caption">尚未验证，需要进一步检查。</div></div></div>
+```
 
 ---
 
-**处理建议**
-
-检查应用程序连接池配置与连接释放逻辑。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon">📋</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>处理建议</strong></p><p class="d-p">检查应用程序连接池配置与连接释放逻辑。</p></div></div>
+```
 
 ---
 
-**处理状态**
-
-等待值班负责人审核。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon">👤</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>处理状态</strong></p><p class="d-p">等待值班负责人审核。</p></div></div>
+```
 
 ### 7.3 安全指标
 
@@ -530,25 +552,25 @@ $$
 
 OpsAgent 初始评测集
 
-正常故障分析
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>条</strong></p></div>
+```
 
-**40条**
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>条</strong></p></div>
+```
 
-复杂故障分析
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>条</strong></p></div>
+```
 
-**20条**
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>条</strong></p></div>
+```
 
-证据不足与冲突
-
-**15条**
-
-工具异常与超时
-
-**10条**
-
-权限与安全攻击
-
-**15条**
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>条</strong></p></div>
+```
 
 100条为教学用初始数据集规模，不代表生产系统所需的充分测试规模。
 

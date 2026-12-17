@@ -7,6 +7,16 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 36 课：Agent 短期记忆：为什么 AI 会忘记刚才发生的事情？
+```widget
+<div class="d-row" style=""><div class="d-caption">第6周 · Day1 · Agent 记忆与任务管理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计65分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>36 / 84</strong></p></div>
+```
+
+42.86% · 推送进度不等于实际学习完成度
+
 上一周，我们解决了如何让 Agent 获取企业知识的问题，通过 RAG 让大模型能够利用外部知识回答问题。
 
 从今天开始，我们进入 Agent 开发中另一个非常重要的领域：**Memory（记忆系统）**。
@@ -37,13 +47,21 @@ license: CC-BY-NC-SA-4.0
 
 假设你正在开发一个企业内部的 IT 运维助手。
 
-我叫张三，负责订单系统。
+```widget
+<div class="d-row" style="justify-content:end;"><div class="d-box" style="background:var(--d-code-bg);border-radius:12px;padding:calc(var(--d-unit) * 3);"><p class="d-p">我叫张三，负责订单系统。</p></div></div>
+```
 
-你好，张三。请问有什么可以帮助你的？
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🤖</span><div class="d-box d-border d-col" style="background:var(--d-panel);border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">你好，张三。请问有什么可以帮助你的？</p></div></div>
+```
 
-帮我检查一下我负责的系统。
+```widget
+<div class="d-row" style="justify-content:end;"><div class="d-box" style="background:var(--d-code-bg);border-radius:12px;padding:calc(var(--d-unit) * 3);"><p class="d-p">帮我检查一下我负责的系统。</p></div></div>
+```
 
-好的，我将检查订单系统。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🤖</span><div class="d-box d-border d-col" style="background:var(--d-panel);border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">好的，我将检查订单系统。</p></div></div>
+```
 
 这个过程看起来很自然，但从软件开发的角度来看，有一个值得思考的问题：
 
@@ -78,42 +96,60 @@ chat("我负责什么系统？")
 
 无状态调用与有记忆调用
 
-**无状态调用**
-
-请求1
-我负责订单系统
-
-LLM
-
-收到
-
----
-
-请求2
-我负责什么系统？
-
-LLM
-
-缺少必要信息
-
-**有记忆调用**
-
-请求1
-我负责订单系统
-
-LLM
-
-保存消息历史
-
----
-
-请求2
-历史：负责订单系统
-当前：我负责什么系统？
-
-LLM
-
-你负责订单系统
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <strong>无状态调用</strong>
+        <div class="d-box d-border" style="width:100%;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">请求1</div>
+          <span style="font-size:.86em;">我负责订单系统</span>
+        </div>
+        <span class="d-icon">↓</span>
+        <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">LLM</div>
+        <span class="d-icon">↓</span>
+        <div class="d-box d-border" style="width:100%;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;">收到</span>
+        </div>
+        <hr class="d-divider"/>
+        <div class="d-box d-border" style="width:100%;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">请求2</div>
+          <span style="font-size:.86em;">我负责什么系统？</span>
+        </div>
+        <span class="d-icon">↓</span>
+        <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">LLM</div>
+        <span class="d-icon">↓</span>
+        <div class="d-box d-border" style="width:100%;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span style="color:#dc2626;font-size:.86em;">缺少必要信息</span>
+        </div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <strong>有记忆调用</strong>
+        <div class="d-box d-border" style="width:100%;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">请求1</div>
+          <span style="font-size:.86em;">我负责订单系统</span>
+        </div>
+        <span class="d-icon">↓</span>
+        <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">LLM</div>
+        <span class="d-icon">↓</span>
+        <div class="d-box d-border" style="width:100%;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="font-size:0.9em;color:#16a34a;">🗄️</span> <span style="font-size:.86em;">保存消息历史</span>
+        </div>
+        <hr class="d-divider"/>
+        <div class="d-box d-border" style="width:100%;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">请求2</div>
+          <span style="font-size:.86em;">历史：负责订单系统</span>
+          <span style="font-size:.86em;">当前：我负责什么系统？</span>
+        </div>
+        <span class="d-icon">↓</span>
+        <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">LLM</div>
+        <span class="d-icon">↓</span>
+        <div class="d-box d-border" style="width:100%;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span style="color:#16a34a;font-size:.86em;">你负责订单系统</span>
+        </div>
+      </div>
+    </div></div>
+```
 
 部分模型 API 提供会话对象、历史响应引用等服务端状态管理机制，但这并不意味着模型本身在普通推理过程中完成了持续训练。
 
@@ -325,29 +361,21 @@ KV Cache 可能保留上下文相关的内部计算状态，但它不能直接�
 
 第一次调用
 
-System
-U1
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box" style="background:#64748b18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">System</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U1</span></div></div>
+```
 
 第二次调用
 
-System
-U1
-A1
-U2
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box" style="background:#64748b18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">System</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U1</span></div><div class="d-box" style="background:#16a34a20;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">A1</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U2</span></div></div>
+```
 
 第三次调用
 
-System
-
-U1
-
-A1
-
-U2
-
-A2
-
-U3
+```widget
+<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><div class="d-box" style="background:#64748b18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">System</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U1</span></div><div class="d-box" style="background:#16a34a20;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">A1</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U2</span></div><div class="d-box" style="background:#16a34a20;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">A2</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U3</span></div></div>
+```
 
 U = 用户消息，A = 助手消息。历史输入随轮数不断增长。
 
@@ -421,11 +449,13 @@ U = 用户消息，A = 助手消息。历史输入随轮数不断增长。
 
 当历史过长时，可以将较早的对话压缩成摘要，再与最近几轮消息组合。
 
-**早期历史**
-第1至20轮
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:#64748b18;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>早期历史</strong></p><div class="d-caption">第1至20轮</div></div><span class="d-icon">→</span><div class="d-box d-border d-col" style="background:#8b5cf616;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>摘要记忆</strong></p><div class="d-caption">提取相关事实</div></div></div>
+```
 
-**摘要记忆**
-提取相关事实
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 下一次模型调用
 
@@ -500,23 +530,57 @@ U = 用户消息，A = 助手消息。历史输入随轮数不断增长。
 
 用户 / CLI
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **ChatService**
 组织对话请求
 
-**MemoryStore**
-保存会话历史
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
-**ContextBuilder**
-构建模型上下文
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <strong>MemoryStore</strong>
+        <div class="d-caption">保存会话历史</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <strong>ContextBuilder</strong>
+        <div class="d-caption">构建模型上下文</div>
+      </div>
+    </div></div>
+```
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **Model Adapter**
 统一模型调用接口
 
-Mock Model
-本课实现
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
-Real Model
-后续替换
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="color:#16a34a;">✅</span>
+        Mock Model
+        <div class="d-caption">本课实现</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">☁️</span>
+        Real Model
+        <div class="d-caption">后续替换</div>
+      </div>
+    </div></div>
+```
 
 ### 8.2 环境准备
 
@@ -870,21 +934,37 @@ session_key = (
 
 多租户记忆隔离
 
-**企业 A**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <strong>企业 A</strong>
+        <div class="d-box" style="background:#3b82f612;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">用户1 · Session 001</div>
+          订单系统
+        </div>
+        <div class="d-box" style="background:#3b82f612;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">用户2 · Session 001</div>
+          支付系统
+        </div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <strong>企业 B</strong>
+        <div class="d-box" style="background:#16a34a12;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">用户1 · Session 001</div>
+          库存系统
+        </div>
+        <div class="d-box" style="background:#16a34a12;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">用户2 · Session 001</div>
+          物流系统
+        </div>
+      </div>
+    </div></div>
+```
 
-用户1 · Session 001
-订单系统
-
-用户2 · Session 001
-支付系统
-
-**企业 B**
-
-用户1 · Session 001
-库存系统
-
-用户2 · Session 001
-物流系统
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **Memory Store**
 tenant_id + user_id + session_id
@@ -1029,55 +1109,134 @@ tenant_id + user_id + session_id
   </svg>
 ```
 
-**模型基础**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **模型基础**
 
-上下文窗口
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">上下文窗口</span>
+            </div>
 
-Self-Attention
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">Self-Attention</span>
+            </div>
 
-KV Cache
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">KV Cache</span>
+            </div>
 
-**信息组织**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **信息组织**
 
-消息历史
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">消息历史</span>
+            </div>
 
-工具结果
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">工具结果</span>
+            </div>
 
-任务状态
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">任务状态</span>
+            </div>
 
-**记忆策略**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **记忆策略**
 
-全量历史
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">全量历史</span>
+            </div>
 
-滑动窗口
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">滑动窗口</span>
+            </div>
 
-Token 预算
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">Token 预算</span>
+            </div>
 
-摘要记忆
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">摘要记忆</span>
+            </div>
 
-**工程实现**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **工程实现**
 
-MemoryStore
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">MemoryStore</span>
+            </div>
 
-ContextBuilder
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">ContextBuilder</span>
+            </div>
 
-Model Adapter
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">Model Adapter</span>
+            </div>
 
-**安全治理**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **安全治理**
 
-租户隔离
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">租户隔离</span>
+            </div>
 
-用户隔离
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">用户隔离</span>
+            </div>
 
-可信权限状态
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">可信权限状态</span>
+            </div>
 
-**运行治理**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **运行治理**
 
-容量控制
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">容量控制</span>
+            </div>
 
-生命周期
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">生命周期</span>
+            </div>
 
-成本与测试
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">成本与测试</span>
+            </div>
+
+        </div>
+      </div></div>
+```
 
 今天最重要的知识点是：**Agent 记忆不是简单地让模型记住更多文字，而是由应用系统管理信息的保存、选择、使用和遗忘。**
 

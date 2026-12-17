@@ -20,6 +20,98 @@ license: CC-BY-NC-SA-4.0
 | 理解企业 Agent 的完整部署架构与任务生命周期 | 20分钟 |
 | 实现具有持久化、异步执行和权限边界的 Agent 服务 | 35分钟 |
 | 掌握容器部署、上线验收、故障恢复与版本回滚 | 20分钟 |
+
+```widget
+<div class="d-row" style="align-items:center;"><p class="d-p"><strong>课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.14em">77 / 84</div></div>
+```
+
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W1</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W2</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W3</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W4</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W5</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W6</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W7</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W8</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W9</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W10</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon">✓</span>
+          </div>
+          <div class="d-caption">W11</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="text-align:center;">
+          <div class="d-box d-bar d-center" style="background:var(--d-track);width:100%;height:30px;border-radius:4px;text-align:center;">
+            <span class="d-icon" style="color:var(--d-t2);">○</span>
+          </div>
+          <div class="d-caption">W12</div>
+        </div>
+      </div></div>
+```
 91.67%，不代表作业完成率。
 
 ## 二、为什么 Agent 部署比普通 Web 服务复杂？
@@ -252,31 +344,41 @@ license: CC-BY-NC-SA-4.0
 
 ### 6.1 项目目录
 
-**enterprise-agent/**
+```widget
+<div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>enterprise-agent/</strong></p></div>
+```
 
-store.py
-数据库与任务队列
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-agent.py
-模型适配器与工具权限
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-api.py
-FastAPI 接口
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-worker.py
-任务执行进程
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-test_agent.py
-回归测试
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-requirements.txt
-Python 依赖
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-Dockerfile
-镜像构建
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-compose.yaml
-容器编排
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
 环境要求：
 
@@ -743,7 +845,9 @@ Agent 异步任务模拟器
 
 ---
 
-重置
+```widget
+<div class="d-row" style=""><button class="d-btn d-btn-block" type="button"  data-bsid="b1"></button><button class="d-btn d-btn-outline" type="button"  data-bsid="b2">重置</button></div>
+```
 
 ## 八、自动化测试
 
@@ -1106,29 +1210,37 @@ Agent 的 CI/CD 与普通软件最大的不同之一，是除了验证代码逻�
 
 Agent 发布版本清单
 
-应用镜像
-enterprise-agent:1.0.0
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
+```
 
-模型配置
-model-config-v3
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
+```
 
-系统提示词
-prompt-v12
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
+```
 
-工具 Schema
-tools-v4
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
+```
 
-数据库结构
-schema-v2
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
+```
 
-知识库索引
-index-v8
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
+```
 
-安全策略
-policy-v5
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
+```
 
-评测数据集
-eval-v6
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
+```
 
 示例版本清单。生产环境应记录各组件的不可变版本或摘要。
 
@@ -1259,51 +1371,44 @@ eval-v6
 
 ## 十七、第11周知识总结
 
-**架构分层**
-让不同组件承担明确职责
-
-Day71
-
----
-
-**任务队列与异步**
-解耦任务接收和执行
-
-Day72
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
+```
 
 ---
 
-**数据库与消息系统**
-保障状态持久化与消息传递
-
-Day73
-
----
-
-**Docker 部署**
-建立可复现的运行环境
-
-Day74
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
+```
 
 ---
 
-**CI/CD**
-建立自动化交付与发布门禁
-
-Day75
-
----
-
-**监控与告警**
-发现异常并定位故障
-
-Day76
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
+```
 
 ---
 
-**综合部署实践**
-将所有组件整合成服务
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
+```
 
-Day77
+---
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
+```
+
+---
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
+```
+
+---
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
+```
 
 至此，第11周课程正文全部推送完毕。

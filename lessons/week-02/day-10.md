@@ -3,15 +3,25 @@ lesson: 10
 week: 2
 day: 3
 title: "复杂任务的分步执行与边界控制"
-duration: "70 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 10 课：复杂任务的分步执行与边界控制
-学习难度
-**基础进阶**
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W2 · Day 3 · Prompt 与工具调用</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10 / 84 课</strong></p></div>
+```
 
-实践项目
-**多阶段工单流水线**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+    <div class="d-caption">预计学习时间</div>
+    <strong>70 分钟</strong>
+  </div><div class="d-grid-item">
+    <div class="d-caption">学习难度</div>
+    <strong>基础进阶</strong>
+  </div><div class="d-grid-item">
+    <div class="d-caption">实践项目</div>
+    <strong>多阶段工单流水线</strong>
+  </div></div>
+```
 
 前两节课，我们学习了如何编写结构化 Prompt，以及如何通过 Few-shot 示例帮助模型理解业务规则。
 
@@ -129,25 +139,21 @@ def process_ticket(ticket):
 
 可以从四个方面考虑。
 
-**01**
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
-**职责是否不同？**
-信息提取、业务决策和实际执行属于不同职责。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
-**02**
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
-**结果是否能够独立验证？**
-例如分类结果可以通过枚举值校验。
-
-**03**
-
-**是否存在明确依赖？**
-必须先知道故障类别，才能确定负责部门。
-
-**04**
-
-**是否存在不同的风险等级？**
-生成处理建议与执行服务器重启具有完全不同的风险。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
 不是拆分得越细越好。每增加一次模型调用，都可能增加延迟、成本和新的失败点。
 
@@ -384,35 +390,45 @@ $$
 
 在企业 AI 系统中，必须区分哪些事情适合交给模型，哪些事情应该由程序负责。
 
-**概率性模型**
-擅长理解与生成
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon">🧠</span>
+      <strong>概率性模型</strong>
+      <div class="d-caption">擅长理解与生成</div>
+      <hr class="d-divider"/>
 
----
+        <span style="font-size:.86em;"><span class="d-icon" style="color:#16a34a;">✓</span> 自然语言理解</span>
 
-自然语言理解
+        <span style="font-size:.86em;"><span class="d-icon" style="color:#16a34a;">✓</span> 语义分类</span>
 
-语义分类
+        <span style="font-size:.86em;"><span class="d-icon" style="color:#16a34a;">✓</span> 文本摘要</span>
 
-文本摘要
+        <span style="font-size:.86em;"><span class="d-icon" style="color:#16a34a;">✓</span> 信息提取</span>
 
-信息提取
+        <span style="font-size:.86em;"><span class="d-icon" style="color:#16a34a;">✓</span> 生成处理建议</span>
 
-生成处理建议
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon">💻</span>
+      <strong>确定性程序</strong>
+      <div class="d-caption">擅长规则与控制</div>
+      <hr class="d-divider"/>
 
-**确定性程序**
-擅长规则与控制
+        <span style="font-size:.86em;"><span class="d-icon" style="color:#16a34a;">✓</span> 权限验证</span>
 
----
+        <span style="font-size:.86em;"><span class="d-icon" style="color:#16a34a;">✓</span> 金额计算</span>
 
-权限验证
+        <span style="font-size:.86em;"><span class="d-icon" style="color:#16a34a;">✓</span> 业务规则</span>
 
-金额计算
+        <span style="font-size:.86em;"><span class="d-icon" style="color:#16a34a;">✓</span> 审批条件</span>
 
-业务规则
+        <span style="font-size:.86em;"><span class="d-icon" style="color:#16a34a;">✓</span> 状态变更与校验</span>
 
-审批条件
-
-状态变更与校验
+    </div>
+  </div></div>
+```
 
 例如，公司规定：
 
@@ -495,39 +511,39 @@ def calculate_priority(scope, interrupted):
 
 ### 阶段四：生成待审核工单
 
-**IT 运维工单**
-
-待人工审核
+```widget
+<div class="d-row" style="align-items:center;"><p class="d-p"><strong>IT 运维工单</strong></p><div style="flex:1;min-width:4px"></div><span class="d-badge">待人工审核</span></div>
+```
 
 ---
 
-故障类别
+```widget
+<div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;"></span></div>
+```
 
-网络故障
+```widget
+<div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;"></span></div>
+```
 
-影响范围
+```widget
+<div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;"></span></div>
+```
 
-财务部门
+```widget
+<div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;"></span></div>
+```
 
-业务影响
+```widget
+<div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;"></span></div>
+```
 
-业务中断
+```widget
+<div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;"></span></div>
+```
 
-优先级
-
-High
-
-负责部门
-
-网络运维组
-
-处理建议
-
-核查 VPN 服务及网络连通性
-
-执行状态
-
-未执行任何系统操作
+```widget
+<div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;"></span></div>
+```
 
 当前系统仅生成工单建议，不登录服务器、不执行网络配置修改、不重启 VPN 服务，也不绕过人工审批。
 
@@ -884,10 +900,9 @@ python3 day10/pipeline.py
 
 快速切换案例
 
-部门中断
-个人故障
-普通咨询
-信息不足
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><button class="d-btn d-btn-outline" type="button"  data-bsid="b1">部门中断</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b2">个人故障</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b3">普通咨询</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4">信息不足</button></div>
+```
 
 故障注入
 

@@ -7,6 +7,13 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 48 课：MCP 工具协议：让 Agent 标准化接入外部世界
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">第7周 · Day 6 · 工作流编排</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：70分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>48 / 84</strong></p></div>
+```
 57.14%，实际学习进度以作业和学习记录为准。
 
 上一节课，我们学习了多 Agent 协作，理解了不同 Agent 如何拆分任务、分配权限以及交换执行结果。
@@ -375,23 +382,49 @@ MCP 不负责决定任务如何拆分、Agent 如何规划、什么时候重试�
 
 结合前面课程学习的内容，可以将企业 Agent 系统划分为以下层次。
 
-**应用层**
-客服助手、经营分析助手、办公助手
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:36px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**Agent Runtime**
-规划、控制循环、状态、预算、人工审批
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-**模型接入层**
-LLM API、模型适配器、Function Calling
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:36px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**工具接入层**
-MCP Client、普通工具执行器
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-**业务适配层**
-MCP Server、API Adapter
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:36px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**基础业务系统**
-CRM、ERP、数据库、知识库
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:36px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:36px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:36px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 企业 Agent 的一种教学分层方式。实际系统中，模型调用与工具执行通常是 Runtime 管理的两个并列能力。
 
@@ -459,24 +492,21 @@ contract_review
 
 ### 5.4 三种能力如何选择？
 
-**Tools：执行能力**
-
-查询工单、计算金额、创建任务等操作。
-解决“可以做什么”的问题。
-
----
-
-**Resources：上下文数据**
-
-企业制度、技术文档、业务记录等信息。
-解决“可以读取什么”的问题。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:rgba(59,130,246,0.10);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔧</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Tools：执行能力</strong></p><div class="d-caption">查询工单、计算金额、创建任务等操作。</div><span style="font-size:.86em;">解决“可以做什么”的问题。</span></div></div>
+```
 
 ---
 
-**Prompts：可复用模板**
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:rgba(22,163,74,0.10);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🗄️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Resources：上下文数据</strong></p><div class="d-caption">企业制度、技术文档、业务记录等信息。</div><span style="font-size:.86em;">解决“可以读取什么”的问题。</span></div></div>
+```
 
-报告生成、分析任务、业务审查等模板。
-解决“如何组织交互”的问题。
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:rgba(139,92,246,0.10);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💬</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Prompts：可复用模板</strong></p><div class="d-caption">报告生成、分析任务、业务审查等模板。</div><span style="font-size:.86em;">解决“如何组织交互”的问题。</span></div></div>
+```
 
 需要注意，读取数据也可以通过 Tools 实现，并不是所有只读操作都必须定义成 Resources。
 
@@ -547,37 +577,37 @@ JSON-RPC 定义的是消息结构，但消息如何在进程或者网络之间�
 
 MCP 常见的标准传输方式包括 stdio 和 Streamable HTTP。
 
-**stdio**
-
-```svg
-<svg viewBox="0 0 150 145" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);">
+      <strong>stdio</strong>
+      <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client 进程</text>
+        <span style="">Client 进程</span>
         <path d="M45 41 V96 l-4 -5 m4 5 l4 -5 M105 96 V41 l-4 5 m4 -5 l4 5" stroke="#64748b" fill="none"></path>
-        <text x="30" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdin</text>
-        <text x="122" y="70" font-size="9" text-anchor="middle" fill="currentColor">stdout</text>
+        <span style="">stdin</span>
+        <span style="">stdout</span>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">Server 子进程</text>
+        <span style="">Server 子进程</span>
       </svg>
-```
-
-适合本地工具、IDE、CLI 和进程间通信。
-
-**Streamable HTTP**
-
-```svg
-<svg viewBox="0 0 150 145" width="100%">
+      <div class="d-caption">适合本地工具、IDE、CLI 和进程间通信。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);">
+      <strong>Streamable HTTP</strong>
+      <svg viewBox="0 0 150 145" width="100%">
         <rect x="15" y="5" width="120" height="36" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1"></rect>
-        <text x="75" y="27" font-size="11" text-anchor="middle" fill="currentColor">Client</text>
+        <span style="">Client</span>
         <path d="M75 41 V96" stroke="#64748b" stroke-dasharray="4 3"></path>
         <rect x="32" y="55" width="86" height="25" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"></rect>
-        <text x="75" y="71" font-size="10" text-anchor="middle" fill="currentColor">HTTP / SSE</text>
+        <span style="">HTTP / SSE</span>
         <rect x="15" y="96" width="120" height="36" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1"></rect>
-        <text x="75" y="118" font-size="11" text-anchor="middle" fill="currentColor">远程 Server</text>
+        <span style="">远程 Server</span>
       </svg>
+      <div class="d-caption">适合远程部署、企业共享服务和网络访问。</div>
+    </div>
+  </div></div>
 ```
-
-适合远程部署、企业共享服务和网络访问。
 
 stdio 模式下，客户端通常启动一个 Server 子进程，通过标准输入输出交换消息。
 
@@ -723,15 +753,23 @@ Host 可以将结果交给模型，模型再组织成自然语言回答。
 
 MCP 协议通信模拟器
 
-**Client 请求**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
+
+```widget
+<div class="d-row" style=""><p class="d-p"><strong>Client 请求</strong></p><div style="flex:1;min-width:4px"></div><button class="d-btn d-btn-ghost" type="button"  data-copy-text=""><span class="d-icon" style="font-size:0.9em;">⧉</span></button></div>
+```
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
+```
 
 **Server 响应**
 
-上一步
-
-/4
-
-下一步
+```widget
+<div class="d-row" style=""><button class="d-btn d-btn-outline" type="button"  data-bsid="b1">上一步</button><div style="flex:1;min-width:4px"></div><div class="d-caption">/4</div><div style="flex:1;min-width:4px"></div><button class="d-btn" type="button"  data-bsid="b2">下一步</button></div>
+```
 
 教学模拟器，不连接真实 MCP 服务。可在第四步修改工单编号，观察工具执行错误。
 
@@ -871,7 +909,9 @@ MCP 的标准化能力越强，企业就越需要重视安全问题。
 
 ---
 
-****
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"> </div></div></div>
+```
 
 这是简化的教学权限策略，并非生产环境完整 RBAC 实现。
 
@@ -894,7 +934,10 @@ MCP 的标准化能力越强，企业就越需要重视安全问题。
 | 传输方式 | stdio |
 | 业务数据 | Mock 工单 |
 | 协议基准 | MCP 2025-11-25 |
-包含 Client、Server、初始化、工具发现、工具调用及测试。
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/day48.py" target="_blank" rel="noopener">下载完整实践源码 day48.py</a></strong></p><div class="d-caption">包含 Client、Server、初始化、工具发现、工具调用及测试。</div></div></div>
+```
 
 ### 10.2 实验架构
 
@@ -1196,19 +1239,29 @@ python3 day48.py
 5 checks passed
 ```
 
-**本次实际运行测试**
+```widget
+<div class="d-row" style="align-items:center;"><p class="d-p"><strong>本次实际运行测试</strong></p><div style="flex:1;min-width:4px"></div><span class="d-badge">5/5 通过</span></div>
+```
 
-5/5 通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
-初始化协议版本检查
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
-工具发现检查
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
-正常工单查询
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
-不存在的工单处理
-
-未定义工具拒绝调用
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
+```
 
 ### 10.6 本实验与生产级 MCP 的差距
 
@@ -1241,17 +1294,17 @@ python3 day48.py
 
 ## 十二、每日作业
 
-第48课作业清单
-
-/5
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">第48课作业清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5</div></div>
+```
 
 提交作业自查记录
 
 ## 十三、课后自测
 
-MCP 基础知识测试
-
-/5 已答
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">MCP 基础知识测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5 已答</div></div>
+```
 
 提交并查看答案
 

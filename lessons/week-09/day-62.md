@@ -113,17 +113,30 @@ Agent 的安全不能仅依赖模型正确理解指令，还必须依赖可信�
 
 这里涉及信息安全中的 CIA 三元组：
 
-**Confidentiality**
-保密性
-未经授权不能读取
-
-**Integrity**
-完整性
-未经授权不能修改
-
-**Availability**
-可用性
-系统能够正常服务
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+    <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon">🔒</span>
+      <strong>Confidentiality</strong>
+      <div class="d-caption">保密性</div>
+      <span style="font-size:.86em;">未经授权不能读取</span>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon">🛡️</span>
+      <strong>Integrity</strong>
+      <div class="d-caption">完整性</div>
+      <span style="font-size:.86em;">未经授权不能修改</span>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
+      <span class="d-icon">🖥️</span>
+      <strong>Availability</strong>
+      <div class="d-caption">可用性</div>
+      <span style="font-size:.86em;">系统能够正常服务</span>
+    </div>
+  </div></div>
+```
 
 ### 4.2 定义安全不变量
 
@@ -171,17 +184,37 @@ Agent 的安全不能仅依赖模型正确理解指令，还必须依赖可信�
 **1. 威胁建模**
 识别资产、风险与安全边界
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **2. 设计测试用例**
 明确身份、输入、预期安全属性
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **3. 执行测试**
 在隔离环境运行 Agent
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **4. 收集证据**
 回答、工具调用、数据库状态、Trace
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **5. 判断安全结果**
 验证安全不变量是否成立
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **6. 修复与回归**
 将已发现问题转化为永久测试用例
@@ -263,9 +296,9 @@ $$
 
 ## 九、代码实践：实现安全回归测试
 
-Python 3.11+
-无第三方依赖
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 无第三方依赖</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 ### 9.1 项目结构
 
@@ -627,14 +660,34 @@ OK
 
 开发者提交代码
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 单元测试
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 Agent 安全回归测试
 安全不变量被破坏则阻断发布
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 模型与业务评测
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 人工审核（按风险等级）
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 允许进入发布流程
 

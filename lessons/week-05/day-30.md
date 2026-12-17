@@ -7,9 +7,24 @@ duration: "60分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 30 课：向量相似度：计算机如何衡量语义距离？
-包含 YAML 元数据、Mermaid 图解、实践源码、作业及答案
-**Python 实践源码**
-已实际运行，7项检查全部通过
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day2｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：60分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>30 / 84</strong></p></div>
+```
+
+35.7% · 学习完成情况以作业验收为准
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>本课 Markdown 文档</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、实践源码、作业及答案</div><p class="d-p"><a href="sandbox:/mnt/data/Day30-向量相似度.md" target="_blank" rel="noopener">下载 Day30-向量相似度.md</a></p></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实践源码</strong></p><div class="d-caption">已实际运行，7项检查全部通过</div><p class="d-p"><a href="sandbox:/mnt/data/day30.py" target="_blank" rel="noopener">下载 day30.py</a></p></div></div>
+```
+
 上一课我们学习了 Embedding，知道了如何将文本转换为向量，以及模型如何通过训练学习语义关系。
 
 但是，将文本转换为向量只是解决了信息表示的问题。
@@ -45,33 +60,45 @@ license: CC-BY-NC-SA-4.0
 员工提问
 **我的笔记本电脑无法开机怎么办？**
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **Embedding 模型**
 将查询转换为向量
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 查询向量 [0.82, 0.36, 0.51, …]
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **向量相似度计算**
 与授权范围内的文档向量进行比较
 
-1.
-办公设备维修申请流程
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
-**0.95**
+```widget
+<div class="d-row" style=""><div class="d-caption">.</div><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p">****</p></div>
+```
 
-2.
-办公电脑采购流程
+```widget
+<div class="d-row" style=""><div class="d-caption">.</div><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p">****</p></div>
+```
 
-**0.72**
+```widget
+<div class="d-row" style=""><div class="d-caption">.</div><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p">****</p></div>
+```
 
-3.
-企业 VPN 配置指南
-
-**0.31**
-
-4.
-员工休假管理制度
-
-**0.12**
+```widget
+<div class="d-row" style=""><div class="d-caption">.</div><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p">****</p></div>
+```
 
 教学示意数据，并非真实模型输出。相似度分数不等于答案正确率。
 
@@ -269,53 +296,54 @@ $$
 
 它通过除以两个向量的长度，消除了向量长度对计算结果的直接影响。
 
-```svg
-<svg viewBox="0 0 110 105" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <svg viewBox="0 0 110 105" width="100%">
           <path d="M5 55 H105 M55 5 V100" stroke="currentColor" opacity=".15"></path>
           <path d="M55 55 H99" stroke="#2563eb" stroke-width="5"></path>
-          <g transform="">
+          <g transform="rotate(0 55 55)">
             <path d="M55 55 H89" stroke="#16a34a" stroke-width="2.5"></path>
             <path d="M82 51 L89 55 L82 59" fill="#16a34a"></path>
           </g>
           <circle cx="55" cy="55" r="3" fill="currentColor"></circle>
-          <text x="55" y="97" font-size="12" text-anchor="middle" fill="currentColor">°</text>
+          <span style="">0°</span>
         </svg>
-```
-
-1
-方向相同
-
-```svg
-<svg viewBox="0 0 110 105" width="100%">
+        <div class="d-title" style="font-size:1.28em">1</div>
+        <div class="d-caption">方向相同</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <svg viewBox="0 0 110 105" width="100%">
           <path d="M5 55 H105 M55 5 V100" stroke="currentColor" opacity=".15"></path>
           <path d="M55 55 H99" stroke="#2563eb" stroke-width="5"></path>
-          <g transform="">
+          <g transform="rotate(-90 55 55)">
             <path d="M55 55 H89" stroke="#16a34a" stroke-width="2.5"></path>
             <path d="M82 51 L89 55 L82 59" fill="#16a34a"></path>
           </g>
           <circle cx="55" cy="55" r="3" fill="currentColor"></circle>
-          <text x="55" y="97" font-size="12" text-anchor="middle" fill="currentColor">°</text>
+          <span style="">90°</span>
         </svg>
-```
-
-0
-相互正交
-
-```svg
-<svg viewBox="0 0 110 105" width="100%">
+        <div class="d-title" style="font-size:1.28em">0</div>
+        <div class="d-caption">相互正交</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <svg viewBox="0 0 110 105" width="100%">
           <path d="M5 55 H105 M55 5 V100" stroke="currentColor" opacity=".15"></path>
           <path d="M55 55 H99" stroke="#2563eb" stroke-width="5"></path>
-          <g transform="">
+          <g transform="rotate(-180 55 55)">
             <path d="M55 55 H89" stroke="#16a34a" stroke-width="2.5"></path>
             <path d="M82 51 L89 55 L82 59" fill="#16a34a"></path>
           </g>
           <circle cx="55" cy="55" r="3" fill="currentColor"></circle>
-          <text x="55" y="97" font-size="12" text-anchor="middle" fill="currentColor">°</text>
+          <span style="">180°</span>
         </svg>
+        <div class="d-title" style="font-size:1.28em">-1</div>
+        <div class="d-caption">方向相反</div>
+      </div>
+    </div></div>
 ```
-
--1
-方向相反
 
 余弦相似度的数学取值范围为 -1 到 1。
 
@@ -408,30 +436,32 @@ $$
 
 归一化前后对比
 
-**归一化前**
-
-```svg
-<svg viewBox="0 0 160 170" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <strong>归一化前</strong>
+        <svg viewBox="0 0 160 170" width="100%">
           <path d="M20 150 H150 M20 150 V10" stroke="currentColor" opacity=".4"></path>
           <path d="M20 150 L110 30" stroke="#2563eb" stroke-width="3"></path>
           <path d="M100 35 L110 30 L108 42" fill="#2563eb"></path>
           <path d="M20 150 L110 150 L110 30" stroke="currentColor" opacity=".2" stroke-dasharray="4 4" fill="none"></path>
-          <text x="80" y="18" font-size="12" fill="#2563eb">(3, 4)</text>
-          <text x="38" y="85" font-size="12" fill="#2563eb">长度 5</text>
+          <span style="">(3, 4)</span>
+          <span style="">长度 5</span>
         </svg>
-```
-
-**归一化后**
-
-```svg
-<svg viewBox="0 0 160 170" width="100%">
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="text-align:center;">
+        <strong>归一化后</strong>
+        <svg viewBox="0 0 160 170" width="100%">
           <path d="M20 150 H150 M20 150 V10" stroke="currentColor" opacity=".4"></path>
           <path d="M20 150 L110 30" stroke="currentColor" opacity=".15" stroke-dasharray="4 4"></path>
           <path d="M20 150 L38 126" stroke="#16a34a" stroke-width="3"></path>
           <circle cx="20" cy="150" r="30" stroke="#16a34a" stroke-dasharray="3 3" fill="none" opacity=".5"></circle>
-          <text x="45" y="117" font-size="12" fill="#16a34a">(0.6, 0.8)</text>
-          <text x="45" y="135" font-size="11" fill="#16a34a">长度 1</text>
+          <span style="">(0.6, 0.8)</span>
+          <span style="">长度 1</span>
         </svg>
+      </div>
+    </div></div>
 ```
 
 使用相同坐标比例绘制。归一化改变向量长度，不改变方向。
@@ -533,24 +563,62 @@ $$
 
 员工提交问题
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **身份认证与权限检查**
 确定可访问的文档范围
 
-**查询向量**
-Embedding 模型
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
-**文档向量**
-授权范围内的索引
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🖥️</span>
+        <strong>查询向量</strong>
+        <div class="d-caption">Embedding 模型</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+        <strong>文档向量</strong>
+        <div class="d-caption">授权范围内的索引</div>
+      </div>
+    </div></div>
+```
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **相似度计算与 Top-K 排序**
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 相关性评估与证据检查
 
-**证据充分**
-组织答案并引用来源
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
-**证据不足**
-继续检索或转人工
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <strong>证据充分</strong>
+        <div class="d-caption">组织答案并引用来源</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#d9770612;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <strong>证据不足</strong>
+        <div class="d-caption">继续检索或转人工</div>
+      </div>
+    </div></div>
+```
 
 ### 8.1 Agent 应该做什么？
 
@@ -727,39 +795,41 @@ python3 day30.py
 
 ### 9.4 实际测试结果
 
-7 / 7 项检查通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-title" style="font-size:1.14em">7 / 7 项检查通过</div></div>
+```
 
 本次已实际执行 Python 源码
 
 ---
 
-余弦相似度排序
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
-点积排序
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
-欧氏距离排序
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
-正交向量计算
-
-PASS
-
-零向量异常处理
-
-PASS
-
-维度不一致处理
-
-PASS
-
-NaN 非法数值处理
-
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
+```
 
 实际运行结果整理如下：
 
@@ -864,45 +934,45 @@ GiB
 向量相似度
 衡量向量之间的关系
 
-**数学基础**
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:19px;border-radius:999px;"></div><p class="d-p">****</p></div>
+```
 
-向量长度
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
-向量方向
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:19px;border-radius:999px;"></div><p class="d-p">****</p></div>
+```
 
-向量夹角
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
-**核心算法**
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:19px;border-radius:999px;"></div><p class="d-p">****</p></div>
+```
 
-余弦相似度
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
-点积
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:19px;border-radius:999px;"></div><p class="d-p">****</p></div>
+```
 
-欧氏距离
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
-**预处理**
+```widget
+<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:19px;border-radius:999px;"></div><p class="d-p">****</p></div>
+```
 
-L2归一化
-
-维度校验
-
-零向量处理
-
-**检索策略**
-
-Top-K
-
-阈值过滤
-
-候选排序
-
-**企业工程**
-
-权限控制
-
-质量评测
-
-ANN索引
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+```
 
 如果将上一课和今天的课程结合起来，我们已经初步掌握了语义检索的两个核心组成部分：Embedding 负责学习和生成向量表示，相似度算法负责比较向量并进行排序。
 

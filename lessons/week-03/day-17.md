@@ -7,6 +7,9 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 17 课：深入理解 Agent Loop：智能体控制循环
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>17 / 84</strong></p></div>
+```
 上一课，我们学习了 Workflow 与 Agent 的区别，知道了 Agent 可以根据目标和环境反馈动态决定下一步行动。
 
 那么，这种动态决策究竟是怎么实现的？为什么普通的大模型只能回答问题，而 Claude Code、Codex 等智能体却可以不断读取文件、修改代码、执行测试，并根据测试结果继续修复问题？
@@ -687,52 +690,45 @@ def run_agent(
 
 ### 7.6 逐段理解这段代码
 
-01
-
-**读取状态并请求决策**
-将当前状态的副本交给 policy，避免决策模块直接修改原始状态。
-
----
-
-02
-
-**检查是否结束**
-允许模型提出结束任务的建议。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
 ---
 
-03
-
-**验证行动与权限**
-拒绝非法行动类型及未注册工具。
-
----
-
-04
-
-**检查剩余预算**
-即使模型要求继续执行，也不能突破工具调用上限。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
 ---
 
-05
-
-**执行工具**
-由 Runtime 调用注册函数，并捕获执行异常。
-
----
-
-06
-
-**更新状态**
-将工具结果保存为下一轮决策的输入。
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
 ---
 
-07
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
-**进入下一轮或终止**
-达到最大决策轮数后强制结束。
+---
+
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
+
+---
+
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
+
+---
+
+```widget
+<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+```
 
 这里有一个值得注意的设计：即使工具预算已经耗尽，我们仍然允许模型在剩余决策轮数内提出 `finish` 行动，但不允许再调用工具。
 
@@ -1017,35 +1013,45 @@ Agent Loop 是更广泛的运行机制，可以支持不同的决策策略。
 
 Agent Runtime 能力建设路线
 
-**基础控制循环**
-本课代码覆盖
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**工具白名单与调用预算**
-本课代码覆盖
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**基础状态与 Trace**
-本课代码覆盖
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**完整状态机**
-第18课
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**工具参数 Schema 校验**
-第19课
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**失败重试与终止策略**
-第20课
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**状态持久化与任务恢复**
-后续课程
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**身份认证与租户隔离**
-第8周
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**安全沙箱与攻击防御**
-第9周
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**评测与生产部署**
-第10—12周
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 覆盖表示本课示例涉及该能力，不代表已通过生产级验收。
 
@@ -1151,7 +1157,9 @@ Agent Runtime 能力建设路线
 
 ## 十六、课后自测
 
-第17课知识测试/5
+```widget
+<div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第17课知识测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5</div></div>
+```
 
 提交并查看答案解析
 

@@ -7,6 +7,14 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 15 课：什么才是真正的 AI Agent？
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-badge">W3 · Day1</span><div class="d-caption">预计学习时间：65分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>15 / 84（17.9%）</strong></p></div>
+```
+
 从今天开始，我们正式进入 AI Agent 的核心知识体系。
 
 前两周学习的大语言模型、Prompt、结构化输出、工具调用，其实都是构建 Agent 的基础组件。
@@ -40,27 +48,27 @@ license: CC-BY-NC-SA-4.0
 
 不同类型的 AI 系统会如何处理这个需求？
 
-**普通大模型**
-根据已有知识告诉你应该检查 CPU、内存、数据库连接池和慢查询。
-提供排查建议，但没有实际排查。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">💬</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>普通大模型</strong></p><span style="font-size:.86em;">根据已有知识告诉你应该检查 CPU、内存、数据库连接池和慢查询。</span><div class="d-caption">提供排查建议，但没有实际排查。</div></div></div>
+```
 
 ---
 
-**工具调用助理**
-调用监控 API，获取订单服务的 CPU 使用率。
-执行具体操作，但不一定会主动继续排查。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">🔧</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>工具调用助理</strong></p><span style="font-size:.86em;">调用监控 API，获取订单服务的 CPU 使用率。</span><div class="d-caption">执行具体操作，但不一定会主动继续排查。</div></div></div>
+```
 
 ---
 
-**固定工作流**
-按照预先编写的流程，依次查询 CPU、内存、数据库和日志，再生成报告。
-执行路径主要由开发人员预先定义。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">🔀</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>固定工作流</strong></p><span style="font-size:.86em;">按照预先编写的流程，依次查询 CPU、内存、数据库和日志，再生成报告。</span><div class="d-caption">执行路径主要由开发人员预先定义。</div></div></div>
+```
 
 ---
 
-**自主 Agent**
-先检查监控，根据异常指标决定下一步排查方向；发现数据库异常后继续查询慢 SQL，收集证据，最后生成报告。
-根据目标、环境和执行结果动态决定后续行动。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-theme-dark d-dot d-center" style="background:#0d9488;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">🧠</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>自主 Agent</strong></p><span style="font-size:.86em;">先检查监控，根据异常指标决定下一步排查方向；发现数据库异常后继续查询慢 SQL，收集证据，最后生成报告。</span><div class="d-caption">根据目标、环境和执行结果动态决定后续行动。</div></div></div>
+```
 
 这四类系统之间的主要区别，不是使用的大模型有多强，而是**系统如何控制任务的执行过程**。
 
@@ -231,27 +239,27 @@ Agent 可以利用这些信息判断，下一步更值得检查数据库，而�
 
 不同的行动具有不同的风险等级。
 
-**只读查询**
-
-较低风险
+```widget
+<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;"></span></div>
+```
 
 查询天气、知识库、监控数据
 
-**创建业务记录**
-
-需要权限校验
+```widget
+<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;"></span></div>
+```
 
 创建工单、保存报告
 
-**修改业务状态**
-
-通常需要审批
+```widget
+<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;"></span></div>
+```
 
 修改订单、调整生产配置
 
-**高影响操作**
-
-严格控制
+```widget
+<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;"></span></div>
+```
 
 付款、删除数据、生产环境变更
 
@@ -486,7 +494,9 @@ Agent 的价值主要体现在任务执行路径难以提前完全确定的场�
 
 我们将使用规则模拟决策模块，重点理解 Agent 的系统结构。它是一个教学用的规则型智能体原型，而不是具备通用语言理解能力的 LLM Agent。
 
-Python 3.11+ · 标准库 · 无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><div class="d-caption">Python 3.11+ · 标准库 · 无需 API Key</div></div>
+```
 
 ### 8.1 创建项目
 
@@ -795,41 +805,53 @@ python3 -m unittest -v test_agent.py
 
 ## 十、距离企业级 Agent 还有多远？
 
-任务目标
-原型已包含
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-状态感知
-原型已包含
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-动态行动选择
-原型已包含
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-工具注册表
-原型已包含
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-执行步数限制
-原型已包含
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-基础执行记录
-原型已包含
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-真实 LLM 决策
-后续学习
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-持久化状态与记忆
-后续学习
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-用户身份认证与 RBAC
-后续学习
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-人工审批与恢复执行
-后续学习
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-生产级评测与监控
-后续学习
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
-成本预算与部署
-后续学习
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+```
 
 不必急着一次性实现所有功能。后续十周的课程，就是将这个最小原型逐步演进成可供企业使用的 Agent 系统。
 
@@ -872,9 +894,9 @@ python3 -m unittest -v test_agent.py
 
 ## 十四、课后自测
 
-第15课知识测试
-
-/5
+```widget
+<div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第15课知识测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5</div></div>
+```
 
 提交并查看答案解析
 

@@ -7,6 +7,12 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 39 课：会话状态：Agent 如何知道自己执行到了哪一步？
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>39 / 84</strong></p></div>
+```
+
+46.43% · 课程推送进度不代表实际学习完成度
+
 上一课，我们学习了上下文压缩，解决了 Agent 长时间执行任务时上下文不断膨胀的问题。
 
 今天，我们来解决另一个更加重要的工程问题：假设 Agent 正在执行一项包含20个步骤的任务，执行到第12步时，服务器突然重启了。重新启动之后，Agent 怎么知道前11步已经完成？怎么判断第12步是否需要重新执行？如何避免重复操作？
@@ -85,29 +91,38 @@ Agent 也需要类似的机制。但 Agent 的复杂之处在于，它的执行�
 
 ### 2.2 无状态 Agent 与有状态 Agent
 
-**无状态 Agent**
-用户请求 A
-
-模型处理
-
-返回结果
-
----
-
-用户请求 B
-
-重新处理
-服务端不维护前一次任务状态；客户端仍可重新提供历史。
-
-**有状态 Agent**
-用户请求 A
-
-Agent Runtime
-
-持久化状态
-
-继续执行请求 B
-根据已保存的任务状态恢复工作。
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>无状态 Agent</strong>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求 A</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">模型处理</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">返回结果</div>
+      <hr class="d-divider"/>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求 B</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">重新处理</div>
+      <div class="d-caption">服务端不维护前一次任务状态；客户端仍可重新提供历史。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>有状态 Agent</strong>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求 A</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">Agent Runtime</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↕️</span></div>
+      <div class="d-box d-border d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <span class="d-icon" style="color:#16a34a;">🗄️</span>
+        持久化状态
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↕️</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">继续执行请求 B</div>
+      <div class="d-caption">根据已保存的任务状态恢复工作。</div>
+    </div>
+  </div></div>
+```
 
 大语言模型的一次推理通常不会自动维护你的企业业务状态。即使模型服务商提供会话管理能力，你自己的业务系统仍然需要管理任务执行状态。
 
@@ -315,9 +330,17 @@ Checkpoint 是任务执行过程中某个时刻的可恢复状态记录。
 
 当前任务状态
 
+```widget
+<div class="d-row" style="flex-wrap:wrap;"></div>
+```
+
 ---
 
 状态转换历史
+
+```widget
+<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"></div>
+```
 
 重新实验
 
@@ -359,31 +382,49 @@ task_state = {
 
 状态持久化有两种具有代表性的设计思路。
 
-**状态快照 Snapshot**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>状态快照 Snapshot</strong>
 
-状态 V1
-已创建
+        <div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">状态 V1</span>
+          <div class="d-caption">已创建</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-状态 V2
-已完成步骤1
+        <div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">状态 V2</span>
+          <div class="d-caption">已完成步骤1</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-状态 V3
-已完成步骤2
+        <div class="d-box" style="background:#16a34a15;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">状态 V3</span>
+          <div class="d-caption">已完成步骤2</div>
+        </div>
 
-读取最新快照即可获得当前状态。
+      <div class="d-caption">读取最新快照即可获得当前状态。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>事件溯源 Event Sourcing</strong>
 
-**事件溯源 Event Sourcing**
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">TaskCreated</span></div>
 
-TaskCreated
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Step1Completed</span></div>
 
-Step1Completed
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Step2Completed</span></div>
 
-Step2Completed
-
-**重放事件**
-重建当前状态
-
-事件序列作为状态的权威记录。
+      <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+      <div class="d-box d-center" style="background:#3b82f615;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <strong>重放事件</strong>
+        <div class="d-caption">重建当前状态</div>
+      </div>
+      <div class="d-caption">事件序列作为状态的权威记录。</div>
+    </div>
+  </div></div>
+```
 
 Snapshot 实现简单，读取效率高。Event Sourcing 能够提供更完整的历史记录，但需要处理事件版本、重放逻辑和一致性问题。
 
@@ -461,19 +502,31 @@ refund:order-10086:request-001
 
 - 模拟支付系统支持稳定幂等键
 
-实际累计退款金额
-¥
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">实际累计退款金额</div>
+      <div class="d-title" style="font-size:1.55em">¥</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">业务操作目标</div>
+      <div class="d-title" style="font-size:1.55em">¥500</div>
+    </div></div>
+```
 
-业务操作目标
-¥500
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><span style=""></span></div>
+```
 
-发起退款请求
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><span style=""></span></div>
+```
 
-退款成功后服务器崩溃
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><span style=""></span></div>
+```
 
-服务器重启并恢复任务
-
-重新执行同一退款操作
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><span style=""></span></div>
+```
 
 重置实验
 教学模拟，不涉及真实支付操作。
@@ -1107,8 +1160,16 @@ OK
 事务一
 领取任务、记录执行权、提交事务
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 事务之外
 调用模型或外部工具
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 事务二
 校验执行权、保存结果、推进状态
@@ -1164,41 +1225,65 @@ WHERE task_id = ?
 
 ## 14. 常见错误与工程风险
 
-**把聊天历史当成任务状态**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
+```
 
 模型可能错误地认为某个步骤已经完成。
 
-使用经过验证的工具结果更新任务状态。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+```
 
-**只在任务结束时保存状态**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
+```
 
 长任务中断后需要重新执行全部步骤。
 
-在具有恢复价值的步骤边界保存检查点。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+```
 
-**认为数据库事务可以保护外部 API**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
+```
 
 本地事务回滚并不会撤销已经发生的外部退款。
 
-使用下游幂等机制、结果查询和必要的人工确认。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+```
 
-**重试时生成新的幂等键**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
+```
 
 下游服务可能将重试识别为新的业务操作。
 
-对同一逻辑操作复用稳定的幂等键。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+```
 
-**让模型任意修改任务状态**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
+```
 
 模型可能跳过审批、伪造完成状态。
 
-由 Runtime 校验状态转换和执行权限。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+```
 
-**多个 Worker 无协调地执行任务**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
+```
 
 可能出现状态覆盖或重复副作用。
 
-结合任务领取、租约、版本控制及业务幂等。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+```
 
 ---
 
@@ -1259,53 +1344,129 @@ WHERE task_id = ?
   </svg>
 ```
 
-**核心概念**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **核心概念**
 
-Session / Thread
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">Session / Thread</span>
+            </div>
 
-Turn / Run
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">Turn / Run</span>
+            </div>
 
-Task State / Checkpoint
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">Task State / Checkpoint</span>
+            </div>
 
-**状态模型**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **状态模型**
 
-状态机
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">状态机</span>
+            </div>
 
-合法状态转换
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">合法状态转换</span>
+            </div>
 
-终止状态保护
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">终止状态保护</span>
+            </div>
 
-**持久化机制**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **持久化机制**
 
-状态快照
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">状态快照</span>
+            </div>
 
-事件溯源
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">事件溯源</span>
+            </div>
 
-数据库事务
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">数据库事务</span>
+            </div>
 
-**故障恢复**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **故障恢复**
 
-检查点
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">检查点</span>
+            </div>
 
-断点续跑
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">断点续跑</span>
+            </div>
 
-事务回滚
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">事务回滚</span>
+            </div>
 
-**一致性保护**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **一致性保护**
 
-幂等键
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">幂等键</span>
+            </div>
 
-乐观锁
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">乐观锁</span>
+            </div>
 
-Worker 执行协调
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">Worker 执行协调</span>
+            </div>
 
-**企业安全**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **企业安全**
 
-权威业务状态
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">权威业务状态</span>
+            </div>
 
-权限与审批
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">权限与审批</span>
+            </div>
 
-审计与追踪
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">审计与追踪</span>
+            </div>
+
+        </div>
+      </div></div>
+```
 
 本课最重要的三个认知：
 

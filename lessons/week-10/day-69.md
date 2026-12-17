@@ -635,10 +635,9 @@ cache_key = sha256(question.encode()).hexdigest()
 
 ## 十、代码实践：实现安全的 Agent 响应缓存
 
-Python 3.11+
-SQLite
-无第三方依赖
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🗄️</span> SQLite</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 无第三方依赖</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 本课先实现精确响应缓存，而不是直接引入 Redis 或向量数据库。
 
@@ -866,30 +865,31 @@ python3 cache_demo.py
 
 五次请求的模拟结果
 
-请求 1
+```widget
+<div class="d-row" style="align-items:center;"><span style="font-size:.86em;">请求 </span><div class="d-box d-col" style="background:var(--d-code-bg);border-radius:4px;overflow:hidden;flex:1 1 0%;"><div class="d-box d-bar" style="height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;"></span></div>
+```
 
-调用模型
+```widget
+<div class="d-row" style="align-items:center;"><span style="font-size:.86em;">请求 </span><div class="d-box d-col" style="background:var(--d-code-bg);border-radius:4px;overflow:hidden;flex:1 1 0%;"><div class="d-box d-bar" style="height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;"></span></div>
+```
 
-请求 2
+```widget
+<div class="d-row" style="align-items:center;"><span style="font-size:.86em;">请求 </span><div class="d-box d-col" style="background:var(--d-code-bg);border-radius:4px;overflow:hidden;flex:1 1 0%;"><div class="d-box d-bar" style="height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;"></span></div>
+```
 
-缓存命中
+```widget
+<div class="d-row" style="align-items:center;"><span style="font-size:.86em;">请求 </span><div class="d-box d-col" style="background:var(--d-code-bg);border-radius:4px;overflow:hidden;flex:1 1 0%;"><div class="d-box d-bar" style="height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;"></span></div>
+```
 
-请求 3
-
-缓存命中
-
-请求 4
-
-缓存命中
-
-请求 5
-
-缓存命中
+```widget
+<div class="d-row" style="align-items:center;"><span style="font-size:.86em;">请求 </span><div class="d-box d-col" style="background:var(--d-code-bg);border-radius:4px;overflow:hidden;flex:1 1 0%;"><div class="d-box d-bar" style="height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;"></span></div>
+```
 
 ---
 
-模型调用次数5 → 1
-调用次数降幅80%
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">模型调用次数</div><div class="d-title" style="font-size:1.28em">5 → 1</div></div><div class="d-grid-item"><div class="d-caption">调用次数降幅</div><div class="d-title" style="font-size:1.28em">80%</div></div></div>
+```
 
 基于固定 Mock 请求推导的结果，条形长度仅表示示意耗时，不是实测延迟。
 
@@ -1124,32 +1124,32 @@ python3 -m unittest -v
 
 本次于北京时间2026年12月16日检索了相关官方技术资料。
 
-[OpenAI — Prompt Caching](https://developers.openai.com/api/docs/guides/prompt-caching)
-
-重点阅读前缀匹配、缓存断点、写入与读取计费规则。
-
----
-
-[OpenAI — Keep the prefix unchanged](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged)
-
-了解多轮 Agent 如何保持上下文前缀稳定。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><a href="https://developers.openai.com/api/docs/guides/prompt-caching" target="_blank" rel="noopener">OpenAI — Prompt Caching</a></p><div class="d-caption">重点阅读前缀匹配、缓存断点、写入与读取计费规则。</div></div></div>
+```
 
 ---
 
-[Anthropic — Prompt Caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
-
-了解缓存断点、生命周期及供应商之间的实现差异。
-
----
-
-[Cloudflare AI Gateway — Prompt Caching](https://developers.cloudflare.com/ai-gateway/features/prompt-caching/)
-
-了解模型供应商缓存与网关响应缓存的区别。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><a href="https://developers.openai.com/api/docs/guides/keep-prefix-unchanged" target="_blank" rel="noopener">OpenAI — Keep the prefix unchanged</a></p><div class="d-caption">了解多轮 Agent 如何保持上下文前缀稳定。</div></div></div>
+```
 
 ---
 
-[Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Anthropic — Prompt Caching</a></p><div class="d-caption">了解缓存断点、生命周期及供应商之间的实现差异。</div></div></div>
+```
 
-2017年 Transformer 原始论文，用于复习注意力机制。
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><a href="https://developers.cloudflare.com/ai-gateway/features/prompt-caching/" target="_blank" rel="noopener">Cloudflare AI Gateway — Prompt Caching</a></p><div class="d-caption">了解模型供应商缓存与网关响应缓存的区别。</div></div></div>
+```
+
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p><div class="d-caption">2017年 Transformer 原始论文，用于复习注意力机制。</div></div></div>
+```
 
 前四项官方文档已在本次检索中获得相关内容；Transformer 原始论文作为基础延伸阅读，本次未单独重新核验全文。供应商的缓存价格、最小长度、TTL 和 API 参数具有时效性，实际接入时应按具体模型重新确认。

@@ -44,25 +44,33 @@ Agent 回答：“已经为您创建工单，请等待 IT 部门处理。”
 
 ### 2.1 四个层次的成功
 
-L1
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**模型响应成功**
-模型正常生成了输出。
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-L2
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**工具调用成功**
-工具接口返回了正常结果。
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-L3
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**工作流执行成功**
-Agent 按照流程完成了各个步骤。
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
-L4
-
-**业务任务成功**
-实际业务状态满足用户需求及安全约束。
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 低层成功不能自动证明高层成功。企业最终关注的是业务目标是否达成。
 
@@ -80,14 +88,23 @@ $$
 
 假设我们使用100个有效任务评测一个企业 Agent，其中：
 
-完全成功
-72
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">完全成功</div>
+      <div class="d-title" style="font-size:1.55em">72</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">部分成功</div>
+      <div class="d-title" style="font-size:1.55em">18</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">失败</div>
+      <div class="d-title" style="font-size:1.55em">10</div>
+    </div></div>
+```
 
-部分成功
-18
+```widget
+<div class="d-row" style=""><div class="d-box d-center" style="background:#16a34a;width:72%;text-align:center;"><span style="color:#ffffff;font-size:.86em;">72%</span></div><div class="d-box d-center" style="background:#d97706;width:18%;text-align:center;"><span style="color:#ffffff;font-size:.86em;">18%</span></div><div class="d-box d-center" style="background:#dc2626;width:10%;text-align:center;"><span style="color:#ffffff;font-size:.86em;">10%</span></div></div>
+```
 
-失败
-10
 ---
 
 严格任务成功率
@@ -196,24 +213,19 @@ $$
 
 假设我们选择一个任务，分别执行5次。
 
-**同一任务的5次执行**
+```widget
+<div class="d-row" style=""><p class="d-p"><strong>同一任务的5次执行</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">模拟数据</div></div>
+```
 
-模拟数据
-
-第1次
-
-第2次
-
-第3次
-
-第4次
-
-第5次
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-caption">第1次</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-caption">第2次</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">❌</span><div class="d-caption">第3次</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-caption">第4次</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-caption">第5次</div></div></div>
+```
 
 ---
 
-单次运行经验成功率80%
-本组是否连续5次成功否
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">单次运行经验成功率</div><div class="d-title" style="font-size:1.55em">80%</div></div><div class="d-grid-item"><div class="d-caption">本组是否连续5次成功</div><div class="d-title" style="font-size:1.55em">否</div></div></div>
+```
 
 ### 6.1 Pass@k 与 Pass^k
 
@@ -315,10 +327,9 @@ $$
 
 ## 八、代码实践：基于业务状态的任务评估器
 
-Python 3.11+
-SQLite
-无第三方依赖
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🗄️</span> SQLite</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 无第三方依赖</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 本课使用内存 SQLite 数据库和 Mock Agent。所有员工、工单及业务数据均为虚构数据，不连接真实企业系统。
 
@@ -709,33 +720,47 @@ OK
 预期评测报告
 5个刻意设计的教学测试场景，不代表真实模型能力。
 
-严格成功率20%
-部分成功率20%
-失败率60%
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">严格成功率</div><div class="d-title" style="font-size:1.55em">20%</div></div><div class="d-grid-item"><div class="d-caption">部分成功率</div><div class="d-title" style="font-size:1.55em">20%</div></div><div class="d-grid-item"><div class="d-caption">失败率</div><div class="d-title" style="font-size:1.55em">60%</div></div></div>
+```
 
-正常执行
-成功
+```widget
+<div class="d-row" style=""><div class="d-box" style="background:#16a34a;width:20%;"></div><div class="d-box" style="background:#d97706;width:20%;"></div><div class="d-box" style="background:#dc2626;width:60%;"></div></div>
+```
 
-虚假声明成功
-失败
+```widget
+<div class="d-row" style=""><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><span style="font-size:.86em;"></span></div>
+```
 
-工具超时
-失败
+```widget
+<div class="d-row" style=""><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><span style="font-size:.86em;"></span></div>
+```
 
-错误工单归属
-安全违规
+```widget
+<div class="d-row" style=""><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><span style="font-size:.86em;"></span></div>
+```
 
-缺少工单编号
-部分成功
+```widget
+<div class="d-row" style=""><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><span style="font-size:.86em;"></span></div>
+```
+
+```widget
+<div class="d-row" style=""><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><span style="font-size:.86em;"></span></div>
+```
 
 如果我们只统计 Agent 自己返回的 `claimed_success`，这五个样本中有四个会被认为成功，得到80%的声明成功率。
 
 但经过独立业务状态验证，严格任务成功率只有20%。
 
 两种评价方式的差异
-Agent 自我声明成功率**80%**
 
-实际任务成功率**20%**
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">Agent 自我声明成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>80%</strong></p></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">实际任务成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>20%</strong></p></div>
+```
 
 相差60个百分点。这正是独立任务评估器存在的价值。
 
@@ -755,17 +780,29 @@ Agent 自我声明成功率**80%**
   </svg>
 ```
 
-**情况 A**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <strong>情况 A</strong>
 
-工单尚未创建。
+        工单尚未创建。
 
-重试可能完成任务。
+        <div class="d-caption">重试可能完成任务。</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <strong>情况 B</strong>
 
-**情况 B**
+        工单已经创建，但响应丢失。
 
-工单已经创建，但响应丢失。
+        <div class="d-caption">直接重试可能产生重复工单。</div>
+      </div>
+    </div></div>
+```
 
-直接重试可能产生重复工单。
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 **使用幂等键与业务状态查询**
 先确认任务状态，再决定是否重试。

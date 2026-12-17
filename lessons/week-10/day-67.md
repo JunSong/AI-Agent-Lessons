@@ -127,9 +127,9 @@ Agent 返回：
   </svg>
 ```
 
-发生了什么？
-整体表现如何？
-请求经历了什么？
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item"><span style="font-size:.86em;">发生了什么？</span></div><div class="d-grid-item"><span style="font-size:.86em;">整体表现如何？</span></div><div class="d-grid-item"><span style="font-size:.86em;">请求经历了什么？</span></div></div>
+```
 
 ### 3.1 Logs：日志
 
@@ -168,19 +168,33 @@ ERROR Database query timeout
 
 例如：
 
-任务成功率
-业务质量指标
-
-P95 响应延迟
-3.8 s
-性能指标
-
-工具调用失败率
-可靠性指标
-
-平均任务 Token 消耗
-2,450
-资源消耗指标
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <div class="d-caption">任务成功率</div>
+      <div class="d-title" style="font-size:1.55em">94.2%</div>
+      <div class="d-caption">业务质量指标</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <div class="d-caption">P95 响应延迟</div>
+      <div class="d-title" style="font-size:1.55em">3.8 s</div>
+      <div class="d-caption">性能指标</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <div class="d-caption">工具调用失败率</div>
+      <div class="d-title" style="font-size:1.55em">2.1%</div>
+      <div class="d-caption">可靠性指标</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <div class="d-caption">平均任务 Token 消耗</div>
+      <div class="d-title" style="font-size:1.55em">2,450</div>
+      <div class="d-caption">资源消耗指标</div>
+    </div>
+  </div></div>
+```
 
 以上为教学模拟数据，并非实际生产系统统计。
 
@@ -324,19 +338,25 @@ Span 表示追踪过程中的一个具体操作。
 创建或接收追踪上下文
 Trace: abc123 · Span: S1
 
-传播上下文
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">传播上下文</div></div>
+```
 
 **Agent Runtime**
 继承 Trace ID，创建新的 Span
 Trace: abc123 · Span: S2
 
-传播上下文
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">传播上下文</div></div>
+```
 
 **Tool Service**
 继续传播追踪上下文
 Trace: abc123 · Span: S3
 
-传播上下文
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">传播上下文</div></div>
+```
 
 **Database Client**
 记录数据库操作 Span
@@ -387,15 +407,25 @@ Agent 故障定位模拟器
 
 ---
 
-LLM 任务规划
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><div class="d-caption"></div></div>
+```
 
-权限校验
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><div class="d-caption"></div></div>
+```
 
-工具调用
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><div class="d-caption"></div></div>
+```
 
-数据库查询
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><div class="d-caption"></div></div>
+```
 
-最终回答
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><div class="d-caption"></div></div>
+```
 
 ---
 
@@ -409,9 +439,9 @@ LLM 任务规划
 
 ## 七、代码实践：从零实现最小 Trace 系统
 
-Python 3.11+
-无第三方依赖
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 无第三方依赖</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 本课暂时不引入 OpenTelemetry SDK，而是先用 Python 标准库实现追踪的核心机制。
 
@@ -539,39 +569,61 @@ cat fail.jsonl
 
 本次课程源码已经在执行环境中实际运行，并检查了 Trace ID 一致性、父 Span 引用及进程退出码。
 
-**正常场景**
+```widget
+<div class="d-row" style=""><p class="d-p"><strong>正常场景</strong></p><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;"><span class="d-icon">✅</span> 验证通过</span></div>
+```
 
-验证通过
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span></div>
+```
 
-model.plan
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span></div>
+```
 
-auth.check
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span></div>
+```
 
-db.query
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span></div>
+```
 
-tool.query
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span></div>
+```
 
-answer
-
-agent
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span></div>
+```
 
 6条 Span 记录，进程退出码为0。
 
 ---
 
-**数据库超时场景**
+```widget
+<div class="d-row" style=""><p class="d-p"><strong>数据库超时场景</strong></p><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;"><span class="d-icon">✅</span> 符合预期</span></div>
+```
 
-符合预期
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;">○</span></div>
+```
 
-model.plan
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;">○</span></div>
+```
 
-auth.check
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;">○</span></div>
+```
 
-db.query
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;">○</span></div>
+```
 
-tool.query
-
-agent
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;">○</span></div>
+```
 
 5条 Span 记录，异常向父操作传播，进程退出码为1，最终回答操作未执行。
 

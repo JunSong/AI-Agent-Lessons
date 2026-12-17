@@ -7,6 +7,9 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 43 课：工作流编排：Workflow Orchestration 的原理与实现
+```widget
+<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>43 / 84</strong></p></div>
+```
 从今天开始，我们正式进入课程的后半程：企业级 Agent 工程。
 
 上一课，我们实现了一个具有多轮交互、任务状态持久化和人工确认能力的 IT 工单助手。但是，当企业需要接入几十种业务流程、数百个工具以及不同的审批规则时，继续在原来的 Agent Runtime 中堆叠 `if/else`，就会逐渐出现架构问题。
@@ -63,63 +66,63 @@ if result.valid:
 
 这时，程序就不再只是处理业务逻辑，还需要管理整个业务过程的生命周期。
 
-**传统函数调用**
-
-```svg
-<svg viewBox="0 0 155 230" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-box" style="">
+        <strong>传统函数调用</strong>
+        <svg viewBox="0 0 155 230" width="100%">
 
             <rect x="10" y="5" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
-            <text x="77.5" y="24" text-anchor="middle" font-size="11" fill="currentColor">提取报销信息</text>
+            <span style="">提取报销信息</span>
             <path d="M77.5 35 v15 m-4 -5 l4 5 4 -5" stroke="#94a3b8" fill="none"></path>
 
             <rect x="10" y="50" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
-            <text x="77.5" y="69" text-anchor="middle" font-size="11" fill="currentColor">查询报销政策</text>
+            <span style="">查询报销政策</span>
             <path d="M77.5 80 v15 m-4 -5 l4 5 4 -5" stroke="#94a3b8" fill="none"></path>
 
             <rect x="10" y="95" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
-            <text x="77.5" y="114" text-anchor="middle" font-size="11" fill="currentColor">校验报销金额</text>
+            <span style="">校验报销金额</span>
             <path d="M77.5 125 v15 m-4 -5 l4 5 4 -5" stroke="#94a3b8" fill="none"></path>
 
             <rect x="10" y="140" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
-            <text x="77.5" y="159" text-anchor="middle" font-size="11" fill="currentColor">等待审批</text>
+            <span style="">等待审批</span>
             <path d="M77.5 170 v15 m-4 -5 l4 5 4 -5" stroke="#94a3b8" fill="none"></path>
 
             <rect x="10" y="185" width="135" height="30" rx="5" fill="#64748b12" stroke="#94a3b8"></rect>
-            <text x="77.5" y="204" text-anchor="middle" font-size="11" fill="currentColor">创建报销单</text>
+            <span style="">创建报销单</span>
 
         </svg>
-```
-
-控制逻辑分散在业务代码中。
-
-**工作流编排**
-
-```svg
-<svg viewBox="0 0 155 230" width="100%">
+        <div class="d-caption">控制逻辑分散在业务代码中。</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box" style="">
+        <strong>工作流编排</strong>
+        <svg viewBox="0 0 155 230" width="100%">
           <rect x="5" y="5" width="145" height="40" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
-          <text x="77.5" y="21" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Orchestrator</text>
-          <text x="77.5" y="35" font-size="10" text-anchor="middle" fill="currentColor">统一调度与状态管理</text>
+          <span style="">Orchestrator</span>
+          <span style="">统一调度与状态管理</span>
 
             <rect x="20" y="65" width="115" height="28" rx="5" fill="#16a34a12" stroke="#16a34a"></rect>
-            <text x="77.5" y="83" font-size="11" text-anchor="middle" fill="currentColor">任务依赖</text>
+            <span style="">任务依赖</span>
             <path d="M12 45 V79 H20" fill="none" stroke="#94a3b8"></path>
 
             <rect x="20" y="105" width="115" height="28" rx="5" fill="#16a34a12" stroke="#16a34a"></rect>
-            <text x="77.5" y="123" font-size="11" text-anchor="middle" fill="currentColor">失败重试</text>
+            <span style="">失败重试</span>
             <path d="M12 45 V119 H20" fill="none" stroke="#94a3b8"></path>
 
             <rect x="20" y="145" width="115" height="28" rx="5" fill="#16a34a12" stroke="#16a34a"></rect>
-            <text x="77.5" y="163" font-size="11" text-anchor="middle" fill="currentColor">人工审批</text>
+            <span style="">人工审批</span>
             <path d="M12 45 V159 H20" fill="none" stroke="#94a3b8"></path>
 
             <rect x="20" y="185" width="115" height="28" rx="5" fill="#16a34a12" stroke="#16a34a"></rect>
-            <text x="77.5" y="203" font-size="11" text-anchor="middle" fill="currentColor">断点恢复</text>
+            <span style="">断点恢复</span>
             <path d="M12 45 V199 H20" fill="none" stroke="#94a3b8"></path>
 
         </svg>
+        <div class="d-caption">控制逻辑由独立的编排层统一管理。</div>
+      </div>
+    </div></div>
 ```
-
-控制逻辑由独立的编排层统一管理。
 
 工作流编排并没有消灭业务逻辑，而是将业务逻辑与执行控制逻辑分离。
 
@@ -151,23 +154,29 @@ Workflow Orchestration 是指根据预先定义或运行时生成的任务关系
 
 其中包含六个核心概念。
 
-**Workflow Definition· 工作流定义**
-规定有哪些任务、任务之间有什么关系、什么条件下可以执行。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+```
 
-**Orchestrator· 编排器**
-根据工作流定义和当前运行状态，决定接下来应该做什么。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+```
 
-**Scheduler· 调度器**
-决定满足条件的任务什么时候执行，以及如何分配执行资源。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+```
 
-**Executor· 执行器**
-真正执行任务函数、模型请求或外部业务 API。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+```
 
-**State Store· 状态存储**
-记录工作流实例、节点状态、输入输出及执行检查点。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+```
 
-**Transition· 状态转换**
-描述任务完成、失败或等待时，工作流如何进入下一阶段。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+```
 
 这些是逻辑职责，并不意味着每个模块都必须部署为独立服务。
 
@@ -594,9 +603,9 @@ Agent 可以解释计算结果，但不应该成为财务数据的唯一事实�
 
 点击执行下一节点，观察节点如何根据前置任务的完成情况变为可执行状态。
 
-Workflow 调度模拟器
-
-/7 节点
+```widget
+<div class="d-row" style=""><div class="d-title" style="font-size:1.14em">Workflow 调度模拟器</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/7 节点</div></div>
+```
 
 ```svg
 <svg viewBox="0 0 350 355" width="100%">
@@ -626,10 +635,9 @@ Workflow 调度模拟器
   </svg>
 ```
 
-已完成
-可执行
-等待审批
-依赖未满足
+```widget
+<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*3);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#16a34a;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">已完成</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#2563eb;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">可执行</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#d97706;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">等待审批</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#94a3b8;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">依赖未满足</div></div></div>
+```
 
 当前可执行节点：
 
@@ -1153,20 +1161,29 @@ Status: SUCCEEDED
 
 教学模拟数据 · 经营分析报告
 
-营业收入
-¥120,000
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-caption">营业收入</div>
+      <div class="d-title" style="font-size:1.55em">¥120,000</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">经营成本</div>
+      <div class="d-title" style="font-size:1.55em">¥85,000</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">模拟利润</div>
+      <div class="d-title" style="font-size:1.55em">¥35,000</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">利润率</div>
+      <div class="d-title" style="font-size:1.55em">29.17%</div>
+    </div></div>
+```
 
-经营成本
-¥85,000
+```widget
+<div class="d-row" style=""><div class="d-caption">收入构成</div><div style="flex:1;min-width:4px"></div><div class="d-caption">100%</div></div>
+```
 
-模拟利润
-¥35,000
-
-利润率
-收入构成100%
-
-成本 70.83%
-利润 29.17%
+```widget
+<div class="d-row" style=""><div class="d-box d-center" style="background:#64748b;width:70.833%;text-align:center;"><span style="color:#ffffff;font-size:.86em;">成本 70.83%</span></div><div class="d-box d-center" style="background:#16a34a;width:29.167%;text-align:center;"><span style="color:#ffffff;font-size:.86em;">利润 29.17%</span></div></div>
+```
 
 这里使用收入减成本作为教学简化利润口径，不等同于完整企业财务报表中的净利润。
 
@@ -1479,27 +1496,27 @@ idempotency_key = f"{run_id}:create_expense"
 
 今天先了解定位，不急于安装。
 
-**Apache Airflow**
-主要用于批处理、数据工程和任务依赖调度，典型使用方式是定义 DAG。
-[官方文档](https://airflow.apache.org/docs/)
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">**</p><p class="d-p">**</p><span style="font-size:.86em;">主要用于批处理、数据工程和任务依赖调度，典型使用方式是定义 DAG。</span><div class="d-caption"><a href="https://airflow.apache.org/docs/" target="_blank" rel="noopener">官方文档</a></div></div></div>
+```
 
 ---
 
-**Temporal**
-强调持久化执行、故障恢复和长时间运行的业务工作流。
-[官方文档](https://docs.temporal.io/)
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">**</p><p class="d-p">**</p><span style="font-size:.86em;">强调持久化执行、故障恢复和长时间运行的业务工作流。</span><div class="d-caption"><a href="https://docs.temporal.io/" target="_blank" rel="noopener">官方文档</a></div></div></div>
+```
 
 ---
 
-**LangGraph**
-面向有状态的 Agent 编排，支持条件路由、循环和检查点等能力。
-[官方文档](https://docs.langchain.com/oss/python/langgraph/overview)
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">**</p><p class="d-p">**</p><span style="font-size:.86em;">面向有状态的 Agent 编排，支持条件路由、循环和检查点等能力。</span><div class="d-caption"><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">官方文档</a></div></div></div>
+```
 
 ---
 
-**n8n**
-面向可视化工作流与系统集成，适合连接多个业务应用和自动化服务。
-[官方文档](https://docs.n8n.io/)
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">**</p><p class="d-p">**</p><span style="font-size:.86em;">面向可视化工作流与系统集成，适合连接多个业务应用和自动化服务。</span><div class="d-caption"><a href="https://docs.n8n.io/" target="_blank" rel="noopener">官方文档</a></div></div></div>
+```
 
 | 框架 | 主要关注点 | 典型场景 |
 |---|---|---|

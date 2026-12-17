@@ -9,6 +9,10 @@ license: CC-BY-NC-SA-4.0
 # 第 83 课：企业 Agent 灰度上线与回滚
 W12 Day6 · AI Agent 从零到企业实战 · 2026年12月16日
 
+```widget
+<div class="d-row" style="align-items:center;"><p class="d-p"><strong>课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">83 / 84</div></div>
+```
+
 上一课，我们对 OpsAgent 企业运维助手进行了安全验收，发现了 OPS-SEC-001 缺陷：模型生成的不安全操作建议能够通过输出校验。
 
 今天，我们要解决企业 Agent 从开发环境走向生产环境的最后一个工程问题：
@@ -153,8 +157,9 @@ W12 Day6 · AI Agent 从零到企业实战 · 2026年12月16日
     </svg>
 ```
 
-●旧版本
-●新版本
+```widget
+<div class="d-row" style="justify-content:center;gap:calc(var(--d-unit)*4);"><div class="d-caption"><span style="color:#2563eb;">●</span> 旧版本</div><div class="d-caption"><span style="color:#d97706;">●</span> 新版本</div></div>
+```
 
 一次性将全部用户切换到新版本。实现简单，但发生故障时影响范围最大，不适合未经充分验证的高风险 Agent。
 
@@ -656,9 +661,18 @@ $$
 
 灰度故障被整体指标掩盖
 
-旧版本失败率
-新版本失败率
-整体失败率
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>%</strong></p></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>%</strong></p></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>%</strong></p></div>
+```
+
 模拟数据：新版本已经严重退化，但整体失败率仍然低于2%。
 
 如果监控系统只统计整体失败率，就可能错过新版本的严重问题。
@@ -739,8 +753,10 @@ $$
 
 今天不引入 Kubernetes、Istio 或其他复杂基础设施。先使用 Python 标准库实现灰度发布的核心机制。
 
-**release.py**
-完整可运行的灰度发布与回滚模拟程序
+```widget
+<div class="d-row" style=""><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>release.py</strong></p><div class="d-caption">完整可运行的灰度发布与回滚模拟程序</div><p class="d-p"><a href="sandbox:/mnt/data/day83/release.py" target="_blank" rel="noopener">下载 Python 源码</a></p></div></div>
+```
+
 运行环境要求为 Python 3.11+，无第三方依赖，不需要 API Key，也不会访问生产系统。
 
 ### 9.1 定义发布版本
@@ -857,58 +873,40 @@ all demo assertions passed
 
 **实际测试结果**
 
-**未通过安全验收的版本**
-禁止开启5%灰度
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-**模拟通过验收的新版本**
-允许开启10%灰度
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-**1000个模拟租户分桶**
-107个进入候选版本
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
-
-**样本不足**
-保持当前灰度比例
-
-PASS
-
-**100个样本中6次失败**
-自动回滚至0%灰度
-
-PASS
-
-**出现1次安全事件**
-立即回滚
-
-PASS
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
 1000个模拟租户的实际分桶结果
 
-```svg
-<svg viewBox="0 0 120 120" width="120px">
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*4);"><svg viewBox="0 0 120 120" width="120px">
       <circle cx="60" cy="60" r="44" fill="none" stroke="#2563eb" stroke-width="18"></circle>
       <circle cx="60" cy="60" r="44" fill="none" stroke="#d97706" stroke-width="18" stroke-dasharray="29.58 276.46" transform="rotate(-90 60 60)"></circle>
       <text x="60" y="58" font-size="19" text-anchor="middle" fill="currentColor" font-weight="bold">1000</text>
       <text x="60" y="73" font-size="10" text-anchor="middle" fill="currentColor">模拟租户</text>
-    </svg>
+    </svg><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-row" style=""><span style="color:#2563eb;">●</span><p class="d-p">稳定版本</p><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>893</strong></p></div><div class="d-row" style=""><span style="color:#d97706;">●</span><p class="d-p">候选版本</p><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>107</strong></p></div><div class="d-caption">实际候选租户比例：10.7%</div></div></div>
 ```
-
-●
-稳定版本
-
-**893**
-
-●
-候选版本
-
-**107**
-
-实际候选租户比例：10.7%
 
 为什么设置10%的灰度比例，最终却有10.7%的租户进入候选版本？
 
@@ -946,24 +944,21 @@ PASS
 
 我们需要区分三种回滚。
 
-**版本回滚**
-
-恢复旧版代码、模型、Prompt、工具定义及其他兼容配置。
-解决：后续请求使用哪个版本？
-
----
-
-**状态恢复**
-
-恢复或迁移任务状态、会话记录、检查点及队列中的任务。
-解决：正在执行的任务如何继续？
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🌿</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>版本回滚</strong></p><p class="d-p">恢复旧版代码、模型、Prompt、工具定义及其他兼容配置。</p><div class="d-caption">解决：后续请求使用哪个版本？</div></div></div>
+```
 
 ---
 
-**业务补偿**
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🗄️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>状态恢复</strong></p><p class="d-p">恢复或迁移任务状态、会话记录、检查点及队列中的任务。</p><div class="d-caption">解决：正在执行的任务如何继续？</div></div></div>
+```
 
-针对已经发生的外部业务操作，通过经过授权的补偿流程处理其影响。
-解决：已经产生的业务副作用怎么办？
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">↩️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>业务补偿</strong></p><p class="d-p">针对已经发生的外部业务操作，通过经过授权的补偿流程处理其影响。</p><div class="d-caption">解决：已经产生的业务副作用怎么办？</div></div></div>
+```
 
 ### 12.1 幂等性（Idempotency）
 

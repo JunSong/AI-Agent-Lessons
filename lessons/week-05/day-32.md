@@ -7,8 +7,23 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 32 课：向量数据库：百万级向量如何实现快速检索？
-包含 YAML 元数据、Mermaid 图解、源码、作业及答案
-已实际运行，3项基础测试全部通过
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day4｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>32 / 84</strong></p></div>
+```
+
+38.1% · 推送进度不等于实际学习进度
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/Day32-向量数据库.md" target="_blank" rel="noopener">下载本课完整 Markdown 文档</a></strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、源码、作业及答案</div></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/day32.py" target="_blank" rel="noopener">下载 Python 实践源码</a></strong></p><div class="d-caption">已实际运行，3项基础测试全部通过</div></div></div>
+```
 
 前面三节课，我们已经学习了 Embedding、向量相似度和 Chunking。
 
@@ -67,26 +82,44 @@ Embedding 可以将两段文字转换为向量，再通过向量相似度判断�
 
 传统查询与向量查询
 
-**传统数据库查询**
-查询明确的字段条件
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#2563eb10;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <strong>传统数据库查询</strong>
+        <div class="d-caption">查询明确的字段条件</div>
+      </div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">部门 = 技术部</span></div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
 
-部门 = 技术部
+          <div class="d-row" style="">
+            <span style="font-size:.86em;">张三 · 技术部</span>
+            <div style="flex:1;min-width:4px"></div>
+            <span class="d-icon" style="color:#16a34a;">✓</span>
+          </div>
 
-张三 · 技术部
+          <div class="d-row" style="">
+            <span style="font-size:.86em;">李四 · 财务部</span>
+            <div style="flex:1;min-width:4px"></div>
+            <span class="d-icon" style="color:var(--d-t2);">✕</span>
+          </div>
 
-李四 · 财务部
+          <div class="d-row" style="">
+            <span style="font-size:.86em;">王五 · 技术部</span>
+            <div style="flex:1;min-width:4px"></div>
+            <span class="d-icon" style="color:#16a34a;">✓</span>
+          </div>
 
-王五 · 技术部
-
-根据条件匹配记录
-
-**向量数据库查询**
-查询向量空间中的近邻
-
-能否在家办公？
-
-```svg
-<svg viewBox="0 0 160 133" width="100%">
+      </div>
+      <div class="d-caption">根据条件匹配记录</div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#9333ea10;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <strong>向量数据库查询</strong>
+        <div class="d-caption">查询向量空间中的近邻</div>
+      </div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">能否在家办公？</span></div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <svg viewBox="0 0 160 133" width="100%">
         <rect x="2" y="2" width="156" height="129" rx="6" fill="#94a3b810"></rect>
         <circle cx="52" cy="48" r="30" fill="#16a34a10" stroke="#16a34a" stroke-dasharray="4 3"></circle>
 
@@ -109,11 +142,11 @@ Embedding 可以将两段文字转换为向量，再通过向量相似度判断�
           <circle cx="140" cy="116" r="4" fill="#94a3b8"></circle>
 
         <path d="M52 40 L60 48 L52 56 L44 48 Z" fill="#d97706"></path>
-        <text x="52" y="15" font-size="9" fill="currentColor" text-anchor="middle">语义近邻</text>
+        <span style="">语义近邻</span>
       </svg>
+      <div class="d-caption">根据相似度排序记录</div>
+    </div></div>
 ```
-
-根据相似度排序记录
 
 两种查询能力并不互斥，关系型数据库也可以通过扩展支持向量检索。
 
@@ -142,17 +175,33 @@ Embedding 可以将两段文字转换为向量，再通过向量相似度判断�
 
 向量数据库
 
-**向量存储**
-保存高维数值向量
-
-**向量索引**
-加速近邻候选查找
-
-**元数据存储**
-文档、版本、租户、权限
-
-**查询引擎**
-过滤、距离计算、Top-K
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border" style="background:#2563eb10;border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          <span class="d-icon" style="font-size:1.5em;">🔢</span>
+          **向量存储**
+          <div class="d-caption">保存高维数值向量</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="background:#9333ea10;border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          <span class="d-icon" style="font-size:1.5em;">🔗</span>
+          **向量索引**
+          <div class="d-caption">加速近邻候选查找</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="background:#16a34a10;border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+          **元数据存储**
+          <div class="d-caption">文档、版本、租户、权限</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="background:#d9770610;border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          <span class="d-icon" style="font-size:1.5em;">🔍</span>
+          **查询引擎**
+          <div class="d-caption">过滤、距离计算、Top-K</div>
+        </div>
+      </div></div>
+```
 
 需要特别区分三个概念：
 
@@ -176,29 +225,33 @@ Brute-force Search 精确搜索
 
 **查询向量 Q**
 
-逐条计算相似度
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">逐条计算相似度</div></div>
+```
 
-V1 · 远程办公制度
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:130px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
-0.96
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:130px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
-V2 · 员工报销制度
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:130px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
-0.21
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:130px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
-V3 · 居家办公申请
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:130px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
-0.92
-
-V4 · 年假管理制度
-
-0.35
-
-V5 · 办公地点管理
-
-0.78
-
-排序并返回 Top-2
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">排序并返回 Top-2</div></div>
+```
 
 **V1：0.96　V3：0.92**
 
@@ -276,10 +329,10 @@ ANN 的全称是 Approximate Nearest Neighbor，即近似最近邻搜索。
 
 **不必遍历所有向量，而是通过提前建立的索引结构，优先寻找最有可能与查询向量相近的候选记录。**
 
-**精确搜索**
-
-```svg
-<svg viewBox="0 0 160 170" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <strong>精确搜索</strong>
+      <svg viewBox="0 0 160 170" width="100%">
 
           <line x1="80" y1="78" x2="12" y2="21" stroke="#2563eb" opacity=".17"></line>
           <circle cx="12" cy="21" r="3.5" fill="#2563eb"></circle>
@@ -427,14 +480,10 @@ ANN 的全称是 Approximate Nearest Neighbor，即近似最近邻搜索。
 
         <circle cx="80" cy="78" r="7" fill="#d97706" stroke="#fff" stroke-width="1.5"></circle>
       </svg>
-```
-
-检查全部候选向量
-
-**近似搜索**
-
-```svg
-<svg viewBox="0 0 160 170" width="100%">
+      <div class="d-caption">检查全部候选向量</div>
+    </div><div class="d-grid-item">
+      <strong>近似搜索</strong>
+      <svg viewBox="0 0 160 170" width="100%">
         <circle cx="80" cy="78" r="39" fill="#16a34a10" stroke="#16a34a" stroke-dasharray="4 3"></circle>
 
           <circle cx="12" cy="21" r="3.5" fill="#94a3b8"></circle>
@@ -555,9 +604,9 @@ ANN 的全称是 Approximate Nearest Neighbor，即近似最近邻搜索。
 
         <circle cx="80" cy="78" r="7" fill="#d97706" stroke="#fff" stroke-width="1.5"></circle>
       </svg>
+      <div class="d-caption">优先检查部分候选向量</div>
+    </div></div>
 ```
-
-优先检查部分候选向量
 
 概念示意图。实际 ANN 算法并非简单地画一个圆进行搜索。
 
@@ -762,12 +811,19 @@ IVF 聚类检索模拟器
   </svg>
 ```
 
-nprobe：探查聚类数量**/ 6**
+```widget
+<div class="d-row" style=""><span class="d-label">nprobe：探查聚类数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong> / 6</strong></p></div>
+```
 
-参与搜索的聚类比例
-%
-
-示意候选向量数
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">参与搜索的聚类比例</div>
+      <div class="d-title" style="font-size:1.28em">%</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">示意候选向量数</div>
+      <div class="d-title" style="font-size:1.28em"></div>
+    </div></div>
+```
 
 模拟假设每个聚类包含14条向量。真实聚类大小可能不均匀，候选数量也会不同。
 
@@ -835,37 +891,44 @@ $$
 近似检索召回率计算
 精确搜索 Top-5
 
-**A**
-
-**B**
-
-**C**
-
-**D**
-
-**E**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+        <div class="d-box d-center" style="background:#16a34a20;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**A**</div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:#16a34a20;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**B**</div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:#16a34a20;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**C**</div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:#dc262615;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**D**</div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:#dc262615;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**E**</div>
+      </div></div>
+```
 
 近似搜索 Top-5
 
-**A**
-
-**B**
-
-**C**
-
-**F**
-
-**G**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+        <div class="d-box d-center" style="background:#16a34a20;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**A**</div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:#16a34a20;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**B**</div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:#16a34a20;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**C**</div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-code-bg);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**F**</div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-center" style="background:var(--d-code-bg);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**G**</div>
+      </div></div>
+```
 
 ---
 
-共同命中3条记录
-```svg
-<svg viewBox="0 0 100 100" size="85px">
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">共同命中3条记录</div><div class="d-title" style="font-size:1.55em">60%</div></div><svg viewBox="0 0 100 100" size="85px">
       <circle cx="50" cy="50" r="39" stroke="#94a3b830" stroke-width="10" fill="none"></circle>
       <circle cx="50" cy="50" r="39" stroke="#16a34a" stroke-width="10" fill="none" stroke-dasharray="147 245" transform="rotate(-90 50 50)" stroke-linecap="round"></circle>
       <text x="50" y="55" font-size="18" text-anchor="middle" fill="currentColor">3/5</text>
-    </svg>
+    </svg></div>
 ```
 
 注意，这里的 Recall@K 衡量的是 ANN 相对于精确向量搜索的召回情况，而不是企业问题的答案正确率。
@@ -908,23 +971,48 @@ $$
 
 企业 A 员工
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **身份认证与权限解析**
 从可信服务获取 tenant_id = A
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **向量检索引擎**
 租户 A + 当前生效制度 + 向量相似度
 
-企业 A · V3
-**400元**
-允许检索
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="color:#16a34a;">✅</span>
+          <span style="font-size:.86em;">企业 A · V3</span>
+          **400元**
+          <div class="d-caption">允许检索</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="background:#dc26260c;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="color:#dc2626;">🛡️</span>
+          <span style="font-size:.86em;">企业 A · V2</span>
+          **300元**
+          <div class="d-caption">排除</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="background:#dc26260c;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="color:#dc2626;">🛡️</span>
+          <span style="font-size:.86em;">企业 B · V1</span>
+          **900元**
+          <div class="d-caption">排除</div>
+        </div>
+      </div></div>
+```
 
-企业 A · V2
-**300元**
-排除
-
-企业 B · V1
-**900元**
-排除
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **授权证据 → LLM → 生成答案**
 
@@ -969,13 +1057,23 @@ Faiss 严格来说是向量搜索库，并不是完整的企业级数据库服�
 
 查询向量 + 租户 ID
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **SQLite**
 存储向量、正文、租户、制度状态
 
-SQL 元数据过滤
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">SQL 元数据过滤</div></div>
+```
 
 **Python 精确搜索引擎**
 余弦相似度计算 → 排序 → Top-K
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 返回授权知识片段
 
@@ -1098,7 +1196,9 @@ python3 day32.py
 
 本次已经在实际执行环境中运行源码，得到以下结果：
 
-实际终端测试结果
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">⌨️</span><div class="d-caption">实际终端测试结果</div></div>
+```
 
 [(0.9950371902099893, 'a', '住宿上限400元'),
 (0.09950371902099893, 'b', '年假申请')]
@@ -1130,33 +1230,65 @@ python3 day32.py
 
 企业 RAG 系统的两条核心链路
 
-**离线入库链路**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>离线入库链路</strong></div>
 
-企业原始文档
-PDF / Word / Markdown
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">企业原始文档</span>
+          <div class="d-caption">PDF / Word / Markdown</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-Chunking
-第31课
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">Chunking</span>
+          <div class="d-caption">第31课</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-Embedding
-第29课
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">Embedding</span>
+          <div class="d-caption">第29课</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-向量数据库
-第32课
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">向量数据库</span>
+          <div class="d-caption">第32课</div>
+        </div>
 
-**在线查询链路**
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>在线查询链路</strong></div>
 
-用户提出问题
-自然语言输入
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">用户提出问题</span>
+          <div class="d-caption">自然语言输入</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-Query Embedding
-第29课
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">Query Embedding</span>
+          <div class="d-caption">第29课</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-向量相似度检索
-第30、32课
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">向量相似度检索</span>
+          <div class="d-caption">第30、32课</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-Top-K 知识证据
-准备提供给 LLM
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">Top-K 知识证据</span>
+          <div class="d-caption">准备提供给 LLM</div>
+        </div>
+
+    </div></div>
+```
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **RAG 检索增强生成**
 下一课：将检索证据与 LLM 结合

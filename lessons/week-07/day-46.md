@@ -7,10 +7,21 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 46 课：Agent 状态持久化与断点恢复
-**本节课程 Markdown 文档**
-包含 YAML 元数据、Mermaid 图解、源码及课后作业
-**Python 实践源码**
-无需 API Key，无第三方依赖，已实际运行测试
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">第7周 · Day 4 · 工作流编排</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计65分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>46 / 84</strong></p></div>
+```
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box" style=""><p class="d-p"><strong>本节课程 Markdown 文档</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、源码及课后作业</div><p class="d-p"><a href="sandbox:/mnt/data/Day46-Agent状态持久化与断点恢复.md" target="_blank" rel="noopener">下载第46课 Markdown</a></p></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">📜</span><div class="d-box" style=""><p class="d-p"><strong>Python 实践源码</strong></p><div class="d-caption">无需 API Key，无第三方依赖，已实际运行测试</div><p class="d-p"><a href="sandbox:/mnt/data/day46.py" target="_blank" rel="noopener">下载 day46.py</a></p></div></div>
+```
+
 上一节课，我们学习了 LangGraph 与自研 Agent 执行引擎的区别，其中提到了一个非常重要的能力：Checkpoint（检查点）。
 
 今天，我们不依赖任何 Agent 框架，而是从底层原理出发，亲手实现一个能够跨进程恢复的工作流。
@@ -132,35 +143,27 @@ def research_agent(question):
 
 ### 3.1 State、Checkpoint、Memory、Log
 
-**State · 当前状态**
-
-描述任务现在拥有什么数据，以及处于什么业务阶段。
-
-例如：已经检索到5份文档。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#3b82f615;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📚</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>State · 当前状态</strong></p><p class="d-p">描述任务现在拥有什么数据，以及处于什么业务阶段。</p><div class="d-caption">例如：已经检索到5份文档。</div></div></div>
+```
 
 ---
 
-**Checkpoint · 检查点**
-
-保存某个一致执行边界上的状态和恢复信息。
-
-例如：检索完成，下一步执行分析。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#16a34a15;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💾</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Checkpoint · 检查点</strong></p><p class="d-p">保存某个一致执行边界上的状态和恢复信息。</p><div class="d-caption">例如：检索完成，下一步执行分析。</div></div></div>
+```
 
 ---
 
-**Memory · 记忆**
-
-保存可以在当前或未来任务中复用的信息。
-
-例如：用户偏好使用中文生成报告。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#8b5cf615;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🧠</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Memory · 记忆</strong></p><p class="d-p">保存可以在当前或未来任务中复用的信息。</p><div class="d-caption">例如：用户偏好使用中文生成报告。</div></div></div>
+```
 
 ---
 
-**Log · 执行日志**
-
-记录任务曾经发生过的事件，用于追踪和排查问题。
-
-例如：检索工具调用耗时350毫秒。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#d9770615;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📄</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Log · 执行日志</strong></p><p class="d-p">记录任务曾经发生过的事件，用于追踪和排查问题。</p><div class="d-caption">例如：检索工具调用耗时350毫秒。</div></div></div>
+```
 
 | 概念 | 解决的核心问题 | 主要用途 |
 |---|---|---|
@@ -322,19 +325,33 @@ COMMIT;
 
 - 事务提交后崩溃
 
-读取旧检查点
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-执行第二个节点
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-提交新检查点
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-开始第三个节点
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
 ---
 
-数据库中的检查点
-
-重启后的执行位置
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">数据库中的检查点</div>
+      <div class="d-title" style="font-size:1.28em"></div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">重启后的执行位置</div>
+      <div class="d-title" style="font-size:1.28em"></div>
+    </div></div>
+```
 
 第二个节点尚未执行，恢复后正常开始执行。
 
@@ -736,18 +753,21 @@ python day46.py demo.db ticket1
 
 没有新的 `committed` 输出，说明已经完成的任务不会继续推进。
 
-**本次实际运行测试**
+```widget
+<div class="d-row" style="align-items:center;"><p class="d-p"><strong>本次实际运行测试</strong></p><div style="flex:1;min-width:4px"></div><span class="d-badge">通过</span></div>
+```
 
-通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**首次进程启动**
-Step 0 → Step 1
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**第二次独立进程启动**
-Step 1 → Step 2
-
-**第三次独立进程启动**
-Step 2 → 直接返回
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
@@ -757,26 +777,42 @@ Step 2 → 直接返回
 
 亲手操作一个可恢复的 Agent
 
-Agent 进程
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">Agent 进程</div>
+      <div class="d-row" style="align-items:center;">
+        <span class="d-icon">○</span>
+        ****
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">持久化检查点</div>
+      <div class="d-title" style="font-size:1.28em">Step </div>
+    </div></div>
+```
 
-****
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-持久化检查点
-Step
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-等待处理工单
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-生成并保存草稿
-
-标记任务完成
-
-执行下一步
-
-模拟进程停止
-
-重启并恢复
-
-重置实验
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <button class="d-btn d-btn-block" type="button"  data-bsid="b1">执行下一步</button>
+    </div><div class="d-grid-item">
+      <button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b2">模拟进程停止</button>
+    </div><div class="d-grid-item">
+      <button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b3">重启并恢复</button>
+    </div><div class="d-grid-item">
+      <button class="d-btn d-btn-ghost d-btn-block" type="button"  data-bsid="b4">重置实验</button>
+    </div></div>
+```
 
 ---
 
@@ -867,10 +903,12 @@ Step
 
 保存得越频繁，不一定越好。
 
-**高频保存**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>高频保存</strong>
 
-```svg
-<svg viewBox="0 0 145 70" width="100%">
+      <svg viewBox="0 0 145 70" width="100%">
         <path d="M8 30 H137" stroke="#64748b"></path>
 
           <circle cx="10" cy="30" r="4" fill="#16a34a"></circle>
@@ -889,16 +927,15 @@ Step
 
           <circle cx="136" cy="30" r="4" fill="#16a34a"></circle>
 
-        <text x="72" y="52" font-size="10" text-anchor="middle" fill="currentColor">每个小步骤保存</text>
+        <span style="">每个小步骤保存</span>
       </svg>
-```
+      <div class="d-caption">恢复时重复执行较少，但存储与写入开销较高。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>低频保存</strong>
 
-恢复时重复执行较少，但存储与写入开销较高。
-
-**低频保存**
-
-```svg
-<svg viewBox="0 0 145 70" width="100%">
+      <svg viewBox="0 0 145 70" width="100%">
         <path d="M8 30 H137" stroke="#64748b"></path>
 
           <circle cx="10" cy="30" r="4" fill="#16a34a"></circle>
@@ -917,11 +954,12 @@ Step
 
           <circle cx="136" cy="30" r="4" fill="#16a34a"></circle>
 
-        <text x="72" y="52" font-size="10" text-anchor="middle" fill="currentColor">阶段性保存</text>
+        <span style="">阶段性保存</span>
       </svg>
+      <div class="d-caption">写入开销较低，但故障后可能重复执行更多任务。</div>
+    </div>
+  </div></div>
 ```
-
-写入开销较低，但故障后可能重复执行更多任务。
 
 一般应优先考虑在昂贵的模型调用完成后、重要工具调用边界、人工审批前后、业务阶段切换时以及任务结束时保存状态。
 
@@ -929,9 +967,9 @@ Step
 
 ## 九、每日作业
 
-第46课作业清单
-
-/5
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">第46课作业清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5</div></div>
+```
 
 提交作业自查记录
 
@@ -939,9 +977,9 @@ Step
 
 ## 十、课后自测
 
-知识掌握测试
-
-/5 已答
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">知识掌握测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5 已答</div></div>
+```
 
 提交并查看答案
 
@@ -1016,12 +1054,14 @@ Step
 
 ## 十二、参考资料
 
-**[SQLite — Transaction](https://www.sqlite.org/lang_transaction.html)**
-事务类型、读写事务、BEGIN IMMEDIATE 与提交机制。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://www.sqlite.org/lang_transaction.html" target="_blank" rel="noopener">SQLite — Transaction</a></strong></p><div class="d-caption">事务类型、读写事务、BEGIN IMMEDIATE 与提交机制。</div></div></div>
+```
 
 ---
 
-**[Python 3.11 — sqlite3](https://docs.python.org/3.11/library/sqlite3.html)**
-SQLite 数据库连接、事务管理和 Python 标准库接口。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/sqlite3.html" target="_blank" rel="noopener">Python 3.11 — sqlite3</a></strong></p><div class="d-caption">SQLite 数据库连接、事务管理和 Python 标准库接口。</div></div></div>
+```
 
 本课未使用变化频繁的第三方 SDK。以上为官方延伸阅读资料，本次未实时访问网页；实践代码已经通过本地运行验证。

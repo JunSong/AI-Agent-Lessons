@@ -7,6 +7,16 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 33 课：RAG 检索增强生成：让大模型真正使用企业私有知识
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day5｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：70分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>33 / 84</strong></p></div>
+```
+
+39.29% · 课程推送进度，不代表实际学习完成度
+
 前面四节课，我们分别学习了 Embedding、向量相似度、Chunking 和向量数据库。今天，我们将这些知识串联起来，构建一套完整的 RAG 系统。
 
 RAG 是目前企业 AI 应用中非常重要的一种技术架构。无论是企业知识库、智能客服、法律文档助手，还是内部研发助手，都可以使用这种架构。
@@ -129,24 +139,34 @@ RAG 全称 Retrieval-Augmented Generation，即**检索增强生成**。
 
 普通 LLM 与 RAG 的区别
 
-**普通 LLM**
-用户问题
-
-大语言模型
-
-生成答案
-依赖模型参数及已有输入上下文
-
-**RAG 系统**
-用户问题
-
-检索外部知识
-
-问题 + 知识证据
-
-大语言模型
-
-基于证据的答案
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>普通 LLM</strong></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">用户问题</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon">🧠</span>
+        大语言模型
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">生成答案</div>
+      <div class="d-caption">依赖模型参数及已有输入上下文</div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>RAG 系统</strong></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">用户问题</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#d9770612;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+        检索外部知识
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">问题 + 知识证据</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">大语言模型</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">基于证据的答案</div>
+    </div></div>
+```
 
 可以把 RAG 类比为开卷考试。
 
@@ -175,48 +195,96 @@ RAG 是一种系统架构与技术方法，并不是某个特定的大模型，�
 
 企业 RAG 系统整体架构
 
-**离线入库链路**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#2563eb15;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>离线入库链路</strong></div>
 
-原始企业文档
-PDF / Word / 网页
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">原始企业文档</span>
+          <div class="d-caption">PDF / Word / 网页</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-文档解析与清洗
-提取正文、表格、元数据
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">文档解析与清洗</span>
+          <div class="d-caption">提取正文、表格、元数据</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-Chunking
-切分知识片段
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">Chunking</span>
+          <div class="d-caption">切分知识片段</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-Embedding
-生成文本向量
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">Embedding</span>
+          <div class="d-caption">生成文本向量</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-**在线查询链路**
+    </div><div class="d-grid-item">
+      <div class="d-box d-center" style="background:#16a34a15;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>在线查询链路</strong></div>
 
-用户问题
-自然语言输入
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">用户问题</span>
+          <div class="d-caption">自然语言输入</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-身份与权限解析
-租户、角色、访问范围
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">身份与权限解析</span>
+          <div class="d-caption">租户、角色、访问范围</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-Query Embedding
-将问题转换成向量
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">Query Embedding</span>
+          <div class="d-caption">将问题转换成向量</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-Retriever
-执行授权范围内的检索
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span style="font-size:.86em;font-weight:600;">Retriever</span>
+          <div class="d-caption">执行授权范围内的检索</div>
+        </div>
+        <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
+
+    </div></div>
+```
 
 **知识存储与向量索引**
 向量 + 原文 + 来源 + 版本 + 权限元数据
 
-返回相关证据
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">返回相关证据</div></div>
+```
 
 **候选过滤与重排序**
 可选 Reranker、相关性阈值、去重
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **Context Builder**
 问题 + 证据 + 回答约束 + 来源编号
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **LLM Generator**
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 输出校验与引用检查
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 最终答案 + 知识来源
 
@@ -236,8 +304,9 @@ Retriever
 
 从原始文档到知识片段
 
-**员工管理手册 V3**
-100页 · 教学假设
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box" style=""><p class="d-p"><strong>员工管理手册 V3</strong></p><div class="d-caption">100页 · 教学假设</div></div></div>
+```
 
 第一章：考勤制度
 
@@ -247,147 +316,149 @@ Retriever
 
 第四章：绩效考核
 
-解析、清洗、切分
-
-Chunk 001
-**考勤时间**
-
-```svg
-<svg viewBox="0 0 120 25" width="100%">
-
-              <rect x="0" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="10" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="20" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="30" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="40" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="50" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="60" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="70" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="80" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="90" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="100" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="110" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-          </svg>
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">解析、清洗、切分</div></div>
 ```
 
-Embedding 向量
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border" style="background:#2563eb12;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">Chunk 001</div>
+          **考勤时间**
+          <svg viewBox="0 0 120 25" width="100%">
 
-Chunk 002
-**年假申请**
+              <rect x="0" y="3" width="8" height="19" rx="1" fill="#2563eb" opacity="0.6797617467155497"></rect>
 
-```svg
-<svg viewBox="0 0 120 25" width="100%">
+              <rect x="10" y="3" width="8" height="19" rx="1" fill="#2563eb" opacity="0.23158444339534554"></rect>
 
-              <rect x="0" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="20" y="3" width="8" height="19" rx="1" fill="#2563eb" opacity="0.5594420350242332"></rect>
 
-              <rect x="10" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="30" y="3" width="8" height="19" rx="1" fill="#2563eb" opacity="0.8354244104059222"></rect>
 
-              <rect x="20" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="40" y="3" width="8" height="19" rx="1" fill="#2563eb" opacity="0.7514132703995471"></rect>
 
-              <rect x="30" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="50" y="3" width="8" height="19" rx="1" fill="#2563eb" opacity="0.3515323216655457"></rect>
 
-              <rect x="40" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="60" y="3" width="8" height="19" rx="1" fill="#2563eb" opacity="0.45419593545032766"></rect>
 
-              <rect x="50" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="70" y="3" width="8" height="19" rx="1" fill="#2563eb" opacity="0.8001566638540683"></rect>
 
-              <rect x="60" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="80" y="3" width="8" height="19" rx="1" fill="#2563eb" opacity="0.8046469406361773"></rect>
 
-              <rect x="70" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="90" y="3" width="8" height="19" rx="1" fill="#2563eb" opacity="0.4653084159927703"></rect>
 
-              <rect x="80" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="100" y="3" width="8" height="19" rx="1" fill="#2563eb" opacity="0.3396340518155083"></rect>
 
-              <rect x="90" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="100" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="110" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-          </svg>
-```
-
-Embedding 向量
-
-Chunk 003
-**住宿报销**
-
-```svg
-<svg viewBox="0 0 120 25" width="100%">
-
-              <rect x="0" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="10" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="20" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="30" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="40" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="50" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="60" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="70" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="80" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="90" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="100" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="110" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="110" y="3" width="8" height="19" rx="1" fill="#2563eb" opacity="0.7449783321155297"></rect>
 
           </svg>
-```
+          <div class="d-caption">Embedding 向量</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="background:#9333ea12;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">Chunk 002</div>
+          **年假申请**
+          <svg viewBox="0 0 120 25" width="100%">
 
-Embedding 向量
+              <rect x="0" y="3" width="8" height="19" rx="1" fill="#9333ea" opacity="0.6797617467155497"></rect>
 
-Chunk 004
-**绩效评定**
+              <rect x="10" y="3" width="8" height="19" rx="1" fill="#9333ea" opacity="0.23158444339534554"></rect>
 
-```svg
-<svg viewBox="0 0 120 25" width="100%">
+              <rect x="20" y="3" width="8" height="19" rx="1" fill="#9333ea" opacity="0.5594420350242332"></rect>
 
-              <rect x="0" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="30" y="3" width="8" height="19" rx="1" fill="#9333ea" opacity="0.8354244104059222"></rect>
 
-              <rect x="10" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="40" y="3" width="8" height="19" rx="1" fill="#9333ea" opacity="0.7514132703995471"></rect>
 
-              <rect x="20" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="50" y="3" width="8" height="19" rx="1" fill="#9333ea" opacity="0.3515323216655457"></rect>
 
-              <rect x="30" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="60" y="3" width="8" height="19" rx="1" fill="#9333ea" opacity="0.45419593545032766"></rect>
 
-              <rect x="40" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="70" y="3" width="8" height="19" rx="1" fill="#9333ea" opacity="0.8001566638540683"></rect>
 
-              <rect x="50" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="80" y="3" width="8" height="19" rx="1" fill="#9333ea" opacity="0.8046469406361773"></rect>
 
-              <rect x="60" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="90" y="3" width="8" height="19" rx="1" fill="#9333ea" opacity="0.4653084159927703"></rect>
 
-              <rect x="70" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="100" y="3" width="8" height="19" rx="1" fill="#9333ea" opacity="0.3396340518155083"></rect>
 
-              <rect x="80" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="90" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="100" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
-
-              <rect x="110" y="3" width="8" height="19" rx="1" fill="" opacity=""></rect>
+              <rect x="110" y="3" width="8" height="19" rx="1" fill="#9333ea" opacity="0.7449783321155297"></rect>
 
           </svg>
+          <div class="d-caption">Embedding 向量</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="background:#16a34a12;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">Chunk 003</div>
+          **住宿报销**
+          <svg viewBox="0 0 120 25" width="100%">
+
+              <rect x="0" y="3" width="8" height="19" rx="1" fill="#16a34a" opacity="0.6797617467155497"></rect>
+
+              <rect x="10" y="3" width="8" height="19" rx="1" fill="#16a34a" opacity="0.23158444339534554"></rect>
+
+              <rect x="20" y="3" width="8" height="19" rx="1" fill="#16a34a" opacity="0.5594420350242332"></rect>
+
+              <rect x="30" y="3" width="8" height="19" rx="1" fill="#16a34a" opacity="0.8354244104059222"></rect>
+
+              <rect x="40" y="3" width="8" height="19" rx="1" fill="#16a34a" opacity="0.7514132703995471"></rect>
+
+              <rect x="50" y="3" width="8" height="19" rx="1" fill="#16a34a" opacity="0.3515323216655457"></rect>
+
+              <rect x="60" y="3" width="8" height="19" rx="1" fill="#16a34a" opacity="0.45419593545032766"></rect>
+
+              <rect x="70" y="3" width="8" height="19" rx="1" fill="#16a34a" opacity="0.8001566638540683"></rect>
+
+              <rect x="80" y="3" width="8" height="19" rx="1" fill="#16a34a" opacity="0.8046469406361773"></rect>
+
+              <rect x="90" y="3" width="8" height="19" rx="1" fill="#16a34a" opacity="0.4653084159927703"></rect>
+
+              <rect x="100" y="3" width="8" height="19" rx="1" fill="#16a34a" opacity="0.3396340518155083"></rect>
+
+              <rect x="110" y="3" width="8" height="19" rx="1" fill="#16a34a" opacity="0.7449783321155297"></rect>
+
+          </svg>
+          <div class="d-caption">Embedding 向量</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="background:#d9770612;border-radius:6px;padding:calc(var(--d-unit) * 2);">
+          <div class="d-caption">Chunk 004</div>
+          **绩效评定**
+          <svg viewBox="0 0 120 25" width="100%">
+
+              <rect x="0" y="3" width="8" height="19" rx="1" fill="#d97706" opacity="0.6797617467155497"></rect>
+
+              <rect x="10" y="3" width="8" height="19" rx="1" fill="#d97706" opacity="0.23158444339534554"></rect>
+
+              <rect x="20" y="3" width="8" height="19" rx="1" fill="#d97706" opacity="0.5594420350242332"></rect>
+
+              <rect x="30" y="3" width="8" height="19" rx="1" fill="#d97706" opacity="0.8354244104059222"></rect>
+
+              <rect x="40" y="3" width="8" height="19" rx="1" fill="#d97706" opacity="0.7514132703995471"></rect>
+
+              <rect x="50" y="3" width="8" height="19" rx="1" fill="#d97706" opacity="0.3515323216655457"></rect>
+
+              <rect x="60" y="3" width="8" height="19" rx="1" fill="#d97706" opacity="0.45419593545032766"></rect>
+
+              <rect x="70" y="3" width="8" height="19" rx="1" fill="#d97706" opacity="0.8001566638540683"></rect>
+
+              <rect x="80" y="3" width="8" height="19" rx="1" fill="#d97706" opacity="0.8046469406361773"></rect>
+
+              <rect x="90" y="3" width="8" height="19" rx="1" fill="#d97706" opacity="0.4653084159927703"></rect>
+
+              <rect x="100" y="3" width="8" height="19" rx="1" fill="#d97706" opacity="0.3396340518155083"></rect>
+
+              <rect x="110" y="3" width="8" height="19" rx="1" fill="#d97706" opacity="0.7449783321155297"></rect>
+
+          </svg>
+          <div class="d-caption">Embedding 向量</div>
+        </div>
+      </div></div>
 ```
 
-Embedding 向量
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 向量数据库
 
@@ -437,25 +508,25 @@ Embedding 向量
 Top-5 检索结果
 以下分数均为教学假设值
 
-1. 普通员工住宿上限400元/晚
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">. </span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
-0.96
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">. </span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
-2. 出差住宿发票报销要求
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">. </span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
-0.88
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">. </span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
-3. 出差交通费用报销制度
-
-0.75
-
-4. 酒店预订流程
-
-0.64
-
-5. 员工年假申请制度
-
-0.21
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">. </span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+```
 
 注意：相似度0.96不意味着答案有96%的概率正确。
 
@@ -605,36 +676,34 @@ Reranker 不是每套 RAG 系统都必须具备的组件。是否引入，应由
 
 这是企业 AI 系统设计中经常遇到的技术选型问题。
 
-**RAG：补充外部知识**
-
-```svg
-<svg viewBox="0 0 150 180" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <strong>RAG：补充外部知识</strong>
+      <svg viewBox="0 0 150 180" width="100%">
         <rect x="12" y="8" width="126" height="34" rx="6" fill="#16a34a15" stroke="#16a34a"></rect>
-        <text x="75" y="29" font-size="11" text-anchor="middle" fill="#16a34a">企业知识库</text>
+        <span style="">企业知识库</span>
         <path d="M75 42 V64" stroke="currentColor" stroke-dasharray="4 3"></path>
         <rect x="12" y="66" width="126" height="35" rx="5" fill="#d9770615" stroke="#d97706"></rect>
-        <text x="75" y="87" font-size="11" text-anchor="middle" fill="currentColor">检索知识上下文</text>
+        <span style="">检索知识上下文</span>
         <path d="M75 101 V120" stroke="currentColor"></path>
         <rect x="12" y="122" width="126" height="47" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
-        <text x="75" y="141" font-size="11" text-anchor="middle" fill="#2563eb">LLM</text>
-        <text x="75" y="157" font-size="10" text-anchor="middle" fill="currentColor">参数保持不变</text>
+        <span style="">LLM</span>
+        <span style="">参数保持不变</span>
       </svg>
-```
-
-**微调：调整模型行为**
-
-```svg
-<svg viewBox="0 0 150 180" width="100%">
+    </div><div class="d-grid-item">
+      <strong>微调：调整模型行为</strong>
+      <svg viewBox="0 0 150 180" width="100%">
         <rect x="12" y="8" width="126" height="34" rx="6" fill="#9333ea15" stroke="#9333ea"></rect>
-        <text x="75" y="29" font-size="11" text-anchor="middle" fill="#9333ea">训练样本</text>
+        <span style="">训练样本</span>
         <path d="M75 42 V64" stroke="currentColor"></path>
         <rect x="12" y="66" width="126" height="35" rx="5" fill="#d9770615" stroke="#d97706"></rect>
-        <text x="75" y="87" font-size="11" text-anchor="middle" fill="currentColor">训练与参数更新</text>
+        <span style="">训练与参数更新</span>
         <path d="M75 101 V120" stroke="currentColor"></path>
         <rect x="12" y="122" width="126" height="47" rx="6" fill="#9333ea15" stroke="#9333ea"></rect>
-        <text x="75" y="141" font-size="11" text-anchor="middle" fill="#9333ea">适配后的模型</text>
-        <text x="75" y="157" font-size="10" text-anchor="middle" fill="currentColor">参数或适配器变化</text>
+        <span style="">适配后的模型</span>
+        <span style="">参数或适配器变化</span>
       </svg>
+    </div></div>
 ```
 
 | 对比维度 | RAG | 微调 |
@@ -660,33 +729,33 @@ RAG 并不是消除幻觉的万能方案。
 
 RAG 错误传播链路
 
-文档解析
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-PDF 表格解析错误
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-Chunking
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-条件与结论被切分到不同片段
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-Embedding
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-业务术语表达不准确
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
-Retriever
-
-没有召回正确文档
-
-Context Builder
-
-证据被截断或混入失效制度
-
-Generator
-
-模型误读证据或自行补充事实
-
-输出校验
-
-未发现错误引用和业务结论
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+```
 
 ### 9.1 检索失败与生成失败是不同的问题
 
@@ -718,19 +787,35 @@ Generator
 
 员工请求
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 请求类型识别
 
-知识查询
-
-RAG 知识库
-
-返回制度与引用
-
-业务操作
-
-权限与审批系统
-
-独立授权与人工审批
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">知识查询</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+        RAG 知识库
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">返回制度与引用</div>
+    </div><div class="d-grid-item">
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#d9770612;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">业务操作</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🛡️</span>
+        权限与审批系统
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-center" style="background:#d9770612;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">独立授权与人工审批</div>
+    </div></div>
+```
 
 RAG 本身可以是一个固定工作流，不一定属于 Agent。
 
@@ -1035,14 +1120,28 @@ result = ask(
 
 RAG Service
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **统一 Generator 接口**
 generate(prompt) → answer
 
-Mock Generator
-无需密钥 · 单元测试
-
-LLM API Adapter
-需要密钥 · 真实推理
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        Mock Generator
+        <div class="d-caption">无需密钥 · 单元测试</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        LLM API Adapter
+        <div class="d-caption">需要密钥 · 真实推理</div>
+      </div>
+    </div></div>
+```
 
 真实 API 适配层还需要处理认证、超时、错误重试、Token 用量、成本统计和日志脱敏。
 
@@ -1181,43 +1280,104 @@ Evidence Recall@K、MRR、检索延迟
 **RAG 检索增强生成**
 让模型在推理时使用外部知识
 
-**为什么出现**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **为什么出现**
 
-私有知识缺失
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">私有知识缺失</span>
+            </div>
 
-知识动态更新
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">知识动态更新</span>
+            </div>
 
-事实溯源需求
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">事实溯源需求</span>
+            </div>
 
-**底层架构**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **底层架构**
 
-离线知识入库
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">离线知识入库</span>
+            </div>
 
-在线检索
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">在线检索</span>
+            </div>
 
-上下文组装
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">上下文组装</span>
+            </div>
 
-答案生成
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">答案生成</span>
+            </div>
 
-**工程约束**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **工程约束**
 
-租户权限隔离
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">租户权限隔离</span>
+            </div>
 
-知识版本管理
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">知识版本管理</span>
+            </div>
 
-Token预算
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">Token预算</span>
+            </div>
 
-无证据拒答
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">无证据拒答</span>
+            </div>
 
-**质量评测**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **质量评测**
 
-检索质量
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">检索质量</span>
+            </div>
 
-生成忠实度
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">生成忠实度</span>
+            </div>
 
-引用准确性
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">引用准确性</span>
+            </div>
 
-业务成功率
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">✓</span>
+              <span style="font-size:.86em;">业务成功率</span>
+            </div>
+
+        </div>
+      </div></div>
+```
 
 今天最需要记住的是：**RAG 的本质不是让大模型永久记住企业知识，而是让大模型在需要回答问题时，能够获取并使用经过授权的相关知识证据。**
 

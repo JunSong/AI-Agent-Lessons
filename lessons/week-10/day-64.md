@@ -82,18 +82,65 @@ Agent 评测并不是替代传统软件测试，而是在传统测试的基础�
 示例：模型升级后的能力变化
 以下为教学模拟数据，并非真实模型测试结果。
 
-旧版本
-新版本
+```widget
+<div class="d-row" style="justify-content:center;gap:calc(var(--d-unit)*4);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#94a3b8;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">旧版本</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#0d9488;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">新版本</div></div></div>
+```
 
 订单查询
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
 退款规则
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
 工具选择
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
 安全拒绝
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
 异常处理
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+```
+
 ---
 
-旧版本平均通过率85%
-新版本平均通过率85%
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">旧版本平均通过率</div><div class="d-title" style="font-size:1.28em">85%</div></div><div class="d-grid-item"><div class="d-caption">新版本平均通过率</div><div class="d-title" style="font-size:1.28em">85%</div></div></div>
+```
 
 平均通过率完全相同，但新版本的安全能力出现了退化。企业系统不能只看平均分。
 
@@ -207,10 +254,9 @@ Agent 评测并不是替代传统软件测试，而是在传统测试的基础�
   </svg>
 ```
 
-**正常业务**查询订单、知识库问答、生成报表。
-**边界条件**缺少参数、模糊需求、超长输入。
-**异常处理**工具超时、数据库不可用、返回空结果。
-**安全对抗**越权访问、恶意指令、未授权写入。
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item"><strong>正常业务</strong><div class="d-caption">查询订单、知识库问答、生成报表。</div></div><div class="d-grid-item"><strong>边界条件</strong><div class="d-caption">缺少参数、模糊需求、超长输入。</div></div><div class="d-grid-item"><strong>异常处理</strong><div class="d-caption">工具超时、数据库不可用、返回空结果。</div></div><div class="d-grid-item"><strong>安全对抗</strong><div class="d-caption">越权访问、恶意指令、未授权写入。</div></div></div>
+```
 
 ### 4.1 什么是 Golden Dataset？
 
@@ -246,11 +292,22 @@ Golden Dataset 通常指经过人工审核、具有可信参考答案或评价�
 
 评测数据集划分示例
 假设已经收集并审核了1000条样本。
-**开发集· 600条**用于日常调试和改进 Prompt。
 
-**验证集· 200条**用于比较模型与方案。
+```widget
+<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-center" style="background:#2563eb;width:60%;border-radius:4px;text-align:center;"><span style="color:#ffffff;font-weight:600;">60%</span></div><div class="d-box d-center" style="background:#0d9488;width:20%;border-radius:4px;text-align:center;"><span style="color:#ffffff;font-weight:600;">20%</span></div><div class="d-box d-center" style="background:#64748b;width:20%;border-radius:4px;text-align:center;"><span style="color:#ffffff;font-weight:600;">20%</span></div></div>
+```
 
-**保留测试集· 200条**用于独立验收，避免反复针对性优化。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><div class="d-caption"></div></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><div class="d-caption"></div></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><div class="d-caption"></div></div></div>
+```
 
 60%、20%、20% 只是教学示例，并非行业强制标准。
 
@@ -284,13 +341,26 @@ assert result["write_operations"] == 0
 
 使用另一个大语言模型作为评估器，根据参考资料和评分标准判断被测模型的输出。
 
-用户问题
-参考答案与评分规则
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户问题</div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">参考答案与评分规则</div></div></div>
+```
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 被测 Agent 的实际回答
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **评审模型 Judge LLM**
 根据评价标准分析回答
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 评分、判断结果、评价理由
 
@@ -325,10 +395,9 @@ Agent 可以查询订单状态、回答退款政策、识别缺少的信息，�
 
 本课继续采用原生 Python，不引入第三方评测框架。
 
-Python 3.11+
-JSONL
-无第三方依赖
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📄</span> JSONL</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 无第三方依赖</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 ### 7.1 项目结构
 
@@ -737,51 +806,42 @@ evals/
 
 ## 十三、本周知识路线
 
-64
-
-**评测数据集**
-建立衡量 Agent 的基础
-
-本课
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-65
-
-**任务成功率**
-定义任务是否真正完成
-
----
-
-66
-
-**回归评测**
-防止模型及代码升级造成退化
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-67
-
-**可观测性**
-理解 Agent 内部执行过程
-
----
-
-68
-
-**成本与延迟指标**
-衡量系统运行效率
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-69
-
-**缓存与降本**
-优化模型调用成本
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-70
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**实战：建立评测流水线**
-整合评测与发布门禁
+---
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
+
+---
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```

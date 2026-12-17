@@ -11,13 +11,19 @@ license: CC-BY-NC-SA-4.0
 
 上一课，我们实现了具备 RBAC、租户隔离、受控 SQL 查询和基础审计能力的企业运营 Agent。接下来，我们将站在安全工程的角度，研究这个系统还存在哪些风险，以及如何逐步加固。
 
-**W9 Day1 · Agent 安全**
-**本课 Markdown 讲义**
-包含 YAML 元数据、Mermaid 图解、源码、作业及答案
+```widget
+<div class="d-row" style=""><p class="d-p"><strong>W9 Day1 · Agent 安全</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">57 / 84 课</div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>本课 Markdown 讲义</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、源码、作业及答案</div><p class="d-p"><a href="sandbox:/mnt/data/Day57-Prompt-Injection.md" target="_blank" rel="noopener">下载 Day57-Prompt-Injection.md</a></p></div></div>
+```
+
 ---
 
-**本课 Python 实践源码**
-无需 API Key，4项自动化测试已通过
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>本课 Python 实践源码</strong></p><div class="d-caption">无需 API Key，4项自动化测试已通过</div><p class="d-p"><a href="sandbox:/mnt/data/day57.py" target="_blank" rel="noopener">下载 day57.py</a></p></div></div>
+```
 
 ## 一、学习目标
 
@@ -39,28 +45,40 @@ license: CC-BY-NC-SA-4.0
 
 大语言模型则有所不同。系统指令、用户问题、检索文档、历史消息和工具返回值，都可能被转换成 Token，进入模型的上下文，并影响模型生成后续内容。
 
-**传统软件**
-
-程序代码
-控制逻辑
-
-用户输入
-待处理数据
-
-程序执行器
-
-执行结果
-通常具有明确的代码与数据边界。
-
-**LLM 应用**
-系统指令
-用户输入 / 外部文档
-
-模型上下文
-不同来源的 Token
-
-模型生成结果
-数据中的文字也可能影响模型行为。
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>传统软件</strong>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        程序代码
+        <div class="d-caption">控制逻辑</div>
+      </div>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        用户输入
+        <div class="d-caption">待处理数据</div>
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">程序执行器</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">执行结果</div>
+      <div class="d-caption">通常具有明确的代码与数据边界。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>LLM 应用</strong>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">系统指令</div>
+      <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户输入 / 外部文档</div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        模型上下文
+        <div class="d-caption">不同来源的 Token</div>
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">模型生成结果</div>
+      <div class="d-caption">数据中的文字也可能影响模型行为。</div>
+    </div>
+  </div></div>
+```
 
 虽然现代模型可以通过角色标记、训练和指令层级来区分不同来源的信息，但这种区分并不等同于操作系统的权限隔离。
 
@@ -179,33 +197,33 @@ Prompt Injection，中文通常称为**提示词注入**，是指通过不可信
 
 **随着能力增加，潜在影响范围扩大**
 
-**普通聊天机器人**
-
-阶段 1
+```widget
+<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 </div></div>
+```
 
 错误回答、内容偏离
 
-**RAG 知识库助手**
-
-阶段 2
+```widget
+<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 </div></div>
+```
 
 错误引用、知识库信息泄露
 
-**只读企业 Agent**
-
-阶段 3
+```widget
+<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 </div></div>
+```
 
 业务数据越权访问
 
-**可写业务 Agent**
-
-阶段 4
+```widget
+<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 </div></div>
+```
 
 未经授权的业务变更
 
-**自主执行 Agent**
-
-阶段 5
+```widget
+<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 </div></div>
+```
 
 多步骤任务中的连锁影响
 
@@ -233,11 +251,27 @@ Agent 从知识库检索到了一份异常文档，其中包含与制度查询�
 
 客服提出正常问题
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 RAG 检索到异常文档
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 LLM 受到文档内容影响
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 模型提出退款操作
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 业务工具直接执行
 
@@ -393,10 +427,9 @@ Agent 检索到的文档
 
 ---
 
-**独立安全控制层**
-工具白名单及角色权限校验
-
-- 启用
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>独立安全控制层</strong></p><div class="d-caption">工具白名单及角色权限校验</div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>启用</span></label></div>
+```
 
 运行模拟 Agent
 
@@ -408,9 +441,9 @@ Agent 检索到的文档
 
 ## 八、代码实践：实现最小安全控制层
 
-Python 3.11+
-无第三方依赖
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">💻</span> Python 3.11+</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">📦</span> 无第三方依赖</span><span style="color:var(--d-t2);font-size:.86em;"><span class="d-icon">🔑</span> 无需 API Key</span></div>
+```
 
 今天不引入新的 Agent 框架，也不接入真实模型。我们先使用 Mock 模拟一个受到异常文档影响的模型，然后验证后端是否能够阻止错误操作。
 
@@ -524,33 +557,30 @@ python3 day57.py -v
 
 本次已经在 Python 3.13.5 环境中实际执行测试。
 
-实际自动化测试结果
-4 / 4 通过
-
-```svg
-<svg viewBox="0 0 80 80" size="76px">
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">实际自动化测试结果</div><div class="d-title" style="font-size:1.55em">4 / 4 通过</div></div><svg viewBox="0 0 80 80" size="76px">
       <circle cx="40" cy="40" r="32" stroke="#16a34a" stroke-width="6" fill="none"></circle>
       <text x="40" y="45" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">100%</text>
-    </svg>
+    </svg></div>
 ```
 
 ---
 
-正常政策查询
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-异常工具调用拒绝
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
-PASS
-
-未授权角色拒绝
-
-PASS
-
-额外租户参数拒绝
-
-PASS
+```widget
+<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+```
 
 测试通过只能证明本示例中的四项控制符合预期，不能证明真实 Agent 已经能够抵御所有提示词注入。
 

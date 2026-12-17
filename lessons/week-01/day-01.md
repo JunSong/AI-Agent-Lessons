@@ -3,20 +3,29 @@ lesson: 1
 week: 1
 day: 1
 title: "认识 AI、机器学习、深度学习与生成式 AI"
-api_cost: "0 元"
-level: "入门"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 01 课：认识 AI、机器学习、深度学习与生成式 AI
-基础理论篇 · 2026.12.10
-学习时间
-**60 分钟**
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-badge">W1 · Day 1</span><div class="d-caption">基础理论篇 · 2026.12.10</div></div>
+```
 
-课程难度
-**入门**
+```widget
+<div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">总课程进度</div><span style="color:var(--d-t2);font-size:.86em;">1 / 84</span></div>
+```
 
-API 费用
-**0 元**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">学习时间</div>
+      <strong>60 分钟</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">课程难度</div>
+      <strong>入门</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">API 费用</div>
+      <strong>0 元</strong>
+    </div></div>
+```
 
 今天我们先不学习任何 Agent 框架，也不急着调用大模型 API。作为一名软件开发者，你首先需要理解 AI 系统和传统软件系统在设计思想上的区别。
 
@@ -131,11 +140,9 @@ def is_spam(email):
 
 **机器学习：推理阶段**
 
-新数据
-
-模型
-
-预测结果
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">新数据</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-theme-dark d-col d-center" style="background:#3b82f6;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">模型</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">预测结果</span></div></div>
+```
 
 上图采用的是监督学习的例子。机器学习还有无监督学习、强化学习等其他方式。
 
@@ -364,31 +371,27 @@ $$
 
 同一个业务，可以有四种不同的实现方案。
 
-**方案 A：传统规则系统**
-
-根据关键词匹配，将工单分配给不同部门。
-优点：行为确定、成本低、容易测试。缺点：复杂语义处理能力有限。
-
----
-
-**方案 B：机器学习系统**
-
-利用历史工单训练分类模型，自动预测工单类型。
-优点：能够学习数据中的规律。缺点：依赖训练数据，任务范围较固定。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">💻</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>方案 A：传统规则系统</strong></p><p class="d-p">根据关键词匹配，将工单分配给不同部门。</p><div class="d-caption">优点：行为确定、成本低、容易测试。缺点：复杂语义处理能力有限。</div></div></div>
+```
 
 ---
 
-**方案 C：LLM 应用**
-
-理解员工的自然语言，提取故障信息，生成解决建议。
-优点：自然语言理解能力较强。缺点：没有工具时无法实际查询或处理工单。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🔗</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>方案 B：机器学习系统</strong></p><p class="d-p">利用历史工单训练分类模型，自动预测工单类型。</p><div class="d-caption">优点：能够学习数据中的规律。缺点：依赖训练数据，任务范围较固定。</div></div></div>
+```
 
 ---
 
-**方案 D：AI Agent**
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">💬</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>方案 C：LLM 应用</strong></p><p class="d-p">理解员工的自然语言，提取故障信息，生成解决建议。</p><div class="d-caption">优点：自然语言理解能力较强。缺点：没有工具时无法实际查询或处理工单。</div></div></div>
+```
 
-理解问题、查询内部知识库、检查工单状态、调用授权工具，必要时转交人工。
-优点：能够处理多步骤任务。缺点：系统复杂度、安全风险和测试成本更高。
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🤖</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>方案 D：AI Agent</strong></p><p class="d-p">理解问题、查询内部知识库、检查工单状态、调用授权工具，必要时转交人工。</p><div class="d-caption">优点：能够处理多步骤任务。缺点：系统复杂度、安全风险和测试成本更高。</div></div></div>
+```
 
 在真实企业中，通常不是用方案 D 全面替代前三种方案，而是将它们组合起来。
 
@@ -556,7 +559,9 @@ python3 main.py
 
 预期输出：
 
-Terminal · 预期结果
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">⌨️</span><div class="d-caption">Terminal · 预期结果</div></div>
+```
 
 vpn 无法 连接 =&gt; network [PASS]
 

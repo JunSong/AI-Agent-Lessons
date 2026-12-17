@@ -7,12 +7,23 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 45 课：LangGraph 与无框架开发对比
+```widget
+<div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;">第7周 · Day 3 · 工作流编排</span><div style="flex:1;min-width:4px"></div><div class="d-caption">预计65分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>45 / 84</strong></p></div>
+```
 53.57%，实际学习完成情况以作业验收为准。
 
-**本节课程 Markdown 文档**
-包含 YAML 元数据、Mermaid 图解、完整源码、作业及参考资料
-**Python 实践源码**
-包含纯 Python 和 LangGraph 两种实现
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>本节课程 Markdown 文档</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、完整源码、作业及参考资料</div><p class="d-p"><a href="sandbox:/mnt/data/Day45-LangGraph与无框架开发对比.md" target="_blank" rel="noopener">下载 Day45 课程文档</a></p></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实践源码</strong></p><div class="d-caption">包含纯 Python 和 LangGraph 两种实现</div><p class="d-p"><a href="sandbox:/mnt/data/day45.py" target="_blank" rel="noopener">下载 day45.py</a></p></div></div>
+```
+
 前两节课，我们已经学习了如何自行实现 DAG 工作流执行器，以及如何通过异步编程提高执行效率。
 
 今天需要思考一个更贴近实际软件开发的问题：
@@ -150,21 +161,21 @@ LangGraph 是面向有状态、长时间运行的 Agent 和工作流的编排框
 
 ### 3.1 LangChain、LangGraph、LangSmith 有什么区别？
 
-**LangChain**
-模型集成与高层 Agent 开发
-提供模型接口、工具集成和 Agent 抽象。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#64748b15;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">🧱</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>LangChain</strong></p><div class="d-caption">模型集成与高层 Agent 开发</div><p class="d-p">提供模型接口、工具集成和 Agent 抽象。</p></div></div>
+```
 
 ---
 
-**LangGraph**
-工作流编排与执行运行时
-负责状态图、控制流、任务恢复和人工介入。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#64748b15;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">🔀</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>LangGraph</strong></p><div class="d-caption">工作流编排与执行运行时</div><p class="d-p">负责状态图、控制流、任务恢复和人工介入。</p></div></div>
+```
 
 ---
 
-**LangSmith**
-可观测性、评测与部署平台
-用于追踪执行过程、评估输出和监控应用。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#64748b15;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">📈</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>LangSmith</strong></p><div class="d-caption">可观测性、评测与部署平台</div><p class="d-p">用于追踪执行过程、评估输出和监控应用。</p></div></div>
+```
 
 LangGraph 可以独立使用，并不要求你必须采用 LangChain 的高层 Agent 接口。
 
@@ -228,54 +239,54 @@ LangGraph 的 Graph API 主要围绕 State、Node 和 Edge 构建。
 
 DAG 适合执行依赖关系明确、不会反复回到前置节点的任务。但是 Agent 经常需要根据执行结果重新尝试。
 
-**DAG 工作流**
-
-```svg
-<svg viewBox="0 0 160 210" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);">
+      <strong>DAG 工作流</strong>
+      <svg viewBox="0 0 160 210" width="100%">
 
           <rect x="35" y="5" width="90" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
-          <text x="80" y="25" font-size="12" text-anchor="middle" fill="currentColor">开始</text>
+          <span style="">开始</span>
 
             <path d="M80 37 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
 
           <rect x="35" y="58" width="90" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
-          <text x="80" y="78" font-size="12" text-anchor="middle" fill="currentColor">检索</text>
+          <span style="">检索</span>
 
             <path d="M80 90 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
 
           <rect x="35" y="111" width="90" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
-          <text x="80" y="131" font-size="12" text-anchor="middle" fill="currentColor">生成</text>
+          <span style="">生成</span>
 
             <path d="M80 143 v20 l-4 -4 m4 4 l4 -4" stroke="#64748b" fill="none"></path>
 
           <rect x="35" y="164" width="90" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
-          <text x="80" y="184" font-size="12" text-anchor="middle" fill="currentColor">结束</text>
+          <span style="">结束</span>
 
       </svg>
-```
-
-不允许形成循环。
-
-**可循环状态图**
-
-```svg
-<svg viewBox="0 0 160 210" width="100%">
+      <div class="d-caption">不允许形成循环。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);">
+      <strong>可循环状态图</strong>
+      <svg viewBox="0 0 160 210" width="100%">
         <rect x="30" y="5" width="85" height="32" rx="5" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
-        <text x="72" y="25" font-size="12" text-anchor="middle" fill="currentColor">检索</text>
+        <span style="">检索</span>
         <path d="M72 37 V58" stroke="#64748b"></path>
         <path d="M72 58 L119 91 L72 124 L25 91 Z" fill="#d97706" fill-opacity=".1" stroke="#d97706"></path>
-        <text x="72" y="88" font-size="10" text-anchor="middle" fill="currentColor">结果是否</text>
-        <text x="72" y="101" font-size="10" text-anchor="middle" fill="currentColor">充分？</text>
+        <span style="">结果是否</span>
+        <span style="">充分？</span>
         <path d="M119 91 H147 V21 H115 l5 -4 m-5 4 l5 4" stroke="#d97706" fill="none"></path>
-        <text x="130" y="82" font-size="10" fill="#d97706">否</text>
+        <span style="">否</span>
         <path d="M72 124 V145" stroke="#16a34a"></path>
-        <text x="82" y="138" font-size="10" fill="#16a34a">是</text>
+        <span style="">是</span>
         <rect x="30" y="145" width="85" height="35" rx="5" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
-        <text x="72" y="167" font-size="12" text-anchor="middle" fill="currentColor">生成答案</text>
+        <span style="">生成答案</span>
       </svg>
+      <div class="d-caption">允许重新执行检索节点。</div>
+    </div>
+  </div></div>
 ```
-
-允许重新执行检索节点。
 
 状态图可以表达更加灵活的执行逻辑，但也引入了新的风险：无限循环。
 
@@ -689,9 +700,9 @@ python day45.py --graph
 python -m pip freeze > requirements.lock.txt
 ```
 
-**本次实际测试结果**
-
-纯 Python 通过
+```widget
+<div class="d-row" style=""><p class="d-p"><strong>本次实际测试结果</strong></p><div style="flex:1;min-width:4px"></div><span class="d-badge">纯 Python 通过</span></div>
+```
 
 {'ticket': '查询物流',
  'risk': 'low',
@@ -850,9 +861,9 @@ class WorkflowEngine(Protocol):
 
 ## 九、每日作业
 
-第45课作业清单
-
-/5
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">第45课作业清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5</div></div>
+```
 
 提交作业自查记录
 
@@ -860,9 +871,9 @@ class WorkflowEngine(Protocol):
 
 ## 十、课后自测
 
-知识掌握测试
-
-/5 已答
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">知识掌握测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5 已答</div></div>
+```
 
 提交并查看答案
 
@@ -918,12 +929,14 @@ class WorkflowEngine(Protocol):
 
 本节已实际查阅以下官方文档：
 
-**[LangGraph Overview](https://docs.langchain.com/oss/python/langgraph/overview)**
-框架定位、能力边界及 LangChain 生态关系。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">LangGraph Overview</a></strong></p><div class="d-caption">框架定位、能力边界及 LangChain 生态关系。</div></div></div>
+```
 
 ---
 
-**[Graph API Overview](https://docs.langchain.com/oss/python/langgraph/graph-api)**
-State、Node、Edge、Reducer、Super-step 及图编译机制。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener">Graph API Overview</a></strong></p><div class="d-caption">State、Node、Edge、Reducer、Super-step 及图编译机制。</div></div></div>
+```
 
 文档核对日期：2026年12月14日。

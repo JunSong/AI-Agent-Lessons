@@ -32,8 +32,33 @@ function findCardEnd(src, from) {
   }
   return -1;
 }
+function findTagEnd(src, from, tag) {
+  let depth = 0;
+  const re = new RegExp('<\\/?' + tag + '(?:\\s[^>]*)?>', 'g');
+  re.lastIndex = from;
+  let m;
+  while ((m = re.exec(src))) {
+    depth += m[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) return m.index + m[0].length;
+  }
+  return -1;
+}
+// 向前吞并紧邻的 {@body ...} 单行状态定义（中间只允许空白）
+function absorbBody(src, s) {
+  while (true) {
+    let p = s;
+    while (p > 0 && /\s/.test(src[p - 1])) p--;
+    if (p > 0 && src[p - 1] === '}') {
+      const ls = src.lastIndexOf('\n', p - 1) + 1;
+      if (/^\s*\{\@body\b/.test(src.slice(ls, p))) { s = ls; continue; }
+    }
+    break;
+  }
+  return s;
+}
 function extractWidgets(src) {
-  const spans = [];
+  let spans = [];
+  // 1) 带状态的交互 <card>
   const re = /<card(?:\s[^>]*)?>/g;
   let m;
   while ((m = re.exec(src))) {
@@ -42,21 +67,38 @@ function extractWidgets(src) {
     if (end < 0) continue;
     const block = src.slice(start, end);
     if (!INTERACTIVE.test(block)) { re.lastIndex = end; continue; }
-    // 向前吞并紧邻的 {@body ...} 单行状态定义（中间只允许空白）
-    let s = start;
-    while (true) {
-      let p = s;
-      while (p > 0 && /\s/.test(src[p - 1])) p--;
-      if (p > 0 && src[p - 1] === '}') {
-        const ls = src.lastIndexOf('\n', p - 1) + 1;
-        if (/^\s*\{\@body\b/.test(src.slice(ls, p))) { s = ls; continue; }
-      }
-      break;
-    }
-    spans.push([s, end]);
+    spans.push([start, end]);
     re.lastIndex = end; // 跳过嵌套 card，避免重复提取
   }
-  return spans;
+  // 2) 顶层 <row>/<grid> 布局块。
+  //    DIL 里大量示意图、流程条、卡片组由 row/box/icon/text 搭成，
+  //    AST 降级后只剩「新数据 / 模型 / 预测结果」这类孤立文字，视觉结构全丢。
+  //    这些容器不含 Markdown 块级内容，可整块交给渲染器生成静态快照。
+  for (const tag of ['row', 'grid']) {
+    const r = new RegExp('<' + tag + '(?:\\s[^>]*)?>', 'g');
+    let x;
+    while ((x = r.exec(src))) {
+      const e = findTagEnd(src, x.index, tag);
+      if (e < 0) continue;
+      spans.push([x.index, e]);
+      r.lastIndex = e; // 跳过内嵌的同名容器
+    }
+  }
+  // 3) 只保留最外层：被别的 span 完全包含的丢弃（如 card 内的 row）
+  spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const outer = [];
+  for (const sp of spans) {
+    if (outer.some(o => o[0] <= sp[0] && o[1] >= sp[1])) continue;
+    outer.push(sp);
+  }
+  // 4) 吞并前置状态定义，并再次去掉可能的重叠
+  const final = [];
+  for (const sp of outer.map(([s, e]) => [absorbBody(src, s), e])
+                        .sort((a, b) => a[0] - b[0] || b[1] - a[1])) {
+    if (final.length && final[final.length - 1][1] > sp[0]) continue;
+    final.push(sp);
+  }
+  return final;
 }
 function renderWidget(seg) {
   try { return DIL.renderLesson(seg).trim(); } catch (e) { return ''; }

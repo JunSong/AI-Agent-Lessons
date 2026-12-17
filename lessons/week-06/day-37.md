@@ -7,6 +7,16 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 37 课：Agent 持久化记忆：如何让 AI 在重启后依然记得过去？
+```widget
+<div class="d-row" style=""><div class="d-caption">第6周 · Day2 · Agent 记忆与任务管理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计70分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>37 / 84</strong></p></div>
+```
+
+44.05% · 课程推送进度不代表实际学习完成度
+
 上一课，我们使用 Python 实现了 Agent 的短期记忆模块。但那个模块存在一个明显的问题：所有历史信息都保存在内存中，一旦程序重启，记忆就会全部丢失。
 
 今天，我们不仅要解决数据持久化的问题，还要研究一个更深层次的问题：
@@ -39,21 +49,31 @@ license: CC-BY-NC-SA-4.0
 
 星期一 · 会话 A
 
-我们团队使用 TypeScript 开发后端，数据库使用 PostgreSQL。以后给我生成代码时，优先采用这个技术栈。
+```widget
+<div class="d-row" style="justify-content:end;"><div class="d-box" style="background:var(--d-code-bg);border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p">我们团队使用 TypeScript 开发后端，数据库使用 PostgreSQL。以后给我生成代码时，优先采用这个技术栈。</p></div></div>
+```
 
-好的，我会按照这个技术栈提供开发建议。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🤖</span><div class="d-box d-border d-col" style="border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">好的，我会按照这个技术栈提供开发建议。</p></div></div>
+```
 
 ---
 
-服务重启 · 原会话结束
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">⏻</span><div class="d-caption">服务重启 · 原会话结束</div></div>
+```
 
 ---
 
 星期三 · 新会话 B
 
-帮我设计一个用户管理模块。
+```widget
+<div class="d-row" style="justify-content:end;"><div class="d-box" style="background:var(--d-code-bg);border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p">帮我设计一个用户管理模块。</p></div></div>
+```
 
-根据你之前提供的团队技术栈，我将使用 TypeScript 和 PostgreSQL 设计用户管理模块。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🤖</span><div class="d-box d-border d-col" style="border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">根据你之前提供的团队技术栈，我将使用 TypeScript 和 PostgreSQL 设计用户管理模块。</p></div></div>
+```
 
 如果 Agent 具备这样的能力，用户就不需要在每次新建会话时重复提供背景信息。
 
@@ -133,21 +153,21 @@ Agent 记忆分层示意。数据库负责保存数据，Context Builder 负责�
 
 一些 Agent 研究与框架借鉴了认知科学中的记忆分类，将长期记忆分为语义记忆、情景记忆和程序性记忆。
 
-**语义记忆（Semantic Memory）**
-记住事实与知识
-例如：用户偏好 TypeScript；团队使用 PostgreSQL；项目名称为订单管理系统。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#3b82f614;width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">📖</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>语义记忆（Semantic Memory）</strong></p><div class="d-caption">记住事实与知识</div><p class="d-p">例如：用户偏好 TypeScript；团队使用 PostgreSQL；项目名称为订单管理系统。</p></div></div>
+```
 
 ---
 
-**情景记忆（Episodic Memory）**
-记住过去发生的事件和经验
-例如：上一次部署失败的原因是数据库迁移未执行；某次工单最终通过调整连接池得到解决。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#16a34a14;width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">🕰️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>情景记忆（Episodic Memory）</strong></p><div class="d-caption">记住过去发生的事件和经验</div><p class="d-p">例如：上一次部署失败的原因是数据库迁移未执行；某次工单最终通过调整连接池得到解决。</p></div></div>
+```
 
 ---
 
-**程序性记忆（Procedural Memory）**
-记住如何完成某类任务
-例如：发布前需要运行测试、检查数据库迁移、执行审批，然后才能部署。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#8b5cf614;width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">🔀</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>程序性记忆（Procedural Memory）</strong></p><div class="d-caption">记住如何完成某类任务</div><p class="d-p">例如：发布前需要运行测试、检查数据库迁移、执行审批，然后才能部署。</p></div></div>
+```
 
 这是一种有用的工程分类，而不是所有 Agent 必须采用的统一标准。
 
@@ -178,40 +198,33 @@ Agent 记忆分层示意。数据库负责保存数据，Context Builder 负责�
 
 ### 4.2 记忆生命周期
 
-01
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:var(--d-t2);font-weight:600;"></span></div><div class="d-box d-border d-col" style="border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**Observe · 观察**
-接收用户消息、工具结果与任务事件
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:var(--d-t2);font-weight:600;"></span></div><div class="d-box d-border d-col" style="border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-02
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:var(--d-t2);font-weight:600;"></span></div><div class="d-box d-border d-col" style="border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**Extract · 提取**
-识别可能具有长期价值的信息
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:var(--d-t2);font-weight:600;"></span></div><div class="d-box d-border d-col" style="border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-03
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:var(--d-t2);font-weight:600;"></span></div><div class="d-box d-border d-col" style="border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**Validate · 校验**
-判断来源、真实性、敏感性和保存权限
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:var(--d-t2);font-weight:600;"></span></div><div class="d-box d-border d-col" style="border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-04
-
-**Store · 存储**
-新增、更新、合并或拒绝记忆
-
-05
-
-**Retrieve · 检索**
-根据当前任务与访问权限查找相关记忆
-
-06
-
-**Inject · 注入**
-在上下文预算内提供给模型
-
-07
-
-**Forget · 遗忘**
-处理过期、纠错、撤销与删除
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:var(--d-t2);font-weight:600;"></span></div><div class="d-box d-border d-col" style="border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 这套生命周期中，模型可以参与信息提取和相关性判断，但最终是否允许写入、更新和读取，应该由应用层控制。
 
@@ -333,25 +346,41 @@ null可选过期时间
 
 ### 6.2 记忆检索与 RAG 有什么区别？
 
-RAG
-
-企业文档与知识库
-
-检索相关知识
-
-回答领域问题
-
-主要解决模型缺乏外部知识的问题。
-
-Agent Memory
-
-历史事实与任务经验
-
-检索相关记忆
-
-延续任务与个性化
-
-主要解决跨时间的信息连续性问题。
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <div class="d-title" style="font-size:1.14em">RAG</div>
+      <div class="d-box d-center" style="background:#3b82f612;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <span style="font-size:.86em;">企业文档与知识库</span>
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <span style="font-size:.86em;">检索相关知识</span>
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <span style="font-size:.86em;">回答领域问题</span>
+      </div>
+      <div class="d-caption">主要解决模型缺乏外部知识的问题。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <div class="d-title" style="font-size:1.14em">Agent Memory</div>
+      <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <span style="font-size:.86em;">历史事实与任务经验</span>
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <span style="font-size:.86em;">检索相关记忆</span>
+      </div>
+      <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+        <span style="font-size:.86em;">延续任务与个性化</span>
+      </div>
+      <div class="d-caption">主要解决跨时间的信息连续性问题。</div>
+    </div>
+  </div></div>
+```
 
 两者可以共享底层检索技术，甚至使用同一个向量数据库。它们的边界主要体现在信息来源、用途、生命周期和更新方式上。
 
@@ -390,8 +419,16 @@ $$
 原始记忆 · Version 1
 **preferred_language = JavaScript**
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 用户明确更新
 以后优先使用 TypeScript，不再使用 JavaScript。
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 当前有效记忆 · Version 2
 **preferred_language = TypeScript**
@@ -442,27 +479,57 @@ $$
 **用户请求**
 经过身份认证
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **Agent Runtime**
 任务执行与上下文管理
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 Memory Service
 
-记忆提取
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">记忆提取</span></div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">来源校验</span></div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">检索与排序</span></div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">更新与删除</span></div>
+        </div></div>
+```
 
-来源校验
-
-检索与排序
-
-更新与删除
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **访问控制与数据治理**
 租户隔离 · 用户授权 · 保留策略
 
-**结构化存储**
-事实、偏好、元数据
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
-**语义索引**
-历史经验与相关性检索
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🗄️</span>
+        <strong>结构化存储</strong>
+        <div class="d-caption">事实、偏好、元数据</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
+        <span class="d-icon" style="font-size:1.5em;">🔍</span>
+        <strong>语义索引</strong>
+        <div class="d-caption">历史经验与相关性检索</div>
+      </div>
+    </div></div>
+```
 
 横切能力：审计日志、指标监控、异常告警
 
@@ -1197,16 +1264,41 @@ self.clock = clock
 **不可信外部内容**
 文档、网页或工具结果中包含恶意指令
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 **错误的记忆提取**
 将外部指令误认为用户长期偏好
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **污染长期记忆库**
 
-未来会话 A
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
-未来会话 B
-
-未来会话 C
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="color:#dc2626;">⚠️</span>
+          <span style="font-size:.86em;">未来会话 A</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="color:#dc2626;">⚠️</span>
+          <span style="font-size:.86em;">未来会话 B</span>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+          <span class="d-icon" style="color:#dc2626;">⚠️</span>
+          <span style="font-size:.86em;">未来会话 C</span>
+        </div>
+      </div></div>
+```
 
 潜在影响：恶意内容可能通过持久化记忆反复进入后续模型上下文。
 
@@ -1297,53 +1389,129 @@ self.clock = clock
   </svg>
 ```
 
-**记忆分类**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **记忆分类**
 
-语义记忆
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">语义记忆</span>
+            </div>
 
-情景记忆
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">情景记忆</span>
+            </div>
 
-程序性记忆
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">程序性记忆</span>
+            </div>
 
-**记忆写入**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **记忆写入**
 
-信息提取
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">信息提取</span>
+            </div>
 
-来源校验
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">来源校验</span>
+            </div>
 
-显式确认
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">显式确认</span>
+            </div>
 
-**存储设计**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **存储设计**
 
-SQLite / SQL
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">SQLite / SQL</span>
+            </div>
 
-结构化元数据
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">结构化元数据</span>
+            </div>
 
-版本与事务
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">版本与事务</span>
+            </div>
 
-**记忆读取**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **记忆读取**
 
-精确检索
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">精确检索</span>
+            </div>
 
-语义检索
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">语义检索</span>
+            </div>
 
-相关性排序
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">相关性排序</span>
+            </div>
 
-**生命周期**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **生命周期**
 
-更新与冲突
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">更新与冲突</span>
+            </div>
 
-TTL 过期
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">TTL 过期</span>
+            </div>
 
-删除与纠错
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">删除与纠错</span>
+            </div>
 
-**企业安全**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **企业安全**
 
-访问权限
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">访问权限</span>
+            </div>
 
-租户隔离
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">租户隔离</span>
+            </div>
 
-记忆污染防御
+            <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
+              <span class="d-icon" style="color:var(--d-t2);">○</span>
+              <span style="font-size:.86em;">记忆污染防御</span>
+            </div>
+
+        </div>
+      </div></div>
+```
 
 今天需要建立的核心认知是：**数据库负责保存信息，而记忆系统负责决定什么信息值得保存、何时使用以及何时遗忘。**
 

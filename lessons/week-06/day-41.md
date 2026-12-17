@@ -7,6 +7,12 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 41 课：Human-in-the-loop：如何让人类参与 Agent 的决策与执行？
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>41 / 84</strong></p></div>
+```
+
+48.81% · 课程推送进度不等于实际学习完成度
+
 上一课，我们学习了如何让 Agent 自主制定计划、执行任务，以及根据环境反馈重新规划。
 
 但是，如果 Agent 具备了修改数据库、发送邮件、操作生产环境、发起退款的能力，我们是否应该允许它自主执行所有操作？
@@ -62,14 +68,30 @@ Agent 分析日志后，认为重启服务可能解决问题。但这个判断�
 **Agent 提出操作**
 建议重启订单服务
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **能力与参数校验**
 操作是否合理、参数是否合法？
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **权限校验**
 当前用户和 Agent 是否有权执行？
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
 **人工授权**
 本次高风险操作是否获得批准？
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
 
 **执行操作并记录审计日志**
 
@@ -156,25 +178,25 @@ Human-in-the-loop 是指在自动化系统的运行过程中，将人类判断�
 
 ## 04. HITL 的五种应用场景
 
-**Clarification · 信息补充**
-场景：用户要求生成销售报表，但没有指定统计时间范围。
-处理方式：暂停任务，请用户补充时间范围。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;">场景：</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：</span></div></div>
+```
 
-**Plan Review · 计划审核**
-场景：Agent 制定了包含生产环境操作的故障处理计划。
-处理方式：在执行前由运维负责人审核计划。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;">场景：</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：</span></div></div>
+```
 
-**Action Approval · 行动审批**
-场景：客服 Agent 准备发起一笔退款。
-处理方式：展示退款金额、订单及原因，等待批准。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;">场景：</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：</span></div></div>
+```
 
-**Output Review · 结果审核**
-场景：Agent 生成一份对外发布的企业公告。
-处理方式：由人工审核内容后再发布。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;">场景：</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：</span></div></div>
+```
 
-**Exception Escalation · 异常升级**
-场景：Agent 无法获取关键证据，或者多次执行失败。
-处理方式：将任务与已有证据交给人工处理。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;">场景：</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：</span></div></div>
+```
 
 今天的编程实践重点研究第三种：行动审批。这是企业 Agent 中非常重要的安全控制机制。
 
@@ -316,7 +338,9 @@ if answer == "yes":
 
 ### 6.2 交互实验：体验审批状态机
 
-客服 Agent 退款审批模拟器
+```widget
+<div class="d-row" style=""><div class="d-title" style="font-size:1.14em">客服 Agent 退款审批模拟器</div><div style="flex:1;min-width:4px"></div><span class="d-badge"></span></div>
+```
 
 模拟订单 ORD-10086
 ¥299.00
@@ -401,19 +425,21 @@ $$
 
 TOCTOU 是 Time-of-check to Time-of-use 的缩写，指检查时刻与实际使用时刻之间的状态变化问题。
 
-10:00
-Agent 查询订单，发现可以退款。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">10:00</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">Agent 查询订单，发现可以退款。</p></div></div>
+```
 
-10:05
-主管批准退款申请。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">10:05</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">主管批准退款申请。</p></div></div>
+```
 
-10:06
-其他客服已经完成该订单退款。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">10:06</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">其他客服已经完成该订单退款。</p></div></div>
+```
 
-10:07
-
-**Agent 恢复执行**
-如果不重新检查，可能发生重复退款。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">10:07</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent 恢复执行</strong></p><span style="color:#dc2626;font-size:.86em;">如果不重新检查，可能发生重复退款。</span></div></div>
+```
 
 因此，获得批准之后，执行器仍然需要重新检查权限、业务对象状态、审批有效期和执行条件。
 
@@ -933,8 +959,13 @@ SQLite 会尝试立即开启写事务。对于这个教学程序，审批判断�
 4. 写入模拟退款记录
 5. 更新任务状态与审计记录
 
-COMMIT提交变更
-ROLLBACK撤销未提交变更
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+```
+
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">COMMIT<div class="d-caption">提交变更</div></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#dc262612;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">ROLLBACK<div class="d-caption">撤销未提交变更</div></div></div></div>
+```
 
 但如果真正的退款发生在外部支付系统中，SQLite 事务就不能保证外部退款与本地状态更新的原子性。
 
@@ -1372,9 +1403,9 @@ OK
 
 ## 16. 每日作业
 
-第41课作业验收清单
-
-/6
+```widget
+<div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第41课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/6</div></div>
+```
 
 复制作业记录
 
@@ -1399,53 +1430,75 @@ OK
   </svg>
 ```
 
-**控制模式**
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **控制模式**
 
-· In-the-loop
+            <span style="font-size:.86em;">· In-the-loop</span>
 
-· On-the-loop
+            <span style="font-size:.86em;">· On-the-loop</span>
 
-· Out-of-the-loop
+            <span style="font-size:.86em;">· Out-of-the-loop</span>
 
-**运行机制**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **运行机制**
 
-· Interrupt
+            <span style="font-size:.86em;">· Interrupt</span>
 
-· Checkpoint
+            <span style="font-size:.86em;">· Checkpoint</span>
 
-· Resume
+            <span style="font-size:.86em;">· Resume</span>
 
-**状态管理**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **状态管理**
 
-· 审批状态机
+            <span style="font-size:.86em;">· 审批状态机</span>
 
-· 合法状态转换
+            <span style="font-size:.86em;">· 合法状态转换</span>
 
-· 跨进程恢复
+            <span style="font-size:.86em;">· 跨进程恢复</span>
 
-**风险控制**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **风险控制**
 
-· Policy Engine
+            <span style="font-size:.86em;">· Policy Engine</span>
 
-· 风险分级
+            <span style="font-size:.86em;">· 风险分级</span>
 
-· 最小权限
+            <span style="font-size:.86em;">· 最小权限</span>
 
-**执行安全**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **执行安全**
 
-· 参数绑定
+            <span style="font-size:.86em;">· 参数绑定</span>
 
-· TOCTOU
+            <span style="font-size:.86em;">· TOCTOU</span>
 
-· Idempotency
+            <span style="font-size:.86em;">· Idempotency</span>
 
-**企业治理**
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          **企业治理**
 
-· 人工授权
+            <span style="font-size:.86em;">· 人工授权</span>
 
-· 审计记录
+            <span style="font-size:.86em;">· 审计记录</span>
 
-· 超时与异常升级
+            <span style="font-size:.86em;">· 超时与异常升级</span>
+
+        </div>
+      </div></div>
+```
 
 今天最重要的认知是：**人类负责提供必要的判断与授权，而 Agent Runtime 负责可靠地实施这些控制。不能让模型自行决定是否遵守审批规则。**
 

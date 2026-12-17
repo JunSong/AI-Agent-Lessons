@@ -49,32 +49,33 @@ license: CC-BY-NC-SA-4.0
 
 一次 Agent 请求的耗时分布
 
-12.0 s
-端到端总耗时
+```widget
+<div class="d-row" style="align-items:baseline;"><div class="d-title" style="font-size:1.55em">12.0 s</div><div class="d-caption">端到端总耗时</div></div>
+```
 
-请求解析与鉴权
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">s</span></div>
+```
 
-0.3s
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">s</span></div>
+```
 
-知识库检索
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">s</span></div>
+```
 
-1.2s
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">s</span></div>
+```
 
-第一次模型推理
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">s</span></div>
+```
 
-4.5s
-
-业务工具调用
-
-2.0s
-
-第二次模型推理
-
-3.8s
-
-输出校验
-
-0.2s
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">s</span></div>
+```
 
 教学模拟数据。模型推理合计占总耗时的69.2%。
 
@@ -259,11 +260,23 @@ Agent 系统还需要监控模型推理、工具执行、业务结果、安全�
 
 假设某企业 Agent 一天处理了1000个任务，所有请求均正常返回 HTTP 200，但只有850个任务真正解决了用户的问题。
 
-HTTP 接口成功率
-1000 / 1000
-
-业务任务成功率
-850 / 1000
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <div class="d-caption">HTTP 接口成功率</div>
+      <div class="d-title" style="font-size:1.55em">100%</div>
+      <div class="d-caption">1000 / 1000</div>
+      <div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:100%;height:6px;border-radius:999px;"></div></div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <div class="d-caption">业务任务成功率</div>
+      <div class="d-title" style="font-size:1.55em">85%</div>
+      <div class="d-caption">850 / 1000</div>
+      <div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#d97706;width:85%;height:6px;border-radius:999px;"></div></div>
+    </div>
+  </div></div>
+```
 
 接口成功仅说明程序正常返回结果。业务成功则要求 Agent 的输出或操作真正符合任务目标。
 
@@ -316,32 +329,29 @@ Prometheus 负责采集、存储和计算指标；Grafana 负责可视化；Aler
 
 ### 5.1 四种常见指标类型
 
-**Counter · 计数器**
-
-```svg
-<svg viewBox="0 0 150 75" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <strong>Counter · 计数器</strong>
+      <svg viewBox="0 0 150 75" width="100%">
         <path d="M10 5 V65 H145" stroke="currentColor" stroke-opacity=".2" fill="none"></path>
         <path d="M10 60 H25 V50 H48 V35 H70 V30 H100 V15 H125 V5 H145" stroke="#2563eb" stroke-width="2" fill="none"></path>
       </svg>
-```
-
-累计请求、Token 消耗。进程重启时可能归零。
-
-**Gauge · 仪表值**
-
-```svg
-<svg viewBox="0 0 150 75" width="100%">
+      <div class="d-caption">累计请求、Token 消耗。进程重启时可能归零。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <strong>Gauge · 仪表值</strong>
+      <svg viewBox="0 0 150 75" width="100%">
         <path d="M10 5 V65 H145" stroke="currentColor" stroke-opacity=".2" fill="none"></path>
         <path d="M10 45 L28 20 L45 40 L60 12 L78 35 L95 50 L115 22 L145 38" stroke="#059669" stroke-width="2" fill="none"></path>
       </svg>
-```
-
-队列长度、活跃任务数、内存使用量。
-
-**Histogram · 直方图**
-
-```svg
-<svg viewBox="0 0 150 75" width="100%">
+      <div class="d-caption">队列长度、活跃任务数、内存使用量。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <strong>Histogram · 直方图</strong>
+      <svg viewBox="0 0 150 75" width="100%">
         <path d="M10 5 V65 H145" stroke="currentColor" stroke-opacity=".2" fill="none"></path>
 
           <rect x="16" y="53" width="17" height="12" fill="#7c3aed" fill-opacity=".75"></rect>
@@ -357,28 +367,27 @@ Prometheus 负责采集、存储和计算指标；Grafana 负责可视化；Aler
           <rect x="121" y="57" width="17" height="8" fill="#7c3aed" fill-opacity=".75"></rect>
 
       </svg>
-```
+      <div class="d-caption">请求耗时分布，可用于估算 P95、P99。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-card" style="">
+      <strong>Summary · 摘要</strong>
+      <svg viewBox="0 0 150 75" width="100%">
 
-请求耗时分布，可用于估算 P95、P99。
-
-**Summary · 摘要**
-
-```svg
-<svg viewBox="0 0 150 75" width="100%">
-
-          <text x="2" y="17" font-size="10" fill="currentColor">P50</text>
+          <span style="">P50</span>
           <rect x="27" y="6" width="40" height="14" rx="2" fill="#0891b2" fill-opacity=".75"></rect>
 
-          <text x="2" y="41" font-size="10" fill="currentColor">P95</text>
+          <span style="">P95</span>
           <rect x="27" y="30" width="90" height="14" rx="2" fill="#0891b2" fill-opacity=".75"></rect>
 
-          <text x="2" y="65" font-size="10" fill="currentColor">P99</text>
+          <span style="">P99</span>
           <rect x="27" y="54" width="118" height="14" rx="2" fill="#0891b2" fill-opacity=".75"></rect>
 
       </svg>
+      <div class="d-caption">统计摘要；分位数支持取决于客户端实现。</div>
+    </div>
+  </div></div>
 ```
-
-统计摘要；分位数支持取决于客户端实现。
 
 对于多实例部署的 Agent 服务，Histogram 通常更适合计算跨实例的延迟分位数。不能直接对不同实例的 P95 求平均值来得到整个系统的 P95。
 
@@ -386,17 +395,226 @@ Prometheus 负责采集、存储和计算指标；Grafana 负责可视化；Aler
 
 假设100次 Agent 请求中，有90次耗时1秒，另外10次耗时10秒。
 
-平均耗时
-1.9s
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">平均耗时</div>
+      <div class="d-title" style="font-size:1.55em">1.9s</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">P50</div>
+      <div class="d-title" style="font-size:1.55em">1s</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">P95</div>
+      <div class="d-title" style="font-size:1.55em">10s</div>
+    </div></div>
+```
 
-P50
-1s
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(10,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#059669;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#dc2626;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#dc2626;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#dc2626;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#dc2626;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#dc2626;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#dc2626;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#dc2626;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#dc2626;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#dc2626;height:16px;border-radius:4px;"></div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-bar" style="background:#dc2626;height:16px;border-radius:4px;"></div>
+      </div></div>
+```
 
-P95
-10s
-
-90个请求：1秒
-10个请求：10秒
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><div class="d-row" style=""><div class="d-box d-dot" style="background:#059669;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">90个请求：1秒</div></div><div class="d-row" style=""><div class="d-box d-dot" style="background:#dc2626;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">10个请求：10秒</div></div></div>
+```
 
 平均值看起来不错，但实际上有10%的用户需要等待10秒。
 
@@ -998,31 +1216,49 @@ promtool check config prometheus.yml
 
 以下是一份企业 Agent 运营仪表盘的模拟样式。
 
-Enterprise Agent Dashboard
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">Enterprise Agent Dashboard</div><div style="flex:1;min-width:4px"></div><div class="d-caption">模拟数据 · 最近24小时</div></div>
+```
 
-模拟数据 · 最近24小时
-
-任务总量
-28,450
-全部已结束任务
-
-业务任务成功率
-SLO 99.5%
-
-P95 任务延迟
-3.42s
-目标 ≤ 5s
-
-Token 消耗
-12.8M
-输入与输出合计
-
-安全拦截
-23
-不等同于安全违规
-
-人工接管率
-需要业务分析
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          <div class="d-caption">任务总量</div>
+          <div class="d-title" style="font-size:1.28em">28,450</div>
+          <div class="d-caption">全部已结束任务</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          <div class="d-caption">业务任务成功率</div>
+          <div class="d-title" style="font-size:1.28em">98.2%</div>
+          <div class="d-caption">SLO 99.5%</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          <div class="d-caption">P95 任务延迟</div>
+          <div class="d-title" style="font-size:1.28em">3.42s</div>
+          <div class="d-caption">目标 ≤ 5s</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          <div class="d-caption">Token 消耗</div>
+          <div class="d-title" style="font-size:1.28em">12.8M</div>
+          <div class="d-caption">输入与输出合计</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          <div class="d-caption">安全拦截</div>
+          <div class="d-title" style="font-size:1.28em">23</div>
+          <div class="d-caption">不等同于安全违规</div>
+        </div>
+      </div><div class="d-grid-item">
+        <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
+          <div class="d-caption">人工接管率</div>
+          <div class="d-title" style="font-size:1.28em">4.6%</div>
+          <div class="d-caption">需要业务分析</div>
+        </div>
+      </div></div>
+```
 
 **任务流量趋势**
 
@@ -1038,8 +1274,8 @@ Token 消耗
 
 **任务异常分类**
 
-```svg
-<svg viewBox="0 0 120 120" width="100%">
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:110px;padding:0;margin:0;"><svg viewBox="0 0 120 120" width="100%">
         <circle cx="60" cy="60" r="43" fill="none" stroke="#64748b" stroke-opacity=".1" stroke-width="20"></circle>
 
           <circle cx="60" cy="60" r="43" pathLength="100" fill="none" stroke="#2563eb" stroke-width="20" stroke-dasharray="45 55" stroke-dashoffset="0" transform="rotate(-90 60 60)"></circle>
@@ -1052,16 +1288,8 @@ Token 消耗
 
         <text x="60" y="57" font-size="16" font-weight="bold" text-anchor="middle" fill="currentColor">100%</text>
         <text x="60" y="72" font-size="10" text-anchor="middle" fill="currentColor">异常分类</text>
-      </svg>
+      </svg></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-row" style=""><div class="d-box d-dot" style="background:#2563eb;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span style="font-size:.86em;">模型超时</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;">45%</span></div><div class="d-row" style=""><div class="d-box d-dot" style="background:#d97706;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span style="font-size:.86em;">工具失败</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;">30%</span></div><div class="d-row" style=""><div class="d-box d-dot" style="background:#7c3aed;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span style="font-size:.86em;">检索异常</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;">15%</span></div><div class="d-row" style=""><div class="d-box d-dot" style="background:#94a3b8;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span style="font-size:.86em;">其他</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;">10%</span></div></div></div>
 ```
-
-模型超时45%
-
-工具失败30%
-
-检索异常15%
-
-其他10%
 
 真正的企业监控仪表盘应该支持按模型、服务、版本和环境等维度进行筛选。
 

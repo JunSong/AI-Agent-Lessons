@@ -7,6 +7,9 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 18 课：状态机：让 Agent 的执行过程可控
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>18 / 84</strong></p></div>
+```
 上一课，我们实现了一个简单的 Agent Loop，让 Agent 能够根据工具返回的结果不断调整下一步行动。
 
 但如果我们要将这个 Agent 部署到企业环境中，就会遇到一些新的问题：
@@ -88,43 +91,33 @@ Agent 任务同样如此。我们不能因为大模型输出了一条“继续�
 
 ### 2.2 状态机的五个核心概念
 
-01
-
-**State · 状态**
-系统当前所处的阶段。
-例如：RUNNING（运行中）
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-02
-
-**Event · 事件**
-触发状态变化的输入。
-例如：APPROVE（批准）
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-03
-
-**Transition · 转换**
-规定某个状态收到某个事件后，可以进入哪个状态。
-例如：等待审批 → 运行中
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-04
-
-**Guard · 守卫条件**
-决定某个转换是否满足额外的业务约束。
-例如：审批人必须拥有审批权限
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 ---
 
-05
-
-**Action · 动作或副作用**
-状态转换过程中需要执行的其他操作。
-例如：记录审计日志、投递任务消息
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 一个基本的有限状态机可以用下面的函数表示：
 
@@ -329,9 +322,9 @@ task.status = "completed"
 
 下面是一个交互式状态机。你可以尝试启动任务、申请审批、拒绝审批、暂停任务以及执行非法状态转换。
 
-Agent 生命周期实验台
-
-重置
+```widget
+<div class="d-row" style=""><div class="d-title" style="font-size:1.14em">Agent 生命周期实验台</div><div style="flex:1;min-width:4px"></div><button class="d-btn d-btn-ghost" type="button"  data-bsid="b1"><span class="d-icon">🔄</span> 重置</button></div>
+```
 
 当前任务状态
 
@@ -345,6 +338,10 @@ Agent 生命周期实验台
 
 提交事件
 
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"></div>
+```
+
 所有按钮均可点击，以便观察非法转换如何被拒绝。身份切换仅用于教学模拟。
 
 ---
@@ -353,7 +350,9 @@ Agent 生命周期实验台
 
 ---
 
-执行日志条
+```widget
+<div class="d-row" style=""><div class="d-title" style="font-size:1.14em">执行日志</div><div style="flex:1;min-width:4px"></div><div class="d-caption"> 条</div></div>
+```
 
 建议完成以下实验：
 
@@ -818,21 +817,21 @@ class TaskStore:
 
 这段代码有三个非常重要的工程设计。
 
-**数据库事务**
-
-`BEGIN IMMEDIATE` 提前开启 SQLite 写事务，使其他写入者不能同时修改任务状态。状态更新和历史记录写入位于同一个事务中。
-
----
-
-**版本控制**
-
-每次成功转换，`version` 增加 1。调用者可以提交自己之前读取的版本，避免基于过期状态执行操作。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>数据库事务</strong></p><p class="d-p"><code class="il-code">BEGIN IMMEDIATE</code> 提前开启 SQLite 写事务，使其他写入者不能同时修改任务状态。状态更新和历史记录写入位于同一个事务中。</p></div></div>
+```
 
 ---
 
-**状态历史**
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">↔️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>版本控制</strong></p><p class="d-p">每次成功转换，<code class="il-code">version</code> 增加 1。调用者可以提交自己之前读取的版本，避免基于过期状态执行操作。</p></div></div>
+```
 
-每次成功转换都会记录旧状态、事件、新状态、角色、版本和时间，为后续故障调查和审计提供基础。
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🕰️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>状态历史</strong></p><p class="d-p">每次成功转换都会记录旧状态、事件、新状态、角色、版本和时间，为后续故障调查和审计提供基础。</p></div></div>
+```
 
 如果状态更新成功，但历史记录插入失败，事务会回滚，从而避免两者出现不一致。
 
@@ -1202,51 +1201,51 @@ python -m unittest -v
 
 因此，完整的恢复机制还需要 Checkpoint（检查点）。
 
-**状态持久化**
-
-```svg
-<svg viewBox="0 0 150 125" width="100%">
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>状态持久化</strong>
+      <svg viewBox="0 0 150 125" width="100%">
         <rect x="10" y="10" width="130" height="100" rx="7" fill="#2563eb" fill-opacity=".09" stroke="#2563eb"></rect>
 
           <rect x="20" y="20" width="110" height="23" rx="4" fill="#2563eb" fill-opacity=".15"></rect>
-          <text x="75" y="35" text-anchor="middle" font-size="11" fill="currentColor">Task ID</text>
+          <span style="">Task ID</span>
 
           <rect x="20" y="49" width="110" height="23" rx="4" fill="#2563eb" fill-opacity=".15"></rect>
-          <text x="75" y="64" text-anchor="middle" font-size="11" fill="currentColor">State</text>
+          <span style="">State</span>
 
           <rect x="20" y="78" width="110" height="23" rx="4" fill="#2563eb" fill-opacity=".15"></rect>
-          <text x="75" y="93" text-anchor="middle" font-size="11" fill="currentColor">Version</text>
+          <span style="">Version</span>
 
       </svg>
-```
-
-回答：任务目前处于什么状态？
-
-**Checkpoint**
-
-```svg
-<svg viewBox="0 0 150 125" width="100%">
+      <div class="d-caption">回答：任务目前处于什么状态？</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);">
+      <strong>Checkpoint</strong>
+      <svg viewBox="0 0 150 125" width="100%">
         <rect x="10" y="5" width="130" height="115" rx="7" fill="#0d9488" fill-opacity=".09" stroke="#0d9488"></rect>
 
           <rect x="20" y="12" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
-          <text x="75" y="24" text-anchor="middle" font-size="10" fill="currentColor">执行步骤</text>
+          <span style="">执行步骤</span>
 
           <rect x="20" y="33" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
-          <text x="75" y="45" text-anchor="middle" font-size="10" fill="currentColor">消息上下文</text>
+          <span style="">消息上下文</span>
 
           <rect x="20" y="54" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
-          <text x="75" y="66" text-anchor="middle" font-size="10" fill="currentColor">工具调用记录</text>
+          <span style="">工具调用记录</span>
 
           <rect x="20" y="75" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
-          <text x="75" y="87" text-anchor="middle" font-size="10" fill="currentColor">中间结果</text>
+          <span style="">中间结果</span>
 
           <rect x="20" y="96" width="110" height="17" rx="3" fill="#0d9488" fill-opacity=".15"></rect>
-          <text x="75" y="108" text-anchor="middle" font-size="10" fill="currentColor">待执行操作</text>
+          <span style="">待执行操作</span>
 
       </svg>
+      <div class="d-caption">回答：任务应该从哪里继续执行？</div>
+    </div>
+  </div></div>
 ```
-
-回答：任务应该从哪里继续执行？
 
 生产级 Checkpoint 还可能需要保存工具调用唯一标识、审批记录、剩余预算、模型配置、执行计划和任务租约。
 
@@ -1399,7 +1398,9 @@ python -m unittest -v
 
 ## 十八、课后自测
 
-第18课知识测试/5
+```widget
+<div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第18课知识测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5</div></div>
+```
 
 提交并查看答案解析
 

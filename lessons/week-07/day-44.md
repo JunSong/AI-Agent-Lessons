@@ -6,6 +6,13 @@ title: "并发与异步：让 Agent 工作流高效执行"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 44 课：并发与异步：让 Agent 工作流高效执行
+```widget
+<div class="d-row" style="flex-wrap:wrap;align-items:center;"><span class="d-badge">第7周 · Day 2</span><div class="d-caption">预计学习时间：65～75分钟</div></div>
+```
+
+```widget
+<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>44 / 84</strong></p></div>
+```
 52.38%的课程，实际学习及作业完成情况另行统计。
 
 上一节课，我们从零实现了一个基于 DAG 的工作流执行器。虽然它能够正确处理节点依赖关系，但所有节点都是依次执行的。
@@ -170,53 +177,53 @@ Agent 系统尤其如此。
 
 它们不是三组可以互相替代的概念。
 
-**并发：单线程交替推进**
-
-```svg
-<svg viewBox="0 0 160 125" width="100%">
-        <text x="5" y="15" font-size="10" fill="currentColor">线程 1</text>
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);">
+      <strong>并发：单线程交替推进</strong>
+      <svg viewBox="0 0 160 125" width="100%">
+        <span style="">线程 1</span>
 
           <rect x="5" y="28" width="23" height="35" rx="3" fill="#3b82f6" fill-opacity=".8"></rect>
-          <text x="16" y="50" text-anchor="middle" font-size="12" fill="white">A</text>
+          <span style="">A</span>
 
           <rect x="30" y="28" width="23" height="35" rx="3" fill="#16a34a" fill-opacity=".8"></rect>
-          <text x="41" y="50" text-anchor="middle" font-size="12" fill="white">B</text>
+          <span style="">B</span>
 
           <rect x="55" y="28" width="23" height="35" rx="3" fill="#3b82f6" fill-opacity=".8"></rect>
-          <text x="66" y="50" text-anchor="middle" font-size="12" fill="white">A</text>
+          <span style="">A</span>
 
           <rect x="80" y="28" width="23" height="35" rx="3" fill="#16a34a" fill-opacity=".8"></rect>
-          <text x="91" y="50" text-anchor="middle" font-size="12" fill="white">B</text>
+          <span style="">B</span>
 
           <rect x="105" y="28" width="23" height="35" rx="3" fill="#3b82f6" fill-opacity=".8"></rect>
-          <text x="116" y="50" text-anchor="middle" font-size="12" fill="white">A</text>
+          <span style="">A</span>
 
           <rect x="130" y="28" width="23" height="35" rx="3" fill="#16a34a" fill-opacity=".8"></rect>
-          <text x="141" y="50" text-anchor="middle" font-size="12" fill="white">B</text>
+          <span style="">B</span>
 
         <path d="M5 80 H151 L145 76 M151 80 L145 84" stroke="currentColor" opacity=".5" fill="none"></path>
-        <text x="80" y="100" font-size="10" text-anchor="middle" fill="currentColor">时间</text>
+        <span style="">时间</span>
       </svg>
-```
-
-多个任务交替获得执行机会。
-
-**并行：多个执行单元**
-
-```svg
-<svg viewBox="0 0 160 125" width="100%">
-        <text x="5" y="13" font-size="10" fill="currentColor">核心 1</text>
+      <div class="d-caption">多个任务交替获得执行机会。</div>
+    </div>
+  </div><div class="d-grid-item">
+    <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);">
+      <strong>并行：多个执行单元</strong>
+      <svg viewBox="0 0 160 125" width="100%">
+        <span style="">核心 1</span>
         <rect x="5" y="20" width="145" height="23" rx="3" fill="#3b82f6" fill-opacity=".8"></rect>
-        <text x="78" y="36" text-anchor="middle" font-size="11" fill="white">任务 A</text>
-        <text x="5" y="58" font-size="10" fill="currentColor">核心 2</text>
+        <span style="">任务 A</span>
+        <span style="">核心 2</span>
         <rect x="5" y="65" width="145" height="23" rx="3" fill="#16a34a" fill-opacity=".8"></rect>
-        <text x="78" y="81" text-anchor="middle" font-size="11" fill="white">任务 B</text>
+        <span style="">任务 B</span>
         <path d="M5 99 H151 L145 95 M151 99 L145 103" stroke="currentColor" opacity=".5" fill="none"></path>
-        <text x="80" y="118" font-size="10" text-anchor="middle" fill="currentColor">时间</text>
+        <span style="">时间</span>
       </svg>
+      <div class="d-caption">多个任务真正同时执行。</div>
+    </div>
+  </div></div>
 ```
-
-多个任务真正同时执行。
 
 Python 的 `asyncio` 主要用于实现协作式并发，而不是自动让 Python 代码使用多个 CPU 核心。
 
@@ -928,9 +935,9 @@ sorter.done(*ready)
 
 ## 六、每日作业
 
-第44课实践作业
-
-/6
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">第44课实践作业</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/6</div></div>
+```
 
 提交自查记录
 
@@ -938,9 +945,9 @@ sorter.done(*ready)
 
 ## 七、课后自测
 
-知识掌握测试
-
-/5 已答
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">知识掌握测试</div><div style="flex:1;min-width:4px"></div><div class="d-caption">/5 已答</div></div>
+```
 
 提交并查看答案
 

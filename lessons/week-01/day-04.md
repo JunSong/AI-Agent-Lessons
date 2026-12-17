@@ -3,12 +3,30 @@ lesson: 4
 week: 1
 day: 4
 title: "提示词与角色消息——大模型如何理解指令？"
-duration: "70 分钟"
-environment: "Python 3.11+"
-api_cost: "0 元"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 04 课：提示词与角色消息——大模型如何理解指令？
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-caption">W1 · Day 4 · 大模型基础篇</div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">课程推送进度</div><p class="d-p"><strong>4 / 84</strong></p></div>
+```
+
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">预计学习时间</div>
+      <strong>70 分钟</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">实践环境</div>
+      <strong>Python 3.11+</strong>
+    </div><div class="d-grid-item">
+      <div class="d-caption">必需 API 费用</div>
+      <strong>0 元</strong>
+    </div></div>
+```
+
 前三节课，我们已经建立了对人工智能、大语言模型文本生成、Tokenizer 和上下文窗口的基本认知。
 
 今天，我们要解决一个非常关键的问题：**大模型本质上只是在预测下一个 Token，为什么我们给它一段指令，它就能够按照我们的要求完成任务？**
@@ -42,19 +60,43 @@ Prompt 就是影响这个条件概率分布的输入上下文的一部分。
 **Prompt A：请计算 1+1**
 假设的下一个 Token 概率分布
 
-2
-等
-其
-其余
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
+```
+
 ---
 
 **Prompt B：请用英文单词回答 1+1**
 假设的下一个 Token 概率分布
 
-two
-Two
-2
-其余
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
+```
+
 概率和候选 Token 均为教学假设，并非真实模型实测数据。
 
 我们没有修改模型参数，却改变了模型生成内容的倾向。
@@ -241,20 +283,25 @@ model.generate("请帮我分析这个IT工单")
 
 ### 4.2 常见消息角色
 
-**System· 系统级行为与约束**
-定义助手身份、整体行为规范和边界。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+```
 
-**Developer· 应用开发者指令**
-定义业务逻辑、输出要求和应用特定规则。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+```
 
-**User· 用户请求或输入数据**
-表达当前任务、问题及补充信息。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+```
 
-**Assistant· 助手消息**
-表示模型此前生成的回答或应用提供的助手历史。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+```
 
-**Tool· 外部程序返回的信息**
-例如数据库查询结果、天气数据和知识库检索结果。
+```widget
+<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+```
 
 需要注意，不同模型供应商支持的角色及其语义并不完全一致。
 
@@ -401,6 +448,10 @@ System：你是助手。
 
 User：我的名字叫小明。
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 Assistant：你好，小明。
 
 ---
@@ -415,6 +466,10 @@ User：我的名字叫小明。
 Assistant：你好，小明。
 
 User：我叫什么名字？
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 Assistant：你叫小明。
 
@@ -492,20 +547,25 @@ Assistant：你叫小明。
 
 这个 Prompt 可以拆分成五个组成部分。
 
-**身份 Role**
-我是谁？
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**任务 Task**
-我要完成什么？
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**上下文 Context**
-我可以依据哪些信息？
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**约束 Constraints**
-有哪些边界不能突破？
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
-**输出 Output**
-最终应该返回什么？
+```widget
+<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+```
 
 这不是唯一正确的 Prompt 写法，也不是每个任务都需要五个部分。它是一个便于开发者分析需求和定位问题的设计方法。
 
@@ -1294,27 +1354,33 @@ for window in [1000, 500, 300, 150]:
 
 累计课程模块设计进展，不代表代码已全部验证。
 
-Day 01
-AI 与企业应用基础
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 02
-Bigram 语言模型
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 03
-Tokenizer 与上下文预算
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 04
-消息管理与 Chat Template
-本课
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 05
-JSON 结构化输出与校验
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 06
-真实模型 API 客户端
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
-Day 07
-LLM 问答 CLI
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+```
 
 目前我们正在逐步构建 LLM 应用的基础设施，还没有进入真正的自主 Agent 控制循环。
 

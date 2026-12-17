@@ -7,7 +7,14 @@ duration: "65 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 52 课：身份认证与 RBAC：如何控制企业 Agent 的访问权限
-企业业务系统集成
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-badge">W8 · Day3</span><div class="d-caption">企业业务系统集成</div></div>
+```
+
+```widget
+<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;">52 / 84（61.9%）</span></div>
+```
+
 预计学习时间：65 分钟
 
 上一课我们学习了如何通过企业业务 API，让 Agent 从单纯的文本生成走向真实业务系统的操作。
@@ -217,21 +224,21 @@ RBAC 在用户和权限之间引入了角色这一层。
 
 企业 Agent 通常涉及三类身份。
 
-**用户身份（User Identity）**
-
-代表发起任务的真实用户，决定该用户允许访问哪些业务资源。
-
----
-
-**Agent 服务身份（Service Identity）**
-
-代表 Agent 后端服务，用于服务间认证及限制 Agent 自身的能力。
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:var(--d-t2);">👤</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>用户身份（User Identity）</strong></p><span style="font-size:.86em;">代表发起任务的真实用户，决定该用户允许访问哪些业务资源。</span></div></div>
+```
 
 ---
 
-**委托授权（Delegated Authorization）**
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:var(--d-t2);">🤖</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent 服务身份（Service Identity）</strong></p><span style="font-size:.86em;">代表 Agent 后端服务，用于服务间认证及限制 Agent 自身的能力。</span></div></div>
+```
 
-在受控范围内代表用户执行操作，而不是直接继承服务账号的全部权限。
+---
+
+```widget
+<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:var(--d-t2);">🔑</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>委托授权（Delegated Authorization）</strong></p><span style="font-size:.86em;">在受控范围内代表用户执行操作，而不是直接继承服务账号的全部权限。</span></div></div>
+```
 
 对于代表用户执行的普通任务，可以将有效权限理解为：
 
@@ -317,9 +324,9 @@ $$
 
 本节课先使用 Python 标准库实现权限控制核心逻辑，避免将学习重点分散到 Web 框架和身份认证中间件上。
 
-Python 3.11+
-零第三方依赖
-无需 API Key
+```widget
+<div class="d-row" style="flex-wrap:wrap;"><span class="d-badge">Python 3.11+</span><span class="d-badge">零第三方依赖</span><span class="d-badge">无需 API Key</span></div>
+```
 
 ### 4.1 项目结构
 
@@ -592,24 +599,46 @@ OK
 API Gateway / 身份认证层
 OIDC、Token 验证、用户身份解析
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 Agent Runtime
 任务理解、模型推理、工具选择
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 Policy Enforcement Point（PEP）
 拦截每一次工具执行请求
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 Policy Decision Point（PDP）
 RBAC、ABAC、资源归属、业务策略
 
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
 Tool Executor
 使用受限凭据执行已授权操作
+
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
 
 Enterprise Business API
 业务系统再次检查权限与数据范围
 
 ---
 
-全链路审计与可观测性
+```widget
+<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">📋</span><span style="font-size:.86em;font-weight:600;">全链路审计与可观测性</span></div>
+```
 
 PEP 是策略执行点，负责拦截请求并落实授权结果；PDP 是策略决策点，负责根据策略判断是否允许请求。两者是逻辑职责，在小型系统中可以位于同一个服务，在大型企业中可以拆分部署。
 
