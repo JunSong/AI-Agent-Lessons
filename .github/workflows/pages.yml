@@ -44,20 +44,28 @@ jobs:
 
           # 2) 84 篇 Markdown 课文一并发布，方便直接阅读 / 复制 / 导入 Obsidian
           cp -r lessons dist/lessons
+
+          # 3) 生成 84 个静态课页（正文直出 HTML，供搜索引擎与 AI 爬虫抓取）
+          #    与同目录的 .md 并存，互不覆盖；同时产出概念索引 glossary.html
+          python3 tools/build_lessons.py dist/lessons
           cp README.md dist/README.md
           cp -r docs dist/docs
           cp LICENSE CONTENT_LICENSE.md COMMERCIAL-LICENSE.md dist/
           cp curriculum.yaml catalog.json dist/
 
-          # 3) 站点首页（课程目录从 catalog.json 自动生成）
+          # 4) 站点首页 / robots / sitemap（课程目录从 catalog.json 自动生成）
           python3 tools/build_index.py dist/index.html
 
-          # 4) 校验产物
+          # 5) 校验产物
           test -s dist/reader.html
           test -s dist/index.html
+          test -s dist/glossary.html
+          test -s dist/robots.txt
+          test -s dist/sitemap.xml
+          test "$(find dist/lessons -name 'day-*.html' | wc -l)" -eq 84
           echo "产物大小："
           du -sh dist
-          ls -lh dist/index.html dist/reader.html
+          ls -lh dist/index.html dist/reader.html dist/glossary.html dist/robots.txt dist/sitemap.xml
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

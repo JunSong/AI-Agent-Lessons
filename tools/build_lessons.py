@@ -1,0 +1,458 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""把 84 篇清洗后的 Markdown 渲染为静态 HTML 课页（SEO / GEO 友好）。
+
+要点：
+- 正文完整写在服务器返回的 HTML 里，不依赖 JS（AI 爬虫不执行 JS）。
+- 每页独立 title / description / canonical / OG / JSON-LD（TechArticle + BreadcrumbList）。
+- 从 lessons_raw.json 提取课后自测的问答，渲染成可见的「问题 + 答案」区块。
+- 页首「本课速览」：自动从正文提炼，2-4 句 + 关键要点列表。
+"""
+import html
+import json
+import os
+import re
+import sys
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = _HERE if os.path.basename(_HERE) == 'tools' else os.path.join(_HERE, 'tools')
+BASE = os.path.dirname(_HERE) if os.path.basename(_HERE) == 'tools' else _HERE
+
+SITE = 'https://junsong.github.io/AI-Agent-Lessons'
+AUTHOR = '阿熊学AI'
+CATALOG = json.load(open(os.path.join(BASE, 'catalog.json'), encoding='utf-8'))
+RAW = json.load(open(os.path.join(BASE, 'data', 'lessons_raw.json'), encoding='utf-8'))
+
+WEEK_NAMES = {
+    1: '大模型基础', 2: 'Prompt 与工具调用', 3: 'Agent 基础与控制循环',
+    4: '工程化 Agent 服务', 5: 'RAG 与知识库', 6: '记忆、规划与人在环路',
+    7: '编排、多 Agent 与 MCP', 8: '企业系统集成', 9: 'Agent 安全',
+    10: '评测、可观测与成本', 11: '架构、部署与运维', 12: 'Capstone 企业实战',
+}
+LESSONS = CATALOG['lessons']
+BY_N = {l['n']: l for l in LESSONS}
+
+# ---------------------------------------------------------------- Markdown 渲染
+
+def inline(text):
+    """行内 Markdown：代码、加粗、斜体、链接、实体。"""
+    s = html.unescape(text.strip())  # 源文含 =&gt; 等实体，先解码再统一转义
+    # 先保护行内代码，避免其中的 * _ 被误处理
+    codes = []
+    def _code(m):
+        codes.append(m.group(1))
+        return f'\x00CODE{len(codes)-1}\x00'
+    s = re.sub(r'`([^`]+)`', _code, s)
+    s = html.escape(s, quote=False)
+    s = re.sub(r'\[([^\]]+)\]\(([^)]+)\)',
+               lambda m: f'<a href="{html.escape(m.group(2), quote=True)}" '
+                         f'target="_blank" rel="noopener">{m.group(1)}</a>', s)
+    s = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', s)
+    s = re.sub(r'(?<!\*)\*([^*]+)\*(?!\*)', r'<em>\1</em>', s)
+    def _restore(m):
+        return '<code>' + html.escape(codes[int(m.group(1))], quote=False) + '</code>'
+    s = re.sub(r'\x00CODE(\d+)\x00', _restore, s)
+    return s
+
+def render_md(md):
+    """一个够用的 Markdown 子集渲染器，覆盖语料中实际出现的块类型。"""
+    lines = md.split('\n')
+    out, i, n = [], 0, len(lines)
+    while i < n:
+        raw = lines[i]
+        line = raw.strip()
+        if not line:
+            i += 1; continue
+        # 代码块
+        if line.startswith('```'):
+            lang = line[3:].strip().lower()
+            i += 1; buf = []
+            while i < n and not lines[i].strip().startswith('```'):
+                buf.append(lines[i]); i += 1
+            i += 1
+            cls = f' class="language-{html.escape(lang)}"' if lang else ''
+            out.append(f'<pre><code{cls}>{html.escape(chr(10).join(buf))}</code></pre>')
+            continue
+        # 标题
+        hm = re.match(r'^(#{1,6})\s+(.*)$', line)
+        if hm:
+            lv = len(hm.group(1)); txt = inline(hm.group(2))
+            anchor = f'section-{len([x for x in out if x.startswith("<h")])+1}'
+            out.append(f'<h{lv} id="{anchor}">{txt}</h{lv}>')
+            i += 1; continue
+        # 分隔线
+        if re.fullmatch(r'-{3,}|\*{3,}|_{3,}', line):
+            out.append('<hr>'); i += 1; continue
+        # 表格（需下一行是分隔行）
+        if line.startswith('|') and i+1 < n and re.match(r'^\|[\s:|-]+\|$', lines[i+1].strip()):
+            head = [inline(c) for c in line.strip('|').split('|')]
+            i += 2
+            rows = []
+            while i < n and lines[i].strip().startswith('|'):
+                rows.append([inline(c) for c in lines[i].strip().strip('|').split('|')]); i += 1
+            th = ''.join(f'<th>{c}</th>' for c in head)
+            body = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows)
+            out.append(f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>')
+            continue
+        # 数学块 / 行内公式（保留 LaTeX 原文，由浏览器端 KaTeX 渲染；无 JS 时仍可读）
+        if line.startswith('$$'):
+            buf = [line]
+            if line.count('$$') < 2:
+                i += 1
+                while i < n and '$$' not in lines[i]:
+                    buf.append(lines[i]); i += 1
+                if i < n: buf.append(lines[i])
+            i += 1
+            tex = '\n'.join(buf).strip('$').strip()
+            out.append(f'<div class="math-block"><code>{html.escape(tex)}</code></div>')
+            continue
+        # 引用
+        if line.startswith('>'):
+            buf = []
+            while i < n and lines[i].strip().startswith('>'):
+                buf.append(inline(lines[i].strip()[1:].strip())); i += 1
+            out.append('<blockquote>' + '<br>'.join(buf) + '</blockquote>')
+            continue
+        # 无序列表 / 有序列表
+        lm = re.match(r'^([-*]|\d+[.)])\s+(.*)$', line)
+        if lm:
+            ordered = bool(re.match(r'^\d', lm.group(1)))
+            tag = 'ol' if ordered else 'ul'
+            items = []
+            while i < n:
+                m = re.match(r'^([-*]|\d+[.)])\s+(.*)$', lines[i].strip())
+                if not m or bool(re.match(r'^\d', m.group(1))) != ordered:
+                    break
+                items.append(f'<li>{inline(m.group(2))}</li>'); i += 1
+            out.append(f'<{tag}>' + ''.join(items) + f'</{tag}>')
+            continue
+        # 残留的 DIL 标签：剥掉标签名，保留文字
+        if line.startswith('<'):
+            stripped = re.sub(r'</?[A-Za-z][^>]*>', '', line).strip()
+            if stripped:
+                out.append(f'<p>{inline(stripped)}</p>')
+            i += 1; continue
+        # 普通段落：合并到空行 / 下一个块标记为止
+        buf = [line]; i += 1
+        while i < n:
+            nxt = lines[i].strip()
+            if not nxt: break
+            if (nxt.startswith('#') or nxt.startswith('```') or nxt.startswith('|') or
+                nxt.startswith('>') or nxt.startswith('$$') or
+                re.fullmatch(r'-{3,}|\*{3,}', nxt) or
+                re.match(r'^([-*]|\d+[.)])\s', nxt)):
+                break
+            buf.append(nxt); i += 1
+        out.append('<p>' + inline(' '.join(buf)) + '</p>')
+    return '\n'.join(out)
+
+# ---------------------------------------------------------------- 数据提取
+
+def parse_frontmatter(md):
+    m = re.match(r'^---\n(.*?)\n---\n', md, re.S)
+    meta = {}
+    if m:
+        for line in m.group(1).split('\n'):
+            if ':' in line:
+                k, v = line.split(':', 1)
+                meta[k.strip()] = v.strip().strip('"')
+    return meta, md[m.end():] if m else md
+
+def extract_questions(n):
+    """从原始 DIL 源码里提取自测题：{q, o/options, a/answer, e/why}。"""
+    src = RAW.get(str(n), '')
+    best = []
+    # 直接从源码定位 `const <name> = [`，用方括号配平取出整个数组字面量。
+    # 不能靠 {@body ...} 的非贪婪匹配——body 里有嵌套花括号会提前截断。
+    for vm in re.finditer(r'(?:const|let)\s+(\w+)\s*=\s*\[', src):
+        start = vm.end()-1; depth = 0; i = start; instr = False; qch = ''
+        while i < len(src):
+            c = src[i]
+            if instr:
+                if c == '\\': i += 2; continue
+                if c == qch: instr = False
+            else:
+                if c in '"\'': instr = True; qch = c
+                elif c == '[': depth += 1
+                elif c == ']':
+                    depth -= 1
+                    if depth == 0: break
+            i += 1
+        arr = src[start:i+1]
+        # 只认「问题 + 选项 + 答案」形状的对象，避免把 tasks / docs 等数组误判为题目
+        objs = re.findall(r'\{([^{}]*)\}', arr)
+        items = []
+        for obj in objs:
+            fields = {}
+            for fm in re.finditer(r'(\w+)\s*:\s*("(?:[^"\\]|\\.)*"|\[[^\]]*\]|-?[\d.]+)', obj):
+                k, v = fm.group(1), fm.group(2)
+                if v.startswith('"'):
+                    try: val = json.loads(v)
+                    except Exception: val = v.strip('"')
+                elif v.startswith('['):
+                    val = []
+                    for ov in re.findall(r'"((?:[^"\\]|\\.)*)"', v):
+                        try: val.append(json.loads('"' + ov + '"'))
+                        except Exception: val.append(ov)
+                else:
+                    val = v
+                fields[k] = val
+            q = fields.get('q')
+            options = fields.get('o') or fields.get('options') or fields.get('opts') or []
+            a = fields.get('a', fields.get('answer'))
+            exp = fields.get('e') or fields.get('why') or fields.get('explanation') or ''
+            if isinstance(q, str) and isinstance(options, list) and len(options) >= 2 and a is not None:
+                items.append({'q': q, 'options': options, 'answer': a, 'why': exp})
+        if len(items) > len(best): best = items
+    return best
+
+STOP_PREFIX = ('请注意', '实践局限', '本节', '这一', '上述', '以上', '提示：', '注意：')
+
+def build_summary(md, title):
+    """自动提炼本课速览：取正文前几个信息密度高的段落 + 学习目标条目。"""
+    _, body = parse_frontmatter(md)
+    # 提取学习目标
+    goals = []
+    gm = re.search(r'##\s*[一二三四五六七八九十]+、学习目标\s*\n(.*?)(?=\n---|\n##\s)', body, re.S)
+    if gm:
+        goals = [g.strip() for g in re.findall(r'^[-*]\s+(.+)$', gm.group(1), re.M)]
+    # 正文候选段落（跳过「学习时间/课程难度/API费用」等元信息碎片）
+    paras = []
+    for block in re.split(r'\n\s*\n', body):
+        t = block.strip()
+        if not t or t.startswith(('#', '|', '```', '-', '>', '$$', '<', '---')): continue
+        if len(t) < 40 or len(t) > 400: continue
+        if t in ('学习时间', '课程难度', 'API 费用') or re.fullmatch(r'\*\*[^*]+\*\*', t): continue
+        if t.startswith('基础理论篇') or t.startswith('第 ') and '课' in t[:12]: continue
+        clean = re.sub(r'[*`]', '', t).strip()
+        if len(clean) > 30 and not any(x in clean for x in ('提交', '下载', '下一课')):
+            para = re.sub(r'\s+', ' ', clean)
+            # 首句优先，控制长度
+            sentences = re.split(r'(?<=[。！？])', para)
+            candidates = [x for x in sentences if len(x) >= 20]
+            if candidates:
+                para = ''.join(candidates[:2])
+            if len(para) > 160: para = para[:157] + '…'
+            paras.append(para)
+        if len(paras) >= 3: break
+    # 用目标作为要点兜底
+    if not goals:
+        gm2 = re.search(r'完成本节课后，你应该能够：\s*\n(.*?)(?=\n---|\n##\s)', body, re.S)
+        if gm2: goals = [g.strip() for g in re.findall(r'^[-*]\s+(.+)$', gm2.group(1), re.M)]
+    if not goals:
+        goals = paras[:3]
+    return paras[:3], [g for g in goals if g][:5]
+
+# ---------------------------------------------------------------- 页面模板
+
+CSS = """
+:root{--bg:#f7f8fa;--panel:#fff;--t1:#1a1d24;--t2:#414754;--t3:#7c8492;--accent:#2563eb;--border:#e2e5ea;--code:#f4f6f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t1);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 24px 80px}
+nav.crumb{font-size:12px;color:var(--t3);margin-bottom:22px}
+nav.crumb a{color:var(--t3);text-decoration:none}nav a:hover{color:var(--accent)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:27px;line-height:1.35;margin:6px 0 14px}
+h2{font-size:21px;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;margin:24px 0 8px}
+h4{font-size:15px;margin:18px 0 6px;color:var(--t2)}
+p{margin:11px 0;line-height:1.85}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;font-size:12px;color:var(--t3)}
+.meta span{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:3px 11px}
+.tldr{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:14px 18px;margin:0 0 28px}
+.tldr h2{margin:0 0 8px;border:0;padding:0;font-size:16px}
+.tldr ul{margin:6px 0 0;padding-left:20px}
+pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.6}
+code{font-family:"SF Mono",Menlo,Consolas,monospace}
+p code,li code{background:var(--code);border-radius:4px;padding:1px 5px;font-size:.9em}
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border:1px solid var(--border);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:600}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:6px 16px;color:var(--t2);background:var(--panel)}
+.math-block{background:var(--code);border-radius:8px;padding:10px 14px;margin:14px 0;font-family:"SF Mono",Menlo,monospace;font-size:13px;white-space:pre-wrap}
+.quiz{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:28px 0}
+.quiz h2{margin-top:0}
+.qa{border-top:1px solid var(--border);padding:14px 0 4px}
+.qa h3{font-size:14px;margin:0 0 8px}
+.qa .opts{font-size:13px;color:var(--t2);margin:0 0 8px}
+.qa .ans{font-size:13px;color:#0a7d33;line-height:1.7}
+.qa .ans b{color:var(--t1)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:13px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:12px;color:var(--t3)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#171a21;--t1:#e6e8ee;--t2:#b6bcc9;--t3:#8b93a3;--accent:#6ea8fe;--border:#2a2f3a;--code-bg:#0b0d12}.qa .ans{color:#a5d6a7}}
+"""
+
+PAGE = '''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}｜{site_name}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canonical}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<style>{css}</style>
+<script type="application/ld+json">{ld}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="{home}">首页</a> / <a href="{home}#week-{w}">第 {w} 周 · {week_name}</a> / 第 {n:02d} 课</nav>
+<h1>{h1}</h1>
+<div class="meta"><span>第 {n:02d} / 84 课</span><span>难度 {level}</span><span>API 费用 {cost}</span><span>作者 {author}</span></div>
+{tldr}
+<article>{body}</article>
+{quiz}
+<div class="pager">{prev_link}{next_link}</div>
+<p style="margin-top:18px"><a href="{reader}">→ 打开交互式阅读器（滑块、自测、图表完整体验）</a> · <a href="{md_rel}">本课 Markdown 原文</a></p>
+<footer>作者：{author} · 内容协议 <a href="{license_url}">CC BY-NC-SA 4.0</a> · <a href="{home}">课程首页</a></footer>
+</div>
+</body>
+</html>
+'''
+
+def qa_html(qs):
+    if not qs: return ''
+    parts = ['<section class="quiz"><h2>课后自测 · 问答与解析</h2>']
+    for idx, q in enumerate(qs, 1):
+        a = q['answer']
+        opts = q['options']
+        try: ai = int(a)
+        except Exception: ai = -1
+        correct = opts[ai] if 0 <= ai < len(opts) else str(a)
+        options_html = '<br>'.join(
+            f'{chr(65+j)}. {html.escape(str(o))}' + (' ✓' if j == ai else '')
+            for j, o in enumerate(opts))
+        parts.append(
+            f'<div class="qa"><h3>Q{idx}. {html.escape(str(q["q"]))}</h3>'
+            f'<p class="opts">{options_html}</p>'
+            f'<p class="ans"><b>答案：{html.escape(str(correct))}</b>'
+            + (f'<br>解析：{html.escape(str(q["why"])).strip()}' if q['why'] else '') + '</p></div>')
+    parts.append('</section>')
+    return '\n'.join(parts)
+
+def build_one(l, out_dir):
+    n = l['n']; w = l['w']; title = l['title']
+    md_path = os.path.join(BASE, l['file'])
+    md = open(md_path, encoding='utf-8').read()
+    meta, body_md = parse_frontmatter(md)
+    # 去掉正文开头重复的一级标题与元信息块（页面模板已单独渲染），避免出现两个 h1。
+    # 语料固定形态：# 标题 / 篇·日期 / 学习时间 / **60 分钟** / 课程难度 / **入门** / API 费用 / **0 元** / 正文
+    blines = body_md.split('\n')
+    start = 0
+    for idx, ln in enumerate(blines):
+        if ln.startswith('#'): continue
+        t = ln.strip()
+        if (not t or t in ('学习时间', '课程难度', 'API 费用') or
+            re.fullmatch(r'\*\*\d+\s*分钟\*\*', t) or
+            re.fullmatch(r'\*\*(入门|进阶|高级|中级)\*\*', t) or
+            re.fullmatch(r'\*\*\d+\s*元\*\*', t) or
+            re.match(r'^.*篇\s*·\s*\d{4}', t)):
+            continue
+        start = idx; break
+    body_md = '\n'.join(blines[start:])
+    paras, goals = build_summary(md, title)
+    desc = ' '.join(paras)[:155] or f'第 {n} 课：{title}。{WEEK_NAMES.get(w, "")}'
+    h1 = f'第 {n:02d} 课：{title}'
+    tldr = ('<aside class="tldr"><h2>本课速览</h2><p>' + html.escape(' '.join(paras[:2])) +
+            '</p><ul>' + ''.join(f'<li>{inline(g)}</li>' for g in goals[:4]) + '</ul></aside>')
+    qs = extract_questions(n)
+    prev_l = BY_N.get(n-1); next_l = BY_N.get(n+1)
+    def mk(x, label):
+        if not x: return ''
+        # 跨周时上/下篇在别的 week 目录，必须用带目录的相对路径
+        fname = f'day-{x["n"]:02d}.html'
+        href = fname if x['w'] == w else f'../week-{x["w"]:02d}/{fname}'
+        return f'<a href="{href}">{label}</a>'
+    prev_link = mk(prev_l, '← 上一篇') or '<span></span>'
+    next_link = mk(next_l, '下一篇 →') or '<span></span>'
+    url = f'{SITE}/lessons/week-{w:02d}/day-{n:02d}.html'
+    ld = {
+        '@context': 'https://schema.org', '@type': 'TechArticle',
+        'headline': h1, 'description': desc,
+        'author': {'@type': 'Organization', 'name': AUTHOR},
+        'publisher': {'@type': 'Organization', 'name': AUTHOR},
+        'inLanguage': 'zh-CN', 'url': url,
+        'isPartOf': {'@type': 'Course', 'name': 'AI Agent 从零到企业实战',
+                     'url': SITE + '/'},
+        'license': SITE + '/CONTENT_LICENSE.md',
+        'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': '首页', 'item': SITE + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': f'第 {w} 周 · {WEEK_NAMES.get(w, "")}',
+             'item': SITE + '/#week-' + str(w)},
+            {'@type': 'ListItem', 'position': 3, 'name': h1, 'item': url}]},
+    }
+    page = PAGE.format(
+        title=html.escape(h1), site_name='AI Agent 从零到企业实战',
+        desc=html.escape(desc, quote=True), canonical=url, css=CSS,
+        ld=json.dumps(ld, ensure_ascii=False), home=SITE + '/',
+        w=w, week_name=html.escape(WEEK_NAMES.get(w, '')), n=n,
+        h1=html.escape(h1), level=html.escape(meta.get('level', l.get('level', '入门'))),
+        cost=html.escape(meta.get('api_cost', l.get('api_cost', '0 元'))),
+        author=AUTHOR, tldr=tldr, body=render_md(body_md),
+        quiz=qa_html(qs), prev_link=prev_link, next_link=next_link,
+        reader=SITE + '/reader.html#day-' + str(n),
+        md_rel=html.escape(os.path.basename(l['file'])),
+        license_url=SITE + '/CONTENT_LICENSE.md')
+    week_dir = os.path.join(out_dir, f'week-{w:02d}')
+    os.makedirs(week_dir, exist_ok=True)
+    out = os.path.join(week_dir, f'day-{n:02d}.html')
+    open(out, 'w', encoding='utf-8').write(page)
+    return out
+
+def build_glossary(out_dir):
+    """概念索引页：以 84 课核心概念为主体，附中英对照术语，便于实体消歧。"""
+    entries = []
+    for l in LESSONS:
+        path = os.path.join(BASE, l['file'])
+        paras, _ = build_summary(open(path, encoding='utf-8').read(), l['title'])
+        definition = paras[0] if paras else ''
+        if len(definition) > 150: definition = definition[:147] + '…'
+        entries.append((l, definition))
+    items = []
+    last_w = None
+    for l, definition in entries:
+        if l['w'] != last_w:
+            last_w = l['w']
+            items.append(f'<h2 id="week-{last_w}">第 {last_w} 周 · {html.escape(WEEK_NAMES.get(last_w, ""))}</h2><ul>')
+        href = f'lessons/week-{l["w"]:02d}/day-{l["n"]:02d}.html'
+        items.append(f'<li><a href="{href}">{html.escape(l["title"])}</a>'
+                     + (f'<div class="def">{html.escape(definition)}</div>' if definition else '') + '</li>')
+        if l['n'] == len(LESSONS) or BY_N.get(l['n']+1) is None or BY_N[l['n']+1]['w'] != last_w:
+            items.append('</ul>')
+    content = '\n'.join(items)
+    page = f'''<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Agent 概念索引｜AI Agent 从零到企业实战</title>
+<meta name="description" content="按 12 周整理的 84 个 AI Agent 核心概念索引，含大模型、Prompt、RAG、MCP、Agent 安全、评测与部署等术语的中文定义。">
+<link rel="canonical" href="{SITE}/glossary.html">
+<style>{CSS}</style></head><body><div class="wrap">
+<nav class="crumb"><a href="{SITE}/">首页</a> / 概念索引</nav>
+<h1>AI Agent 概念索引</h1>
+<p class="d-p sub">按课程整理的 84 个核心概念，点击标题查看完整讲解与示例。</p>
+{content}
+<footer>作者：{AUTHOR} · <a href="{SITE}/">课程首页</a></footer>
+</div></body></html>'''
+    out = os.path.join(out_dir, 'glossary.html')
+    open(out, 'w', encoding='utf-8').write(page)
+    return out
+
+def main():
+    out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, 'dist', 'lessons')
+    os.makedirs(out_dir, exist_ok=True)
+    made = [build_one(l, out_dir) for l in LESSONS]
+    total_q = sum(len(extract_questions(l['n'])) for l in LESSONS)
+    print(f'生成静态课页: {len(made)} 篇, 自测问答 {total_q} 组 -> {out_dir}')
+    dist_dir = os.path.dirname(out_dir)
+    print(f'生成概念索引: {build_glossary(dist_dir)}')
+
+if __name__ == '__main__':
+    main()

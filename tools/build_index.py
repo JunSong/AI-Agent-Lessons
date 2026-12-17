@@ -129,6 +129,13 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Agent 从零到企业实战</title>
 <meta name="description" content="84 课、12 周的中文 AI Agent 系统课程：从大模型基础到企业级架构、安全、评测与部署实战。">
+<link rel="canonical" href="https://junsong.github.io/AI-Agent-Lessons/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Agent 从零到企业实战">
+<meta property="og:description" content="84 课、12 周的中文 AI Agent 系统课程，作者 阿熊学AI。">
+<meta property="og:url" content="https://junsong.github.io/AI-Agent-Lessons/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">__LD__</script>
 <style>__CSS__</style>
 </head>
 <body>
@@ -145,6 +152,8 @@ PAGE = """<!DOCTYPE html>
     <b>打开交互式阅读器 →</b>
     <span>单文件离线可用：滑块可拖动、自测题可作答、图表与公式完整渲染、代码块带语法高亮、进度自动保存</span>
   </a>
+
+  <p class="d-p" style="margin-top:-18px"><a href="glossary.html">按概念浏览 84 个核心术语 →</a></p>
 
   <h2 class="d-h2">课程目录</h2>
 __TOC__
@@ -174,10 +183,34 @@ def build_toc(catalog):
                    f'<b>{html.escape(WEEK_NAMES.get(w, ""))}</b></p><ol>')
         for l in by_week[w]:
             t = html.escape(l['title'])
-            out.append(f'<li><a href="reader.html#day-{l["n"]}">'
+            href = f'lessons/week-{l["w"]:02d}/day-{l["n"]:02d}.html'
+            out.append(f'<li><a href="{href}">'
                        f'<span class="num">{l["n"]:02d}</span><span>{t}</span></a></li>')
         out.append('</ol></div>')
     return '\n'.join(out)
+
+
+def build_structured_data(catalog):
+    """首页结构化数据：Course + Organization + ItemList（课程目录）。"""
+    site = 'https://junsong.github.io/AI-Agent-Lessons'
+    items = [{'@type': 'ListItem', 'position': l['n'],
+              'name': f'第 {l["n"]:02d} 课：{l["title"]}',
+              'url': f'{site}/lessons/week-{l["w"]:02d}/day-{l["n"]:02d}.html'}
+             for l in catalog['lessons']]
+    return json.dumps({
+        '@context': 'https://schema.org', '@graph': [
+            {'@type': 'Organization', '@id': site + '/#org', 'name': '阿熊学AI',
+             'url': site + '/'},
+            {'@type': 'Course', '@id': site + '/#course', 'name': 'AI Agent 从零到企业实战',
+             'description': '84 课、12 周的中文 AI Agent 系统课程，从大模型基础到企业级架构、安全、评测与部署实战。',
+             'inLanguage': 'zh-CN', 'url': site + '/',
+             'author': {'@id': site + '/#org'},
+             'provider': {'@id': site + '/#org'},
+             'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'online',
+                                   'inLanguage': 'zh-CN'}},
+            {'@type': 'ItemList', 'name': '课程目录', 'numberOfItems': len(items),
+             'itemListElement': items},
+        ]}, ensure_ascii=False)
 
 
 def main():
@@ -185,12 +218,36 @@ def main():
     out_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, 'dist', 'index.html')
     page = (PAGE.replace('__CSS__', CSS)
                 .replace('__JS__', JS)
+                .replace('__LD__', build_structured_data(catalog))
                 .replace('__TOC__', build_toc(catalog)))
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write(page)
     print(f'生成首页: {out_path}  ({len(page)/1024:.1f} KB, '
           f'{len(catalog["lessons"])} 课)')
+
+    # robots.txt / sitemap.xml 与首页一起生成，保证目录变更后立即同步
+    out_dir = os.path.dirname(os.path.abspath(out_path))
+    robots = """# 允许所有搜索引擎与 AI 搜索爬虫抓取（包括 OAI-SearchBot、ClaudeBot、PerplexityBot）
+User-agent: *
+Allow: /
+
+Sitemap: https://junsong.github.io/AI-Agent-Lessons/sitemap.xml
+"""
+    open(os.path.join(out_dir, 'robots.txt'), 'w', encoding='utf-8').write(robots)
+    urls = [('https://junsong.github.io/AI-Agent-Lessons/', None),
+            ('https://junsong.github.io/AI-Agent-Lessons/reader.html', None),
+            ('https://junsong.github.io/AI-Agent-Lessons/glossary.html', None)]
+    for l in catalog['lessons']:
+        urls.append((f'https://junsong.github.io/AI-Agent-Lessons/lessons/'
+                     f'week-{l["w"]:02d}/day-{l["n"]:02d}.html', None))
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u, _ in urls:
+        sm.append(f'  <url><loc>{u}</loc></url>')
+    sm.append('</urlset>')
+    open(os.path.join(out_dir, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
+    print(f'生成 robots.txt / sitemap.xml（{len(urls)} 条 URL）')
 
 
 if __name__ == '__main__':
