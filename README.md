@@ -191,7 +191,7 @@
 ## 目录结构
 
 ```text
-AI-Agent-84-Lessons/
+AI-Agent-Lessons/
 ├── README.md              本文件
 ├── curriculum.yaml        84 课元数据配置（可改造成自己的学习路径）
 ├── catalog.json           机器可读的课程清单
