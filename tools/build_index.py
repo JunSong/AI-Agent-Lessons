@@ -18,6 +18,9 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = _HERE if os.path.basename(_HERE) == 'tools' else os.path.join(_HERE, 'tools')
 BASE = os.path.dirname(_HERE) if os.path.basename(_HERE) == 'tools' else _HERE
 
+COURSE_DESC = ('84 课、12 周的中文 AI Agent 系统课程：从大模型基础、Prompt 与工具调用，'
+               '到 Agent 控制循环、RAG、MCP、企业集成、安全、评测与部署，最后完成 Capstone 企业实战。')
+
 WEEK_NAMES = {
     1: '大模型基础',
     2: 'Prompt 与工具调用',
@@ -72,13 +75,25 @@ body.light strong{color:#000}
 .d-h2{font-size:21px;font-weight:700;margin:34px 0 14px;padding-bottom:8px;
       border-bottom:1px solid var(--d-border)}
 
-/* 阅读器入口卡 */
-.hero{display:block;border:1px solid var(--d-border);background:var(--d-panel);
-      border-radius:12px;padding:18px 20px;margin:0 0 34px;text-decoration:none;
-      color:inherit;transition:.15s}
-.hero:hover{border-color:var(--d-accent);background:var(--d-accent-bg)}
-.hero b{display:block;font-size:1.08rem;color:var(--d-accent);margin-bottom:5px}
-.hero span{color:var(--d-t2);font-size:.9rem}
+/* 课程介绍：整门课的定位、路径、门槛与学习形式 */
+.intro{background:var(--d-panel);border:1px solid var(--d-border);border-radius:12px;
+       padding:22px 24px;margin:0 0 26px}
+.intro h2{font-size:17px;font-weight:700;margin:0 0 10px;color:var(--d-t1)}
+.intro p{margin:10px 0;color:var(--d-t2);font-size:14px;line-height:1.8}
+.intro strong{color:var(--d-t1)}
+.intro-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}
+.intro-stats div{background:var(--d-panel2);border:1px solid var(--d-border);border-radius:9px;padding:10px 12px}
+.intro-stats b{display:block;font-size:19px;line-height:1.5;color:var(--d-accent)}
+.intro-stats span{font-size:11.5px;color:var(--d-t3)}
+.intro-sub{font-size:13.5px;font-weight:700;color:var(--d-t1);margin:20px 0 8px}
+.intro .path{list-style:none;margin:0;padding:0;display:grid;
+             grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.intro .path li{background:var(--d-panel2);border:1px solid var(--d-border);border-radius:9px;
+                padding:10px 12px;font-size:12.5px}
+.intro .path li b{display:block;color:var(--d-t1);margin-bottom:3px}
+.intro .path li span{color:var(--d-t3);line-height:1.65}
+.intro-note{font-size:13px}
+@media(max-width:600px){.intro{padding:16px 16px}.intro-stats{grid-template-columns:repeat(2,1fr)}}
 
 /* 课程目录：与阅读器侧栏 .wk-title / .nav-item 一致 */
 .wk{margin:0 0 20px}
@@ -128,11 +143,11 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Agent 从零到企业实战</title>
-<meta name="description" content="84 课、12 周的中文 AI Agent 系统课程：从大模型基础到企业级架构、安全、评测与部署实战。">
+<meta name="description" content="__DESC__">
 <link rel="canonical" href="https://junsong.github.io/AI-Agent-Lessons/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI Agent 从零到企业实战">
-<meta property="og:description" content="84 课、12 周的中文 AI Agent 系统课程，作者 阿熊学AI。">
+<meta property="og:description" content="__DESC__">
 <meta property="og:url" content="https://junsong.github.io/AI-Agent-Lessons/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">__LD__</script>
@@ -141,6 +156,7 @@ PAGE = """<!DOCTYPE html>
 <body>
 <div id="topbar">
   <span class="crumb">AI Agent 从零到企业实战 · 84 课 / 12 周</span>
+  <a class="icon-btn" href="reader.html">交互式阅读器</a>
   <button class="icon-btn" id="themeBtn">☀ 浅色</button>
 </div>
 
@@ -148,12 +164,35 @@ PAGE = """<!DOCTYPE html>
   <h1 class="d-h1">AI Agent 从零到企业实战</h1>
   <p class="d-p sub">84 课 · 12 周 · 中文 AI Agent 系统课程</p>
 
-  <a class="hero" href="reader.html">
-    <b>打开交互式阅读器 →</b>
-    <span>单文件离线可用：滑块可拖动、自测题可作答、图表与公式完整渲染、代码块带语法高亮、进度自动保存</span>
-  </a>
+  <section class="intro" aria-labelledby="intro-title">
+    <h2 id="intro-title">关于这套课程</h2>
+    <p>这是一套 84 课、12 周、约 122 万字的中文 AI Agent 系统课程。从 Token、上下文窗口与 Prompt 讲起，
+       一路走到 Agent 控制循环、RAG 与知识库、MCP、企业系统集成、安全、评测与成本、部署运维，
+       最后以 Capstone 企业实战收尾。</p>
+    <p>内容取向是<strong>工程化</strong>而非「调包演示」：控制权边界、状态与持久化、结构化输出、
+       上下文预算、失败重试与幂等、评测与成本、灰度与回滚——这些真正决定企业项目能否上线的部分，
+       都有专门篇幅。</p>
+    <div class="intro-stats">
+      <div><b>84 课</b><span>12 周 · 每周 7 课</span></div>
+      <div><b>122 万字</b><span>纯中文课文</span></div>
+      <div><b>0 元起</b><span>多数课可无密钥运行</span></div>
+      <div><b>5 题 / 课</b><span>课后自测含答案解析</span></div>
+    </div>
+    <h3 class="intro-sub">四段式学习路径</h3>
+    <ol class="path">
+      <li><b>打基础 · 第 1–2 周</b><span>大模型原理、Token 与上下文、Prompt 设计、工具调用、流式响应与错误处理</span></li>
+      <li><b>造 Agent · 第 3–7 周</b><span>控制循环、工程化服务、RAG 与知识库、记忆与规划、编排、多 Agent 与 MCP</span></li>
+      <li><b>上生产 · 第 8–11 周</b><span>企业系统集成、Agent 安全、评测可观测与成本、架构部署与运维</span></li>
+      <li><b>做实战 · 第 12 周</b><span>Capstone 企业实战，把前面的模块串成完整系统</span></li>
+    </ol>
+    <h3 class="intro-sub">适合谁 / 学习门槛</h3>
+    <p class="intro-note">会写 Python 3.11+ 的函数、类与基础异步，了解 HTTP / JSON / 命令行即可；
+       不要求机器学习或数学推导背景，也不需要 GPU。每课标注难度、实践环境与 API 费用，
+       典型结构为：学习目标 → 原理讲解 → 图解与示例 → 编程实践 → 课后自测 → 延伸阅读。
+       课文可在线逐课阅读，也可用交互式阅读器体验滑块、自测与图表，或直接下载 Markdown 原文。</p>
+  </section>
 
-  <p class="d-p" style="margin-top:-18px"><a href="glossary.html">按概念浏览 84 个核心术语 →</a></p>
+  <p class="d-p" style="margin:0 0 8px"><a href="glossary.html">按概念浏览 84 个核心术语 →</a></p>
 
   <h2 class="d-h2">课程目录</h2>
 __TOC__
@@ -202,7 +241,8 @@ def build_structured_data(catalog):
             {'@type': 'Organization', '@id': site + '/#org', 'name': '阿熊学AI',
              'url': site + '/', 'sameAs': ['https://github.com/JunSong']},
             {'@type': 'Course', '@id': site + '/#course', 'name': 'AI Agent 从零到企业实战',
-             'description': '84 课、12 周的中文 AI Agent 系统课程，从大模型基础到企业级架构、安全、评测与部署实战。',
+             'description': COURSE_DESC,
+             'coursePrerequisites': 'Python 3.11+ 基础，了解 HTTP / JSON / 命令行；无需机器学习背景或 GPU',
              'inLanguage': 'zh-CN', 'url': site + '/',
              'author': {'@id': site + '/#org'},
              'provider': {'@id': site + '/#org'},
@@ -217,6 +257,7 @@ def main():
     catalog = json.load(open(os.path.join(BASE, 'catalog.json'), encoding='utf-8'))
     out_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, 'dist', 'index.html')
     page = (PAGE.replace('__CSS__', CSS)
+                .replace('__DESC__', COURSE_DESC)
                 .replace('__JS__', JS)
                 .replace('__LD__', build_structured_data(catalog))
                 .replace('__TOC__', build_toc(catalog)))
