@@ -235,8 +235,18 @@ def render_md(md):
                 # 带状态交互组件的静态快照（由 dil_to_md.js 用渲染器生成），原样输出
                 out.append('<div class="widget">' + '\n'.join(buf) + '</div>')
                 continue
-            cls = f' class="language-{html.escape(lang)}"' if lang else ''
-            out.append(f'<pre><code{cls}>{html.escape(chr(10).join(buf))}</code></pre>')
+            # 普通代码块：包一层带「语言标签 + 复制按钮 + 行号栏」的容器。
+            # 代码本体仍是 <pre><code class="language-xxx">，不影响高亮与 SEO。
+            safe = lang if re.fullmatch(r'[a-z0-9+#._-]{1,24}', lang) else 'text'
+            label = html.escape(lang) if lang and lang != 'text' else 'code'
+            code_cls = f' class="language-{html.escape(safe)}"'
+            out.append(
+                f'<div class="codewrap" data-lang="{html.escape(safe)}">'
+                f'<div class="codebar"><span class="codelang">{label}</span>'
+                f'<button class="copybtn" type="button" title="复制代码">复制</button></div>'
+                f'<div class="codebody"><div class="codegutter" aria-hidden="true"></div>'
+                f'<pre class="code"><code{code_cls}>{html.escape(chr(10).join(buf))}</code></pre>'
+                f'</div></div>')
             continue
         # 标题
         hm = re.match(r'^(#{1,6})\s+(.*)$', line)
@@ -432,6 +442,17 @@ p{margin:11px 0;line-height:1.85}
 .tldr ul{margin:6px 0 0;padding-left:20px}
 pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.6}
 code{font-family:"SF Mono",Menlo,Consolas,monospace}
+/* 代码块容器：顶部工具栏（语言标签 + 复制）+ 左侧行号栏 */
+.codewrap{margin:16px 0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--code)}
+.codebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 6px 13px;background:var(--panel);border-bottom:1px solid var(--border)}
+.codelang{font-size:11px;letter-spacing:.4px;color:var(--t3);text-transform:lowercase;font-family:"SF Mono",Menlo,Consolas,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);color:var(--t3);border-radius:6px;padding:3px 10px;font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s}
+.copybtn:hover{color:var(--accent);border-color:var(--accent);background:rgba(37,99,235,.08)}
+.copybtn.done{color:#16a34a;border-color:rgba(22,163,74,.45)}
+.codebody{display:flex;align-items:stretch;overflow-x:auto}
+.codegutter{flex:0 0 auto;padding:12px 9px 12px 13px;text-align:right;color:var(--t3);opacity:.5;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6;user-select:none;-webkit-user-select:none;border-right:1px solid var(--border);white-space:pre}
+.codegutter span{display:block;font-variant-numeric:tabular-nums}
+.codebody pre.code{margin:0;border:0;border-radius:0;background:transparent;padding:12px 16px;overflow:visible;flex:1 1 auto;min-width:0}
 p code,li code{background:var(--code);border-radius:4px;padding:1px 5px;font-size:.9em}
 .table-wrap{overflow-x:auto;margin:16px 0}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
@@ -583,18 +604,64 @@ if (window.katex) {{
 (function(){{
   // 只高亮 bundle 已注册的语言；mermaid / promql / csv 等留给原样文本，避免误判。
   var supported = {{python:1,bash:1,json:1,sql:1,yaml:1,http:1,dockerfile:1,xml:1}};
+  // 行号必须在语法高亮之后生成：hljs 会重建 <code> 的 DOM，先编号会被冲掉。
+  function fillGutter(wrap){{
+    var code = wrap.querySelector('code');
+    var gutter = wrap.querySelector('.codegutter');
+    if (!code || !gutter) return;
+    var text = code.textContent.replace(/\n+$/, '');
+    var lineCount = Math.max(1, text.split('\n').length);
+    if (gutter.childElementCount === lineCount) return;
+    var html = '';
+    for (var i = 1; i <= lineCount; i++) html += '<span>' + i + '</span>';
+    gutter.innerHTML = html;
+  }}
   function highlightCode(){{
-    if (!window.hljs || !window.hljs.highlightElement) return;
-    document.querySelectorAll('pre code[class*="language-"]').forEach(function(el){{
-      if (el.dataset.highlighted === 'yes') return;
-      var m = /language-([\\w-]+)/.exec(el.className);
-      var lang = m ? m[1].toLowerCase() : '';
-      if (!supported[lang]) return;
-      try {{ window.hljs.highlightElement(el); }} catch (e) {{}}
+    document.querySelectorAll('.codewrap').forEach(function(wrap){{
+      var el = wrap.querySelector('code');
+      if (!el) return;
+      if (el.dataset.highlighted !== 'yes' && window.hljs && window.hljs.highlightElement) {{
+        var m = /language-([\\w-]+)/.exec(el.className);
+        var lang = m ? m[1].toLowerCase() : '';
+        if (supported[lang]) {{
+          try {{ window.hljs.highlightElement(el); el.dataset.highlighted = 'yes'; }} catch (e) {{}}
+        }}
+      }}
+      fillGutter(wrap);
     }});
   }}
-  document.addEventListener('DOMContentLoaded', highlightCode);
-  window.addEventListener('load', highlightCode);
+  // 复制按钮：用 textContent 取原文（高亮只增加 span，不改变文本），
+  // 非安全上下文下 clipboard API 不可用时回退到 execCommand。
+  function bindCopy(){{
+    document.querySelectorAll('.copybtn').forEach(function(btn){{
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function() {{
+        var wrap = btn.closest('.codewrap');
+        var code = wrap && wrap.querySelector('code');
+        if (!code) return;
+        var text = code.textContent.replace(/\n+$/, '');
+        var done = function(ok) {{
+          btn.textContent = ok ? '已复制' : '复制失败';
+          btn.classList.toggle('done', ok);
+          clearTimeout(btn.__t);
+          btn.__t = setTimeout(function(){{ btn.textContent = '复制'; btn.classList.remove('done'); }}, 1600);
+        }};
+        if (navigator.clipboard && navigator.clipboard.writeText) {{
+          navigator.clipboard.writeText(text).then(function(){{ done(true); }}, function(){{ done(false); }});
+        }} else {{
+          try {{
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            done(document.execCommand('copy')); ta.remove();
+          }} catch (e) {{ done(false); }}
+        }}
+      }});
+    }});
+  }}
+  document.addEventListener('DOMContentLoaded', function(){{ highlightCode(); bindCopy(); }});
+  window.addEventListener('load', function(){{ highlightCode(); bindCopy(); }});
 }})();
 </script>
 <script type="module">
