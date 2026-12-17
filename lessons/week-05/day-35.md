@@ -54,7 +54,7 @@ license: CC-BY-NC-SA-4.0
 RAG 的价值就在于连接这两种能力。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-center" style="text-align:center;">
         <span class="d-icon" style="color:var(--d-t2);">🔍</span>
         <strong>传统搜索</strong>
@@ -81,17 +81,15 @@ RAG 的价值就在于连接这两种能力。
           <span style="font-size:.86em;">结合内部知识与语言能力</span>
         </div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 需要注意，RAG 不是把所有企业文档交给大模型，也不是让大模型永久记住企业知识，而是在每次请求时，动态检索相关资料并提供给模型。
 
 ## 三、企业知识库的完整技术架构
 
-企业知识库问答系统架构
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">企业知识库问答系统架构</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>知识入库链路</strong></div>
 
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">企业原始文档</span></div>
@@ -125,32 +123,7 @@ RAG 的价值就在于连接这两种能力。
         <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">构建证据上下文</span></div>
 
-    </div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div style="flex:1;min-width:4px"></div><span class="d-icon">↑</span></div>
-```
-
-**知识存储层**
-原文 · 向量索引 · 元数据 · 文档版本
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">授权检索结果进入生成阶段</div></div>
-```
-
-**LLM Generator**
-依据证据生成候选答案
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**Answer Validator**
-引用校验 · 事实校验 · 业务规则
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div style="flex:1;min-width:4px"></div><span class="d-icon">↑</span></div><div class="d-box d-border d-center" style="background:#64748b12;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon">🗄️</span><p class="d-p"><strong>知识存储层</strong></p><div class="d-caption">原文 · 向量索引 · 元数据 · 文档版本</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">授权检索结果进入生成阶段</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>LLM Generator</strong></p><div class="d-caption">依据证据生成候选答案</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Answer Validator</strong></p><div class="d-caption">引用校验 · 事实校验 · 业务规则</div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon" style="color:#16a34a;">✅</span>
@@ -162,12 +135,8 @@ RAG 的价值就在于连接这两种能力。
         <span class="d-icon" style="color:#d97706;">⚠️</span>
         拒答或人工确认
       </div>
-    </div></div>
+    </div></div><hr class="d-divider"/><div class="d-caption">横切能力：日志 · Trace · 评测 · 权限管理 · 成本监控</div></div>
 ```
-
----
-
-横切能力：日志 · Trace · 评测 · 权限管理 · 成本监控
 
 整个系统可以分成两条独立的处理链路。
 
@@ -207,52 +176,9 @@ RAG 的价值就在于连接这两种能力。
 
 ## 五、从一份文档到一个可信答案
 
-知识数据的转换过程
-
-原始文档：差旅管理制度 V3
-普通员工住宿上限400元/晚。
-
-高管住宿上限800元/晚。
-
-报销须提供有效发票。
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">按业务语义分块</div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">知识数据的转换过程</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">原始文档：差旅管理制度 V3</div><p class="d-p">普通员工住宿上限400元/晚。</p><p class="d-p">高管住宿上限800元/晚。</p><p class="d-p">报销须提供有效发票。</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">按业务语义分块</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">C1 · 知识片段</div><p class="d-p"><strong>普通员工住宿上限400元/晚</strong></p><span style="color:var(--d-t2);font-size:.86em;">[0.82, 0.35, 0.12, …]</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">C2 · 知识片段</div><p class="d-p"><strong>高管住宿上限800元/晚</strong></p><span style="color:var(--d-t2);font-size:.86em;">[0.79, 0.41, 0.16, …]</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">C3 · 知识片段</div><p class="d-p"><strong>报销须提供有效发票</strong></p><span style="color:var(--d-t2);font-size:.86em;">[0.23, 0.91, 0.32, …]</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">身份过滤与相似度检索</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">用户问题</div><p class="d-p">普通员工出差住宿可以报销多少钱？</p><hr class="d-divider"/><div class="d-caption">检索证据</div><p class="d-p">C1：普通员工住宿上限400元/晚。</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">生成与验证</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>普通员工住宿报销上限为400元/晚。</strong></p><div class="d-caption">来源：差旅管理制度 V3 · C1</div></div><div class="d-caption">向量数值为教学示意，不是真实模型计算结果。</div></div>
 ```
-
-C1· 知识片段
-**普通员工住宿上限400元/晚**
-[0.82, 0.35, 0.12, …]
-
-C2· 知识片段
-**高管住宿上限800元/晚**
-[0.79, 0.41, 0.16, …]
-
-C3· 知识片段
-**报销须提供有效发票**
-[0.23, 0.91, 0.32, …]
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">身份过滤与相似度检索</div></div>
-```
-
-用户问题
-普通员工出差住宿可以报销多少钱？
-
----
-
-检索证据
-C1：普通员工住宿上限400元/晚。
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">生成与验证</div></div>
-```
-
-**普通员工住宿报销上限为400元/晚。**
-
-来源：差旅管理制度 V3 · C1
-
-向量数值为教学示意，不是真实模型计算结果。
 
 这里有一个很容易被忽略的细节：C1 和 C2 在语义上非常相似，但它们对应的适用人群不同。
 
@@ -695,10 +621,8 @@ python3 demo.py
 
 企业制度可能每天更新，而重新训练模型的成本远高于更新一份知识文档。
 
-企业制度更新过程
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">企业制度更新过程</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <div class="d-caption">旧版 V2</div>
         <div class="d-title" style="font-size:1.55em">300元</div>
@@ -710,21 +634,8 @@ python3 demo.py
         <div class="d-title" style="font-size:1.55em">400元</div>
         <span style="color:#16a34a;font-size:.86em;">现行有效</span>
       </div>
-    </div></div>
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">更新知识库及索引</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">同一个 LLM</p><div class="d-caption">无需重新训练，即可获得更新后的证据</div></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-更新知识库及索引
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-同一个 LLM
-无需重新训练，即可获得更新后的证据
 
 不过，当前代码中的 `active` 字段只是一个简化的版本管理机制。生产环境需要事务化版本切换，防止新旧制度同时生效。
 
@@ -845,21 +756,8 @@ $$
 
 这是结束第五周课程之前，必须建立的一个认知。
 
-用户提出业务任务
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**Agent 控制层**
-任务理解 · 规划 · 工具选择 · 状态管理
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">根据任务选择工具</div></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">用户提出业务任务</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon">🧠</span><p class="d-p"><strong>Agent 控制层</strong></p><div class="d-caption">任务理解 · 规划 · 工具选择 · 状态管理</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">根据任务选择工具</div></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon" style="font-size:1.5em;color:#16a34a;">📖</span>
         <strong>RAG</strong>
@@ -877,14 +775,8 @@ $$
         <strong>API</strong>
         <div class="d-caption">执行业务</div>
       </div>
-    </div></div>
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">验证结果 · 必要时人工审批</p></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-验证结果 · 必要时人工审批
 
 RAG 主要解决的是知识获取问题，Agent 主要解决的是任务执行和决策编排问题。
 

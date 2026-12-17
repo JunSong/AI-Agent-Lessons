@@ -376,16 +376,8 @@ results = await asyncio.gather(
 
 我们需要将这段结论拆分为多个可以验证的事实。
 
-**研究结论**
-
-Project A 使用 Python 开发，采用 MIT 许可证。
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>研究结论</strong></p><p class="d-p">Project A 使用 Python 开发，采用 MIT 许可证。</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
         <strong>事实 A</strong>
         <span style="font-size:.86em;">主要开发语言为 Python</span>
@@ -401,16 +393,8 @@ Project A 使用 Python 开发，采用 MIT 许可证。
         <div class="d-caption">证据来源</div>
         <span style="font-size:.86em;">仓库 LICENSE 文件</span>
       </div>
-    </div></div>
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>证据记录</strong></p><div class="d-caption">事实内容、来源标识、获取时间、原始内容、验证状态。</div></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**证据记录**
-
-事实内容、来源标识、获取时间、原始内容、验证状态。
 
 ### 8.1 有引用不等于事实正确
 
@@ -947,31 +931,7 @@ Research: license
 ## 十四、如何扩展成真正的企业 Research Agent？
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#0d9488;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;">1</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段一：最小工作流</strong></p><div class="d-caption">Mock 数据、SQLite、异步任务、人工审核</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#3b82f6;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;">2</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段二：真实工具接入</strong></p><div class="d-caption">GitHub API、网页检索、MCP Client</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#8b5cf6;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;">3</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段三：引入模型能力</strong></p><div class="d-caption">动态规划、资料理解、报告生成</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#d97706;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;">4</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段四：研究质量保障</strong></p><div class="d-caption">来源验证、事实核查、冲突检测、评测</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#64748b;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span style="color:#ffffff;font-weight:600;">5</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段五：企业服务化</strong></p><div class="d-caption">FastAPI、任务队列、RBAC、审计、监控</div></div></div></div>
 ```
 
 不要一开始就搭建多个 Agent、引入多个框架和几十个工具。

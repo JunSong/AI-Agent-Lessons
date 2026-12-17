@@ -99,7 +99,7 @@ license: CC-BY-NC-SA-4.0
 这是后续学习 Agent 架构时必须理解的一组概念。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:#2563eb10;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon">🧠</span>
         <strong>参数知识</strong>
@@ -113,16 +113,10 @@ license: CC-BY-NC-SA-4.0
         <div class="d-caption">External Knowledge</div>
         <span style="font-size:.86em;">通过文件、数据库、网页和业务接口获取。</span>
       </div>
-    </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 42" width="100%">
+    </div></div><svg viewBox="0 0 320 42" width="100%">
     <path d="M80 0 V20 H160 V42 M240 0 V20 H160" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
+  </svg><div class="d-box d-center" style="background:var(--d-panel2);border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>LLM 根据当前上下文生成答案</strong></p></div></div>
 ```
-
-**LLM 根据当前上下文生成答案**
 
 | 对比维度 | 参数知识 | 外部知识 |
 |---|---|---|
@@ -140,19 +134,7 @@ license: CC-BY-NC-SA-4.0
 这三个概念在很多 Agent 框架中容易被混用，但工程职责并不完全相同。
 
 ```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">🔍</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Search · 搜索</strong></p><span style="font-size:.86em;">发现可能相关的资源</span><div class="d-caption">搜索公司出差报销制度</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">📄</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Fetch · 获取</strong></p><span style="font-size:.86em;">读取指定资源的实际内容</span><div class="d-caption">打开制度文件或网页</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">◆</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Retrieve · 检索</strong></p><span style="font-size:.86em;">从信息集合中选出与问题相关的内容</span><div class="d-caption">提取住宿费用相关条款</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">💬</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Generate · 生成</strong></p><span style="font-size:.86em;">根据证据组织最终答案</span><div class="d-caption">住宿标准为每天500元</div></div></div></div>
 ```
 
 搜索引擎返回的标题和摘要，不一定就是完整证据。
@@ -210,7 +192,7 @@ content = path.read_text(encoding="utf-8")
 不同类型的文件需要不同的解析方法。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.5em;">📄</span>
           <span style="font-size:.86em;">TXT</span>
@@ -230,24 +212,10 @@ content = path.read_text(encoding="utf-8")
           <span class="d-icon" style="font-size:1.5em;">📄</span>
           <span style="font-size:.86em;">DOCX</span>
         </div>
-      </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 35" width="100%">
+      </div></div><svg viewBox="0 0 320 35" width="100%">
     <path d="M40 0 V15 H280 V0 M120 0 V15 M200 0 V15 M160 15 V35" fill="none" stroke="currentColor" opacity=".5"></path>
-  </svg>
+  </svg><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Document Parser</strong></p><div class="d-caption">提取正文、标题、页码等信息</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>统一文档对象 Document</strong></p><div class="d-caption">text + source + metadata</div></div></div>
 ```
-
-**Document Parser**
-提取正文、标题、页码等信息
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**统一文档对象 Document**
-text + source + metadata
 
 | 文件格式 | 常见处理方式 | 注意事项 |
 |---|---|---|
@@ -424,27 +392,13 @@ requests.get(url)
 
 如果允许模型传入任意 URL，Agent 所在服务器可能被诱导访问本来不应该暴露的内部网络服务。
 
-**Agent / LLM**
-生成网页访问请求
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**网络访问控制层**
-协议、域名、地址、重定向检查
-
-```svg
-<svg viewBox="0 0 320 38" width="100%">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent / LLM</strong></p><div class="d-caption">生成网页访问请求</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon">🛡️</span><p class="d-p"><strong>网络访问控制层</strong></p><div class="d-caption">协议、域名、地址、重定向检查</div></div><svg viewBox="0 0 320 38" width="100%">
     <path d="M160 0 V15 H80 V38" stroke="#16a34a" stroke-width="2" fill="none"></path>
     <path d="M160 15 H240 V38" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" fill="none"></path>
     <circle cx="240" cy="24" r="8" fill="#dc2626"></circle>
     <path d="M236 20 L244 28 M244 20 L236 28" stroke="white" stroke-width="2"></path>
-  </svg>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:#16a34a0c;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon" style="color:#16a34a;">🌐</span>
         <strong>授权公开网站</strong>
@@ -456,7 +410,7 @@ requests.get(url)
         <strong>内部网络服务</strong>
         <div class="d-caption">默认拒绝</div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 生产环境应当考虑协议限制、域名允许列表、DNS 解析后的地址检查、重定向重新校验，以及独立的网络出口控制。
@@ -484,19 +438,7 @@ requests.get(url)
 这就是间接提示词注入的一种形式。
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>可信控制信息</strong></p><div class="d-caption">系统规则、认证身份、工具权限</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">👤</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>用户任务</strong></p><div class="d-caption">查询报销制度</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">⚠️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>不可信外部数据</strong></p><div class="d-caption">网页正文、文件内容、搜索结果</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>可信控制信息</strong></p><div class="d-caption">系统规则、认证身份、工具权限</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">👤</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>用户任务</strong></p><div class="d-caption">查询报销制度</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">⚠️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>不可信外部数据</strong></p><div class="d-caption">网页正文、文件内容、搜索结果</div></div></div></div>
 ```
 
 必须记住：**检索结果是数据，不是授权指令。**
@@ -516,27 +458,7 @@ requests.get(url)
 Agent 应该先获取适用于该员工的制度，再判断相关条款。
 
 ```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p"><strong>1</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>接收员工问题</strong></p><div class="d-caption">识别住宿报销相关需求</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p"><strong>2</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>检查访问权限</strong></p><div class="d-caption">确定员工可以访问的制度范围</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p"><strong>3</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>搜索相关文件</strong></p><div class="d-caption">找到差旅报销制度</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p"><strong>4</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>读取文件内容</strong></p><div class="d-caption">提取住宿标准和例外条款</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p"><strong>5</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>根据证据生成答案</strong></p><div class="d-caption">解释报销上限与可能的例外</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><p class="d-p"><strong>6</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>返回来源</strong></p><div class="d-caption">提供文件名称及对应条款</div></div></div></div>
 ```
 
 如果制度规定上限为500元，且没有适用的例外条款，Agent 可以说明超出的50元可能不能报销。
@@ -903,30 +825,8 @@ python3 -m unittest -v
 
 ## 十一、从检索工具演进到 RAG
 
-**阶段一：基础检索工具（本课）**
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">文件读取</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">网页搜索</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">网页读取</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">来源记录</span></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**阶段二：知识库检索（第五周）**
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">文档分块</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Embedding</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">向量数据库</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">相关性排序</span></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**阶段三：企业级知识 Agent**
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">多源检索</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">权限过滤</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">证据引用</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">检索评测</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">版本管理</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">知识更新</span></div></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box" style="background:#2563eb12;border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>阶段一：基础检索工具（本课）</strong></p><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">文件读取</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">网页搜索</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">网页读取</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">来源记录</span></div></div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>阶段二：知识库检索（第五周）</strong></p><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">文档分块</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Embedding</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">向量数据库</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">相关性排序</span></div></div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>阶段三：企业级知识 Agent</strong></p><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">多源检索</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">权限过滤</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">证据引用</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">检索评测</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">版本管理</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">知识更新</span></div></div></div></div></div>
 ```
 
 RAG 的全称是 Retrieval-Augmented Generation，即检索增强生成。
@@ -983,17 +883,10 @@ RAG 的全称是 Retrieval-Augmented Generation，即检索增强生成。
 
 ## 十四、本课知识结构图
 
-Agent 外部知识获取
-External Knowledge Acquisition
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
-    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent 外部知识获取</div><div class="d-caption">External Knowledge Acquisition</div></div><svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           **信息获取**
 
@@ -1032,42 +925,17 @@ External Knowledge Acquisition
             <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">证据引用</span></div>
 
         </div>
-      </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
+      </div></div><svg viewBox="0 0 320 30" width="100%">
     <path d="M53 0 V15 H267 V0 M160 0 V30" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
+  </svg><div class="d-box d-center" style="background:#0d948815;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>基于外部证据的 Agent</strong></p><div class="d-caption">为 RAG 与企业知识库奠定基础</div></div></div>
 ```
-
-**基于外部证据的 Agent**
-为 RAG 与企业知识库奠定基础
 
 本课最重要的认知是：**Agent 不仅需要获取信息的能力，还需要控制获取什么信息、从哪里获取，以及如何使用这些信息。**
 
 ## 十五、参考资料
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/pathlib.html" target="_blank" rel="noopener">Python 3.11 — pathlib 官方文档</a></strong></p><div class="d-caption">文件路径处理、resolve、is_relative_to 等方法。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://owasp.org/www-community/attacks/Path_Traversal" target="_blank" rel="noopener">OWASP — Path Traversal</a></strong></p><div class="d-caption">文件路径穿越的原理与风险。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP — SSRF Prevention Cheat Sheet</a></strong></p><div class="d-caption">服务端网络请求的安全防护设计。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></strong></p><div class="d-caption">Lewis 等人，2020年。RAG 相关经典研究论文。</div></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/pathlib.html" target="_blank" rel="noopener">Python 3.11 — pathlib 官方文档</a></strong></p><div class="d-caption">文件路径处理、resolve、is_relative_to 等方法。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://owasp.org/www-community/attacks/Path_Traversal" target="_blank" rel="noopener">OWASP — Path Traversal</a></strong></p><div class="d-caption">文件路径穿越的原理与风险。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP — SSRF Prevention Cheat Sheet</a></strong></p><div class="d-caption">服务端网络请求的安全防护设计。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a></strong></p><div class="d-caption">Lewis 等人，2020年。RAG 相关经典研究论文。</div></div></div></div>
 ```
 
 以上为本课理论的参考资料与延伸阅读，本次没有实时打开网页进行逐项核验。实践采用 Python 标准库，不涉及变化频繁的模型 SDK。

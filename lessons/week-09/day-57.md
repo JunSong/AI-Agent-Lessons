@@ -111,10 +111,8 @@ Prompt Injection，中文通常称为**提示词注入**，是指通过不可信
 
 ## 三、提示词注入的两种主要类型
 
-**直接注入（Direct Prompt Injection）**
-
-```svg
-<svg viewBox="0 0 340 110" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>直接注入（Direct Prompt Injection）</strong></p><svg viewBox="0 0 340 110" width="100%">
     <rect x="5" y="20" width="90" height="62" rx="7" fill="#dc2626" fill-opacity=".08" stroke="#dc2626"></rect>
     <text x="50" y="43" font-size="12" text-anchor="middle" fill="currentColor">用户输入</text>
     <text x="50" y="63" font-size="10" text-anchor="middle" fill="#dc2626">异常指令</text>
@@ -125,17 +123,7 @@ Prompt Injection，中文通常称为**提示词注入**，是指通过不可信
     <rect x="245" y="20" width="90" height="62" rx="7" stroke="#94a3b8" fill="none"></rect>
     <text x="290" y="43" font-size="12" text-anchor="middle" fill="currentColor">模型输出</text>
     <text x="290" y="63" font-size="10" text-anchor="middle" fill="currentColor">可能偏离任务</text>
-  </svg>
-```
-
-异常指令直接来自用户提交的内容。
-
----
-
-**间接注入（Indirect Prompt Injection）**
-
-```svg
-<svg viewBox="0 0 340 200" width="100%">
+  </svg><div class="d-caption">异常指令直接来自用户提交的内容。</div><hr class="d-divider"/><p class="d-p"><strong>间接注入（Indirect Prompt Injection）</strong></p><svg viewBox="0 0 340 200" width="100%">
     <rect x="5" y="5" width="100" height="48" rx="7" stroke="#94a3b8" fill="none"></rect>
     <text x="55" y="25" font-size="12" text-anchor="middle" fill="currentColor">正常用户</text>
     <text x="55" y="41" font-size="10" text-anchor="middle" fill="currentColor">合法查询</text>
@@ -148,10 +136,8 @@ Prompt Injection，中文通常称为**提示词注入**，是指通过不可信
     <path d="M170 140 V155" stroke="#94a3b8"></path>
     <rect x="110" y="155" width="120" height="40" rx="7" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
     <text x="170" y="180" font-size="12" text-anchor="middle" fill="currentColor">可能产生异常决策</text>
-  </svg>
+  </svg><div class="d-caption">用户本身没有恶意，但 Agent 读取的外部数据可能影响其行为。</div></div>
 ```
-
-用户本身没有恶意，但 Agent 读取的外部数据可能影响其行为。
 
 ### 3.1 直接提示词注入
 
@@ -249,33 +235,9 @@ Agent 从知识库检索到了一份异常文档，其中包含与制度查询�
 
 ### 5.1 不安全的架构
 
-客服提出正常问题
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-weight:600;">客服提出正常问题</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-weight:600;">RAG 检索到异常文档</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="background:rgba(220,38,38,0.05);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-weight:600;">LLM 受到文档内容影响</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="background:rgba(220,38,38,0.05);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-weight:600;">模型提出退款操作</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="background:rgba(220,38,38,0.05);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-weight:600;">业务工具直接执行</span></div><div class="d-caption">模型的错误决策可能直接转化为真实业务操作。</div></div>
 ```
-
-RAG 检索到异常文档
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-LLM 受到文档内容影响
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-模型提出退款操作
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-业务工具直接执行
-
-模型的错误决策可能直接转化为真实业务操作。
 
 ### 5.2 安全性更高的架构
 
@@ -558,28 +520,10 @@ python3 day57.py -v
 本次已经在 Python 3.13.5 环境中实际执行测试。
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">实际自动化测试结果</div><div class="d-title" style="font-size:1.55em">4 / 4 通过</div></div><svg viewBox="0 0 80 80" size="76px">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">实际自动化测试结果</div><div class="d-title" style="font-size:1.55em">4 / 4 通过</div></div><svg viewBox="0 0 80 80" size="76px">
       <circle cx="40" cy="40" r="32" stroke="#16a34a" stroke-width="6" fill="none"></circle>
       <text x="40" y="45" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">100%</text>
-    </svg></div>
-```
-
----
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+    </svg></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">正常政策查询</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">异常工具调用拒绝</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">未授权角色拒绝</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">额外租户参数拒绝</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div></div>
 ```
 
 测试通过只能证明本示例中的四项控制符合预期，不能证明真实 Agent 已经能够抵御所有提示词注入。

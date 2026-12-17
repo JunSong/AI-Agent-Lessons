@@ -211,19 +211,7 @@ RAG 不需要每次都重新训练大模型，而是将检索到的相关知识�
 这类数据适合通过业务工具调用实时获取。
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>知识库</strong></p><div class="d-caption">应该怎么做？</div></div><span style="font-size:.86em;">RAG / Search</span></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">🗄️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>业务数据库</strong></p><div class="d-caption">记录了什么？</div></div><span style="font-size:.86em;">SQL / API</span></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">📈</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>实时业务系统</strong></p><div class="d-caption">现在发生了什么？</div></div><span style="font-size:.86em;">Tool Calling</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>知识库</strong></p><div class="d-caption">应该怎么做？</div></div><span style="font-size:.86em;">RAG / Search</span></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">🗄️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>业务数据库</strong></p><div class="d-caption">记录了什么？</div></div><span style="font-size:.86em;">SQL / API</span></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">📈</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>实时业务系统</strong></p><div class="d-caption">现在发生了什么？</div></div><span style="font-size:.86em;">Tool Calling</span></div></div>
 ```
 
 三类数据并不是完全独立的。例如，业务 API 背后也可能连接数据库。但对于 Agent 的架构设计而言，区分它们的数据用途、时效性和访问方式非常重要。
@@ -411,19 +399,7 @@ class Evidence:
 ### 6.2 一个完整的证据集合
 
 ```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">📖</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>K1 · 知识库证据</strong></p><p class="d-p">连接超时：检查连接池和连接释放逻辑。</p><div class="d-caption">用途：提供排查方法</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🕰️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>T1 · 历史工单证据</strong></p><p class="d-p">历史连接超时：曾发现连接未释放。</p><div class="d-caption">用途：提供可能的原因</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">📈</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>M1 · 模拟监控证据</strong></p><div class="d-title" style="font-size:1.55em">100%</div><div class="d-caption">连接池使用率 · 模拟数据</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">📖</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>K1 · 知识库证据</strong></p><p class="d-p">连接超时：检查连接池和连接释放逻辑。</p><div class="d-caption">用途：提供排查方法</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🕰️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>T1 · 历史工单证据</strong></p><p class="d-p">历史连接超时：曾发现连接未释放。</p><div class="d-caption">用途：提供可能的原因</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">📈</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>M1 · 模拟监控证据</strong></p><div class="d-title" style="font-size:1.55em">100%</div><div class="d-caption">连接池使用率 · 模拟数据</div></div></div></div>
 ```
 
 基于这三条证据，Agent 可以生成如下分析：

@@ -18,7 +18,7 @@ license: CC-BY-NC-SA-4.0
 ```
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:92.86%;height:8px;border-radius:999px;"></div></div><div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-center" style="text-align:center;">
           <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
             <span class="d-icon">✓</span>
@@ -102,7 +102,6 @@ license: CC-BY-NC-SA-4.0
           </div>
           <div class="d-caption">W12</div>
         </div>
-      </div></div>
 ```
 
 ## 一、学习目标
@@ -282,7 +281,7 @@ $$
 ### 4.2 企业 Agent 的收益来源
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
         <div class="d-box" style="">
           <span class="d-icon">⏱️</span>
           **效率提升**
@@ -318,7 +317,7 @@ $$
           **知识沉淀**
           <div class="d-caption">减少组织知识流失</div>
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 其中有些收益容易货币化，有些则需要长期观察。
@@ -1072,25 +1071,7 @@ python3 -m unittest -v
 以下四个场景都可以作为毕业项目候选。
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"> · 难度：</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"> · 难度：</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"> · 难度：</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span><div class="d-caption"> · 难度：</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🖥️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>企业IT运维工单Agent</strong></p><span style="font-size:.86em;">查询监控、检索故障知识库、分析原因、生成处理方案。</span><div class="d-caption">RAG + Tool Calling + 审批 · 难度：较高</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🎧</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>企业客服工单Agent</strong></p><span style="font-size:.86em;">理解客户诉求、查询订单、检索售后政策、生成回复建议。</span><div class="d-caption">RAG + 业务API + 人工审核 · 难度：中等</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📊</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>企业运营分析Agent</strong></p><span style="font-size:.86em;">查询经营数据、分析异常、生成运营报告。</span><div class="d-caption">SQL + 数据工具 + Agent · 难度：较高</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📖</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>企业内部知识助手</strong></p><span style="font-size:.86em;">检索制度、回答员工问题、提供可追溯的知识来源。</span><div class="d-caption">RAG + RBAC + 引用溯源 · 难度：中等</div></div></div></div>
 ```
 
 考虑到你已经具备软件开发经验，我建议优先选择**企业 IT 运维工单 Agent**。

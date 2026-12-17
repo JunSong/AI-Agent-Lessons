@@ -38,33 +38,8 @@ license: CC-BY-NC-SA-4.0
 过去六节课学习的知识，并不是六个彼此独立的功能，而是共同解决了 Agent 如何持续完成复杂任务的问题。
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Day · </strong></p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💬</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Day36 · 短期记忆</strong></p><div class="d-caption">记住当前对话正在讨论什么</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🗄️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Day37 · 持久化记忆</strong></p><div class="d-caption">跨会话保留需要长期使用的信息</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">◆</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Day38 · 上下文压缩</strong></p><div class="d-caption">控制模型输入规模，保留关键事实</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📚</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Day39 · 会话状态</strong></p><div class="d-caption">知道任务执行到了哪个阶段</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔀</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Day40 · 任务规划</strong></p><div class="d-caption">将复杂目标拆解成可执行步骤</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🛡️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Day41 · Human-in-the-loop</strong></p><div class="d-caption">在关键节点引入人工判断与授权</div></div></div><hr class="d-divider"/><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Day42 · 多轮任务助手</strong></p><div class="d-caption">将上述能力整合到同一个 Agent Runtime</div></div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Day · </strong></p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Day · </strong></p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Day · </strong></p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Day · </strong></p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Day · </strong></p><div class="d-caption"></div></div></div>
-```
-
----
-
-**Day42 · 多轮任务助手**
-将上述能力整合到同一个 Agent Runtime
 
 ## 三、项目立项：企业 IT 工单助手
 
@@ -81,27 +56,7 @@ license: CC-BY-NC-SA-4.0
 但任务型 Agent 应该进一步理解用户的问题，收集必要信息，查询相关知识库，生成解决方案，并在必要时创建工单。
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon">👤</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">我的电脑连不上公司 VPN。</p></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#2563eb15;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon">🤖</span></div><div class="d-box d-border d-col" style="border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">请问你使用的是 Windows 还是 macOS？VPN 客户端有什么错误提示？</p></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon">👤</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">macOS，提示认证失败。</p></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#2563eb15;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon">🤖</span></div><div class="d-box d-border d-col" style="border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">根据内部知识库，建议先检查账号状态和 MFA 验证。如果问题仍未解决，可以为你创建 IT 工单。</p></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon">👤</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">还是不行，帮我提交工单。</p></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#2563eb15;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon">🤖</span></div><div class="d-box d-border d-col" style="border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">已生成工单草稿，请确认以下信息。</p><hr class="d-divider"/><p class="d-p"><strong>VPN 认证失败</strong></p><span style="font-size:.86em;">设备：macOS</span><span style="font-size:.86em;">错误：认证失败</span><span style="font-size:.86em;">状态：等待提交确认</span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon">👤</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">我的电脑连不上公司 VPN。</p></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#2563eb15;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon">🤖</span></div><div class="d-box d-border d-col" style="border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">请问你使用的是 Windows 还是 macOS？VPN 客户端有什么错误提示？</p></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon">👤</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">macOS，提示认证失败。</p></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#2563eb15;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon">🤖</span></div><div class="d-box d-border d-col" style="border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">根据内部知识库，建议先检查账号状态和 MFA 验证。如果问题仍未解决，可以为你创建 IT 工单。</p></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon">👤</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">还是不行，帮我提交工单。</p></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#2563eb15;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon">🤖</span></div><div class="d-box d-border d-col" style="border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">已生成工单草稿，请确认以下信息。</p><hr class="d-divider"/><p class="d-p"><strong>VPN 认证失败</strong></p><span style="font-size:.86em;">设备：macOS</span><span style="font-size:.86em;">错误：认证失败</span><span style="font-size:.86em;">状态：等待提交确认</span></div></div></div>
 ```
 
 以上是目标交互效果。实际系统必须能够保存任务状态，而不是仅仅生成一段看起来合理的对话。
@@ -132,7 +87,7 @@ license: CC-BY-NC-SA-4.0
 这是设计多轮 Agent 时非常重要的一部分。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon">💬</span>
         <strong>Conversation History</strong>
@@ -164,7 +119,7 @@ license: CC-BY-NC-SA-4.0
         <span style="font-size:.86em;">为了完成目标，需要执行哪些步骤。</span>
         <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">查询知识库 → 确认 → 创建工单</span></div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 ### 4.1 对话历史不等于任务状态
@@ -407,30 +362,9 @@ Agent Runtime 必须独立记录每一步的实际执行状态。
 
 更合理的方式是构建分层上下文。
 
-**System Instructions**
-系统行为规范与任务边界
-
-**Task State**
-当前任务的结构化事实
-
-**Relevant Memory**
-与当前任务相关的长期记忆
-
-**Conversation Summary**
-早期对话摘要
-
-**Recent Messages**
-最近几轮原始对话
-
-**Current User Input**
-当前用户的最新要求
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border" style="background:#2563eb0D;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>System Instructions</strong></p><div class="d-caption">系统行为规范与任务边界</div></div><div class="d-box d-border" style="background:#0891b20D;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Task State</strong></p><div class="d-caption">当前任务的结构化事实</div></div><div class="d-box d-border" style="background:#8b5cf60D;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Relevant Memory</strong></p><div class="d-caption">与当前任务相关的长期记忆</div></div><div class="d-box d-border" style="background:#64748b0D;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Conversation Summary</strong></p><div class="d-caption">早期对话摘要</div></div><div class="d-box d-border" style="background:#16a34a0D;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Recent Messages</strong></p><div class="d-caption">最近几轮原始对话</div></div><div class="d-box d-border" style="background:#d977060D;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Current User Input</strong></p><div class="d-caption">当前用户的最新要求</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>LLM Context Window</strong></p><div class="d-caption">按需组装，而非无条件拼接所有数据</div></div></div>
 ```
-
-**LLM Context Window**
-按需组装，而非无条件拼接所有数据
 
 需要特别注意的是，长期记忆和知识库内容不一定可信。它们不能因为被放入上下文，就自动获得系统指令的权限。
 
@@ -1411,53 +1345,8 @@ assistant = Assistant(
 ## 十七、前六周知识体系总览
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span class="d-icon" style="color:var(--d-t2);">✅</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-border d-dot d-center" style="background:#2563eb15;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#2563eb;font-weight:600;">W1</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>大模型基础</strong></p><div class="d-caption">LLM、Token、上下文、API</div></div><span class="d-icon" style="color:var(--d-t2);">✅</span></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-dot d-center" style="background:#0891b215;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#0891b2;font-weight:600;">W2</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模型交互与工具</strong></p><div class="d-caption">Prompt、Few-shot、Tool Calling</div></div><span class="d-icon" style="color:var(--d-t2);">✅</span></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-dot d-center" style="background:#8b5cf615;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#8b5cf6;font-weight:600;">W3</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent 核心原理</strong></p><div class="d-caption">控制循环、状态机、工具注册</div></div><span class="d-icon" style="color:var(--d-t2);">✅</span></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-dot d-center" style="background:#64748b15;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#64748b;font-weight:600;">W4</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent 工程实现</strong></p><div class="d-caption">API 服务、SDK、日志、测试</div></div><span class="d-icon" style="color:var(--d-t2);">✅</span></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-dot d-center" style="background:#d9770615;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#d97706;font-weight:600;">W5</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>企业知识库 RAG</strong></p><div class="d-caption">Embedding、检索、引用溯源</div></div><span class="d-icon" style="color:var(--d-t2);">✅</span></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-dot d-center" style="background:#16a34a15;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#16a34a;font-weight:600;">W6</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>记忆与持续任务</strong></p><div class="d-caption">记忆、状态、规划、人工审批</div></div><span class="d-icon" style="color:var(--d-t2);">✅</span></div><hr class="d-divider"/><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>下一阶段：企业级 Agent 工程</strong></p><div class="d-caption">W7—W12 · 编排、业务集成、安全、评测、部署与最终项目</div></div></div>
 ```
-
-```svg
-<svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span class="d-icon" style="color:var(--d-t2);">✅</span></div>
-```
-
-```svg
-<svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span class="d-icon" style="color:var(--d-t2);">✅</span></div>
-```
-
-```svg
-<svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span class="d-icon" style="color:var(--d-t2);">✅</span></div>
-```
-
-```svg
-<svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span class="d-icon" style="color:var(--d-t2);">✅</span></div>
-```
-
-```svg
-<svg viewBox="0 0 10 15" width="10px" height="15px"><path d="M5 0 V15" stroke="#94a3b8" stroke-dasharray="3 2"></path></svg>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span class="d-icon" style="color:var(--d-t2);">✅</span></div>
-```
-
----
-
-**下一阶段：企业级 Agent 工程**
-W7—W12 · 编排、业务集成、安全、评测、部署与最终项目
 
 前半程的核心任务，是理解一个 Agent 如何运行。
 

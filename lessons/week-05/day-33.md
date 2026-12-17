@@ -55,10 +55,8 @@ RAG 是目前企业 AI 应用中非常重要的一种技术架构。无论是企
 
 如果没有提供企业制度，也没有接入外部知识工具，大模型就没有可靠的依据回答这个问题。
 
-普通 LLM 与企业私有知识之间的断层
-
-```svg
-<svg viewBox="0 0 340 250" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">普通 LLM 与企业私有知识之间的断层</div><svg viewBox="0 0 340 250" width="100%">
     <rect x="10" y="12" width="320" height="40" rx="7" fill="#64748b15" stroke="#94a3b8"></rect>
     <text x="170" y="36" font-size="12" text-anchor="middle" fill="currentColor">员工：住宿报销上限是多少？</text>
     <path d="M170 52 V82" stroke="currentColor" stroke-width="1.5"></path>
@@ -106,7 +104,7 @@ RAG 是目前企业 AI 应用中非常重要的一种技术架构。无论是企
     <path d="M85 182 V202" stroke="currentColor" opacity=".6"></path>
     <rect x="10" y="204" width="320" height="35" rx="6" fill="#dc262610" stroke="#dc262650"></rect>
     <text x="170" y="226" font-size="12" fill="#dc2626" text-anchor="middle">缺少业务证据，无法保证答案正确</text>
-  </svg>
+  </svg></div>
 ```
 
 这暴露出普通 LLM 在企业应用中的几个问题。
@@ -137,10 +135,8 @@ RAG 全称 Retrieval-Augmented Generation，即**检索增强生成**。
 
 它的核心思想是：在大模型生成答案之前，先从外部知识来源检索相关证据，再将这些证据与用户问题一起交给模型。
 
-普通 LLM 与 RAG 的区别
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">普通 LLM 与 RAG 的区别</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>普通 LLM</strong></div>
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">用户问题</div>
       <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
@@ -165,7 +161,7 @@ RAG 全称 Retrieval-Augmented Generation，即**检索增强生成**。
       <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">大语言模型</div>
       <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
       <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">基于证据的答案</div>
-    </div></div>
+    </div></div></div>
 ```
 
 可以把 RAG 类比为开卷考试。
@@ -193,10 +189,8 @@ RAG 是一种系统架构与技术方法，并不是某个特定的大模型，�
 - 离线知识入库链路（Indexing Pipeline）。
 - 在线检索生成链路（Query Pipeline）。
 
-企业 RAG 系统整体架构
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">企业 RAG 系统整体架构</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:#2563eb15;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>离线入库链路</strong></div>
 
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
@@ -250,43 +244,8 @@ RAG 是一种系统架构与技术方法，并不是某个特定的大模型，�
         </div>
         <div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;">↓</span></div>
 
-    </div></div>
+    </div></div><div class="d-box d-border d-center" style="background:#d9770612;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon">🗄️</span><p class="d-p"><strong>知识存储与向量索引</strong></p><div class="d-caption">向量 + 原文 + 来源 + 版本 + 权限元数据</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">返回相关证据</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>候选过滤与重排序</strong></p><div class="d-caption">可选 Reranker、相关性阈值、去重</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Context Builder</strong></p><div class="d-caption">问题 + 证据 + 回答约束 + 来源编号</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#9333ea12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>LLM Generator</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">输出校验与引用检查</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">最终答案 + 知识来源</p></div></div>
 ```
-
-**知识存储与向量索引**
-向量 + 原文 + 来源 + 版本 + 权限元数据
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">返回相关证据</div></div>
-```
-
-**候选过滤与重排序**
-可选 Reranker、相关性阈值、去重
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**Context Builder**
-问题 + 证据 + 回答约束 + 来源编号
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**LLM Generator**
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-输出校验与引用检查
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-最终答案 + 知识来源
 
 前面四节课所学习的知识，主要解决了知识存储和检索部分的问题。今天新增的重点，是如何将检索结果真正转换为大模型可以使用的上下文。
 
@@ -302,26 +261,8 @@ RAG 是一种系统架构与技术方法，并不是某个特定的大模型，�
 
 因此，需要先进行文档解析和 Chunking。
 
-从原始文档到知识片段
-
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box" style=""><p class="d-p"><strong>员工管理手册 V3</strong></p><div class="d-caption">100页 · 教学假设</div></div></div>
-```
-
-第一章：考勤制度
-
-第二章：休假制度
-
-第三章：差旅报销
-
-第四章：绩效考核
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">解析、清洗、切分</div></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">从原始文档到知识片段</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box" style=""><p class="d-p"><strong>员工管理手册 V3</strong></p><div class="d-caption">100页 · 教学假设</div></div></div><div class="d-box" style=""><div class="d-box" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">第一章：考勤制度</span></div><div class="d-box" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">第二章：休假制度</span></div><div class="d-box" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">第三章：差旅报销</span></div><div class="d-box" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">第四章：绩效考核</span></div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">解析、清洗、切分</div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border" style="background:#2563eb12;border-radius:6px;padding:calc(var(--d-unit) * 2);">
           <div class="d-caption">Chunk 001</div>
           **考勤时间**
@@ -453,14 +394,8 @@ RAG 是一种系统架构与技术方法，并不是某个特定的大模型，�
           </svg>
           <div class="d-caption">Embedding 向量</div>
         </div>
-      </div></div>
+      </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon" style="font-size:1.5em;">🗄️</span><p class="d-p">向量数据库</p></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-向量数据库
 
 ### 5.2 每个 Chunk 还需要保存什么？
 
@@ -538,10 +473,8 @@ Top-5 检索结果
 
 系统可以根据业务规则进行过滤，并在需要时引入 Reranker（重排序模型），进一步判断候选文档与问题之间的相关性。
 
-两阶段检索
-
-```svg
-<svg viewBox="0 0 340 220" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">两阶段检索</div><svg viewBox="0 0 340 220" width="100%">
     <rect x="20" y="10" width="300" height="42" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
     <text x="170" y="27" font-size="12" fill="#2563eb" font-weight="bold" text-anchor="middle">Retriever：快速召回</text>
     <text x="170" y="43" font-size="10" fill="currentColor" text-anchor="middle">从大量文档中找到候选集合</text>
@@ -602,10 +535,8 @@ Top-5 检索结果
     <path d="M170 171 V185" stroke="currentColor"></path>
     <rect x="65" y="186" width="210" height="27" rx="5" fill="#16a34a15" stroke="#16a34a"></rect>
     <text x="170" y="204" font-size="11" text-anchor="middle" fill="#16a34a">筛选后的高相关证据</text>
-  </svg>
+  </svg><div class="d-caption">候选数量仅用于说明两阶段检索思想，不是固定生产参数。</div></div>
 ```
-
-候选数量仅用于说明两阶段检索思想，不是固定生产参数。
 
 Retriever 通常负责从大量数据中快速找出候选；Reranker 可以使用更精细的相关性计算对候选进行重新排序。
 
@@ -727,34 +658,8 @@ RAG 并不是消除幻觉的万能方案。
 
 它只是为模型提供了更多外部证据，而从知识入库到答案生成，每一个阶段都可能出现问题。
 
-RAG 错误传播链路
-
 ```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">RAG 错误传播链路</div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">文档解析</span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">PDF 表格解析错误</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">Chunking</span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">条件与结论被切分到不同片段</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">Embedding</span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">业务术语表达不准确</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">Retriever</span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">没有召回正确文档</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">Context Builder</span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">证据被截断或混入失效制度</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">Generator</span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">模型误读证据或自行补充事实</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-border" style="width:118px;border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">输出校验</span></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">→</span><div class="d-box d-col" style="background:#dc26260c;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">未发现错误引用和业务结论</span></div></div></div>
 ```
 
 ### 9.1 检索失败与生成失败是不同的问题
@@ -783,18 +688,8 @@ RAG 错误传播链路
 
 但企业还有一个实际业务需求：员工可以问自己是否符合报销条件，却不能通过知识库助手直接修改报销制度或者批准报销。
 
-财务知识问答与业务操作的边界
-
-员工请求
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-请求类型识别
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">财务知识问答与业务操作的边界</div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon" style="font-size:1.5em;">👤</span><p class="d-p">员工请求</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">请求类型识别</p></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
       <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">知识查询</div>
       <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
@@ -814,7 +709,7 @@ RAG 错误传播链路
       </div>
       <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
       <div class="d-box d-center" style="background:#d9770612;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">独立授权与人工审批</div>
-    </div></div>
+    </div></div></div>
 ```
 
 RAG 本身可以是一个固定工作流，不一定属于 Agent。
@@ -1118,17 +1013,8 @@ result = ask(
 
 未来可以将 `mock_generate` 替换为一个调用真实模型 API 的函数。
 
-RAG Service
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**统一 Generator 接口**
-generate(prompt) → answer
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">RAG Service</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>统一 Generator 接口</strong></p><div class="d-caption">generate(prompt) → answer</div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         Mock Generator
@@ -1140,7 +1026,7 @@ generate(prompt) → answer
         LLM API Adapter
         <div class="d-caption">需要密钥 · 真实推理</div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 真实 API 适配层还需要处理认证、超时、错误重试、Token 用量、成本统计和日志脱敏。
@@ -1275,13 +1161,8 @@ Evidence Recall@K、MRR、检索延迟
 
 ## 十九、本课知识总结
 
-第33课知识结构
-
-**RAG 检索增强生成**
-让模型在推理时使用外部知识
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">第33课知识结构</div><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>RAG 检索增强生成</strong></p><div class="d-caption">让模型在推理时使用外部知识</div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
           **为什么出现**
 
@@ -1376,7 +1257,7 @@ Evidence Recall@K、MRR、检索延迟
             </div>
 
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 今天最需要记住的是：**RAG 的本质不是让大模型永久记住企业知识，而是让大模型在需要回答问题时，能够获取并使用经过授权的相关知识证据。**

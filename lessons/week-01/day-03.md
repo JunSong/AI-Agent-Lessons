@@ -178,35 +178,9 @@ OpenAI 的开源 Tokenizer 项目 tiktoken 就采用了 BPE 编码，并支持�
 
 在现代分词算法出现之前，有两种比较直观的方案。
 
-**三种分词方案对比**
-示例文本：unhappiness
-方案 A：单词级分词
-
 ```widget
-<div class="d-row" style=""><div class="d-box d-border" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">unhappiness</p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>三种分词方案对比</strong></p><div class="d-caption">示例文本：unhappiness</div><span style="font-size:.86em;font-weight:600;">方案 A：单词级分词</span><div class="d-row" style=""><div class="d-box d-border" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">unhappiness</p></div></div><div class="d-caption">序列短，但需要处理大量不同单词。</div><hr class="d-divider"/><span style="font-size:.86em;font-weight:600;">方案 B：字符级分词</span><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">u</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">n</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">h</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">a</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">p</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">p</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">i</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">n</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">e</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">s</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">s</p></div></div><div class="d-caption">基础词表较小，但输入序列变长。</div><hr class="d-divider"/><span style="font-size:.86em;font-weight:600;">方案 C：子词级分词</span><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-border" style="background:#0d948820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">un</p></div><div class="d-box d-border" style="background:#0d948820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">happi</p></div><div class="d-box d-border" style="background:#0d948820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">ness</p></div></div><div class="d-caption">在词表规模和序列长度之间寻找平衡。此切分为示意。</div></div>
 ```
-
-序列短，但需要处理大量不同单词。
-
----
-
-方案 B：字符级分词
-
-```widget
-<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">u</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">n</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">h</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">a</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">p</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">p</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">i</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">n</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">e</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">s</p></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">s</p></div></div>
-```
-
-基础词表较小，但输入序列变长。
-
----
-
-方案 C：子词级分词
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-border" style="background:#0d948820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">un</p></div><div class="d-box d-border" style="background:#0d948820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">happi</p></div><div class="d-box d-border" style="background:#0d948820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">ness</p></div></div>
-```
-
-在词表规模和序列长度之间寻找平衡。此切分为示意。
 
 | 分词方式 | 优点 | 缺点 |
 |---|---|---|
@@ -701,39 +675,9 @@ $$
 
 KV Cache 的作用，就是缓存历史 Token 在注意力层中的 Key 和 Value。
 
-**不使用 KV Cache（概念示意）**
-
 ```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第  轮</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>不使用 KV Cache（概念示意）</strong></p><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第 1 轮</div></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">1</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">2</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">3</span></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第 2 轮</div></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">1</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">2</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">3</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">4</span></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第 3 轮</div></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">1</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">2</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">3</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">4</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">5</span></div></div><div class="d-caption">橙色：重新计算对应位置的 K/V。</div><hr class="d-divider"/><p class="d-p"><strong>使用 KV Cache（概念示意）</strong></p><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第 1 轮</div></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">1</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">2</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">3</span></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第 2 轮</div></div><div class="d-box d-dot d-center" style="background:#0d948825;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">1</span></div><div class="d-box d-dot d-center" style="background:#0d948825;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">2</span></div><div class="d-box d-dot d-center" style="background:#0d948825;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">3</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">4</span></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第 3 轮</div></div><div class="d-box d-dot d-center" style="background:#0d948825;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">1</span></div><div class="d-box d-dot d-center" style="background:#0d948825;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">2</span></div><div class="d-box d-dot d-center" style="background:#0d948825;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">3</span></div><div class="d-box d-dot d-center" style="background:#0d948825;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">4</span></div><div class="d-box d-dot d-center" style="background:#d9770630;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;text-align:center;"><span style="font-size:.86em;">5</span></div></div><div class="d-caption">绿色：复用历史 K/V。新 Token 仍需要与相关历史位置进行注意力计算。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第  轮</div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第  轮</div></div></div>
-```
-
-橙色：重新计算对应位置的 K/V。
-
----
-
-**使用 KV Cache（概念示意）**
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第  轮</div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第  轮</div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box" style="width:55px;padding:0;margin:0;"><div class="d-caption">第  轮</div></div></div>
-```
-
-绿色：复用历史 K/V。新 Token 仍需要与相关历史位置进行注意力计算。
 
 KV Cache 可以减少重复计算，但也需要占用内存或显存。
 

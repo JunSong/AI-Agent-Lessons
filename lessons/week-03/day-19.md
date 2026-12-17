@@ -47,7 +47,7 @@ license: CC-BY-NC-SA-4.0
 这就是模型的能力边界。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:var(--d-panel2);border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon">🧠</span>
         <strong>LLM</strong>
@@ -59,18 +59,11 @@ license: CC-BY-NC-SA-4.0
         <strong>Tools</strong>
         <div class="d-caption">查询、计算、读取、执行</div>
       </div>
-    </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 40" width="100%" height="40px">
+    </div></div><svg viewBox="0 0 320 40" width="100%" height="40px">
     <path d="M78 0 V16 H160 V36 M242 0 V16 H160" stroke="currentColor" stroke-width="1.5" opacity=".6" fill="none"></path>
     <path d="M155 29 L160 36 L165 29" stroke="currentColor" stroke-width="1.5" fill="none"></path>
-  </svg>
+  </svg><div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon">🤖</span><p class="d-p"><strong>Agent 系统</strong></p><div class="d-caption">通过模型决策与工具执行完成真实任务</div></div></div>
 ```
-
-**Agent 系统**
-通过模型决策与工具执行完成真实任务
 
 工具可以是一个 Python 函数，也可以是 HTTP API、数据库查询接口、搜索服务或其他系统提供的能力。
 
@@ -161,19 +154,8 @@ Tool Schema 与这些技术有相似之处，但它还承担着一个额外职�
 
 Tool Registry（工具注册中心）负责维护工具名称、Schema、实际执行函数及相关元数据之间的映射关系。
 
-工具注册中心架构
-
-**Agent / LLM**
-发现工具 · 生成调用请求
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">↓</span></div>
-```
-
-Tool Registry
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">工具注册中心架构</div><div class="d-box d-border d-center" style="background:var(--d-panel);border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Agent / LLM</strong></p><div class="d-caption">发现工具 · 生成调用请求</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="background:#2563eb12;border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Tool Registry</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
             <span style="font-size:.86em;">工具名称索引</span>
           </div>
@@ -189,22 +171,7 @@ Tool Registry
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
             <span style="font-size:.86em;">权限与版本元数据</span>
           </div>
-        </div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">↓</span></div>
-```
-
-**Tool Executor**
-参数校验 → 权限检查 → 调用执行
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        </div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Tool Executor</strong></p><div class="d-caption">参数校验 → 权限检查 → 调用执行</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.5em;">📦</span>
           <span style="font-size:.86em;">订单服务</span>
@@ -219,7 +186,7 @@ Tool Registry
           <span class="d-icon" style="font-size:1.5em;">📈</span>
           <span style="font-size:.86em;">监控系统</span>
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 注册中心可以采用不同实现方式：
@@ -332,25 +299,7 @@ Tool Registry
 description 中的限制不是安全机制。
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">🤖</span><p class="d-p"><strong>模型提出退款请求</strong></p></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**Schema 参数校验**
-订单编号、金额是否合法？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**可信权限检查**
-当前登录用户是否有退款权限？
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">🤖</span><p class="d-p"><strong>模型提出退款请求</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Schema 参数校验</strong></p><div class="d-caption">订单编号、金额是否合法？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>可信权限检查</strong></p><div class="d-caption">当前登录用户是否有退款权限？</div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-center" style="text-align:center;">
         <span class="d-icon" style="color:#16a34a;">↓</span>
         <span style="color:#16a34a;font-weight:600;">有权限</span>
@@ -362,7 +311,7 @@ description 中的限制不是安全机制。
         <span style="color:#dc2626;font-weight:600;">无权限</span>
         <div class="d-box d-border d-center" style="width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">拒绝执行</div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 Schema 解决的是输入是否合法的问题，权限控制解决的是用户是否有权执行的问题，业务规则解决的是当前操作是否符合企业制度的问题。
@@ -399,7 +348,7 @@ Tool Registry 模拟实验台
 模拟执行过程
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><p class="d-p">****</p></div>
+<div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><p class="d-p">****</p></div><span style="font-size:.86em;"></span></div>
 ```
 
 本实验仅在界面内模拟校验，不连接真实业务系统。
@@ -432,19 +381,7 @@ Tool Registry 模拟实验台
 在企业系统中，我们应该把能力划分为不同的权限范围：
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#16a34a18;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">🔍</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>只读工具</strong></p><div class="d-caption">查询订单、检索知识库、读取物流信息</div><span style="font-size:.86em;">鉴权后可自动执行</span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#d9770618;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;color:#d97706;">✏️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>普通写入工具</strong></p><div class="d-caption">创建工单、填写备注</div><span style="font-size:.86em;">业务校验、幂等控制、审计记录</span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#dc262618;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">⚠️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>高风险工具</strong></p><div class="d-caption">退款、取消订单、修改账户</div><span style="font-size:.86em;">严格鉴权、人工审批、异常补偿</span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#16a34a18;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">🔍</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>只读工具</strong></p><div class="d-caption">查询订单、检索知识库、读取物流信息</div><span style="font-size:.86em;">鉴权后可自动执行</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#d9770618;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;color:#d97706;">✏️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>普通写入工具</strong></p><div class="d-caption">创建工单、填写备注</div><span style="font-size:.86em;">业务校验、幂等控制、审计记录</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#dc262618;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">⚠️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>高风险工具</strong></p><div class="d-caption">退款、取消订单、修改账户</div><span style="font-size:.86em;">严格鉴权、人工审批、异常补偿</span></div></div></div>
 ```
 
 这就是为什么一个成熟的 Agent 工具体系不能只是简单地将所有 Python 函数暴露给模型。
@@ -850,10 +787,8 @@ OK
 
 更合理的架构是引入适配层。
 
-多模型工具调用架构
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">多模型工具调用架构</div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.25em;">🧠</span>
           <span style="font-size:.86em;font-weight:600;">OpenAI</span>
@@ -868,39 +803,10 @@ OK
           <span class="d-icon" style="font-size:1.25em;">🧠</span>
           <span style="font-size:.86em;font-weight:600;">DeepSeek</span>
         </div>
-      </div></div>
-```
-
-```svg
-<svg viewBox="0 0 300 35" width="100%">
+      </div></div><svg viewBox="0 0 300 35" width="100%">
     <path d="M50 0 V16 H250 V0 M150 0 V32" fill="none" stroke="currentColor" opacity=".5" stroke-width="1.5"></path>
     <path d="M145 26 L150 32 L155 26" stroke="currentColor" fill="none"></path>
-  </svg>
-```
-
-**Model Adapter**
-供应商协议转换与工具调用解析
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**统一 Tool Registry**
-内部工具定义、发现与管理
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**Tool Executor**
-统一鉴权、校验、执行、审计
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+  </svg><div class="d-box d-center" style="background:var(--d-panel2);border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Model Adapter</strong></p><div class="d-caption">供应商协议转换与工具调用解析</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-center" style="background:#2563eb15;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>统一 Tool Registry</strong></p><div class="d-caption">内部工具定义、发现与管理</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Tool Executor</strong></p><div class="d-caption">统一鉴权、校验、执行、审计</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span style="font-size:.86em;">内部 API</span>
         </div>
@@ -912,7 +818,7 @@ OK
         <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span style="font-size:.86em;">MCP 服务</span>
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 这样设计之后，更换大模型供应商主要涉及模型适配层，而不必为每个模型重新实现订单查询、知识库检索和企业业务接口。
@@ -962,16 +868,10 @@ OK
 
 ## 九、本课知识结构总结
 
-Agent 工具体系
-
-```svg
-<svg viewBox="0 0 320 28" width="100%">
-    <path d="M160 0 V12 H40 V28 M120 12 V28 M200 12 V28 M280 12 V28 M160 12 H280" stroke="currentColor" opacity=".45" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb18;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent 工具体系</div></div><svg viewBox="0 0 320 28" width="100%">
+    <path d="M160 0 V12 H40 V28 M120 12 V28 M200 12 V28 M280 12 V28 M160 12 H280" stroke="currentColor" opacity=".45" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
         <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.25em;">🔧</span>
           <span style="font-size:.86em;font-weight:600;">Tool</span>
@@ -995,15 +895,7 @@ Agent 工具体系
           <span style="font-size:.86em;font-weight:600;">Executor</span>
           <span style="color:var(--d-t2);font-size:.86em;">安全执行</span>
         </div>
-      </div></div>
-```
-
----
-
-企业级工具体系的横向保障
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      </div></div><hr class="d-divider"/><div class="d-caption">企业级工具体系的横向保障</div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span style="font-size:.86em;">权限隔离</span>
         </div>
@@ -1027,7 +919,7 @@ Agent 工具体系
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span style="font-size:.86em;">版本管理</span>
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 今天最需要掌握的四句话是：Tool 定义能力，Schema 描述契约，Registry 管理能力，Executor 控制执行。

@@ -126,40 +126,9 @@ Temperature 为 0 通常意味着使用接近贪心选择的解码策略，具�
 
 ## 三、Agent 系统究竟应该测试什么？
 
-Agent 系统测试分层
-
-用户请求
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent 系统测试分层</div><div class="d-box d-center" style="background:#64748b15;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">用户请求</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="background:#9333ea12;border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>LLM 决策层</strong></p><div class="d-caption">理解意图、选择工具、生成参数</div><span style="color:#9333ea;font-size:.86em;">重点：模型评测、语义正确性</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="background:#2563eb12;border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent 控制层</strong></p><div class="d-caption">状态管理、参数校验、权限判断、终止条件</div><span style="color:#2563eb;font-size:.86em;">重点：单元测试、行为断言</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="background:#0d948812;border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>工具执行层</strong></p><div class="d-caption">数据库、文件、企业 API</div><span style="color:#0d9488;font-size:.86em;">重点：单元测试、集成测试</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">最终业务结果</p><div class="d-caption">重点：端到端测试与业务验收</div></div></div>
 ```
-
-**LLM 决策层**
-理解意图、选择工具、生成参数
-重点：模型评测、语义正确性
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**Agent 控制层**
-状态管理、参数校验、权限判断、终止条件
-重点：单元测试、行为断言
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**工具执行层**
-数据库、文件、企业 API
-重点：单元测试、集成测试
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-最终业务结果
-重点：端到端测试与业务验收
 
 一个完整的 Agent 系统至少需要关注四类测试。
 
@@ -209,7 +178,7 @@ class Agent:
 Mock 的作用，就是在测试过程中，用可控制的替代对象代替真实依赖，并在需要时验证这些依赖是如何被调用的。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box" style="">
         <div class="d-title" style="font-size:1.14em">真实运行</div>
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">Agent</div>
@@ -239,7 +208,7 @@ Mock 的作用，就是在测试过程中，用可控制的替代对象代替真
           <div class="d-caption">记录调用、模拟结果</div>
         </div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 这里最重要的一点是：我们替换的是 Agent 的外部依赖，而不是 Agent 本身。
@@ -320,7 +289,7 @@ class Agent:
 生产环境传入真实模型客户端，测试环境传入 Mock 客户端。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <strong>生产环境</strong>
         <div class="d-caption">RealLLMClient</div>
@@ -330,24 +299,10 @@ class Agent:
         <strong>测试环境</strong>
         <div class="d-caption">MockLLMClient</div>
       </div>
-    </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 35" width="100%">
+    </div></div><svg viewBox="0 0 320 35" width="100%">
     <path d="M80 0 V15 H240 V0 M160 15 V35 L155 29 M160 35 L165 29" stroke="currentColor" fill="none" opacity=".6"></path>
-  </svg>
+  </svg><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>统一模型接口</strong></p><div class="d-caption">decide(question)</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">Agent 控制逻辑</p><div class="d-caption">无需因为模型实现变化而修改</div></div></div>
 ```
-
-**统一模型接口**
-decide(question)
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-Agent 控制逻辑
-无需因为模型实现变化而修改
 
 依赖注入并不是 AI 领域的新技术，它本来就是传统软件工程中的重要设计方式。
 
@@ -399,31 +354,12 @@ get_ticket(ticket_id)
 
 Agent 不能因为模型生成了这个决策，就直接执行删除操作。
 
-员工提出请求
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-LLM 生成工具决策
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**Agent 安全检查**
-工具白名单、参数校验、业务权限
-
-```svg
-<svg viewBox="0 0 320 40" width="100%">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">员工提出请求</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#9333ea12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">LLM 生成工具决策</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent 安全检查</strong></p><div class="d-caption">工具白名单、参数校验、业务权限</div></div><svg viewBox="0 0 320 40" width="100%">
     <path d="M160 0 V15 H80 V40 M160 15 H240 V40" fill="none" stroke="currentColor" opacity=".5"></path>
     <text x="65" y="30" text-anchor="end" font-size="11" fill="#16a34a">通过</text>
     <text x="255" y="30" font-size="11" fill="#dc2626">拒绝</text>
-  </svg>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon" style="font-size:1.5em;color:#16a34a;">🗄️</span>
         <strong>执行只读查询</strong>
@@ -435,7 +371,7 @@ LLM 生成工具决策
         <strong>禁止执行</strong>
         <div class="d-caption">delete_ticket</div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 这个案例体现了企业 Agent 的重要设计原则：
@@ -811,10 +747,8 @@ tool.get_ticket.side_effect = [
 
 因此，即使七项单元测试全部通过，也不能证明真实模型具备上述能力。
 
-企业 Agent 测试体系
-
-```svg
-<svg viewBox="0 0 340 240" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">企业 Agent 测试体系</div><svg viewBox="0 0 340 240" width="100%">
     <path d="M170 12 L215 74 H125 Z" fill="#9333ea25" stroke="#9333ea"></path>
     <path d="M120 81 H220 L260 140 H80 Z" fill="#2563eb20" stroke="#2563eb"></path>
     <path d="M75 147 H265 L317 221 H23 Z" fill="#0d948820" stroke="#0d9488"></path>
@@ -825,13 +759,8 @@ tool.get_ticket.side_effect = [
       <text x="170" y="176" font-size="15" font-weight="600">单元测试</text>
       <text x="170" y="195" font-size="11">快速、稳定、大量覆盖</text>
     </g>
-  </svg>
+  </svg><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>独立的模型评测体系</strong></p><div class="d-caption">使用真实模型、评测数据集、任务成功率、语义判断与安全测试，验证模型能力。</div></div><div class="d-caption">测试金字塔是工程设计参考，并非所有 Agent 项目都必须遵循固定的测试数量比例。</div></div>
 ```
-
-**独立的模型评测体系**
-使用真实模型、评测数据集、任务成功率、语义判断与安全测试，验证模型能力。
-
-测试金字塔是工程设计参考，并非所有 Agent 项目都必须遵循固定的测试数量比例。
 
 我们需要建立两条相互补充的质量保障路径。
 
@@ -908,16 +837,10 @@ tool.get_ticket.side_effect = [
 
 ## 十五、本课知识结构图
 
-Agent 单元测试
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
-    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" fill="none" opacity=".5"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent 单元测试</div></div><svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           **架构设计**
 
@@ -976,16 +899,10 @@ Agent 单元测试
             </div>
 
         </div>
-      </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
+      </div></div><svg viewBox="0 0 320 30" width="100%">
     <path d="M53 0 V15 H267 V0 M160 15 V30" stroke="currentColor" fill="none" opacity=".5"></path>
-  </svg>
+  </svg><div class="d-box d-center" style="background:#0d948812;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>可验证、可回归、可安全迭代的 Agent</strong></p></div></div>
 ```
-
-**可验证、可回归、可安全迭代的 Agent**
 
 今天最重要的认知是：**不要试图通过 Mock 消除真实模型的不确定性，而应该通过架构设计，将不确定性限制在可以独立评测的模块中。**
 

@@ -284,23 +284,7 @@ model.generate("请帮我分析这个IT工单")
 ### 4.2 常见消息角色
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#2563eb18;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">⚙️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>System · 系统级行为与约束</strong></p><span style="font-size:.86em;">定义助手身份、整体行为规范和边界。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#7c3aed18;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💻</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Developer · 应用开发者指令</strong></p><span style="font-size:.86em;">定义业务逻辑、输出要求和应用特定规则。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#0d948818;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">👤</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>User · 用户请求或输入数据</strong></p><span style="font-size:.86em;">表达当前任务、问题及补充信息。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#d9770618;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🤖</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Assistant · 助手消息</strong></p><span style="font-size:.86em;">表示模型此前生成的回答或应用提供的助手历史。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#64748b18;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔧</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Tool · 外部程序返回的信息</strong></p><span style="font-size:.86em;">例如数据库查询结果、天气数据和知识库检索结果。</span></div></div></div>
 ```
 
 需要注意，不同模型供应商支持的角色及其语义并不完全一致。
@@ -441,37 +425,9 @@ Hugging Face Transformers 的官方文档专门介绍了 `add_generation_prompt`
 
 对于不提供额外持久化状态的模型调用，应用需要将相关历史重新传入，模型才能利用这些信息。
 
-**第一次请求**
-
-发送给模型
-System：你是助手。
-
-User：我的名字叫小明。
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>第一次请求</strong></p><div class="d-box d-border" style="background:#2563eb0c;border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">发送给模型</div><p class="d-p">System：你是助手。</p><p class="d-p">User：我的名字叫小明。</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="background:#0d948812;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">Assistant：你好，小明。</p></div><hr class="d-divider"/><p class="d-p"><strong>第二次请求</strong></p><div class="d-box d-border" style="background:#2563eb0c;border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">发送给模型</div><p class="d-p">System：你是助手。</p><p class="d-p">User：我的名字叫小明。</p><p class="d-p">Assistant：你好，小明。</p><p class="d-p">User：我叫什么名字？</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="background:#0d948812;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">Assistant：你叫小明。</p></div></div>
 ```
-
-Assistant：你好，小明。
-
----
-
-**第二次请求**
-
-发送给模型
-System：你是助手。
-
-User：我的名字叫小明。
-
-Assistant：你好，小明。
-
-User：我叫什么名字？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-Assistant：你叫小明。
 
 部分模型服务提供会话状态或历史引用机制，可以减少客户端重复提交历史的工作。
 
@@ -1352,34 +1308,8 @@ for window in [1000, 500, 300, 150]:
 
 ## 十七、我们的企业 Agent 项目进展
 
-累计课程模块设计进展，不代表代码已全部验证。
-
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">累计课程模块设计进展，不代表代码已全部验证。</div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:#16a34a;">✅</span><div class="d-caption">Day 01</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">AI 与企业应用基础</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:#16a34a;">✅</span><div class="d-caption">Day 02</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">Bigram 语言模型</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:#16a34a;">✅</span><div class="d-caption">Day 03</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">Tokenizer 与上下文预算</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:#16a34a;">✅</span><div class="d-caption">Day 04</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;">消息管理与 Chat Template</span></div><div class="d-caption">本课</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">○</span><div class="d-caption">Day 05</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">JSON 结构化输出与校验</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">○</span><div class="d-caption">Day 06</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">真实模型 API 客户端</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">○</span><div class="d-caption">Day 07</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">LLM 问答 CLI</span></div></div></div>
 ```
 
 目前我们正在逐步构建 LLM 应用的基础设施，还没有进入真正的自主 Agent 控制循环。

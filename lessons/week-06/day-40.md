@@ -45,15 +45,8 @@ license: CC-BY-NC-SA-4.0
 
 作为软件开发者，你通常不会立即修改代码，而是先将目标拆解为多个具体任务。
 
-**最终目标**
-调查订单接口性能问题
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="background:#8b5cf615;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>最终目标</strong><br/>调查订单接口性能问题</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;">收集监控指标</span></div>
       </div><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;">读取应用日志</span></div>
@@ -61,20 +54,8 @@ license: CC-BY-NC-SA-4.0
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;">检查数据库慢查询</span></div>
       </div><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;">检查近期代码变更</span></div>
-      </div></div>
+      </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#3b82f615;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">综合证据，定位可能原因</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">生成优化方案与风险报告</p></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-综合证据，定位可能原因
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-生成优化方案与风险报告
 
 你实际上完成了四件事：理解目标、分解任务、确定依赖关系、制定执行顺序。
 
@@ -290,35 +271,9 @@ ReAct 并不要求生产系统记录或展示模型的私有推理过程。工�
 
 ### 5.2 Plan-and-Execute：先规划，再执行
 
-用户目标
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#8b5cf615;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">用户目标</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Planner</strong></p><div class="d-caption">生成完整任务计划</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="flex-wrap:wrap;justify-content:center;"><span style="font-size:.86em;">Task A</span><span class="d-icon" style="font-size:0.9em;">→</span><span style="font-size:.86em;">Task B</span><span class="d-icon" style="font-size:0.9em;">→</span><span style="font-size:.86em;">Task C</span></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Executor</strong></p><div class="d-caption">按照计划执行任务</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">最终结果</p></div></div>
 ```
-
-**Planner**
-生成完整任务计划
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-```widget
-<div class="d-row" style="flex-wrap:wrap;justify-content:center;"><span style="font-size:.86em;">Task A</span><span class="d-icon" style="font-size:0.9em;">→</span><span style="font-size:.86em;">Task B</span><span class="d-icon" style="font-size:0.9em;">→</span><span style="font-size:.86em;">Task C</span></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**Executor**
-按照计划执行任务
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-最终结果
 
 这种模式将规划和执行分离。规划器可以使用较强的模型，执行器则可以使用较低成本的模型或确定性程序。
 
@@ -386,23 +341,13 @@ ReAct 并不要求生产系统记录或展示模型的私有推理过程。工�
 因此，企业级 Agent 不应该采用下面这种架构：
 
 ```widget
-<div class="d-row" style="align-items:center;justify-content:center;"><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">LLM</p></div><span class="d-icon">→</span><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">计划</p></div><span class="d-icon">→</span><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">直接执行</p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;justify-content:center;"><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">LLM</p></div><span class="d-icon">→</span><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">计划</p></div><span class="d-icon">→</span><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">直接执行</p></div></div><div class="d-caption">缺少权限、依赖关系与执行条件校验。</div></div>
 ```
-
-缺少权限、依赖关系与执行条件校验。
 
 更加合理的架构是让模型提出计划，由确定性程序判断计划是否合法。
 
-LLM 生成候选计划
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**确定性校验器**
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#8b5cf615;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">LLM 生成候选计划</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>确定性校验器</strong></p><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
           <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Schema 校验</span></div>
         </div><div class="d-grid-item">
           <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">工具白名单</span></div>
@@ -414,14 +359,8 @@ LLM 生成候选计划
           <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行预算</span></div>
         </div><div class="d-grid-item">
           <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">业务规则</span></div>
-        </div></div>
+        </div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">合法计划进入执行器</p></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-合法计划进入执行器
 
 **LLM 负责提出候选方案，Runtime 负责决定哪些操作可以真正执行。**
 
@@ -907,47 +846,7 @@ COMPLETED:report:report
 ### 10.4 代码执行过程
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">1</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>mock_plan()</strong></p><div class="d-caption">生成候选任务列表</div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">2</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>validate_plan()</strong></p><div class="d-caption">校验工具与依赖，执行拓扑排序</div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">3</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent.run()</strong></p><div class="d-caption">选择尚未完成且依赖满足的任务</div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">4</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Executor.execute()</strong></p><div class="d-caption">执行工具并保存结果</div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">5</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>mock_replan()</strong></p><div class="d-caption">数据源不可用时替换失败任务</div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;font-weight:600;">6</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>validate_plan()</strong></p><div class="d-caption">重新验证修改后的计划</div></div></div></div>
 ```
 
 `mock_plan()` 并不是真正具有通用任务分解能力的 AI 规划器，它只返回预设计划。

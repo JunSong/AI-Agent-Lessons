@@ -204,10 +204,8 @@ Prompt Cache 将可复用的前缀计算状态保留下来，使后续请求可�
 
 ### 4.2 为什么强调前缀匹配？
 
-**正确设计：稳定内容在前，动态内容在后**
-
-```svg
-<svg viewBox="0 0 330 165" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>正确设计：稳定内容在前，动态内容在后</strong></p><svg viewBox="0 0 330 165" width="100%">
 
       <text x="3" y="25" font-size="10" fill="currentColor">请求 A</text>
       <rect x="47" y="8" width="85" height="30" rx="3" fill="#0d9488" fill-opacity=".18" stroke="#0d9488"></rect>
@@ -241,15 +239,7 @@ Prompt Cache 将可复用的前缀计算状态保留下来，使后续请求可�
 
     <path d="M47 130 V138 H272 V130" stroke="#0d9488" fill="none"></path>
     <text x="160" y="155" font-size="11" font-weight="bold" text-anchor="middle" fill="#0d9488">相同前缀，可复用计算</text>
-  </svg>
-```
-
----
-
-**低效设计：动态内容放在前缀中**
-
-```svg
-<svg viewBox="0 0 330 165" width="100%">
+  </svg><hr class="d-divider"/><p class="d-p"><strong>低效设计：动态内容放在前缀中</strong></p><svg viewBox="0 0 330 165" width="100%">
 
       <text x="3" y="25" font-size="10" fill="currentColor">请求 A</text>
       <rect x="47" y="8" width="65" height="30" rx="3" fill="#dc2626" fill-opacity=".12" stroke="#dc2626"></rect>
@@ -283,7 +273,7 @@ Prompt Cache 将可复用的前缀计算状态保留下来，使后续请求可�
 
     <path d="M47 130 V138 H327 V130" stroke="#dc2626" fill="none"></path>
     <text x="187" y="155" font-size="11" text-anchor="middle" fill="#dc2626">前缀提前变化，后续内容难以复用</text>
-  </svg>
+  </svg></div>
 ```
 
 根据 OpenAI 当前官方文档，Prompt Cache 复用的是匹配前缀对应的 KV 状态，而不是之前生成的完整答案。模型、工具定义、工具顺序及上下文变化等因素，都可能影响缓存命中。

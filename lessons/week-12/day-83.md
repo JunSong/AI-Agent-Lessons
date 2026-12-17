@@ -754,7 +754,7 @@ $$
 今天不引入 Kubernetes、Istio 或其他复杂基础设施。先使用 Python 标准库实现灰度发布的核心机制。
 
 ```widget
-<div class="d-row" style=""><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>release.py</strong></p><div class="d-caption">完整可运行的灰度发布与回滚模拟程序</div><p class="d-p"><a href="sandbox:/mnt/data/day83/release.py" target="_blank" rel="noopener">下载 Python 源码</a></p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>release.py</strong></p><div class="d-caption">完整可运行的灰度发布与回滚模拟程序</div><p class="d-p"><a href="sandbox:/mnt/data/day83/release.py" target="_blank" rel="noopener">下载 Python 源码</a></p></div></div></div>
 ```
 
 运行环境要求为 Python 3.11+，无第三方依赖，不需要 API Key，也不会访问生产系统。
@@ -871,41 +871,17 @@ candidate tenants: 107
 all demo assertions passed
 ```
 
-**实际测试结果**
-
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>实际测试结果</strong></p><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>未通过安全验收的版本</strong></p><div class="d-caption">禁止开启5%灰度</div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模拟通过验收的新版本</strong></p><div class="d-caption">允许开启10%灰度</div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>1000个模拟租户分桶</strong></p><div class="d-caption">107个进入候选版本</div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>样本不足</strong></p><div class="d-caption">保持当前灰度比例</div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>100个样本中6次失败</strong></p><div class="d-caption">自动回滚至0%灰度</div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>出现1次安全事件</strong></p><div class="d-caption">立即回滚</div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div></div>
 ```
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-1000个模拟租户的实际分桶结果
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*4);"><svg viewBox="0 0 120 120" width="120px">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">1000个模拟租户的实际分桶结果</div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*4);"><svg viewBox="0 0 120 120" width="120px">
       <circle cx="60" cy="60" r="44" fill="none" stroke="#2563eb" stroke-width="18"></circle>
       <circle cx="60" cy="60" r="44" fill="none" stroke="#d97706" stroke-width="18" stroke-dasharray="29.58 276.46" transform="rotate(-90 60 60)"></circle>
       <text x="60" y="58" font-size="19" text-anchor="middle" fill="currentColor" font-weight="bold">1000</text>
       <text x="60" y="73" font-size="10" text-anchor="middle" fill="currentColor">模拟租户</text>
-    </svg><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-row" style=""><span style="color:#2563eb;">●</span><p class="d-p">稳定版本</p><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>893</strong></p></div><div class="d-row" style=""><span style="color:#d97706;">●</span><p class="d-p">候选版本</p><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>107</strong></p></div><div class="d-caption">实际候选租户比例：10.7%</div></div></div>
+    </svg><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-row" style=""><span style="color:#2563eb;">●</span><p class="d-p">稳定版本</p><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>893</strong></p></div><div class="d-row" style=""><span style="color:#d97706;">●</span><p class="d-p">候选版本</p><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>107</strong></p></div><div class="d-caption">实际候选租户比例：10.7%</div></div></div></div>
 ```
 
 为什么设置10%的灰度比例，最终却有10.7%的租户进入候选版本？
@@ -945,19 +921,7 @@ all demo assertions passed
 我们需要区分三种回滚。
 
 ```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🌿</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>版本回滚</strong></p><p class="d-p">恢复旧版代码、模型、Prompt、工具定义及其他兼容配置。</p><div class="d-caption">解决：后续请求使用哪个版本？</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🗄️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>状态恢复</strong></p><p class="d-p">恢复或迁移任务状态、会话记录、检查点及队列中的任务。</p><div class="d-caption">解决：正在执行的任务如何继续？</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">↩️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>业务补偿</strong></p><p class="d-p">针对已经发生的外部业务操作，通过经过授权的补偿流程处理其影响。</p><div class="d-caption">解决：已经产生的业务副作用怎么办？</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🌿</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>版本回滚</strong></p><p class="d-p">恢复旧版代码、模型、Prompt、工具定义及其他兼容配置。</p><div class="d-caption">解决：后续请求使用哪个版本？</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🗄️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>状态恢复</strong></p><p class="d-p">恢复或迁移任务状态、会话记录、检查点及队列中的任务。</p><div class="d-caption">解决：正在执行的任务如何继续？</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">↩️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>业务补偿</strong></p><p class="d-p">针对已经发生的外部业务操作，通过经过授权的补偿流程处理其影响。</p><div class="d-caption">解决：已经产生的业务副作用怎么办？</div></div></div></div>
 ```
 
 ### 12.1 幂等性（Idempotency）

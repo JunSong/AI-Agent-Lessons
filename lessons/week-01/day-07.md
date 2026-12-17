@@ -11,7 +11,7 @@ license: CC-BY-NC-SA-4.0
 ```
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:8.33%;height:6px;border-radius:999px;"></div></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-caption">预计学习时间</div>
       <strong>75 分钟</strong>
     </div><div class="d-grid-item">
@@ -172,62 +172,8 @@ $ python cli.py --provider mock
 
 ### 4.1 功能范围
 
-**本课实现**
-
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;"></span></div>
-```
-
----
-
-**暂不实现**
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;"></span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>本课实现</strong></p><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">命令行多轮问答</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">真实模型与 Mock 模型切换</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">上下文窗口预算检查</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">历史消息自动裁剪</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">SQLite 会话持久化</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">结构化应用响应</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">Token 与教学成本统计</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">异常处理与自动化测试</span></div><hr class="d-divider"/><p class="d-p"><strong>暂不实现</strong></p><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;">自主调用外部工具</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;">自动执行企业业务操作</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;">多用户权限与租户隔离</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;">生产级并发额度控制</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;">企业知识库检索</span></div></div>
 ```
 
 暂时不加入 LangChain、LangGraph 等框架，因为现阶段最重要的是理解这些框架将来会帮我们解决什么问题。
@@ -299,51 +245,9 @@ $ python cli.py --provider mock
 
 对于本课采用的无状态调用方式，应用程序需要重新构建上下文。
 
-**第一次调用**
-
-Developer
-你是企业 IT 服务台助手。
-
----
-
-User
-公司 VPN 连接不上怎么办？
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>第一次调用</strong></p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">Developer</div><p class="d-p">你是企业 IT 服务台助手。</p><hr class="d-divider"/><div class="d-caption">User</div><p class="d-p">公司 VPN 连接不上怎么办？</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">Assistant</div><p class="d-p">请检查网络连接。</p></div><hr class="d-divider"/><p class="d-p"><strong>第二次调用</strong></p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">Developer</div><p class="d-p">你是企业 IT 服务台助手。</p><hr class="d-divider"/><div class="d-caption">User · 历史消息</div><p class="d-p">公司 VPN 连接不上怎么办？</p><hr class="d-divider"/><div class="d-caption">Assistant · 历史消息</div><p class="d-p">请检查网络连接。</p><hr class="d-divider"/><div class="d-caption">User · 当前问题</div><p class="d-p">然后呢？</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">Assistant</div><p class="d-p">请继续检查 VPN 客户端配置。</p></div></div>
 ```
-
-Assistant
-请检查网络连接。
-
----
-
-**第二次调用**
-
-Developer
-你是企业 IT 服务台助手。
-
----
-
-User · 历史消息
-公司 VPN 连接不上怎么办？
-
----
-
-Assistant · 历史消息
-请检查网络连接。
-
----
-
-User · 当前问题
-然后呢？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-Assistant
-请继续检查 VPN 客户端配置。
 
 这就是应用层实现多轮对话的基本原理。
 
@@ -396,20 +300,8 @@ $$
 
 最简单的策略是保留最近的完整对话轮次。
 
-裁剪前
-
 ```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第1轮</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第2轮</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第3轮</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">当前</span></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">移除最早的完整问答</div></div>
-```
-
-裁剪后
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第2轮</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第3轮</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">当前</span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">裁剪前</div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第1轮</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第2轮</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第3轮</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">当前</span></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">移除最早的完整问答</div></div><div class="d-caption">裁剪后</div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第2轮</span></div><div class="d-box d-col" style="background:#7c3aed;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">第3轮</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">当前</span></div></div></div>
 ```
 
 为什么按照完整轮次裁剪，而不是任意删除单条消息？
@@ -491,28 +383,8 @@ history = []
 
 ### 9.2 数据库结构
 
-turns · 对话轮次表
-
----
-
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;font-weight:600;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"></div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;font-weight:600;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"></div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;font-weight:600;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"></div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;font-weight:600;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"></div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">○</span><span style="font-size:.86em;font-weight:600;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"></div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">turns · 对话轮次表</div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">🔑</span><span style="font-size:.86em;font-weight:600;">id</span><div style="flex:1;min-width:4px"></div><div class="d-caption">INTEGER</div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;">主键</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">🗄️</span><span style="font-size:.86em;font-weight:600;">question</span><div style="flex:1;min-width:4px"></div><div class="d-caption">TEXT</div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;">用户问题</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">🗄️</span><span style="font-size:.86em;font-weight:600;">answer</span><div style="flex:1;min-width:4px"></div><div class="d-caption">TEXT</div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;">模型回答</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">🗄️</span><span style="font-size:.86em;font-weight:600;">input</span><div style="flex:1;min-width:4px"></div><div class="d-caption">INTEGER</div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;">输入用量</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">🗄️</span><span style="font-size:.86em;font-weight:600;">output</span><div style="flex:1;min-width:4px"></div><div class="d-caption">INTEGER</div><div class="d-box" style="width:80px;padding:0;margin:0;"><span style="font-size:.86em;">输出用量</span></div></div></div>
 ```
 
 当前数据库文件对应一个教学会话。
@@ -595,13 +467,7 @@ turns · 对话轮次表
 
 ### 11.1 实践源码说明
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>cli.py</strong></p><div class="d-caption">完整可运行的 CLI 主程序</div></div><button class="d-btn d-btn-outline" type="button" >下载</button></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>test_cli.py</strong></p><div class="d-caption">7 项自动化测试</div></div><button class="d-btn d-btn-outline" type="button" >下载</button></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>cli.py</strong></p><div class="d-caption">完整可运行的 CLI 主程序</div></div><button class="d-btn d-btn-outline" type="button" >下载</button></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>test_cli.py</strong></p><div class="d-caption">7 项自动化测试</div></div><button class="d-btn d-btn-outline" type="button" >下载</button></div></div>
 ```
 
 ### 11.2 项目目录

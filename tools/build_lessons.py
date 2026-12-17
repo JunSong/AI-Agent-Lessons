@@ -510,6 +510,13 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-
 .widget .d-label{font-size:12px;color:var(--d-t2);font-weight:600}
 .widget .d-divider{border:0;border-top:1px solid var(--d-border);margin:14px 0}
 .widget .d-icon{font-size:1.1em}
+.widget .d-list{margin:10px 0;padding-left:22px}
+.widget .d-list li{margin:5px 0}
+.widget .d-chart{background:var(--d-panel2);border:1px solid var(--d-border);border-radius:12px;padding:14px 16px 12px;margin:16px 0;color:var(--d-t2)}
+.widget .d-chart svg{max-width:100%;width:100%;height:auto;display:block;margin:0;overflow:visible}
+.widget .d-chart-legends{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:10px;font-size:11.5px;color:var(--d-t2)}
+.widget .d-chart-legend{display:inline-flex;align-items:center;gap:6px}
+.widget .d-chart-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .widget .d-btn{background:var(--d-accent);color:#0a0e16;border:0;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:650;cursor:default}
 .widget .d-btn:disabled{background:var(--d-panel2);color:var(--d-t3)}
 .widget .d-btn-outline{background:transparent;color:var(--d-accent);border:1px solid var(--d-accent)}

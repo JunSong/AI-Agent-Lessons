@@ -295,10 +295,8 @@ $$
 
 ## 六、四种常见任务组织方式
 
-**1. 顺序执行（Sequential）**
-
-```svg
-<svg viewBox="0 0 340 65" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>1. 顺序执行（Sequential）</strong></p><svg viewBox="0 0 340 65" width="100%">
 
       <rect x="5" y="12" width="98" height="38" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
       <text x="54" y="35" text-anchor="middle" font-size="12" fill="currentColor">信息提取</text>
@@ -311,17 +309,7 @@ $$
       <rect x="237" y="12" width="98" height="38" rx="6" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
       <text x="286" y="35" text-anchor="middle" font-size="12" fill="currentColor">工单生成</text>
 
-  </svg>
-```
-
-后一个任务依赖前一个任务的结果。
-
----
-
-**2. 并行执行（Parallel）**
-
-```svg
-<svg viewBox="0 0 340 125" width="100%">
+  </svg><div class="d-caption">后一个任务依赖前一个任务的结果。</div><hr class="d-divider"/><p class="d-p"><strong>2. 并行执行（Parallel）</strong></p><svg viewBox="0 0 340 125" width="100%">
     <rect x="110" y="2" width="120" height="30" rx="5" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
     <text x="170" y="21" font-size="11" text-anchor="middle" fill="currentColor">原始工单</text>
     <path d="M170 32 V43 H85 V53 M170 43 H255 V53" stroke="#94a3b8" fill="none"></path>
@@ -334,17 +322,7 @@ $$
 
     <path d="M85 83 V93 H170 V103 M255 83 V93 H170" stroke="#94a3b8" fill="none"></path>
     <text x="170" y="119" font-size="12" text-anchor="middle" fill="currentColor">合并结果</text>
-  </svg>
-```
-
-相互独立的任务可以同时执行。
-
----
-
-**3. 条件分支（Conditional）**
-
-```svg
-<svg viewBox="0 0 340 125" width="100%">
+  </svg><div class="d-caption">相互独立的任务可以同时执行。</div><hr class="d-divider"/><p class="d-p"><strong>3. 条件分支（Conditional）</strong></p><svg viewBox="0 0 340 125" width="100%">
     <path d="M170 2 L245 35 L170 68 L95 35 Z" fill="#d97706" fill-opacity=".08" stroke="#d97706"></path>
     <text x="170" y="39" font-size="12" text-anchor="middle" fill="currentColor">高风险操作？</text>
     <path d="M95 35 H80 V86 M245 35 H260 V86" fill="none" stroke="#94a3b8"></path>
@@ -354,17 +332,7 @@ $$
     <rect x="195" y="86" width="130" height="32" rx="5" fill="#0d9488" fill-opacity=".08" stroke="#0d9488"></rect>
     <text x="80" y="106" font-size="12" text-anchor="middle" fill="currentColor">等待人工审批</text>
     <text x="260" y="106" font-size="12" text-anchor="middle" fill="currentColor">继续处理</text>
-  </svg>
-```
-
-根据业务条件选择不同的执行路径。
-
----
-
-**4. 迭代执行（Iterative）**
-
-```svg
-<svg viewBox="0 0 340 100" width="100%">
+  </svg><div class="d-caption">根据业务条件选择不同的执行路径。</div><hr class="d-divider"/><p class="d-p"><strong>4. 迭代执行（Iterative）</strong></p><svg viewBox="0 0 340 100" width="100%">
     <rect x="5" y="10" width="95" height="34" rx="5" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
     <text x="52" y="31" font-size="12" text-anchor="middle" fill="currentColor">生成结果</text>
     <path d="M100 27 H125" stroke="#94a3b8"></path>
@@ -375,10 +343,8 @@ $$
     <text x="287" y="31" font-size="12" text-anchor="middle" fill="currentColor">通过验收</text>
     <path d="M170 44 V76 H52 V44 l-4 5 m4 -5 l4 5" fill="none" stroke="#dc2626" stroke-dasharray="4 3"></path>
     <text x="110" y="92" font-size="10" text-anchor="middle" fill="#dc2626">失败修正（限制次数）</text>
-  </svg>
+  </svg><div class="d-caption">根据校验结果进行有限次数的重新生成或修正。</div></div>
 ```
-
-根据校验结果进行有限次数的重新生成或修正。
 
 这些执行模式是后续工作流编排、状态机和 Agent 控制循环的重要基础。
 

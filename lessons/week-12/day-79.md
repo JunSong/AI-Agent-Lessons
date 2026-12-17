@@ -222,19 +222,7 @@ OWASP 的《LLM03:2026 Excessive Agency》将过多功能、过高权限及过�
 ### 4.2 MVP 的功能范围
 
 ```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>P0：首期必须实现</strong></p><span style="font-size:.86em;">工单接收、身份校验、知识库检索、只读监控查询、故障分析报告、引用溯源、人工审核、审计日志。</span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">➕</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>P1：后续增强</strong></p><span style="font-size:.86em;">相似故障推荐、多轮追问、故障趋势分析、知识库反馈机制。</span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>明确排除</strong></p><span style="font-size:.86em;">自主重启生产服务、任意 Shell 命令、自动修改数据库、绕过审批、跨租户访问。</span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>P0：首期必须实现</strong></p><span style="font-size:.86em;">工单接收、身份校验、知识库检索、只读监控查询、故障分析报告、引用溯源、人工审核、审计日志。</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">➕</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>P1：后续增强</strong></p><span style="font-size:.86em;">相似故障推荐、多轮追问、故障趋势分析、知识库反馈机制。</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>明确排除</strong></p><span style="font-size:.86em;">自主重启生产服务、任意 Shell 命令、自动修改数据库、绕过审批、跨租户访问。</span></div></div></div>
 ```
 
 MVP 是最小可行产品。这里的“最小”意味着减少非必要功能，而不是省略安全控制。
@@ -497,28 +485,8 @@ $$
 
 这就是为什么报告需要区分事实、推断和建议。
 
-示例：结构化故障分析报告
-
 ```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>已验证事实</strong></p><p class="d-p">连接池使用率100%。</p><div class="d-caption">证据：metrics-db-001</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon">🧠</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>可能原因</strong></p><p class="d-p">数据库连接未及时释放。</p><div class="d-caption">尚未验证，需要进一步检查。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon">📋</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>处理建议</strong></p><p class="d-p">检查应用程序连接池配置与连接释放逻辑。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon">👤</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>处理状态</strong></p><p class="d-p">等待值班负责人审核。</p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">示例：结构化故障分析报告</div><div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>已验证事实</strong></p><p class="d-p">连接池使用率100%。</p><div class="d-caption">证据：metrics-db-001</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon">🧠</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>可能原因</strong></p><p class="d-p">数据库连接未及时释放。</p><div class="d-caption">尚未验证，需要进一步检查。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon">📋</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>处理建议</strong></p><p class="d-p">检查应用程序连接池配置与连接释放逻辑。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon">👤</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>处理状态</strong></p><p class="d-p">等待值班负责人审核。</p></div></div></div>
 ```
 
 ### 7.3 安全指标

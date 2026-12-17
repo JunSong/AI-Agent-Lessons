@@ -193,7 +193,7 @@ license: CC-BY-NC-SA-4.0
 它需要通过操作系统提供的系统调用（System Call），请求内核完成相关操作。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.5em;">📜</span>
           <span style="font-size:.86em;">Python 程序</span>
@@ -208,27 +208,7 @@ license: CC-BY-NC-SA-4.0
           <span class="d-icon" style="font-size:1.5em;">📜</span>
           <span style="font-size:.86em;">Agent 工具</span>
         </div>
-      </div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**系统调用接口**
-open / read / write / socket / execve
-
----
-
-**操作系统内核 Kernel**
-权限检查、资源调度、内存管理
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>系统调用接口</strong></p><div class="d-caption">open / read / write / socket / execve</div></div><hr class="d-divider"/><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>操作系统内核 Kernel</strong></p><div class="d-caption">权限检查、资源调度、内存管理</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.5em;">◆</span>
           <span style="font-size:.86em;">磁盘</span>
@@ -243,7 +223,7 @@ open / read / write / socket / execve
           <span class="d-icon" style="font-size:1.5em;">🔗</span>
           <span style="font-size:.86em;">网络</span>
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 例如，当 Python 执行：
@@ -336,41 +316,9 @@ Capabilities 将部分传统 root 特权拆分成更细粒度的能力，例如�
 
 ### 4.6 这些技术如何配合？
 
-**不可信 Agent 代码**
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>不可信 Agent 代码</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="font-weight:600;">Namespace</span><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div><div class="d-caption">控制能看到什么资源</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="font-weight:600;">Cgroups</span><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div><div class="d-caption">控制能使用多少资源</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="font-weight:600;">Seccomp</span><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div><div class="d-caption">限制可以发起哪些系统调用</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="font-weight:600;">Capabilities / LSM</span><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div><div class="d-caption">限制特权及资源访问</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">Linux Kernel</p></div></div>
 ```
-
-```widget
-<div class="d-row" style=""><span style="font-weight:600;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
-```
-
-控制能看到什么资源
-
-```widget
-<div class="d-row" style=""><span style="font-weight:600;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
-```
-
-控制能使用多少资源
-
-```widget
-<div class="d-row" style=""><span style="font-weight:600;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
-```
-
-限制可以发起哪些系统调用
-
-```widget
-<div class="d-row" style=""><span style="font-weight:600;"></span><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
-```
-
-限制特权及资源访问
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-Linux Kernel
 
 这些技术并不是严格串行执行的四个软件组件，而是从不同角度对进程施加约束的内核机制。
 
@@ -1018,64 +966,8 @@ Docker 配置仍然需要结合宿主机内核安全、运行时版本、镜像�
 沙箱不仅要能够创建，还必须能够被可靠回收。
 
 ```widget
-<div class="d-row" style=""><span class="d-icon">○</span><p class="d-p">****</p></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">⊙</span><p class="d-p"><strong>Pending</strong></p></div><div class="d-caption">等待任务调度</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">⊙</span><p class="d-p"><strong>Provisioning</strong></p></div><div class="d-caption">创建隔离环境、注入最小权限</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">⊙</span><p class="d-p"><strong>Running</strong></p></div><div class="d-caption">执行任务、监控资源</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">⊙</span><p class="d-p"><strong>Validating</strong></p></div><div class="d-caption">检查输出产物</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">⊙</span><p class="d-p"><strong>Cleaning</strong></p></div><div class="d-caption">回收凭据、清理临时资源</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>Destroyed</strong></p></div><div class="d-caption">执行环境已销毁</div></div><hr class="d-divider"/><div class="d-caption">任何阶段发生失败、取消或超时，都应进入清理流程；清理失败时需要重试和告警。</div></div>
 ```
-
-等待任务调度
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon">○</span><p class="d-p">****</p></div>
-```
-
-创建隔离环境、注入最小权限
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon">○</span><p class="d-p">****</p></div>
-```
-
-执行任务、监控资源
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon">○</span><p class="d-p">****</p></div>
-```
-
-检查输出产物
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon">○</span><p class="d-p">****</p></div>
-```
-
-回收凭据、清理临时资源
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon">○</span><p class="d-p">****</p></div>
-```
-
-执行环境已销毁
-
----
-
-任何阶段发生失败、取消或超时，都应进入清理流程；清理失败时需要重试和告警。
 
 企业系统尤其需要处理异常场景：用户取消任务、Agent 进程崩溃、宿主机重启、网络断开、沙箱创建失败、资源回收失败等。
 

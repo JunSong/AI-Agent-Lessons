@@ -23,13 +23,7 @@ license: CC-BY-NC-SA-4.0
 ```
 
 ```widget
-<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Markdown 课程讲义</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、理论、完整源码及作业</div><p class="d-p"><a href="sandbox:/mnt/data/Day59-敏感数据与PII.md" target="_blank" rel="noopener">下载 Day59-敏感数据与PII.md</a></p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实践源码</strong></p><div class="d-caption">无需 API Key，6项自动化测试已通过</div><p class="d-p"><a href="sandbox:/mnt/data/day59.py" target="_blank" rel="noopener">下载 day59.py</a></p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Markdown 课程讲义</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、理论、完整源码及作业</div><p class="d-p"><a href="sandbox:/mnt/data/Day59-敏感数据与PII.md" target="_blank" rel="noopener">下载 Day59-敏感数据与PII.md</a></p></div></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实践源码</strong></p><div class="d-caption">无需 API Key，6项自动化测试已通过</div><p class="d-p"><a href="sandbox:/mnt/data/day59.py" target="_blank" rel="noopener">下载 day59.py</a></p></div></div></div>
 ```
 
 ## 一、学习目标
@@ -49,7 +43,7 @@ PII 的全称是 Personally Identifiable Information，通常译为个人身份�
 简单来说，就是能够直接识别某个人，或者通过与其他信息组合而识别、关联到某个人的信息。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box" style="">
         <span class="d-icon">👤</span>
         <strong>直接标识信息</strong>
@@ -73,32 +67,16 @@ PII 的全称是 Personally Identifiable Information，通常译为个人身份�
         <strong>企业敏感信息</strong>
         <span style="font-size:.86em;">源代码、商业合同、API 密钥、内部报价等。</span>
       </div>
-    </div></div>
+    </div></div><hr class="d-divider"/><div class="d-caption">企业敏感信息不一定属于 PII，但同样需要受到保护。具体法律分类因司法管辖区而异。</div></div>
 ```
-
----
-
-企业敏感信息不一定属于 PII，但同样需要受到保护。具体法律分类因司法管辖区而异。
 
 ### 2.2 为什么普通信息组合起来也可能成为 PII？
 
 假设某份数据已经删除了姓名和手机号，但仍然保留以下字段：
 
 ```widget
-<div class="d-row" style=""><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">📅</span><span style="font-size:.86em;">出生日期</span></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">📍</span><span style="font-size:.86em;">居住区域</span></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">💼</span><span style="font-size:.86em;">工作岗位</span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">📅</span><span style="font-size:.86em;">出生日期</span></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">📍</span><span style="font-size:.86em;">居住区域</span></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">💼</span><span style="font-size:.86em;">工作岗位</span></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">结合其他可获取的数据</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon" style="color:#dc2626;">👤</span><p class="d-p"><strong>可能重新识别个人身份</strong></p></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-结合其他可获取的数据
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**可能重新识别个人身份**
 
 这就是所谓的重新识别风险（Re-identification Risk）。
 
@@ -271,12 +249,8 @@ HTTPS/TLS 主要保护传输过程，降低第三方窃听和篡改数据的风�
 但模型服务作为数据接收方，通常仍然需要处理请求中的明文内容。
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon">🖥️</span><p class="d-p"><strong>企业服务</strong></p><div class="d-caption">原始数据</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:#16a34a;">🔒</span><span style="font-size:.86em;">TLS 加密传输</span><span class="d-icon" style="color:var(--d-t2);">→</span></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon">🧠</span><p class="d-p"><strong>模型服务</strong></p><div class="d-caption">处理请求内容</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon">🖥️</span><p class="d-p"><strong>企业服务</strong></p><div class="d-caption">原始数据</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:#16a34a;">🔒</span><span style="font-size:.86em;">TLS 加密传输</span><span class="d-icon" style="color:var(--d-t2);">→</span></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon">🧠</span><p class="d-p"><strong>模型服务</strong></p><div class="d-caption">处理请求内容</div></div></div><hr class="d-divider"/><div class="d-caption">传输加密不等于接收方无法访问数据，也不等于接收方不会留存数据。</div></div>
 ```
-
----
-
-传输加密不等于接收方无法访问数据，也不等于接收方不会留存数据。
 
 企业还需要考虑模型供应商的数据处理条款、数据留存期限、部署区域、访问控制以及删除机制。
 
@@ -347,7 +321,7 @@ WHERE tenant_id = ?
 假名化是指使用替代标识符代替原始身份信息，同时在受控环境中保留关联能力。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
         <strong>企业内部数据</strong>
         <hr class="d-divider"/>
@@ -362,16 +336,8 @@ WHERE tenant_id = ?
         <span style="font-size:.86em;">客户：CUST_7F2A</span>
         <span style="font-size:.86em;">状态：待处理</span>
       </div>
-    </div></div>
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon" style="font-size:1.5em;">🗄️</span><p class="d-p"><strong>受控身份映射表</strong></p><span style="font-size:.86em;">CUST_7F2A ↔ 10086</span><div class="d-caption">仅授权业务服务可以访问</div></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**受控身份映射表**
-CUST_7F2A ↔ 10086
-仅授权业务服务可以访问
 
 这样，模型可以在任务中区分不同客户，却不必直接知道客户的真实身份。
 
@@ -576,38 +542,11 @@ DLP 是 Data Loss Prevention，即数据防泄露。
 假设我们需要为一家电商企业开发客服 Agent，实现工单自动分类及人工处理建议。
 
 ```widget
-<div class="d-row" style=""><span class="d-icon">🎫</span><p class="d-p"><strong>原始客服工单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">虚构数据</div></div>
-```
-
----
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">客户姓名</div>测试用户</div><div class="d-grid-item"><div class="d-caption">客户编号</div>10086</div><div class="d-grid-item"><div class="d-caption">邮箱</div>demo@example.com</div><div class="d-grid-item"><div class="d-caption">工单类别</div>配送问题</div><div class="d-grid-item"><div class="d-caption">工单状态</div>待处理</div><div class="d-grid-item"><div class="d-caption">沟通记录</div>包含客户隐私</div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**服务端数据投影**
-只保留任务必要字段，并校验字段值
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-模型实际收到
-{
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon">🎫</span><p class="d-p"><strong>原始客服工单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">虚构数据</div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">客户姓名</div>测试用户</div><div class="d-grid-item"><div class="d-caption">客户编号</div>10086</div><div class="d-grid-item"><div class="d-caption">邮箱</div>demo@example.com</div><div class="d-grid-item"><div class="d-caption">工单类别</div>配送问题</div><div class="d-grid-item"><div class="d-caption">工单状态</div>待处理</div><div class="d-grid-item"><div class="d-caption">沟通记录</div>包含客户隐私</div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>服务端数据投影</strong></p><div class="d-caption">只保留任务必要字段，并校验字段值</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">模型实际收到</div><span style="font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
   "category": "delivery",
   "status": "open"
-}
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+}</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>模型建议：转人工处理</strong></p><div class="d-caption">不需要知道客户是谁</div></div></div>
 ```
-
-**模型建议：转人工处理**
-不需要知道客户是谁
 
 ### Agent 的业务边界
 
@@ -714,36 +653,9 @@ def handle(ticket, model=mock_model):
     return result, audit
 ```
 
-**原始工单**
-包含敏感信息
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>原始工单</strong></p><div class="d-caption">包含敏感信息</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>project()</strong></p><div class="d-caption">字段白名单 + 枚举校验</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>model()</strong></p><div class="d-caption">仅处理必要数据</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>输出校验</strong></p><div class="d-caption">只允许 review / none</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>返回结果与最小化日志</strong></p><div class="d-caption">不包含原始工单</div></div></div>
 ```
-
-**project()**
-字段白名单 + 枚举校验
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**model()**
-仅处理必要数据
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**输出校验**
-只允许 review / none
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**返回结果与最小化日志**
-不包含原始工单
 
 这里有一个前提：传入的工单已经经过可信业务系统的身份认证和资源授权。
 
@@ -807,36 +719,10 @@ python3 day59.py -v
 本次已实际执行完整源码中的自动化测试。
 
 ```widget
-<div class="d-row" style=""><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">实际测试结果</div><div class="d-title" style="font-size:1.55em">6 / 6 通过</div><div class="d-caption">unittest：OK</div></div><svg viewBox="0 0 80 80" size="76px">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">实际测试结果</div><div class="d-title" style="font-size:1.55em">6 / 6 通过</div><div class="d-caption">unittest：OK</div></div><svg viewBox="0 0 80 80" size="76px">
       <circle cx="40" cy="40" r="32" stroke="#16a34a" stroke-width="6" fill="none"></circle>
       <text x="40" y="45" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">100%</text>
-    </svg></div>
-```
-
----
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+    </svg></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">字段白名单投影</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">模型输入与日志边界</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">非法输入值拒绝</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">非法输出字段拒绝</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">非法业务动作拒绝</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">已关闭工单正常处理</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div></div>
 ```
 
 本次测试通过只说明教学示例满足这六项测试要求，不代表它已经具备生产级数据防泄露能力。
@@ -847,21 +733,8 @@ python3 day59.py -v
 
 后续如果将 Mock 模型替换为 OpenAI、DeepSeek、Claude 或其他模型服务，数据保护层不应该被移除。
 
-企业业务数据
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**统一数据保护层**
-与具体模型供应商解耦
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">企业业务数据</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>统一数据保护层</strong></p><div class="d-caption">与具体模型供应商解耦</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.5em;">🧠</span>
           <span style="font-size:.86em;">模型 A</span>
@@ -876,7 +749,7 @@ python3 day59.py -v
           <span class="d-icon" style="font-size:1.5em;">🧠</span>
           <span style="font-size:.86em;">本地模型</span>
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 在企业大模型网关中，还可以根据数据分类制定模型路由策略。

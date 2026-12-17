@@ -43,18 +43,8 @@ license: CC-BY-NC-SA-4.0
 
 ## 二、先理解今天要学习的组件
 
-**Agent Runtime**
-理解任务、规划、执行、状态管理
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-Model Client
-今天要实现的统一模型调用层
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent Runtime</strong></p><div class="d-caption">理解任务、规划、执行、状态管理</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-box d-border" style="background:#2563eb0c;border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Model Client</div><div class="d-caption">今天要实现的统一模型调用层</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">统一请求</span></div>
         </div><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">统一响应</span></div>
@@ -62,17 +52,9 @@ Model Client
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Token 统计</span></div>
         </div><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">异常转换</span></div>
-        </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 35" width="100%">
+        </div></div></div><svg viewBox="0 0 320 35" width="100%">
     <path d="M160 0 V15 H40 V35 M160 15 H120 V35 M160 15 H200 V35 M160 15 H280 V35" fill="none" stroke="currentColor" opacity=".5"></path>
-  </svg>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+  </svg><div class="d-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span style="font-size:.86em;font-weight:600;">OpenAI</span>
           <div class="d-caption">Adapter</div>
@@ -92,10 +74,8 @@ Model Client
           <span style="font-size:.86em;font-weight:600;">Mock</span>
           <div class="d-caption">Adapter</div>
         </div>
-      </div></div>
+      </div></div><div class="d-caption">目标架构示意，本课实现 OpenAI Adapter 与 Mock Adapter。</div></div>
 ```
-
-目标架构示意，本课实现 OpenAI Adapter 与 Mock Adapter。
 
 这里有一个很重要的设计原则：上层 Agent 只关心模型能提供什么能力，不应该关心模型供应商具体如何实现这些能力。
 
@@ -112,43 +92,9 @@ Model Client
 | Adapter | 将供应商接口转换为内部接口 |
 | Model Gateway | 集中管理模型访问、路由、额度和治理 |
 
-**业务代码**
-我需要分析这条客服工单
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box" style="background:#2563eb12;border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>业务代码</strong></p><div class="d-caption">我需要分析这条客服工单</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-box" style="background:#2563eb12;border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Model Client</strong></p><div class="d-caption">generate(messages)</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-box" style="background:#0d948812;border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Adapter</strong></p><div class="d-caption">转换请求、响应与异常</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-box" style="background:#7c3aed12;border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>供应商 SDK</strong></p><div class="d-caption">封装 HTTP 请求与通信细节</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-box" style="background:#d9770612;border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Model API</strong></p><div class="d-caption">接收模型推理请求</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-box" style="background:#64748b12;border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>大语言模型</strong></p><div class="d-caption">执行推理并生成 Token</div></div></div>
 ```
-
-**Model Client**
-generate(messages)
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-**Adapter**
-转换请求、响应与异常
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-**供应商 SDK**
-封装 HTTP 请求与通信细节
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-**Model API**
-接收模型推理请求
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-**大语言模型**
-执行推理并生成 Token
 
 SDK 并不是模型本身。它通常只是运行在我们应用程序中的一个客户端库，负责请求序列化、身份认证、网络通信、响应解析等工作。
 
@@ -223,46 +169,13 @@ def analyze_ticket(ticket):
 
 一旦更换供应商，这些代码可能全部需要调整。
 
-直接依赖 SDK
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">客服 Agent</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">报表 Agent</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">知识库 Agent</span></div></div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 35" width="100%">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">直接依赖 SDK</div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">客服 Agent</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">报表 Agent</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">知识库 Agent</span></div></div></div><svg viewBox="0 0 320 35" width="100%">
     <path d="M53 0 V15 H160 V35 M160 0 V15 M267 0 V15 H160" fill="none" stroke="#dc2626"></path>
-  </svg>
-```
-
-**供应商 SDK**
-更换供应商可能影响多个业务模块
-
----
-
-依赖统一接口
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">客服 Agent</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">报表 Agent</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">知识库 Agent</span></div></div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 35" width="100%">
+  </svg><div class="d-box d-center" style="background:#dc262610;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>供应商 SDK</strong></p><div class="d-caption">更换供应商可能影响多个业务模块</div></div><hr class="d-divider"/><div class="d-title" style="font-size:1.14em">依赖统一接口</div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">客服 Agent</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">报表 Agent</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">知识库 Agent</span></div></div></div><svg viewBox="0 0 320 35" width="100%">
     <path d="M53 0 V15 H160 V35 M160 0 V15 M267 0 V15 H160" fill="none" stroke="currentColor" opacity=".5"></path>
-  </svg>
+  </svg><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">Model Client Interface</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:#0d948812;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Adapter A</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#0d948812;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Adapter B</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#0d948812;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Mock</span></div></div></div><div class="d-caption">供应商差异被限制在适配器内部。</div></div>
 ```
-
-Model Client Interface
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:#0d948812;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Adapter A</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#0d948812;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Adapter B</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#0d948812;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Mock</span></div></div></div>
-```
-
-供应商差异被限制在适配器内部。
 
 ### 4.2 重复实现公共逻辑
 
@@ -546,16 +459,10 @@ $$
 
 这就是多层重试放大问题。
 
-Agent 重试层：最多3次尝试
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
-    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Agent 重试层：最多3次尝试</p></div><svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
           <div class="d-caption">第1次</div>
 
@@ -588,11 +495,8 @@ Agent 重试层：最多3次尝试
             <div class="d-box d-center" style="background:#d9770615;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">SDK 尝试 3</span></div>
 
         </div>
-      </div></div>
+      </div></div><div class="d-title" style="font-size:1.28em">最多 9 次请求尝试</div><div class="d-caption">前提是各层均触发了允许重试的错误。</div></div>
 ```
-
-最多 9 次请求尝试
-前提是各层均触发了允许重试的错误。
 
 企业系统应该明确重试由哪一层负责，并统一控制请求次数、截止时间和成本预算。
 
@@ -604,22 +508,10 @@ Agent 重试层：最多3次尝试
 
 企业希望使用不同模型完成不同任务：
 
-**客服工单系统**
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-工单分析 Agent
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon" style="font-size:1.5em;">🎧</span><p class="d-p"><strong>客服工单系统</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">工单分析 Agent</p></div><svg viewBox="0 0 320 30" width="100%">
     <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.5em;">◆</span>
           **简单分类**
@@ -637,22 +529,10 @@ Agent 重试层：最多3次尝试
           **敏感工单**
           <div class="d-caption">内部模型</div>
         </div>
-      </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
+      </div></div><svg viewBox="0 0 320 30" width="100%">
     <path d="M53 0 V12 H160 V30 M160 0 V12 M267 0 V12 H160" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
+  </svg><div class="d-box d-center" style="background:#0d948812;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>统一结果与用量统计</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon" style="font-size:1.5em;">👤</span><p class="d-p">人工客服审核</p></div></div>
 ```
-
-**统一结果与用量统计**
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-人工客服审核
 
 这里的模型选择策略可以由企业规则、模型能力、数据敏感等级、成本预算等因素决定。
 
@@ -1264,50 +1144,8 @@ OK
 ## 十五、模型适配器与企业级网关的差距
 
 ```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box" style="background:#2563eb12;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>业务 Agent</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">外部组件</div></div><span style="font-size:.86em;">任务规划、工具调用、业务逻辑</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-box" style="background:#2563eb12;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>Model Client</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">本课基础实现</div></div><span style="font-size:.86em;">统一请求、响应、异常</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-box" style="background:#0d948812;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>模型治理层</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">尚未实现</div></div><span style="font-size:.86em;">路由、权限、额度、限流、重试预算</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-box" style="background:#7c3aed12;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>供应商 Adapter</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">本课基础实现</div></div><span style="font-size:.86em;">协议转换、能力适配、Usage 提取</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-box" style="background:#64748b12;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>模型供应商</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">外部组件</div></div><span style="font-size:.86em;">云端模型、自部署模型</span></div></div>
 ```
-
-任务规划、工具调用、业务逻辑
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
-```
-
-统一请求、响应、异常
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
-```
-
-路由、权限、额度、限流、重试预算
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
-```
-
-协议转换、能力适配、Usage 提取
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
-```
-
-云端模型、自部署模型
 
 | 能力 | 本课实现情况 |
 |---|---|
@@ -1375,17 +1213,10 @@ OK
 
 ## 十八、本课知识总结
 
-LLM SDK 封装
-让 Agent 不依赖具体模型供应商
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
-    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb15;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">LLM SDK 封装</div><div class="d-caption">让 Agent 不依赖具体模型供应商</div></div><svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           **设计原则**
 
@@ -1422,7 +1253,7 @@ LLM SDK 封装
             <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">模型配置</span></div>
 
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 今天最值得记住的一句话：
@@ -1434,25 +1265,7 @@ LLM SDK 封装
 资料检索日期：2026年12月13日。
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://github.com/openai/openai-python" target="_blank" rel="noopener">OpenAI Python SDK 官方文档</a></strong></p><div class="d-caption">SDK 调用方式、客户端配置、超时、重试和异常处理。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://github.com/openai/openai-python/blob/main/src/openai/_exceptions.py" target="_blank" rel="noopener">OpenAI SDK 异常类型源码</a></strong></p><div class="d-caption">异常继承关系与错误分类。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3/library/typing.html" target="_blank" rel="noopener">Python typing</a></strong></p><div class="d-caption">Protocol 与结构化类型系统，延伸阅读。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3/library/dataclasses.html" target="_blank" rel="noopener">Python dataclasses</a></strong></p><div class="d-caption">数据类定义，延伸阅读。</div></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://github.com/openai/openai-python" target="_blank" rel="noopener">OpenAI Python SDK 官方文档</a></strong></p><div class="d-caption">SDK 调用方式、客户端配置、超时、重试和异常处理。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://github.com/openai/openai-python/blob/main/src/openai/_exceptions.py" target="_blank" rel="noopener">OpenAI SDK 异常类型源码</a></strong></p><div class="d-caption">异常继承关系与错误分类。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3/library/typing.html" target="_blank" rel="noopener">Python typing</a></strong></p><div class="d-caption">Protocol 与结构化类型系统，延伸阅读。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3/library/dataclasses.html" target="_blank" rel="noopener">Python dataclasses</a></strong></p><div class="d-caption">数据类定义，延伸阅读。</div></div></div></div>
 ```
 
 本次核对了 OpenAI 官方 SDK 文档及异常类型源码，但未完成具体 SDK 发布版本的安装验证。因此真实模型部分仍需要按实际安装版本进行兼容性测试。

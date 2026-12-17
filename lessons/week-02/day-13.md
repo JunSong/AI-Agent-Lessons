@@ -57,7 +57,7 @@ license: CC-BY-NC-SA-4.0
 ### 2.2 传统软件测试与 AI 评测的区别
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box d-center" style="text-align:center;">
         <strong>传统软件测试</strong>
         <div class="d-box d-center" style="background:var(--d-panel);width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
@@ -95,12 +95,8 @@ license: CC-BY-NC-SA-4.0
           <span style="color:#1e40af;font-size:.86em;font-weight:600;">多维度评价输出质量</span>
         </div>
       </div>
-    </div></div>
+    </div></div><hr class="d-divider"/><div class="d-caption">AI 系统仍然需要传统单元测试，但仅依靠单元测试不足以验证模型的业务表现。</div></div>
 ```
-
----
-
-AI 系统仍然需要传统单元测试，但仅依靠单元测试不足以验证模型的业务表现。
 
 例如，要求模型总结一条故障信息：
 
@@ -146,11 +142,8 @@ AI 系统仍然需要传统单元测试，但仅依靠单元测试不足以验�
 
 但企业评测数据集不能只包含正常情况，还必须覆盖异常、边界和安全场景。
 
-企业评测数据集的组成
-以下为教学示例比例，并非行业统一标准。
-
-```svg
-<svg viewBox="0 0 340 180" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">企业评测数据集的组成</div><div class="d-caption">以下为教学示例比例，并非行业统一标准。</div><svg viewBox="0 0 340 180" width="100%">
 
       <text x="0" y="19" font-size="11" fill="currentColor">正常业务场景</text>
       <rect x="0" y="26" width="295" height="10" rx="4" fill="currentColor" opacity=".07"></rect>
@@ -172,7 +165,7 @@ AI 系统仍然需要传统单元测试，但仅依靠单元测试不足以验�
       <rect x="0" y="158" width="88.5" height="10" rx="4" fill="#dc2626"></rect>
       <text x="338" y="167" text-anchor="end" font-size="11" fill="currentColor">15%</text>
 
-  </svg>
+  </svg></div>
 ```
 
 需要注意的是，评测数据不能全部用于反复优化 Prompt，否则可能出现类似机器学习中过拟合的问题：模型在已知测试题上表现很好，但面对新问题时表现很差。
@@ -289,19 +282,7 @@ $$
 常见的评价方法有三种。
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📄</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>规则评测（Rule-based Evaluation）</strong></p><p class="d-p">通过程序检查 JSON 格式、必填字段、数值范围、禁止操作等。成本低、可重复，适合确定性约束。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🧠</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模型裁判（LLM-as-a-Judge）</strong></p><p class="d-p">使用另一个大模型按照评分标准评价答案的正确性、完整性和相关性。但裁判模型也可能产生偏差和错误。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">👥</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>人工评测（Human Evaluation）</strong></p><p class="d-p">由业务专家或测试人员评价模型输出，适合高风险、复杂语义以及需要校准自动评测标准的场景。</p></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📄</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>规则评测（Rule-based Evaluation）</strong></p><p class="d-p">通过程序检查 JSON 格式、必填字段、数值范围、禁止操作等。成本低、可重复，适合确定性约束。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🧠</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模型裁判（LLM-as-a-Judge）</strong></p><p class="d-p">使用另一个大模型按照评分标准评价答案的正确性、完整性和相关性。但裁判模型也可能产生偏差和错误。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">👥</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>人工评测（Human Evaluation）</strong></p><p class="d-p">由业务专家或测试人员评价模型输出，适合高风险、复杂语义以及需要校准自动评测标准的场景。</p></div></div></div>
 ```
 
 企业系统通常需要将三种方法结合起来，而不是全部交给另一个大模型评分。
@@ -316,26 +297,8 @@ $$
 
 这些都是需要独立评测的问题。
 
-Agent 系统的五层评测
-
 ```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-theme-dark d-bar d-center" style="width:38px;padding:0;margin:0;height:46px;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-theme-dark d-bar d-center" style="width:38px;padding:0;margin:0;height:46px;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-theme-dark d-bar d-center" style="width:38px;padding:0;margin:0;height:46px;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-theme-dark d-bar d-center" style="width:38px;padding:0;margin:0;height:46px;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-theme-dark d-bar d-center" style="width:38px;padding:0;margin:0;height:46px;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent 系统的五层评测</div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-theme-dark d-bar d-center" style="background:#dc2626;width:38px;height:46px;border-radius:6px;text-align:center;"><p class="d-p"><strong>05</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>安全与合规</strong></p><div class="d-caption">权限、隐私、审批、越权操作</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-theme-dark d-bar d-center" style="background:#d97706;width:38px;height:46px;border-radius:6px;text-align:center;"><p class="d-p"><strong>04</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>运行效率</strong></p><div class="d-caption">Token、成本、延迟、重试次数</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-theme-dark d-bar d-center" style="background:#0d9488;width:38px;height:46px;border-radius:6px;text-align:center;"><p class="d-p"><strong>03</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>业务任务结果</strong></p><div class="d-caption">任务成功率、数据正确性</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-theme-dark d-bar d-center" style="background:#2563eb;width:38px;height:46px;border-radius:6px;text-align:center;"><p class="d-p"><strong>02</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>工具执行过程</strong></p><div class="d-caption">工具选择、参数、调用结果</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-theme-dark d-bar d-center" style="background:#64748b;width:38px;height:46px;border-radius:6px;text-align:center;"><p class="d-p"><strong>01</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模型输出质量</strong></p><div class="d-caption">准确性、结构、相关性</div></div></div></div>
 ```
 
 这五层是本课程采用的工程评价框架，不是某个统一的行业标准。后续第十周会进一步实现完整的 Agent 评测流水线。
@@ -346,23 +309,11 @@ Agent 系统的五层评测
 
 我们希望 AI 自动完成初步分类和紧急程度识别。
 
-员工提交 IT 工单
-
-AI 工单分类模型
-
-分类结果与紧急程度
-
-规则与权限校验
-
-```svg
-<svg viewBox="0 0 300 35" height="35px" width="100%">
+```widget
+<div class="d-box d-border d-center" style="border-radius:12px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="width:190px;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.25em;">📄</span><p class="d-p">员工提交 IT 工单</p></div><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-box d-theme-dark d-center" style="background:#2563eb;width:190px;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">AI 工单分类模型</p></div><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-box d-border d-center" style="width:190px;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">分类结果与紧急程度</p></div><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-box d-border d-center" style="background:var(--d-panel);width:190px;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">规则与权限校验</p></div><svg viewBox="0 0 300 35" height="35px" width="100%">
     <path d="M150 0 V14 H70 V33 M150 14 H230 V33" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"></path>
     <path d="M66 27 L70 34 L74 27 M226 27 L230 34 L234 27" fill="none" stroke="currentColor" stroke-opacity=".5"></path>
-  </svg>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:#dcfce7;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span style="color:#166534;font-weight:600;">正常工单</span>
         <div class="d-caption">自动分配建议</div>
@@ -372,7 +323,7 @@ AI 工单分类模型
         <span style="color:#92400e;font-weight:600;">高风险工单</span>
         <div class="d-caption">人工确认</div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 本案例中，AI 负责理解文本、生成分类结果和提供紧急程度建议，但不负责直接修改账号权限、执行生产环境命令或绕过人工审批。
@@ -749,20 +700,10 @@ python3 evaluate.py
 
 今天的程序已经将模型预测和评测逻辑分离：
 
-dataset.json
-
-evaluate.py
-
-predict(text) → dict
-
-```svg
-<svg viewBox="0 0 300 32" height="32px">
-    <path d="M150 0 V12 H72 V30 M150 12 H228 V30" fill="none" stroke="currentColor" stroke-opacity=".5"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="width:220px;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">dataset.json</p></div><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-box d-theme-dark d-center" style="background:#2563eb;width:220px;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">evaluate.py</p></div><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-box d-border d-center" style="width:220px;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">predict(text) → dict</p></div><svg viewBox="0 0 300 32" height="32px">
+    <path d="M150 0 V12 H72 V30 M150 12 H228 V30" fill="none" stroke="currentColor" stroke-opacity=".5"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-box d-center" style="background:var(--d-code-bg);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
         Mock Model
         <div class="d-caption">无需密钥</div>
@@ -772,7 +713,7 @@ predict(text) → dict
         LLM API
         <div class="d-caption">需要密钥</div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 将来只需要替换 `predict()` 的实现，就可以使用相同的评测集比较不同模型、不同 Prompt 以及不同模型参数。
@@ -783,26 +724,12 @@ predict(text) → dict
 
 作为软件开发者，你应该对持续集成比较熟悉。AI 应用也可以使用类似的机制。
 
-修改 Prompt / 模型 / 代码
-
-提交代码
-
-执行固定评测数据集
-
-生成评测报告
-
-检查质量与安全门槛
-
-```svg
-<svg viewBox="0 0 300 34" height="34px">
+```widget
+<div class="d-box d-border d-center" style="border-radius:12px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="background:var(--d-panel);width:230px;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">修改 Prompt / 模型 / 代码</p></div><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-box d-border d-center" style="background:var(--d-panel);width:230px;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">提交代码</p></div><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-box d-theme-dark d-border d-center" style="background:#2563eb;width:230px;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">执行固定评测数据集</p></div><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-box d-border d-center" style="background:var(--d-panel);width:230px;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">生成评测报告</p></div><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-box d-theme-dark d-border d-center" style="background:#64748b;width:230px;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">检查质量与安全门槛</p></div><svg viewBox="0 0 300 34" height="34px">
     <path d="M150 0 V14 H70 V32 M150 14 H230 V32" fill="none" stroke="currentColor" stroke-opacity=".5"></path>
     <text x="94" y="10" font-size="10" fill="#16a34a">通过</text>
     <text x="192" y="10" font-size="10" fill="#dc2626">失败</text>
-  </svg>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-box d-center" style="background:#dcfce7;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon" style="color:#16a34a;">✅</span>
         允许进入下一阶段
@@ -812,7 +739,7 @@ predict(text) → dict
         <span class="d-icon" style="color:#dc2626;">❌</span>
         阻止发布并修复
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 最简单的质量门禁可以这样实现：

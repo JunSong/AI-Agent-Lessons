@@ -691,43 +691,7 @@ def run_agent(
 ### 7.6 逐段理解这段代码
 
 ```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;">01</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>读取状态并请求决策</strong></p><span style="color:var(--d-t2);font-size:.86em;">将当前状态的副本交给 policy，避免决策模块直接修改原始状态。</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;">02</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>检查是否结束</strong></p><span style="color:var(--d-t2);font-size:.86em;">允许模型提出结束任务的建议。</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;">03</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>验证行动与权限</strong></p><span style="color:var(--d-t2);font-size:.86em;">拒绝非法行动类型及未注册工具。</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;">04</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>检查剩余预算</strong></p><span style="color:var(--d-t2);font-size:.86em;">即使模型要求继续执行，也不能突破工具调用上限。</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;">05</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>执行工具</strong></p><span style="color:var(--d-t2);font-size:.86em;">由 Runtime 调用注册函数，并捕获执行异常。</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;">06</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>更新状态</strong></p><span style="color:var(--d-t2);font-size:.86em;">将工具结果保存为下一轮决策的输入。</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;">07</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>进入下一轮或终止</strong></p><span style="color:var(--d-t2);font-size:.86em;">达到最大决策轮数后强制结束。</span></div></div></div>
 ```
 
 这里有一个值得注意的设计：即使工具预算已经耗尽，我们仍然允许模型在剩余决策轮数内提出 `finish` 行动，但不允许再调用工具。
@@ -1011,49 +975,9 @@ Agent Loop 是更广泛的运行机制，可以支持不同的决策策略。
 
 今天的实现只是最小可运行教学版本，距离企业生产系统还有不少差距。
 
-Agent Runtime 能力建设路线
-
 ```widget
-<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent Runtime 能力建设路线</div><div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>基础控制循环</strong></p><div class="d-caption">本课代码覆盖</div></div></div><div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>工具白名单与调用预算</strong></p><div class="d-caption">本课代码覆盖</div></div></div><div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>基础状态与 Trace</strong></p><div class="d-caption">本课代码覆盖</div></div></div><div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>完整状态机</strong></p><div class="d-caption">第18课</div></div></div><div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>工具参数 Schema 校验</strong></p><div class="d-caption">第19课</div></div></div><div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>失败重试与终止策略</strong></p><div class="d-caption">第20课</div></div></div><div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>状态持久化与任务恢复</strong></p><div class="d-caption">后续课程</div></div></div><div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>身份认证与租户隔离</strong></p><div class="d-caption">第8周</div></div></div><div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>安全沙箱与攻击防御</strong></p><div class="d-caption">第9周</div></div></div><div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>评测与生产部署</strong></p><div class="d-caption">第10—12周</div></div></div><div class="d-caption">覆盖表示本课示例涉及该能力，不代表已通过生产级验收。</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-覆盖表示本课示例涉及该能力，不代表已通过生产级验收。
 
 当前版本尤其缺少真实工具超时、任务取消、细粒度权限、持久化、模型 Token 预算、结果 Schema 校验以及人工审批机制。
 

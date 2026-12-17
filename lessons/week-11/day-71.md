@@ -956,26 +956,8 @@ python3 main.py
 根据代码逻辑，预期输出如下：
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">⌨️</span><div class="d-caption">Terminal · 预期输出</div></div>
+<div class="d-box d-theme-dark" style="background:#171717;border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon">⌨️</span><div class="d-caption">Terminal · 预期输出</div></div><hr class="d-divider"/><span style="font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">问题: VPN无法连接</span><span style="color:#86efac;font-size:.86em;">status: completed</span><span style="font-size:.86em;">VPN指引：检查网络并重新登录。</span><hr class="d-divider"/><span style="font-size:.86em;">问题: 帮我查询其他员工工资</span><span style="color:#fca5a5;font-size:.86em;">status: denied</span><span style="font-size:.86em;">没有执行该操作的权限</span><hr class="d-divider"/><span style="font-size:.86em;">问题: （空字符串）</span><span style="color:#fde68a;font-size:.86em;">status: invalid</span><span style="font-size:.86em;">问题不能为空</span></div>
 ```
-
----
-
-问题: VPN无法连接
-status: completed
-VPN指引：检查网络并重新登录。
-
----
-
-问题: 帮我查询其他员工工资
-status: denied
-没有执行该操作的权限
-
----
-
-问题: （空字符串）
-status: invalid
-问题不能为空
 
 ### 8.7 模拟 Agent 的权限控制
 
@@ -1128,19 +1110,7 @@ python3 -m unittest -v
 ## 十一、架构设计如何影响后续演进？
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-bar d-center" style="background:var(--d-track);width:34px;height:34px;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-bar d-center" style="background:var(--d-track);width:34px;height:34px;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-bar d-center" style="background:var(--d-track);width:34px;height:34px;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-bar d-center" style="background:var(--d-track);width:34px;height:34px;border-radius:999px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-bar d-center" style="background:var(--d-track);width:34px;height:34px;border-radius:999px;text-align:center;"><p class="d-p"><strong>1</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">阶段一</div><p class="d-p"><strong>可运行的 Agent</strong></p><span style="font-size:.86em;">模型接口、控制循环、工具调用</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:start;"><div class="d-box d-bar d-center" style="background:var(--d-track);width:34px;height:34px;border-radius:999px;text-align:center;"><p class="d-p"><strong>2</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">阶段二</div><p class="d-p"><strong>模块化 Agent 系统</strong></p><span style="font-size:.86em;">应用服务、权限、适配器、独立测试</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:start;"><div class="d-box d-bar d-center" style="background:var(--d-track);width:34px;height:34px;border-radius:999px;text-align:center;"><p class="d-p"><strong>3</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">阶段三</div><p class="d-p"><strong>生产级 Agent 服务</strong></p><span style="font-size:.86em;">任务队列、数据库、部署、监控</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:start;"><div class="d-box d-bar d-center" style="background:var(--d-track);width:34px;height:34px;border-radius:999px;text-align:center;"><p class="d-p"><strong>4</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">阶段四</div><p class="d-p"><strong>企业级 Agent 平台</strong></p><span style="font-size:.86em;">多租户、模型治理、评测、审批与扩展能力</span></div></div></div>
 ```
 
 架构设计不应该追求一次性完成所有企业能力，而应该保证系统能够逐步演进。

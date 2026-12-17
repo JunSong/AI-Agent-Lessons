@@ -91,30 +91,8 @@ Agent 则引入了大语言模型。模型可能误解指令、编造事实、�
 ## 三、企业 Agent 的六层验收体系
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">L6</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>生产运行验收</strong></p><div class="d-caption">容量、监控、告警、回滚、故障恢复</div></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">L5</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>业务价值验收</strong></p><div class="d-caption">任务成功率、人工节省时间、ROI</div></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">L4</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>安全与权限验收</strong></p><div class="d-caption">租户隔离、注入防护、最小权限</div></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">L3</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent 行为验收</strong></p><div class="d-caption">任务规划、工具选择、重试、终止</div></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">L2</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模型质量验收</strong></p><div class="d-caption">事实正确性、相关性、结构化输出</div></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">L1</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>基础软件验收</strong></p><div class="d-caption">单元测试、接口测试、数据库测试</div></div></div></div><div class="d-caption">图2：本课程采用的企业 Agent 六层验收模型。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-图2：本课程采用的企业 Agent 六层验收模型。
 
 这六层是本课程提出的工程实践框架，并非某个行业组织发布的正式标准。
 

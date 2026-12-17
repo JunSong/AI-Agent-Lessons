@@ -156,36 +156,8 @@ Prefill 阶段能够对已知输入进行较高程度的并行处理，而传统
 普通聊天应用可能只需要调用一次模型，但 Agent 通常需要多次调用。
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>用户提出任务</strong></p><div class="d-caption">查询上个月的销售异常</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>LLM：分析任务</strong></p><div class="d-caption">输入 2,000 / 输出 200 Token</div></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">¥0.0056</span></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>工具：查询数据库</strong></p><div class="d-caption">执行只读 SQL</div></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">¥0.0020</span></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>LLM：分析查询结果</strong></p><div class="d-caption">输入 6,000 / 输出 500 Token</div></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">¥0.0160</span></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>工具：查询历史报表</strong></p><div class="d-caption">读取业务数据</div></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">¥0.0020</span></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>LLM：生成最终报告</strong></p><div class="d-caption">输入 9,000 / 输出 1,000 Token</div></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">¥0.0260</span></div><hr class="d-divider"/><div class="d-row" style=""><span style="font-weight:600;">单任务直接调用成本</span><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">¥0.0516</div></div><div class="d-caption">使用前述教学价格及假设工具费用计算。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style=""><span style="font-weight:600;">单任务直接调用成本</span><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">¥0.0516</div></div>
-```
-
-使用前述教学价格及假设工具费用计算。
 
 注意第二次、第三次模型调用的输入越来越长。
 

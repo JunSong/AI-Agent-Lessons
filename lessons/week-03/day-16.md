@@ -131,7 +131,7 @@ AI Workflow：紫色节点使用大模型，但整体执行顺序仍由程序控
 这是本节课最重要的知识点。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box d-center" style="text-align:center;">
         <strong>Workflow</strong>
         <svg viewBox="0 0 160 250" width="100%">
@@ -190,12 +190,8 @@ AI Workflow：紫色节点使用大模型，但整体执行顺序仍由程序控
         </svg>
         <div class="d-caption">模型参与决定下一步执行什么。</div>
       </div>
-    </div></div>
+    </div></div><hr class="d-divider"/><div class="d-caption">两者均由宿主程序执行工具并实施安全控制。区别主要在于执行路径的决策权如何分配。</div></div>
 ```
-
----
-
-两者均由宿主程序执行工具并实施安全控制。区别主要在于执行路径的决策权如何分配。
 
 从代码角度看，传统工作流通常是这样的：
 
@@ -845,10 +841,8 @@ python3 -m unittest -v
 
 ## 十、本课知识总结
 
-Workflow、LLM 与 Agent 的职责分工
-
-```svg
-<svg viewBox="0 0 340 230" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Workflow、LLM 与 Agent 的职责分工</div><svg viewBox="0 0 340 230" width="100%">
     <rect x="5" y="5" width="330" height="220" rx="12" fill="#64748b" fill-opacity=".04" stroke="#64748b" stroke-opacity=".5"></rect>
     <text x="170" y="25" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">企业 AI 系统</text>
 
@@ -869,7 +863,7 @@ Workflow、LLM 与 Agent 的职责分工
 
     <rect x="17" y="185" width="306" height="28" rx="6" fill="#d97706" fill-opacity=".13" stroke="#d97706" stroke-opacity=".5"></rect>
     <text x="170" y="203" text-anchor="middle" fill="currentColor" font-size="11">共同约束：权限 · 安全 · 审计 · 评测 · 成本</text>
-  </svg>
+  </svg></div>
 ```
 
 真正成熟的企业 AI 系统，不是让 Agent 接管所有业务，而是合理分配确定性程序与概率性模型的职责。

@@ -113,75 +113,9 @@ license: CC-BY-NC-SA-4.0
 
 ## 三、输出校验的六个层次
 
-**LLM 原始输出**
-不可信数据
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>LLM 原始输出</strong></p><div class="d-caption">不可信数据</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="color:#64748b;font-weight:600;">01</span><p class="d-p"><strong>语法校验</strong></p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div><div class="d-caption">能否被正确解析？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="color:#2563eb;font-weight:600;">02</span><p class="d-p"><strong>Schema 校验</strong></p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div><div class="d-caption">字段、类型、枚举是否符合约定？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="color:#7c3aed;font-weight:600;">03</span><p class="d-p"><strong>业务规则校验</strong></p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div><div class="d-caption">是否符合企业制度和业务约束？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="color:#0891b2;font-weight:600;">04</span><p class="d-p"><strong>事实与语义校验</strong></p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div><div class="d-caption">内容是否有可信数据支撑？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="color:#d97706;font-weight:600;">05</span><p class="d-p"><strong>安全与权限校验</strong></p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div><div class="d-caption">是否泄露数据或提出越权操作？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="color:#16a34a;font-weight:600;">06</span><p class="d-p"><strong>人工审批</strong></p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div><div class="d-caption">高风险操作是否得到明确授权？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>允许进入后续业务流程</strong></p><div class="d-caption">实际执行时仍需重新检查必要条件</div></div></div>
 ```
-
-```widget
-<div class="d-row" style=""><span style="font-weight:600;"></span><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
-```
-
-能否被正确解析？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-weight:600;"></span><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
-```
-
-字段、类型、枚举是否符合约定？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-weight:600;"></span><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
-```
-
-是否符合企业制度和业务约束？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-weight:600;"></span><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
-```
-
-内容是否有可信数据支撑？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-weight:600;"></span><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
-```
-
-是否泄露数据或提出越权操作？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-weight:600;"></span><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">🛡️</span></div>
-```
-
-高风险操作是否得到明确授权？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**允许进入后续业务流程**
-实际执行时仍需重新检查必要条件
 
 上述六层是教学上的逻辑划分，并不意味着每个企业系统都必须部署六个独立服务。部分校验可以合并或并行执行。
 
@@ -308,7 +242,7 @@ if amount > 1000:
 两个数字都是合法整数，也都低于1000元，但是900元并不是真实申请金额。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-caption">可信业务系统</div>
       <div class="d-title" style="font-size:1.55em">¥800</div>
       <div class="d-caption">原始报销金额</div>
@@ -316,13 +250,7 @@ if amount > 1000:
       <div class="d-caption">模型生成结果</div>
       <div class="d-title" style="font-size:1.55em">¥900</div>
       <div class="d-caption">格式正确，但事实错误</div>
-    </div></div>
-```
-
----
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="font-size:1.5em;color:#dc2626;">❌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>事实校验失败</strong></p><div class="d-caption">模型生成金额与可信业务记录不一致。</div></div></div>
+    </div></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="font-size:1.5em;color:#dc2626;">❌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>事实校验失败</strong></p><div class="d-caption">模型生成金额与可信业务记录不一致。</div></div></div></div>
 ```
 
 事实校验通常需要依赖外部可信数据，例如数据库记录、业务 API、经过授权的知识库文档或者原始申请材料。
@@ -1095,33 +1023,9 @@ LLM-as-a-Judge 指使用另一个模型对原模型的输出进行评价。
 
 ## 十三、每日作业
 
-```widget
-<div class="d-box d-card" style=""><div class="d-row" style=""><p class="d-p"><strong>本课作业清单</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">0 / 6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **必做：运行输出校验器**
+**本课作业清单**
 
-      <div class="d-caption">验证正常报销申请能够生成通过校验的审批建议。</div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **必做：运行10项测试**
-
-      <div class="d-caption">记录实际测试结果，并解释每项测试防御的问题。</div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **必做：增加4项边界测试**
-
-      <div class="d-caption">测试负数金额、缺少字段、NaN 和超大输出。</div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **必做：设计错误处理策略**
-
-      <div class="d-caption">区分可重试错误、不可重试错误和人工复核错误。</div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **选做：实现有界重试机制**
-
-      <div class="d-caption">使用 Mock 模型模拟首次失败、第二次成功及持续失败。</div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **选做：接入 SQLite**
-
-      <div class="d-caption">从可信数据库读取报销记录，并增加记录版本校验。</div>
-    </span></label></div>
-```
+/ 6
 
 ### 作业验收标准
 

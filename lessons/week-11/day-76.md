@@ -181,11 +181,8 @@ agent_queue_depth = 32
 | Trace | 一次完整任务的调用链 |
 | Span | 调用链中的一个独立操作 |
 
-Agent Trace 瀑布图
-Trace ID: trace-001 · 总耗时 6.0s
-
-```svg
-<svg viewBox="0 0 340 205" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent Trace 瀑布图</div><div class="d-caption">Trace ID: trace-001 · 总耗时 6.0s</div><svg viewBox="0 0 340 205" width="100%">
 
       <line x1="118" y1="20" x2="118" y2="185" stroke="currentColor" stroke-opacity=".1"></line>
       <text x="118" y="12" font-size="9" text-anchor="middle" fill="currentColor">0s</text>
@@ -231,10 +228,8 @@ Trace ID: trace-001 · 总耗时 6.0s
       <text x="15" y="166" font-size="10" fill="currentColor">Validate</text>
       <rect x="311.8" y="154" width="10.2" height="17" rx="3" fill="#059669"></rect>
 
-  </svg>
+  </svg><div class="d-caption">DB.select 是 Tool.query 的子 Span，其耗时已经包含在父 Span 中，不能重复累加。</div></div>
 ```
-
-DB.select 是 Tool.query 的子 Span，其耗时已经包含在父 Span 中，不能重复累加。
 
 未来开发多 Agent、异步 Worker 和分布式工具服务时，Trace Context 的跨服务传播会变得尤其重要。
 

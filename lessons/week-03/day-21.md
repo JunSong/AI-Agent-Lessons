@@ -50,17 +50,10 @@ license: CC-BY-NC-SA-4.0
 
 正确的做法是将复杂任务拆解成多个可以执行、可以验证的子任务。
 
-复杂任务
-分析客户投诉并提出建议
-
-```svg
-<svg viewBox="0 0 320 35" width="100%">
-    <path d="M160 0 V15 H40 V35 M160 15 H120 V35 M160 15 H200 V35 M160 15 H280 V35" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb15;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">复杂任务</div><p class="d-p">分析客户投诉并提出建议</p></div><svg viewBox="0 0 320 35" width="100%">
+    <path d="M160 0 V15 H40 V35 M160 15 H120 V35 M160 15 H200 V35 M160 15 H280 V35" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.5em;">🗄️</span>
           <span style="font-size:.86em;font-weight:600;">获取工单</span>
@@ -80,10 +73,8 @@ license: CC-BY-NC-SA-4.0
           <span class="d-icon" style="font-size:1.5em;">📄</span>
           <span style="font-size:.86em;font-weight:600;">生成报告</span>
         </div>
-      </div></div>
+      </div></div><div class="d-caption">将抽象的业务目标转换为可执行的子任务</div></div>
 ```
-
-将抽象的业务目标转换为可执行的子任务
 
 任务分解（Task Decomposition）的本质，是把无法直接完成的复杂目标，转换为一组具有明确输入、输出和完成条件的子任务。
 
@@ -189,18 +180,8 @@ license: CC-BY-NC-SA-4.0
 
 ## 四、Agent 的三种规划方式
 
-**方式一：Plan-and-Execute（先规划，再执行）**
-
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">制定计划</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行任务</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">最终结果</span></div></div>
-```
-
-适合目标明确、任务之间存在清晰依赖关系的场景。计划容易审查，但可能无法适应执行过程中出现的新情况。
-
-**方式二：ReAct 风格的迭代执行**
-
-```svg
-<svg viewBox="0 0 320 105" width="100%">
+<div class="d-box" style=""><div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>方式一：Plan-and-Execute（先规划，再执行）</strong></p><div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">制定计划</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行任务</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">最终结果</span></div></div><p class="d-p">适合目标明确、任务之间存在清晰依赖关系的场景。计划容易审查，但可能无法适应执行过程中出现的新情况。</p></div><div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>方式二：ReAct 风格的迭代执行</strong></p><svg viewBox="0 0 320 105" width="100%">
 
         <rect x="5" y="8" width="90" height="36" rx="6" fill="#2563eb12" stroke="#648bc8"></rect>
         <text x="50" y="30" text-anchor="middle" font-size="13" fill="currentColor">决策</text>
@@ -214,18 +195,8 @@ license: CC-BY-NC-SA-4.0
       <path d="M95 26 H115 M205 26 H225 M270 44 V75 H50 V44" stroke="currentColor" fill="none"></path>
       <path d="M109 22 L115 26 L109 30 M219 22 L225 26 L219 30 M46 50 L50 44 L54 50" stroke="currentColor" fill="none"></path>
       <text x="160" y="91" font-size="11" text-anchor="middle" fill="currentColor">根据观察结果继续决策</text>
-    </svg>
+    </svg><p class="d-p">适合探索性任务，例如故障排查、资料研究。灵活性更高，但模型调用次数和执行路径更难预测。</p></div><div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>方式三：Plan-and-Replan（规划与动态调整）</strong></p><div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">初始计划</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行反馈</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">调整计划</span></div></div><p class="d-p">结合整体规划与局部调整能力，适合较复杂的企业任务，但需要更严格的状态管理和预算控制。</p></div></div>
 ```
-
-适合探索性任务，例如故障排查、资料研究。灵活性更高，但模型调用次数和执行路径更难预测。
-
-**方式三：Plan-and-Replan（规划与动态调整）**
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">初始计划</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行反馈</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">调整计划</span></div></div>
-```
-
-结合整体规划与局部调整能力，适合较复杂的企业任务，但需要更严格的状态管理和预算控制。
 
 今天采用第一种方式，先实现可控的计划执行器。动态重新规划留作扩展练习。
 
@@ -285,33 +256,8 @@ Agent 需要自动完成统计与风险识别。
 
 ## 六、系统技术架构
 
-Task Agent Runtime v0.1
-
-**用户任务 / CLI**
-输入业务目标
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**Planner 规划器**
-Mock Planner / 可替换的 LLM Planner
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**Plan Validator**
-任务ID · 工具白名单 · 依赖关系 · DAG校验
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-Executor 执行器
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Task Agent Runtime v0.1</div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>用户任务 / CLI</strong></p><div class="d-caption">输入业务目标</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="background:#2563eb12;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Planner 规划器</strong></p><div class="d-caption">Mock Planner / 可替换的 LLM Planner</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Plan Validator</strong></p><div class="d-caption">任务ID · 工具白名单 · 依赖关系 · DAG校验</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="background:#0d948810;border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Executor 执行器</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">依赖调度</span></div>
         </div><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">状态转换</span></div>
@@ -319,15 +265,7 @@ Executor 执行器
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">有限重试</span></div>
         </div><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行预算</span></div>
-        </div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        </div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon">🔧</span>
         <strong>Tool Registry</strong>
@@ -339,13 +277,7 @@ Executor 执行器
         <strong>State Store</strong>
         <div class="d-caption">SQLite 状态持久化</div>
       </div>
-    </div></div>
-```
-
----
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+    </div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">工单查询工具</span></div>
       </div><div class="d-grid-item">
         <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">分类统计工具</span></div>
@@ -353,10 +285,8 @@ Executor 执行器
         <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">风险识别工具</span></div>
       </div><div class="d-grid-item">
         <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">报告生成工具</span></div>
-      </div></div>
+      </div></div><div class="d-caption">规划与执行分离，所有工具调用经过可信程序控制。</div></div>
 ```
-
-规划与执行分离，所有工具调用经过可信程序控制。
 
 ### 核心组件职责
 
@@ -1020,7 +950,7 @@ OK
 从架构上看，接入真实模型时，我们只需要替换 Planner。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon">🧪</span>
         <strong>Mock Planner</strong>
@@ -1032,30 +962,10 @@ OK
         <strong>LLM Planner</strong>
         <div class="d-caption">动态生成计划</div>
       </div>
-    </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 38" width="100%">
+    </div></div><svg viewBox="0 0 320 38" width="100%">
     <path d="M80 0 V15 H160 V38 M240 0 V15 H160" stroke="currentColor" fill="none" opacity=".5"></path>
-  </svg>
+  </svg><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>统一任务计划结构</strong></p><div class="d-caption">list[Task]</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Plan Validator</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-center" style="background:#0d948810;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>同一个 Executor</strong></p><div class="d-caption">不因模型更换而改变安全控制</div></div></div>
 ```
-
-**统一任务计划结构**
-list[Task]
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-Plan Validator
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**同一个 Executor**
-不因模型更换而改变安全控制
 
 真实模型规划器的伪代码如下：
 
@@ -1120,17 +1030,10 @@ class LLMPlanner:
 
 ## 十三、第三周知识体系总结
 
-Agent 核心原理
-W3 · Day15—Day21
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
-    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent 核心原理</div><div class="d-caption">W3 · Day15—Day21</div></div><svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           **认知基础**
 
@@ -1161,7 +1064,7 @@ W3 · Day15—Day21
             <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">任务分解</span></div>
 
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 经过第三周，你应该能够从软件架构的角度理解 Agent，而不只是把它看作一个能够聊天的大模型。

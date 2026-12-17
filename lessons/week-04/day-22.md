@@ -41,17 +41,10 @@ license: CC-BY-NC-SA-4.0
 
 ## 二、第四周知识地图
 
-Agent 工程开发
-从原理验证走向可调用的服务
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
-    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent 工程开发</div><div class="d-caption">从原理验证走向可调用的服务</div></div><svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           **服务基础**
 
@@ -102,17 +95,8 @@ Agent 工程开发
             </div>
 
         </div>
-      </div></div>
+      </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-center" style="background:#0d948812;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>第28课综合项目</strong><br/>个人 Agent API 服务</p></div><div class="d-caption">蓝色区域为本节课学习内容</div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**第28课综合项目**
-个人 Agent API 服务
-
-蓝色区域为本节课学习内容
 
 第四周的重点不再是单独学习某个 AI 概念，而是学习如何将这些概念组织成一个真正的软件工程。
 
@@ -130,18 +114,8 @@ python main.py
 
 这种方式适合开发者调试，但不适合多个业务系统集成。
 
-传统 CLI 使用方式
-
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon">👤</span><p class="d-p"><strong>开发人员</strong></p></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon">⌨️</span><p class="d-p"><strong>命令行</strong></p></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:#2563eb12;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon">🤖</span><p class="d-p"><strong>Agent</strong></p></div></div>
-```
-
----
-
-Agent 服务化之后
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">传统 CLI 使用方式</div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon">👤</span><p class="d-p"><strong>开发人员</strong></p></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon">⌨️</span><p class="d-p"><strong>命令行</strong></p></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:#2563eb12;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon">🤖</span><p class="d-p"><strong>Agent</strong></p></div></div><hr class="d-divider"/><div class="d-title" style="font-size:1.14em">Agent 服务化之后</div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.5em;">🎧</span>
           <span style="font-size:.86em;">客服系统</span>
@@ -156,24 +130,10 @@ Agent 服务化之后
           <span class="d-icon" style="font-size:1.5em;">🖥️</span>
           <span style="font-size:.86em;">管理平台</span>
         </div>
-      </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 40" width="100%">
+      </div></div><svg viewBox="0 0 320 40" width="100%">
     <path d="M53 0 V15 H160 V40 M160 0 V15 M267 0 V15 H160" stroke="currentColor" opacity=".6" fill="none"></path>
-  </svg>
+  </svg><div class="d-box d-center" style="background:#2563eb15;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent HTTP API</strong></p><div class="d-caption">统一调用入口</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-center" style="background:#0d948815;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent Runtime</strong></p><div class="d-caption">模型 · 规划 · 工具 · 状态 · 执行控制</div></div></div>
 ```
-
-**Agent HTTP API**
-统一调用入口
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**Agent Runtime**
-模型 · 规划 · 工具 · 状态 · 执行控制
 
 服务化之后，其他业务系统不需要知道 Agent 内部如何调用大模型、如何规划任务、如何执行工具。
 
@@ -232,27 +192,10 @@ Agent 返回结构化结果，调用方再根据结果完成自己的业务逻�
 
 如果所有依赖都安装到同一个 Python 环境中，两个项目就可能发生版本冲突。
 
-没有虚拟环境
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">项目 A<div class="d-caption">SDK 1.x</div></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">项目 B<div class="d-caption">SDK 2.x</div></div></div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">没有虚拟环境</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">项目 A<div class="d-caption">SDK 1.x</div></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">项目 B<div class="d-caption">SDK 2.x</div></div></div></div><svg viewBox="0 0 320 30" width="100%">
     <path d="M80 0 V12 H160 V30 M240 0 V12 H160" stroke="#dc2626" fill="none"></path>
-  </svg>
-```
-
-**共享 Python 依赖环境**
-可能发生依赖版本冲突
-
----
-
-使用虚拟环境
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+  </svg><div class="d-box d-center" style="background:#dc262610;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>共享 Python 依赖环境</strong></p><span style="color:#dc2626;font-size:.86em;">可能发生依赖版本冲突</span></div><hr class="d-divider"/><div class="d-title" style="font-size:1.14em">使用虚拟环境</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
           **项目 A**
           <span class="d-icon" style="color:var(--d-t2);">↓</span>
@@ -272,10 +215,8 @@ Agent 返回结构化结果，调用方再根据结果完成自己的业务逻�
             <div class="d-caption">独立依赖目录</div>
           </div>
         </div>
-      </div></div>
+      </div></div><div class="d-caption">项目之间的 Python 包依赖相互隔离</div></div>
 ```
-
-项目之间的 Python 包依赖相互隔离
 
 虚拟环境主要解决 Python 包的隔离问题。
 
@@ -333,24 +274,8 @@ Agent 项目通常依赖模型 SDK、Web 框架、数据库驱动和各种工具
 
 实际上，它们承担不同的职责。
 
-**HTTP Client**
-浏览器 / curl / 企业业务系统
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-**Uvicorn**
-ASGI Server · 接收网络请求与发送响应
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span><div class="d-caption">ASGI 接口</div></div>
-```
-
-FastAPI
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon" style="font-size:1.5em;">🖥️</span><p class="d-p"><strong>HTTP Client</strong></p><div class="d-caption">浏览器 / curl / 企业业务系统</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-box d-center" style="background:#2563eb12;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Uvicorn</strong></p><div class="d-caption">ASGI Server · 接收网络请求与发送响应</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span><div class="d-caption">ASGI 接口</div></div><div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">FastAPI</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-center" style="background:#0d948812;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <strong>Starlette</strong>
           <div class="d-caption">Web 基础能力</div>
@@ -362,19 +287,8 @@ FastAPI
           <div class="d-caption">数据模型</div>
           <div class="d-caption">类型与数据校验</div>
         </div>
-      </div></div>
+      </div></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">API 路由与业务入口</p></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-box d-center" style="background:#d9770612;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent Service</strong></p><div class="d-caption">Planner / Executor / Model / Tools</div></div><div class="d-caption">FastAPI 技术栈分层关系示意图</div></div>
 ```
-
-API 路由与业务入口
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-**Agent Service**
-Planner / Executor / Model / Tools
-
-FastAPI 技术栈分层关系示意图
 
 FastAPI 基于 Starlette 提供 Web 能力，并利用 Pydantic 实现数据模型和校验；Uvicorn 则可以作为运行 FastAPI 应用的 ASGI 服务器。
 
@@ -501,13 +415,7 @@ Agent API 请求生命周期（简化时序图）
 点击按钮之后，后台系统调用 Agent API，获取工单统计与风险识别结果。
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">📊</span><p class="d-p"><strong>客服管理后台（模拟）</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">工单分析</div></div>
-```
-
----
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">📊</span><p class="d-p"><strong>客服管理后台（模拟）</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">工单分析</div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-caption">工单总数</div>
       <div class="d-title" style="font-size:1.55em">6</div>
     </div><div class="d-grid-item">
@@ -516,18 +424,8 @@ Agent API 请求生命周期（简化时序图）
     </div><div class="d-grid-item">
       <div class="d-caption">风险占比</div>
       <div class="d-title" style="font-size:1.55em">33.3%</div>
-    </div></div>
+    </div></div><div class="d-chart"><svg viewBox="0 0 560 280" preserveAspectRatio="xMidYMid meet" role="img"><line x1="54" y1="228.0" x2="544" y2="228.0" stroke="currentColor" stroke-opacity=".13" stroke-width="1"/><text x="46" y="232.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">0 条</text><line x1="54" y1="175.0" x2="544" y2="175.0" stroke="currentColor" stroke-opacity=".13" stroke-width="1"/><text x="46" y="179.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">1 条</text><line x1="54" y1="122.0" x2="544" y2="122.0" stroke="currentColor" stroke-opacity=".13" stroke-width="1"/><text x="46" y="126.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">2 条</text><line x1="54" y1="69.0" x2="544" y2="69.0" stroke="currentColor" stroke-opacity=".13" stroke-width="1"/><text x="46" y="73.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">3 条</text><line x1="54" y1="16.0" x2="544" y2="16.0" stroke="currentColor" stroke-opacity=".13" stroke-width="1"/><text x="46" y="20.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">4 条</text><text x="135.7" y="246" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".7">物流</text><text x="299.0" y="246" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".7">退款</text><text x="462.3" y="246" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".7">商品质量</text><rect x="76.9" y="69.0" width="115.6" height="159.0" rx="3" fill="#6ea8fe" fill-opacity=".9"/><text x="134.7" y="64.0" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">3 条</text><rect x="240.2" y="122.0" width="115.6" height="106.0" rx="3" fill="#6ea8fe" fill-opacity=".9"/><text x="298.0" y="117.0" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">2 条</text><rect x="403.5" y="175.0" width="115.6" height="53.0" rx="3" fill="#6ea8fe" fill-opacity=".9"/><text x="461.3" y="170.0" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">1 条</text><line x1="54" y1="228" x2="544" y2="228" stroke="currentColor" stroke-opacity=".3" stroke-width="1"/></svg><div class="d-chart-legends"><span class="d-chart-legend"><i style="background:#6ea8fe"></i>工单数量</span></div></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>处理建议</strong></p><p class="d-p">优先安排人工客服处理高风险物流与退款工单。</p></div><div class="d-caption">教学模拟界面，使用6条虚构工单数据。</div></div>
 ```
-
-```chart
-{"chartType":"bar","xKey":"category","series":[{"dataKey":"count","label":"工单数量","valueSuffix":" 条"}],"yAxisMin":0,"yAxisMax":4,"data":[{"category":"物流","count":3},{"category":"退款","count":2},{"category":"商品质量","count":1}]}
-```
-
-**处理建议**
-
-优先安排人工客服处理高风险物流与退款工单。
-
-教学模拟界面，使用6条虚构工单数据。
 
 这个 Agent 服务只负责分析，不负责退款审批、删除工单或修改客户信息。
 
@@ -808,39 +706,10 @@ http://127.0.0.1:8000/docs
 FastAPI 会根据路由定义和数据模型生成交互式 API 文档，同时提供 OpenAPI 描述。
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🌐</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">127.0.0.1:8000/docs</span></div></div>
-```
-
-Ticket Agent API
-v0.1.0 · OpenAPI
-
-```widget
-<div class="d-row" style=""><span style="color:#2563eb;font-weight:600;">GET</span><p class="d-p"><strong>/health</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">Health</div></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="color:#16a34a;font-weight:600;">POST</span><p class="d-p"><strong>/runs</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">Run</div></div>
-```
-
----
-
-**Request body**
-
-{
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🌐</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">127.0.0.1:8000/docs</span></div></div><div class="d-title" style="font-size:1.28em">Ticket Agent API</div><div class="d-caption">v0.1.0 · OpenAPI</div><div class="d-box d-border" style="background:#2563eb0a;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="color:#2563eb;font-weight:600;">GET</span><p class="d-p"><strong>/health</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">Health</div></div></div><div class="d-box d-border" style="background:#16a34a0a;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="color:#16a34a;font-weight:600;">POST</span><p class="d-p"><strong>/runs</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">Run</div></div><hr class="d-divider"/><p class="d-p"><strong>Request body</strong></p><div class="d-box" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
   "goal": "分析工单"
-}
-
-**Responses**
-
-```widget
-<div class="d-row" style=""><span style="color:#16a34a;font-weight:600;">200</span><span style="font-size:.86em;">Successful Response</span></div>
+}</span></div><p class="d-p"><strong>Responses</strong></p><div class="d-row" style=""><span style="color:#16a34a;font-weight:600;">200</span><span style="font-size:.86em;">Successful Response</span></div><div class="d-row" style=""><span style="color:#dc2626;font-weight:600;">422</span><span style="font-size:.86em;">Validation Error</span></div></div><div class="d-caption">Swagger UI 教学示意，并非实际浏览器截图。</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><span style="color:#dc2626;font-weight:600;">422</span><span style="font-size:.86em;">Validation Error</span></div>
-```
-
-Swagger UI 教学示意，并非实际浏览器截图。
 
 还有两个常用入口：
 
@@ -984,31 +853,9 @@ async def good_example():
 
 因此，复杂 Agent 通常需要考虑异步任务架构。
 
-短任务：同步请求响应
-
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">客户端</p></div><span class="d-icon" style="color:var(--d-t2);">↕️</span><div class="d-box d-col d-center" style="background:#2563eb12;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Agent API</p></div><span class="d-icon" style="color:var(--d-t2);">↕️</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">执行结果</p></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">短任务：同步请求响应</div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">客户端</p></div><span class="d-icon" style="color:var(--d-t2);">↕️</span><div class="d-box d-col d-center" style="background:#2563eb12;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Agent API</p></div><span class="d-icon" style="color:var(--d-t2);">↕️</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">执行结果</p></div></div><div class="d-caption">客户端等待任务完成后获得最终结果。</div><hr class="d-divider"/><div class="d-title" style="font-size:1.14em">长任务：异步任务模式</div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">客户端</p></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:#2563eb12;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Agent API</p></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:#d9770615;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">任务队列</p></div></div><div class="d-row" style="justify-content:end;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div style="flex:1;min-width:4px"></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">状态查询</p></div><span class="d-icon" style="color:var(--d-t2);">←</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">状态存储</p></div><span class="d-icon" style="color:var(--d-t2);">←</span><div class="d-box d-col d-center" style="background:#0d948815;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Worker</p></div></div><div class="d-caption">客户端先获得任务ID，再查询状态或订阅执行结果。</div></div>
 ```
-
-客户端等待任务完成后获得最终结果。
-
----
-
-长任务：异步任务模式
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">客户端</p></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:#2563eb12;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Agent API</p></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:#d9770615;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">任务队列</p></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:end;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div style="flex:1;min-width:4px"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">状态查询</p></div><span class="d-icon" style="color:var(--d-t2);">←</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">状态存储</p></div><span class="d-icon" style="color:var(--d-t2);">←</span><div class="d-box d-col d-center" style="background:#0d948815;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Worker</p></div></div>
-```
-
-客户端先获得任务ID，再查询状态或订阅执行结果。
 
 典型的异步任务接口可能是：
 
@@ -1127,59 +974,9 @@ python -m pytest -q
 
 ## 十五、企业级 Agent API 应该具备哪些能力？
 
-**企业业务系统**
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>企业业务系统</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="background:#2563eb0c;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>接入层</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">本课初步实现</div></div><span style="font-size:.86em;">HTTP API / 请求校验 / 身份认证</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="background:#0d94880c;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>业务服务层</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">后续逐步完善</div></div><span style="font-size:.86em;">任务管理 / 业务权限 / 执行预算</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="background:#7c3aed0c;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>Agent Runtime</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">后续逐步完善</div></div><span style="font-size:.86em;">Planner / Executor / 状态机</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="background:#d977060c;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>能力适配层</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">后续逐步完善</div></div><span style="font-size:.86em;">Model Gateway / Tools / MCP</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="background:#64748b0c;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>基础设施层</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">后续逐步完善</div></div><span style="font-size:.86em;">数据库 / 队列 / 缓存 / 日志</span></div><div class="d-caption">企业 Agent 服务参考分层架构</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
-```
-
-HTTP API / 请求校验 / 身份认证
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
-```
-
-任务管理 / 业务权限 / 执行预算
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
-```
-
-Planner / Executor / 状态机
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
-```
-
-Model Gateway / Tools / MCP
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
-```
-
-数据库 / 队列 / 缓存 / 日志
-
-企业 Agent 服务参考分层架构
 
 当前项目与生产环境的差距：
 
@@ -1250,16 +1047,10 @@ Model Gateway / Tools / MCP
 
 ## 十八、本课核心知识总结
 
-Agent API 服务化
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
-    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb15;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent API 服务化</div></div><svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           **工程环境**
 
@@ -1296,7 +1087,7 @@ Agent API 服务化
             <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">自动化测试</span></div>
 
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 如果今天只记住一个知识点，那就是：
@@ -1308,31 +1099,7 @@ Agent API 服务化
 本次于2026年12月13日检索了 FastAPI 官方教程，并在实际安装的依赖环境中执行了课程源码测试。
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://fastapi.tiangolo.com/tutorial/first-steps/" target="_blank" rel="noopener">FastAPI — First Steps</a></strong></p><div class="d-caption">应用实例、路由、启动服务、OpenAPI 文档。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://fastapi.tiangolo.com/tutorial/body/" target="_blank" rel="noopener">FastAPI — Request Body</a></strong></p><div class="d-caption">Pydantic 请求模型、数据解析与校验。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://fastapi.tiangolo.com/tutorial/testing/" target="_blank" rel="noopener">FastAPI — Testing</a></strong></p><div class="d-caption">TestClient、HTTPX 与自动化测试。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3/library/venv.html" target="_blank" rel="noopener">Python — venv</a></strong></p><div class="d-caption">Python 虚拟环境延伸阅读。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://asgi.readthedocs.io/en/latest/specs/main.html" target="_blank" rel="noopener">ASGI Specification</a></strong></p><div class="d-caption">ASGI 接口规范延伸阅读。</div></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://fastapi.tiangolo.com/tutorial/first-steps/" target="_blank" rel="noopener">FastAPI — First Steps</a></strong></p><div class="d-caption">应用实例、路由、启动服务、OpenAPI 文档。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://fastapi.tiangolo.com/tutorial/body/" target="_blank" rel="noopener">FastAPI — Request Body</a></strong></p><div class="d-caption">Pydantic 请求模型、数据解析与校验。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://fastapi.tiangolo.com/tutorial/testing/" target="_blank" rel="noopener">FastAPI — Testing</a></strong></p><div class="d-caption">TestClient、HTTPX 与自动化测试。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3/library/venv.html" target="_blank" rel="noopener">Python — venv</a></strong></p><div class="d-caption">Python 虚拟环境延伸阅读。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://asgi.readthedocs.io/en/latest/specs/main.html" target="_blank" rel="noopener">ASGI Specification</a></strong></p><div class="d-caption">ASGI 接口规范延伸阅读。</div></div></div></div>
 ```
 
 ## 参考答案

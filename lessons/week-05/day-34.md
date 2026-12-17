@@ -18,13 +18,7 @@ license: CC-BY-NC-SA-4.0
 40.48% · 推送进度，不代表实际学习完成度
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>第34课 Markdown 课程文档</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、完整源码、作业及答案</div><p class="d-p"><a href="sandbox:/mnt/data/Day34-引用溯源与幻觉.md" target="_blank" rel="noopener">下载 Markdown 文档</a></p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📦</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>完整课程资源包</strong></p><div class="d-caption">Markdown + Python 实践源码 · 已实际通过7项测试</div><p class="d-p"><a href="sandbox:/mnt/data/Day34.zip" target="_blank" rel="noopener">下载 ZIP 资源包</a></p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>第34课 Markdown 课程文档</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、完整源码、作业及答案</div><p class="d-p"><a href="sandbox:/mnt/data/Day34-引用溯源与幻觉.md" target="_blank" rel="noopener">下载 Markdown 文档</a></p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📦</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>完整课程资源包</strong></p><div class="d-caption">Markdown + Python 实践源码 · 已实际通过7项测试</div><p class="d-p"><a href="sandbox:/mnt/data/Day34.zip" target="_blank" rel="noopener">下载 ZIP 资源包</a></p></div></div></div>
 ```
 
 上一节课，我们已经实现了一套最小 RAG 系统。但是，这套系统存在一个非常严重的缺陷：即使模型引用了正确的文档，也可能给出错误的答案。
@@ -122,33 +116,9 @@ license: CC-BY-NC-SA-4.0
 
 在企业知识库场景中，我们可以重点关注以下几类错误。
 
-**1. 事实错误**
-制度规定400元，模型回答500元。
-生成的结论与实际事实不一致。
-
----
-
-**2. 无依据补充**
-制度没有规定五星级酒店，模型却说必须入住五星级酒店。
-模型添加了证据中不存在的业务条件。
-
----
-
-**3. 引用错误**
-模型引用了一份不存在的财务制度。
-引用来源无法验证。
-
----
-
-**4. 证据误读**
-高管住宿标准为800元，模型将其应用于普通员工。
-事实本身存在，但适用范围错误。
-
----
-
-**5. 过时知识**
-模型准确复述已经失效的300元报销标准。
-答案忠实于旧资料，却不符合当前制度。
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box" style=""><p class="d-p"><strong>1. 事实错误</strong></p><span style="color:var(--d-t2);font-size:.86em;">制度规定400元，模型回答500元。</span><span style="font-size:.86em;">生成的结论与实际事实不一致。</span></div><hr class="d-divider"/><div class="d-box" style=""><p class="d-p"><strong>2. 无依据补充</strong></p><span style="color:var(--d-t2);font-size:.86em;">制度没有规定五星级酒店，模型却说必须入住五星级酒店。</span><span style="font-size:.86em;">模型添加了证据中不存在的业务条件。</span></div><hr class="d-divider"/><div class="d-box" style=""><p class="d-p"><strong>3. 引用错误</strong></p><span style="color:var(--d-t2);font-size:.86em;">模型引用了一份不存在的财务制度。</span><span style="font-size:.86em;">引用来源无法验证。</span></div><hr class="d-divider"/><div class="d-box" style=""><p class="d-p"><strong>4. 证据误读</strong></p><span style="color:var(--d-t2);font-size:.86em;">高管住宿标准为800元，模型将其应用于普通员工。</span><span style="font-size:.86em;">事实本身存在，但适用范围错误。</span></div><hr class="d-divider"/><div class="d-box" style=""><p class="d-p"><strong>5. 过时知识</strong></p><span style="color:var(--d-t2);font-size:.86em;">模型准确复述已经失效的300元报销标准。</span><span style="font-size:.86em;">答案忠实于旧资料，却不符合当前制度。</span></div></div>
+```
 
 最后一种严格来说不一定属于生成阶段的幻觉，也可能是知识治理或检索阶段的错误。但从企业系统的角度看，同样需要防止它进入最终答案。
 
@@ -204,31 +174,8 @@ license: CC-BY-NC-SA-4.0
 
 真正的溯源，需要建立从最终答案到原始业务证据之间的可验证关联。
 
-企业知识溯源链路
-
-最终答案
-普通员工住宿报销上限为400元/晚。[S1]
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">引用编号</div></div>
-```
-
-Evidence ID
-**S1 → travel-v3-003**
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">定位知识片段</div></div>
-```
-
-Chunk 原文
-普通员工出差住宿费用，每人每晚报销上限为400元。
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">定位原始文档</div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box" style=""><p class="d-p"><strong>差旅报销管理制度 V3</strong></p><div class="d-caption">第三章 · 第二条 · 第12页</div><div class="d-caption">状态：现行有效</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">企业知识溯源链路</div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">最终答案</div><p class="d-p">普通员工住宿报销上限为400元/晚。[S1]</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">引用编号</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">Evidence ID</div><p class="d-p"><strong>S1 → travel-v3-003</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">定位知识片段</div></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">Chunk 原文</div><p class="d-p">普通员工出差住宿费用，每人每晚报销上限为400元。</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">定位原始文档</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box" style=""><p class="d-p"><strong>差旅报销管理制度 V3</strong></p><div class="d-caption">第三章 · 第二条 · 第12页</div><div class="d-caption">状态：现行有效</div></div></div></div></div>
 ```
 
 ### 4.1 知识片段需要保存哪些元数据？
@@ -292,34 +239,9 @@ if citation in allowed:
 
 这句话至少包含三个需要独立验证的事实。
 
-逐声明事实验证
-
-普通员工住宿上限400元/晚，必须提供有效发票，出差结束后7天内提交申请。
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">声明拆分</div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">逐声明事实验证</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;">普通员工住宿上限400元/晚，必须提供有效发票，出差结束后7天内提交申请。</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">声明拆分</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>住宿上限400元/晚</strong></p><div style="flex:1;min-width:4px"></div><span class="d-icon" style="color:#16a34a;">✅</span></div><div class="d-caption">S1：住宿上限400元/晚</div><span style="color:#16a34a;font-size:.86em;">证据支持</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>必须提供有效发票</strong></p><div style="flex:1;min-width:4px"></div><span class="d-icon" style="color:#16a34a;">✅</span></div><div class="d-caption">S2：报销须附有效发票</div><span style="color:#16a34a;font-size:.86em;">证据支持</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>7天内提交申请</strong></p><div style="flex:1;min-width:4px"></div><span class="d-icon" style="color:#dc2626;">❌</span></div><div class="d-caption">没有找到相关证据</div><span style="color:#dc2626;font-size:.86em;">缺少证据，不应作为确定事实输出</span></div></div>
 ```
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">○</span></div>
-```
-
-S1：住宿上限400元/晚
-证据支持
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">○</span></div>
-```
-
-S2：报销须附有效发票
-证据支持
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><span class="d-icon">○</span></div>
-```
-
-没有找到相关证据
-缺少证据，不应作为确定事实输出
 
 这种细粒度验证方式与 FActScore 等研究所采用的原子事实评测思想有关。
 
@@ -415,23 +337,8 @@ RAG 事实验证实验室
 
 正确的处理方式，是先根据明确的业务规则判断。
 
-证据冲突处理流程
-检索到相互冲突的证据
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-检查生效时间、适用范围、制度权威等级
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-能否确定证据优先级？
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">证据冲突处理流程</div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">检索到相互冲突的证据</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">检查生效时间、适用范围、制度权威等级</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">能否确定证据优先级？</p></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">能</div></div>
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon" style="color:#16a34a;">✅</span>
@@ -443,7 +350,7 @@ RAG 事实验证实验室
         <span class="d-icon">👤</span>
         暂停回答，转人工确认
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 需要注意，发布时间更新的制度并不一定自动覆盖旧制度。例如，一份针对高管的新制度不能直接覆盖普通员工的制度。
@@ -480,38 +387,8 @@ RAG 事实验证实验室
 
 结合上一节课的 RAG 架构，我们现在需要在生成阶段之后增加独立的验证层。
 
-可验证的 RAG 系统架构
-用户问题 + 可信身份
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**Retriever**
-权限过滤 · 版本过滤 · 相关性检索
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**Evidence Manager**
-证据去重 · 来源定位 · 冲突检测
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**LLM Generator**
-生成结构化事实声明与引用
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-独立验证层 Validator
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">可验证的 RAG 系统架构</div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">用户问题 + 可信身份</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Retriever</strong></p><div class="d-caption">权限过滤 · 版本过滤 · 相关性检索</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Evidence Manager</strong></p><div class="d-caption">证据去重 · 来源定位 · 冲突检测</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>LLM Generator</strong></p><div class="d-caption">生成结构化事实声明与引用</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><span style="color:#9333ea;font-weight:600;">独立验证层 Validator</span><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel2);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Schema 校验</span></div>
         </div><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel2);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">引用合法性校验</span></div>
@@ -519,11 +396,7 @@ RAG 事实验证实验室
           <div class="d-box d-center" style="background:var(--d-panel2);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">事实一致性校验</span></div>
         </div><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel2);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">业务规则校验</span></div>
-        </div></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        </div></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">通过</div></div>
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon" style="color:#16a34a;">✅</span>
@@ -535,12 +408,8 @@ RAG 事实验证实验室
         <span class="d-icon" style="color:#dc2626;">⚠️</span>
         拒答或人工确认
       </div>
-    </div></div>
+    </div></div><hr class="d-divider"/><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">贯穿全链路：Trace · 审计日志 · 评测 · 监控</span></div></div>
 ```
-
----
-
-贯穿全链路：Trace · 审计日志 · 评测 · 监控
 
 对于金额、日期、订单状态、库存数量等结构化业务事实，一个值得采用的设计是：
 
@@ -797,23 +666,9 @@ $ python day34.py
 
 这时候，即使最终输出经过过滤，也不能保证整个处理链路符合数据访问要求。
 
-错误架构：先生成，后过滤权限
-
 ```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">🗄️</span><span style="font-size:.86em;">全部租户数据</span></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-col d-center" style="background:#dc262612;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">🧠</span><span style="font-size:.86em;">LLM</span></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">🛡️</span><span style="font-size:.86em;">权限过滤</span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><span style="color:#dc2626;font-weight:600;">错误架构：先生成，后过滤权限</span><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">🗄️</span><span style="font-size:.86em;">全部租户数据</span></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-col d-center" style="background:#dc262612;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">🧠</span><span style="font-size:.86em;">LLM</span></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">🛡️</span><span style="font-size:.86em;">权限过滤</span></div></div><div class="d-caption">未授权数据已经进入模型处理链路。</div><hr class="d-divider"/><span style="color:#16a34a;font-weight:600;">正确架构：先授权，后生成</span><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">🗄️</span><span style="font-size:.86em;">知识库</span></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-col d-center" style="background:#16a34a12;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">🛡️</span><span style="font-size:.86em;">权限过滤</span></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">🧠</span><span style="font-size:.86em;">LLM</span></div></div><div class="d-caption">模型只接收经过授权的知识。</div></div>
 ```
-
-未授权数据已经进入模型处理链路。
-
----
-
-正确架构：先授权，后生成
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">🗄️</span><span style="font-size:.86em;">知识库</span></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-col d-center" style="background:#16a34a12;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">🛡️</span><span style="font-size:.86em;">权限过滤</span></div><span class="d-icon" style="font-size:0.9em;">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon">🧠</span><span style="font-size:.86em;">LLM</span></div></div>
-```
-
-模型只接收经过授权的知识。
 
 这也是后续企业 Agent 安全设计中的重要原则：权限由可信程序执行，而不是由提示词决定。
 
@@ -855,16 +710,8 @@ def answer(tenant, scope, generate):
 
 这种设计让业务验证逻辑与模型供应商解耦。
 
-RAG Service
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-Generator Interface
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">RAG Service</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">Generator Interface</p></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <strong>Mock Generator</strong>
@@ -878,14 +725,8 @@ Generator Interface
         <div class="d-caption">需要 API Key</div>
         <div class="d-caption">真实模型推理</div>
       </div>
-    </div></div>
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">统一事实验证层</p></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-统一事实验证层
 
 未来接入真实模型时，只需要实现符合约定的生成器，而不用重新编写所有业务校验逻辑。
 
@@ -1004,11 +845,8 @@ Generator Interface
 
 ## 十八、本课知识总结
 
-**企业 AI 可信输出体系**
-不只是生成答案，还要证明答案值得信任
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>企业 AI 可信输出体系</strong></p><div class="d-caption">不只是生成答案，还要证明答案值得信任</div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
           **问题来源**
 
@@ -1108,7 +946,7 @@ Generator Interface
             </div>
 
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 今天最需要记住的是：**大模型负责生成候选答案，企业系统负责判断这个答案是否可以被信任、是否允许被输出。**

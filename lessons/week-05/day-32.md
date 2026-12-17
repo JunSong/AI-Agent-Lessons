@@ -80,10 +80,8 @@ Embedding 可以将两段文字转换为向量，再通过向量相似度判断�
 
 而向量数据库负责高效地存储和检索这些向量及相关数据。
 
-传统查询与向量查询
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">传统查询与向量查询</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:#2563eb10;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
         <strong>传统数据库查询</strong>
         <div class="d-caption">查询明确的字段条件</div>
@@ -145,10 +143,8 @@ Embedding 可以将两段文字转换为向量，再通过向量相似度判断�
         <span style="">语义近邻</span>
       </svg>
       <div class="d-caption">根据相似度排序记录</div>
-    </div></div>
+    </div></div><div class="d-caption">两种查询能力并不互斥，关系型数据库也可以通过扩展支持向量检索。</div></div>
 ```
-
-两种查询能力并不互斥，关系型数据库也可以通过扩展支持向量检索。
 
 ### 2.2 向量数据库里面存储的是什么？
 
@@ -173,10 +169,8 @@ Embedding 可以将两段文字转换为向量，再通过向量相似度判断�
 
 向量数据库的核心组成可以分为以下几部分。
 
-向量数据库
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">向量数据库</div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border" style="background:#2563eb10;border-radius:6px;padding:calc(var(--d-unit) * 3);">
           <span class="d-icon" style="font-size:1.5em;">🔢</span>
           **向量存储**
@@ -200,7 +194,7 @@ Embedding 可以将两段文字转换为向量，再通过向量相似度判断�
           **查询引擎**
           <div class="d-caption">过滤、距离计算、Top-K</div>
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 需要特别区分三个概念：
@@ -249,9 +243,7 @@ Brute-force Search 精确搜索
 <div class="d-row" style="align-items:center;"><div class="d-box" style="width:130px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:12px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="height:12px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
 ```
 
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">排序并返回 Top-2</div></div>
-```
+排序并返回 Top-2
 
 **V1：0.96　V3：0.92**
 
@@ -628,10 +620,8 @@ HNSW 全称 Hierarchical Navigable Small World，即分层可导航小世界图�
 
 高速公路负责快速接近目标区域，城市主干道负责进一步缩小范围，街道负责最终定位。
 
-HNSW 多层图索引
-
-```svg
-<svg viewBox="0 0 340 325" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">HNSW 多层图索引</div><svg viewBox="0 0 340 325" width="100%">
 
       <rect x="8" y="12" width="324" height="82" rx="6" fill="#94a3b80b" stroke="#94a3b8" stroke-opacity=".4"></rect>
       <text x="18" y="28" font-size="10" fill="currentColor">Layer 2 · 稀疏导航层</text>
@@ -724,10 +714,8 @@ HNSW 多层图索引
     <circle cx="278" cy="285" r="9" fill="#16a34a" stroke="#fff" stroke-width="2"></circle>
     <text x="54" y="50" font-size="9" fill="#d97706">入口</text>
     <text x="278" y="305" font-size="10" text-anchor="middle" fill="#16a34a">候选近邻</text>
-  </svg>
+  </svg><div class="d-caption">绿色路径表示简化的逐层搜索过程。真实 HNSW 会维护候选集合并探索多个图节点。</div></div>
 ```
-
-绿色路径表示简化的逐层搜索过程。真实 HNSW 会维护候选集合并探索多个图节点。
 
 ### 6.2 HNSW 如何执行查询？
 
@@ -772,20 +760,16 @@ return nearest_k(candidates, k)
 
 尤其是 `efSearch`，它是实际工程中经常需要调整的参数。
 
-搜索宽度与性能之间的权衡
-
-```svg
-<svg viewBox="0 0 340 205" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">搜索宽度与性能之间的权衡</div><svg viewBox="0 0 340 205" width="100%">
     <path d="M32 15 V172 H322" stroke="currentColor" opacity=".5" fill="none"></path>
     <path d="M36 150 C90 74 135 42 318 27" stroke="#16a34a" stroke-width="3" fill="none"></path>
     <path d="M36 162 C130 140 225 100 318 55" stroke="#d97706" stroke-width="3" fill="none"></path>
     <text x="317" y="18" font-size="11" fill="#16a34a" text-anchor="end">召回率潜力</text>
     <text x="317" y="73" font-size="11" fill="#d97706" text-anchor="end">查询开销</text>
     <text x="175" y="195" font-size="11" fill="currentColor" text-anchor="middle">efSearch 逐渐增大 →</text>
-  </svg>
+  </svg><div class="d-caption">概念趋势图，不是真实性能测试。不同数据分布、索引配置和硬件会产生不同结果。</div></div>
 ```
-
-概念趋势图，不是真实性能测试。不同数据分布、索引配置和硬件会产生不同结果。
 
 HNSW 通常适合对查询延迟和召回率有较高要求、且能够承担图索引内存开销的场景。
 
@@ -801,31 +785,227 @@ IVF 全称 Inverted File Index，在向量检索场景中，通常利用聚类�
 
 每次查询时，先判断查询向量与哪些聚类中心最接近，然后只搜索对应的若干组。
 
-IVF 聚类检索模拟器
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">IVF 聚类检索模拟器</div><svg viewBox="0 0 350 255" width="100%">
 
-```svg
-<svg viewBox="0 0 350 255" width="100%">
+      <circle cx="65" cy="60" r="45" fill="#2563eb" opacity="0.035"></circle>
+      <circle cx="65" cy="60" r="45" fill="none" stroke="#2563eb" stroke-dasharray="4 4" opacity="0.4"></circle>
+
+        <circle cx="78" cy="60" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="54.01283363843544" cy="70.06440139021215" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="66.4699829217827" cy="43.26443457155787" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="76.37616958175317" cy="74.84158905397915" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="44.715430170640985" cy="56.40886830680662" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="83.98671407148107" cy="47.927109344990214" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="58.6604565083844" cy="83.56204974780238" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="52.884153151081165" cy="36.65698701680643" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="91.48601377685176" cy="69.68148099272105" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="37.173399575084986" cy="71.4756397988138" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="78.5737282347839" cy="31.02149241578804" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="75.1326390257556" cy="92.35026470330243" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="34.033362195037185" cy="42.03594302346356" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+        <circle cx="101.82454194137625" cy="51.922679230845034" r="3" fill="#2563eb" opacity="0.25"></circle>
+
+      <rect x="61" y="56" width="8" height="8" fill="#2563eb"></rect>
+      <text x="65" y="117" font-size="10" fill="currentColor" text-anchor="middle">Cluster 1</text>
+
+      <circle cx="175" cy="55" r="45" fill="#9333ea" opacity="0.13"></circle>
+      <circle cx="175" cy="55" r="45" fill="none" stroke="#9333ea" stroke-dasharray="0" opacity="1"></circle>
+
+        <circle cx="188" cy="55" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="164.01283363843544" cy="65.06440139021215" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="176.4699829217827" cy="38.26443457155787" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="186.37616958175317" cy="69.84158905397915" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="154.71543017064099" cy="51.40886830680662" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="193.98671407148106" cy="42.927109344990214" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="168.6604565083844" cy="78.56204974780238" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="162.88415315108116" cy="31.656987016806433" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="201.48601377685176" cy="64.68148099272105" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="147.17339957508497" cy="66.4756397988138" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="188.5737282347839" cy="26.02149241578804" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="185.1326390257556" cy="87.35026470330243" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="144.03336219503717" cy="37.03594302346356" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+        <circle cx="211.82454194137625" cy="46.922679230845034" r="3" fill="#9333ea" opacity="0.95"></circle>
+
+      <rect x="171" y="51" width="8" height="8" fill="#9333ea"></rect>
+      <text x="175" y="112" font-size="10" fill="currentColor" text-anchor="middle">Cluster 2</text>
+
+        <path d="M190 120 L175 55" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"></path>
+
+      <circle cx="280" cy="70" r="45" fill="#0891b2" opacity="0.035"></circle>
+      <circle cx="280" cy="70" r="45" fill="none" stroke="#0891b2" stroke-dasharray="4 4" opacity="0.4"></circle>
+
+        <circle cx="293" cy="70" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="269.01283363843544" cy="80.06440139021215" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="281.4699829217827" cy="53.26443457155787" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="291.3761695817532" cy="84.84158905397915" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="259.71543017064096" cy="66.40886830680662" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="298.98671407148106" cy="57.927109344990214" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="273.6604565083844" cy="93.56204974780238" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="267.8841531510812" cy="46.65698701680643" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="306.48601377685173" cy="79.68148099272105" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="252.17339957508497" cy="81.4756397988138" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="293.5737282347839" cy="41.02149241578804" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="290.13263902575557" cy="102.35026470330243" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="249.03336219503717" cy="52.03594302346356" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+        <circle cx="316.82454194137625" cy="61.922679230845034" r="3" fill="#0891b2" opacity="0.25"></circle>
+
+      <rect x="276" y="66" width="8" height="8" fill="#0891b2"></rect>
+      <text x="280" y="127" font-size="10" fill="currentColor" text-anchor="middle">Cluster 3</text>
+
+      <circle cx="75" cy="180" r="45" fill="#d97706" opacity="0.035"></circle>
+      <circle cx="75" cy="180" r="45" fill="none" stroke="#d97706" stroke-dasharray="4 4" opacity="0.4"></circle>
+
+        <circle cx="88" cy="180" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="64.01283363843544" cy="190.06440139021214" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="76.4699829217827" cy="163.26443457155787" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="86.37616958175317" cy="194.84158905397916" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="54.715430170640985" cy="176.40886830680662" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="93.98671407148107" cy="167.9271093449902" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="68.6604565083844" cy="203.56204974780238" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="62.884153151081165" cy="156.65698701680643" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="101.48601377685176" cy="189.68148099272105" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="47.173399575084986" cy="191.4756397988138" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="88.5737282347839" cy="151.02149241578803" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="85.1326390257556" cy="212.35026470330243" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="44.033362195037185" cy="162.03594302346355" r="3" fill="#d97706" opacity="0.25"></circle>
+
+        <circle cx="111.82454194137625" cy="171.92267923084503" r="3" fill="#d97706" opacity="0.25"></circle>
+
+      <rect x="71" y="176" width="8" height="8" fill="#d97706"></rect>
+      <text x="75" y="237" font-size="10" fill="currentColor" text-anchor="middle">Cluster 4</text>
+
+      <circle cx="180" cy="170" r="45" fill="#16a34a" opacity="0.13"></circle>
+      <circle cx="180" cy="170" r="45" fill="none" stroke="#16a34a" stroke-dasharray="0" opacity="1"></circle>
+
+        <circle cx="193" cy="170" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="169.01283363843544" cy="180.06440139021214" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="181.4699829217827" cy="153.26443457155787" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="191.37616958175317" cy="184.84158905397916" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="159.71543017064099" cy="166.40886830680662" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="198.98671407148106" cy="157.9271093449902" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="173.6604565083844" cy="193.56204974780238" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="167.88415315108116" cy="146.65698701680643" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="206.48601377685176" cy="179.68148099272105" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="152.17339957508497" cy="181.4756397988138" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="193.5737282347839" cy="141.02149241578803" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="190.1326390257556" cy="202.35026470330243" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="149.03336219503717" cy="152.03594302346355" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+        <circle cx="216.82454194137625" cy="161.92267923084503" r="3" fill="#16a34a" opacity="0.95"></circle>
+
+      <rect x="176" y="166" width="8" height="8" fill="#16a34a"></rect>
+      <text x="180" y="227" font-size="10" fill="currentColor" text-anchor="middle">Cluster 5</text>
+
+        <path d="M190 120 L180 170" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"></path>
+
+      <circle cx="285" cy="190" r="45" fill="#64748b" opacity="0.035"></circle>
+      <circle cx="285" cy="190" r="45" fill="none" stroke="#64748b" stroke-dasharray="4 4" opacity="0.4"></circle>
+
+        <circle cx="298" cy="190" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="274.01283363843544" cy="200.06440139021214" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="286.4699829217827" cy="173.26443457155787" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="296.3761695817532" cy="204.84158905397916" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="264.71543017064096" cy="186.40886830680662" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="303.98671407148106" cy="177.9271093449902" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="278.6604565083844" cy="213.56204974780238" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="272.8841531510812" cy="166.65698701680643" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="311.48601377685173" cy="199.68148099272105" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="257.173399575085" cy="201.4756397988138" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="298.5737282347839" cy="161.02149241578803" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="295.13263902575557" cy="222.35026470330243" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="254.03336219503717" cy="172.03594302346355" r="3" fill="#64748b" opacity="0.25"></circle>
+
+        <circle cx="321.82454194137625" cy="181.92267923084503" r="3" fill="#64748b" opacity="0.25"></circle>
+
+      <rect x="281" y="186" width="8" height="8" fill="#64748b"></rect>
+      <text x="285" y="247" font-size="10" fill="currentColor" text-anchor="middle">Cluster 6</text>
 
     <path d="M190 112 L198 120 L190 128 L182 120 Z" fill="#dc2626" stroke="#fff"></path>
     <text x="205" y="116" font-size="10" fill="#dc2626">Q</text>
-  </svg>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-label">nprobe：探查聚类数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong> / 6</strong></p></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+  </svg><div class="d-row" style=""><span class="d-label">nprobe：探查聚类数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2 / 6</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">2</span></div><input type="range" class="d-slider-input" min="1" max="6" step="1" value="2" style="--fill:20.00%" data-sid="c1" aria-label="滑块"/></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-caption">参与搜索的聚类比例</div>
-      <div class="d-title" style="font-size:1.28em">%</div>
+      <div class="d-title" style="font-size:1.28em">33.3%</div>
     </div><div class="d-grid-item">
       <div class="d-caption">示意候选向量数</div>
-      <div class="d-title" style="font-size:1.28em"></div>
-    </div></div>
+      <div class="d-title" style="font-size:1.28em">28</div>
+    </div></div><div class="d-caption">模拟假设每个聚类包含14条向量。真实聚类大小可能不均匀，候选数量也会不同。</div></div>
 ```
-
-模拟假设每个聚类包含14条向量。真实聚类大小可能不均匀，候选数量也会不同。
 
 ### 7.2 IVF 如何建立索引？
 
@@ -888,11 +1068,8 @@ $$
 Recall@5=\frac{3}{5}=60\%
 $$
 
-近似检索召回率计算
-精确搜索 Top-5
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">近似检索召回率计算</div><div class="d-caption">精确搜索 Top-5</div><div class="d-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
         <div class="d-box d-center" style="background:#16a34a20;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**A**</div>
       </div><div class="d-grid-item">
         <div class="d-box d-center" style="background:#16a34a20;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**B**</div>
@@ -902,13 +1079,7 @@ $$
         <div class="d-box d-center" style="background:#dc262615;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**D**</div>
       </div><div class="d-grid-item">
         <div class="d-box d-center" style="background:#dc262615;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**E**</div>
-      </div></div>
-```
-
-近似搜索 Top-5
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+      </div></div><div class="d-caption">近似搜索 Top-5</div><div class="d-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
         <div class="d-box d-center" style="background:#16a34a20;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**A**</div>
       </div><div class="d-grid-item">
         <div class="d-box d-center" style="background:#16a34a20;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**B**</div>
@@ -918,17 +1089,11 @@ $$
         <div class="d-box d-center" style="background:var(--d-code-bg);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**F**</div>
       </div><div class="d-grid-item">
         <div class="d-box d-center" style="background:var(--d-code-bg);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">**G**</div>
-      </div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">共同命中3条记录</div><div class="d-title" style="font-size:1.55em">60%</div></div><svg viewBox="0 0 100 100" size="85px">
+      </div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">共同命中3条记录</div><div class="d-title" style="font-size:1.55em">60%</div></div><svg viewBox="0 0 100 100" size="85px">
       <circle cx="50" cy="50" r="39" stroke="#94a3b830" stroke-width="10" fill="none"></circle>
       <circle cx="50" cy="50" r="39" stroke="#16a34a" stroke-width="10" fill="none" stroke-dasharray="147 245" transform="rotate(-90 50 50)" stroke-linecap="round"></circle>
       <text x="50" y="55" font-size="18" text-anchor="middle" fill="currentColor">3/5</text>
-    </svg></div>
+    </svg></div></div>
 ```
 
 注意，这里的 Recall@K 衡量的是 ANN 相对于精确向量搜索的召回情况，而不是企业问题的答案正确率。
@@ -969,24 +1134,8 @@ $$
 
 ### 10.1 正确的检索架构
 
-企业 A 员工
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**身份认证与权限解析**
-从可信服务获取 tenant_id = A
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**向量检索引擎**
-租户 A + 当前生效制度 + 向量相似度
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon" style="font-size:1.5em;">👤</span><p class="d-p">企业 A 员工</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>身份认证与权限解析</strong></p><div class="d-caption">从可信服务获取 tenant_id = A</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#2563eb10;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>向量检索引擎</strong></p><div class="d-caption">租户 A + 当前生效制度 + 向量相似度</div></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="color:#16a34a;">✅</span>
           <span style="font-size:.86em;">企业 A · V3</span>
@@ -1007,14 +1156,8 @@ $$
           **900元**
           <div class="d-caption">排除</div>
         </div>
-      </div></div>
+      </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#16a34a10;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>授权证据 → LLM → 生成答案</strong></p></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**授权证据 → LLM → 生成答案**
 
 在真实 ANN 系统中，元数据过滤可以采用预过滤、搜索过程中过滤、分区索引等方式。具体能力取决于数据库实现。
 
@@ -1055,27 +1198,9 @@ Faiss 严格来说是向量搜索库，并不是完整的企业级数据库服�
 
 ### 12.1 实践架构
 
-查询向量 + 租户 ID
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">查询向量 + 租户 ID</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>SQLite</strong></p><div class="d-caption">存储向量、正文、租户、制度状态</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">SQL 元数据过滤</div></div><div class="d-box d-center" style="background:#2563eb10;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Python 精确搜索引擎</strong></p><div class="d-caption">余弦相似度计算 → 排序 → Top-K</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#16a34a10;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">返回授权知识片段</p></div></div>
 ```
-
-**SQLite**
-存储向量、正文、租户、制度状态
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span><div class="d-caption">SQL 元数据过滤</div></div>
-```
-
-**Python 精确搜索引擎**
-余弦相似度计算 → 排序 → Top-K
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-返回授权知识片段
 
 ### 12.2 环境要求
 
@@ -1197,12 +1322,9 @@ python3 day32.py
 本次已经在实际执行环境中运行源码，得到以下结果：
 
 ```widget
-<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">⌨️</span><div class="d-caption">实际终端测试结果</div></div>
+<div class="d-box d-theme-dark" style="background:#15191f;border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">⌨️</span><div class="d-caption">实际终端测试结果</div></div><span style="color:#d1d5db;font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">[(0.9950371902099893, 'a', '住宿上限400元'),
+ (0.09950371902099893, 'b', '年假申请')]</span><span style="color:#4ade80;font-weight:600;">3 checks passed</span></div>
 ```
-
-[(0.9950371902099893, 'a', '住宿上限400元'),
-(0.09950371902099893, 'b', '年假申请')]
-3 checks passed
 
 可以看到，企业 B 的900元住宿标准与查询向量的相似度实际上更高，但是由于租户不同，它没有进入检索候选集合。
 
@@ -1228,10 +1350,8 @@ python3 day32.py
 
 ## 十三、将前四节课串联起来
 
-企业 RAG 系统的两条核心链路
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">企业 RAG 系统的两条核心链路</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>离线入库链路</strong></div>
 
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
@@ -1283,15 +1403,8 @@ python3 day32.py
           <div class="d-caption">准备提供给 LLM</div>
         </div>
 
-    </div></div>
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#9333ea12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>RAG 检索增强生成</strong></p><div class="d-caption">下一课：将检索证据与 LLM 结合</div></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**RAG 检索增强生成**
-下一课：将检索证据与 LLM 结合
 
 到这里，我们已经具备构建企业知识库检索层的基础知识。
 

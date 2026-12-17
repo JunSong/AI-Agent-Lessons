@@ -66,7 +66,7 @@ print(result)
 如果每个系统都独立实现一套 Agent，就会产生大量重复开发工作。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.5em;">🖥️</span>
           <span style="font-size:.86em;">Web 管理后台</span>
@@ -81,31 +81,9 @@ print(result)
           <span class="d-icon" style="font-size:1.5em;">🔗</span>
           <span style="font-size:.86em;">其他业务系统</span>
         </div>
-      </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 40" width="100%">
+      </div></div><svg viewBox="0 0 320 40" width="100%">
     <path d="M53 0 V18 H267 V0 M160 0 V40" stroke="currentColor" fill="none" opacity=".5"></path>
-  </svg>
-```
-
-**统一 Agent API 服务**
-HTTP / JSON
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**Agent 核心能力**
-模型决策 · 工具调用 · 状态控制
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+  </svg><div class="d-box d-center" style="background:#2563eb15;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>统一 Agent API 服务</strong></p><div class="d-caption">HTTP / JSON</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#9333ea12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent 核心能力</strong></p><div class="d-caption">模型决策 · 工具调用 · 状态控制</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span style="font-size:.86em;">大语言模型</span>
         </div>
@@ -117,7 +95,7 @@ HTTP / JSON
         <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span style="font-size:.86em;">数据库</span>
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 通过服务化，我们可以让多个客户端共享同一套 Agent 能力，同时统一管理模型配置、权限、成本、日志和版本。
@@ -146,39 +124,10 @@ HTTP / JSON
 
 ### 3.1 分层架构
 
-个人 Agent API 服务架构
-
-**客户端**
-CLI / Web / 企业应用
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**L1 · API 接入层**
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">FastAPI</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">参数校验</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">身份认证</span></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**L2 · Agent 控制层**
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">任务理解</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">控制循环</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">权限判断</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">终止条件</span></div></div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 35" width="100%">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">个人 Agent API 服务架构</div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.25em;">🖥️</span><p class="d-p"><strong>客户端</strong></p><div class="d-caption">CLI / Web / 企业应用</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="background:#2563eb10;border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>L1 · API 接入层</strong></p><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">FastAPI</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">参数校验</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">身份认证</span></div></div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="background:#9333ea10;border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>L2 · Agent 控制层</strong></p><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">任务理解</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">控制循环</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">权限判断</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">终止条件</span></div></div></div></div><svg viewBox="0 0 320 35" width="100%">
     <path d="M160 0 V15 H80 V35 M160 15 H240 V35" stroke="currentColor" fill="none" opacity=".5"></path>
-  </svg>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border" style="background:#0d948812;border-radius:6px;padding:calc(var(--d-unit) * 3);">
         <strong>L3 · 模型适配层</strong>
         <div class="d-box" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);">统一 Model 接口</div>
@@ -190,20 +139,8 @@ CLI / Web / 企业应用
         <div class="d-box" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);">工具注册与校验</div>
         <div class="d-box" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);">工单 / 知识库</div>
       </div>
-    </div></div>
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>L5 · 基础设施层</strong></p><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">SQLite</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">日志 Trace</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">配置管理</span></div></div></div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.25em;">🛡️</span><span style="font-size:.86em;">横切能力：安全控制、自动化测试、可观测性</span></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**L5 · 基础设施层**
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">SQLite</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">日志 Trace</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">配置管理</span></div></div></div>
-```
-
-横切能力：安全控制、自动化测试、可观测性
 
 ### 3.2 为什么要进行分层？
 
@@ -257,27 +194,7 @@ class Model(Protocol):
 ### 4.2 技术选型
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💻</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 3.11+</strong></p><div class="d-caption">Agent 核心逻辑与模型适配</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🖥️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>FastAPI</strong></p><div class="d-caption">HTTP API、请求参数校验</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🗄️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>SQLite</strong></p><div class="d-caption">本地工单与知识数据存储</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🧪</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>unittest / TestClient</strong></p><div class="d-caption">自动化测试与接口验证</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">◆</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>logging</strong></p><div class="d-caption">请求级日志与 Trace ID</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🤖</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>MockModel</strong></p><div class="d-caption">无需 API Key 的确定性决策模拟</div></div></div></div>
 ```
 
 本课暂时不引入 LangChain、LangGraph 等 Agent 框架。我们先理解框架需要解决的问题，后面再学习框架本身。
@@ -1103,96 +1020,16 @@ OK
 
 ## 十一、这个工程距离企业生产环境还有多远？
 
-当前工程能力评估
-
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">当前工程能力评估</div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">HTTP API 接口</span></div><div class="d-caption">已提供基础实现</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">模型接口抽象</span></div><div class="d-caption">已提供基础实现</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">工具注册与白名单</span></div><div class="d-caption">已提供基础实现</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">基础数据访问权限</span></div><div class="d-caption">已提供基础实现</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">请求级 Trace</span></div><div class="d-caption">已提供基础实现</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">真实模型适配</span></div><div class="d-caption">后续实现</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">多步骤任务循环</span></div><div class="d-caption">后续实现</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">企业 RBAC 与租户隔离</span></div><div class="d-caption">后续实现</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">持久化记忆与任务恢复</span></div><div class="d-caption">后续实现</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">生产部署与监控</span></div><div class="d-caption">后续实现</div></div><div class="d-caption">此处评价的是本课提供的源码设计范围，并非已经通过测试的生产能力。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-此处评价的是本课提供的源码设计范围，并非已经通过测试的生产能力。
 
 本周的目标不是一次性开发出完整的企业级 Agent，而是建立一套能够持续演进的工程骨架。
 
 例如，未来的企业级架构可以这样演进：
 
 ```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
-```svg
-<svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
-```
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
-```svg
-<svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
-```
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
-```svg
-<svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
-```
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
-```svg
-<svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
-```
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
-```svg
-<svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg>
-```
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption"></div><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:#2563eb20;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🖥️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">第4周</div><p class="d-p"><strong>基础 Agent API</strong></p><span style="color:var(--d-t2);font-size:.86em;">接口、模型、工具、权限、测试</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🗄️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">第5周</div><p class="d-p"><strong>知识库 Agent</strong></p><span style="color:var(--d-t2);font-size:.86em;">Embedding、向量检索、RAG</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🧠</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">第6周</div><p class="d-p"><strong>多轮任务 Agent</strong></p><span style="color:var(--d-t2);font-size:.86em;">记忆、规划、会话状态</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔀</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">第7周</div><p class="d-p"><strong>工作流 Agent</strong></p><span style="color:var(--d-t2);font-size:.86em;">编排、并发、MCP</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🛡️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">第8—9周</div><p class="d-p"><strong>企业安全 Agent</strong></p><span style="color:var(--d-t2);font-size:.86em;">认证、租户隔离、审计、安全防护</span></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><svg viewBox="0 0 12 20" width="12px" height="20px"><path d="M6 0 V20" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"></path></svg></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">☁️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">第10—12周</div><p class="d-p"><strong>生产级 Agent 系统</strong></p><span style="color:var(--d-t2);font-size:.86em;">评测、部署、监控、业务验收</span></div></div></div>
 ```
 
 ---

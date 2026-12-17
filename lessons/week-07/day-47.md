@@ -15,13 +15,7 @@ license: CC-BY-NC-SA-4.0
 <div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>47 / 84</strong></p></div>
 ```
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/Day47-多Agent协作.md" target="_blank" rel="noopener">下载本节课 Markdown 文档</a></strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、实践源码及作业。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/day47.py" target="_blank" rel="noopener">下载 Python 实践源码</a></strong></p><div class="d-caption">无需 API Key，三个运行测试已通过。</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/Day47-多Agent协作.md" target="_blank" rel="noopener">下载本节课 Markdown 文档</a></strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、实践源码及作业。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/day47.py" target="_blank" rel="noopener">下载 Python 实践源码</a></strong></p><div class="d-caption">无需 API Key，三个运行测试已通过。</div></div></div></div>
 ```
 
 上一节课，我们学习了 Agent 状态持久化与断点恢复。今天开始研究一个在 AI 领域非常热门、但也容易被过度使用的技术：Multi-Agent（多智能体协作）。
@@ -158,10 +152,8 @@ review = llm("你是一名审核员")
 
 严格来说，仅凭这些代码还不能认定它是多 Agent 系统。它更接近一个多角色 LLM 工作流，因为执行顺序完全由代码决定，每个角色也未必拥有独立的决策和工具执行能力。
 
-**第一种：单 Agent**
-
-```svg
-<svg viewBox="0 0 320 75" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>第一种：单 Agent</strong></p><svg viewBox="0 0 320 75" width="100%">
     <rect x="5" y="12" width="65" height="48" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="37" y="40" font-size="11" text-anchor="middle" fill="currentColor">任务</text>
     <path d="M70 36 H93 M227 36 H250" stroke="#64748b"></path>
@@ -170,15 +162,7 @@ review = llm("你是一名审核员")
     <text x="160" y="47" font-size="10" text-anchor="middle" fill="currentColor">自主选择工具</text>
     <rect x="250" y="12" width="65" height="48" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
     <text x="282" y="40" font-size="11" text-anchor="middle" fill="currentColor">结果</text>
-  </svg>
-```
-
----
-
-**第二种：多角色工作流**
-
-```svg
-<svg viewBox="0 0 320 85" width="100%">
+  </svg><hr class="d-divider"/><p class="d-p"><strong>第二种：多角色工作流</strong></p><svg viewBox="0 0 320 85" width="100%">
 
       <rect x="5" y="5" width="90" height="40" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
       <text x="50" y="29" font-size="11" text-anchor="middle" fill="currentColor">研究角色</text>
@@ -192,15 +176,7 @@ review = llm("你是一名审核员")
       <text x="270" y="29" font-size="11" text-anchor="middle" fill="currentColor">审核角色</text>
 
     <text x="160" y="67" font-size="11" text-anchor="middle" fill="currentColor">执行顺序由程序预先定义</text>
-  </svg>
-```
-
----
-
-**第三种：多 Agent 系统**
-
-```svg
-<svg viewBox="0 0 320 150" width="100%">
+  </svg><hr class="d-divider"/><p class="d-p"><strong>第三种：多 Agent 系统</strong></p><svg viewBox="0 0 320 150" width="100%">
     <rect x="110" y="5" width="100" height="35" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".08"></rect>
     <text x="160" y="27" font-size="11" text-anchor="middle" fill="currentColor">协调 Agent</text>
 
@@ -220,7 +196,7 @@ review = llm("你是一名审核员")
       <text x="270" y="105" font-size="9" text-anchor="middle" fill="currentColor">独立决策与工具</text>
 
     <text x="160" y="139" font-size="11" text-anchor="middle" fill="currentColor">根据任务状态动态协作</text>
-  </svg>
+  </svg></div>
 ```
 
 | 特征 | 单 Agent | 多角色工作流 | 多 Agent |
@@ -780,28 +756,16 @@ python day47.py
 ```
 
 ```widget
-<div class="d-row" style="align-items:center;"><p class="d-p"><strong>本次实际代码运行结果</strong></p><div style="flex:1;min-width:4px"></div><span class="d-badge">3/3 通过</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><p class="d-p"><strong>本次实际代码运行结果</strong></p><div style="flex:1;min-width:4px"></div><span class="d-badge">3/3 通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>正常协作测试</strong></p><div class="d-caption">生成有效报告草稿</div></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>错误数据测试</strong></p><div class="d-caption">错误报告转人工处理</div></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>预算限制测试</strong></p><div class="d-caption">拒绝超出预算的第三次调用</div></div></div></div>
 ```
 
 ### 8.6 交互实验：为什么模型审核不能代替程序校验？
 
 模拟客服报告协作系统
 
-研究角色 · 可信业务数据
-12 条工单
-证据编号：S1
+```widget
+<div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">研究角色 · 可信业务数据</div><div class="d-title" style="font-size:1.28em">12 条工单</div><div class="d-caption">证据编号：S1</div></div>
+```
 
 分析角色 · 报告中的工单数量
 
@@ -947,13 +911,7 @@ python day47.py
 ## 十三、参考学习资料
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building Effective Agents</a></strong></p><div class="d-caption">Anthropic · 2024年12月19日</div><span style="font-size:.86em;">理解工作流与 Agent 的区别，以及路由、并行、协调者和评估优化等模式。</span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://arxiv.org/abs/2308.08155" target="_blank" rel="noopener">AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation</a></strong></p><div class="d-caption">2023年论文</div><span style="font-size:.86em;">了解基于多智能体对话的应用开发思想。</span></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building Effective Agents</a></strong></p><div class="d-caption">Anthropic · 2024年12月19日</div><span style="font-size:.86em;">理解工作流与 Agent 的区别，以及路由、并行、协调者和评估优化等模式。</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://arxiv.org/abs/2308.08155" target="_blank" rel="noopener">AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation</a></strong></p><div class="d-caption">2023年论文</div><span style="font-size:.86em;">了解基于多智能体对话的应用开发思想。</span></div></div></div>
 ```
 
 本次未实时访问上述参考网页，因此将其列为延伸阅读资料。本节实践没有使用变化频繁的第三方 SDK。

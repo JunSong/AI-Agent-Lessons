@@ -500,19 +500,7 @@ $$
 因此，需要区分四个不同层次的正确性。
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#64748b12;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">01</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>语法正确性</strong></p><div class="d-caption">是否能够解析为合法 JSON？</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#2563eb12;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">02</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>结构正确性</strong></p><div class="d-caption">是否符合 Schema 和数据类型？</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#7c3aed12;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">03</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>业务正确性</strong></p><div class="d-caption">是否符合企业业务规则？</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#0d948812;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">04</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>事实正确性</strong></p><div class="d-caption">内容是否与真实业务数据一致？</div></div></div></div>
 ```
 
 Structured Outputs 主要解决前两个层次的问题。
@@ -1437,34 +1425,8 @@ def validate_evidence(description, evidence):
 ## 十七、企业 Agent 项目累计进度
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 01</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">AI 与企业应用基础</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 02</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">Bigram 语言模型</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 03</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">Tokenizer 与上下文预算</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 04</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">消息管理与 Chat Template</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 05</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;">结构化输出与业务校验</span></div><div class="d-caption">本课</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-caption">Day 06</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">模型 API 客户端与成本管理</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-caption">Day 07</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">完整 LLM 问答 CLI</span></div></div><hr class="d-divider"/><div class="d-caption">以上为课程内容推送进度，不代表作业已完成或全部代码已经通过实测。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
----
 
 经过今天的学习，我们已经具备了构建 LLM 应用基础层所需的大部分理论知识。
 

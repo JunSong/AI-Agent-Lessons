@@ -78,11 +78,8 @@ WHERE title LIKE '%笔记本电脑坏了%';
 
 Embedding 提供了另一种解决思路：将文本映射到数值向量空间中，通过计算向量之间的关系来衡量文本的相关性。
 
-员工搜索
-**我的笔记本电脑坏了怎么办？**
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-caption">员工搜索</div><p class="d-p"><strong>我的笔记本电脑坏了怎么办？</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box" style="">
         <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
@@ -108,10 +105,8 @@ Embedding 提供了另一种解决思路：将文本映射到数值向量空间�
           <strong>办公设备维修申请流程</strong>
         </div>
       </div>
-    </div></div>
+    </div></div><div class="d-caption">原理示意：实际检索结果取决于模型、文档内容及检索策略。</div></div>
 ```
-
-原理示意：实际检索结果取决于模型、文档内容及检索策略。
 
 ### 2.2 什么是 Embedding？
 
@@ -134,10 +129,8 @@ Embedding 通常翻译为**嵌入**或**向量嵌入**。
 
 实际的文本 Embedding 模型通常使用数百或数千维的向量，具体维度取决于模型设计。
 
-语义向量空间
-
-```svg
-<svg viewBox="0 0 340 290" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">语义向量空间</div><svg viewBox="0 0 340 290" width="100%">
 
       <path d="M35 50 H320 M65 20 V250" stroke="currentColor" opacity=".07"></path>
 
@@ -185,10 +178,8 @@ Embedding 通常翻译为**嵌入**或**向量嵌入**。
     <text x="105" y="155" font-size="12" fill="#d97706" text-anchor="middle">电子设备</text>
     <text x="318" y="270" font-size="10" fill="currentColor" text-anchor="end">维度 1</text>
     <text x="24" y="15" font-size="10" fill="currentColor">维度 2</text>
-  </svg>
+  </svg><div class="d-caption">人为构造的二维语义空间示意图，并非真实模型输出或降维实验结果。</div></div>
 ```
-
-人为构造的二维语义空间示意图，并非真实模型输出或降维实验结果。
 
 如果模型训练得当，语义相关的文本通常会在向量空间中具有较高的相似度。
 
@@ -267,10 +258,8 @@ Embedding 通常翻译为**嵌入**或**向量嵌入**。
 
 通过大量文本训练，模型可以学习到这些词语之间的关系。
 
-Word2Vec 两种经典训练方式
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Word2Vec 两种经典训练方式</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box d-center" style="text-align:center;">
         <strong>CBOW</strong>
         <div class="d-caption">通过上下文预测中心词</div>
@@ -290,10 +279,8 @@ Word2Vec 两种经典训练方式
         <span class="d-icon">↓</span>
         <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">我 · 吃了 · 一个</div>
       </div>
-    </div></div>
+    </div></div><div class="d-caption">通过预测任务不断更新模型参数，训练过程中产生可用于表示词语的向量。</div></div>
 ```
-
-通过预测任务不断更新模型参数，训练过程中产生可用于表示词语的向量。
 
 Word2Vec 的重要意义在于：开发者不再需要手动为每个词定义语义特征，模型能够从数据中学习这些特征。
 
@@ -321,59 +308,25 @@ Word2Vec 通常为词表中的每个词提供一个固定向量。
 
 Transformer 的注意力机制允许一个 Token 的内部表示结合其他 Token 的信息进行更新。
 
-相同文字，不同上下文表示
-
 ```widget
-<div class="d-row" style="justify-content:center;gap:calc(var(--d-unit)*2);"></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">相同文字，不同上下文表示</div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="justify-content:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">我</p></div><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">吃了</p></div><div class="d-box d-col d-center" style="background:#16a34a20;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">苹果</p></div></div><svg viewBox="0 0 300 45" width="100%">
+
+          <path d="M50 0 Q50 22 250 40" stroke="#16a34a" stroke-width="1.5" fill="none" opacity=".7"></path>
+
+          <path d="M150 0 Q150 22 250 40" stroke="#16a34a" stroke-width="1.5" fill="none" opacity=".7"></path>
+
+          <path d="M250 0 Q250 22 250 40" stroke="#16a34a" stroke-width="1.5" fill="none" opacity=".7"></path>
+
+      </svg><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Transformer 上下文编码</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>水果相关表示</strong></p><span style="font-size:.86em;">[0.82, 0.15, …]</span></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="justify-content:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">苹果</p></div><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">发布</p></div><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">手机</p></div></div><svg viewBox="0 0 300 45" width="100%">
+
+          <path d="M50 0 Q50 22 50 40" stroke="#2563eb" stroke-width="1.5" fill="none" opacity=".7"></path>
+
+          <path d="M150 0 Q150 22 50 40" stroke="#2563eb" stroke-width="1.5" fill="none" opacity=".7"></path>
+
+          <path d="M250 0 Q250 22 50 40" stroke="#2563eb" stroke-width="1.5" fill="none" opacity=".7"></path>
+
+      </svg><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Transformer 上下文编码</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>科技公司相关表示</strong></p><span style="font-size:.86em;">[0.21, 0.89, …]</span></div></div><div class="d-caption">向量为教学示意。真实上下文表示由训练后的模型计算产生。</div></div>
 ```
-
-```svg
-<svg viewBox="0 0 300 45" width="100%">
-
-          <path d="" stroke="" stroke-width="1.5" fill="none" opacity=".7"></path>
-
-          <path d="" stroke="" stroke-width="1.5" fill="none" opacity=".7"></path>
-
-          <path d="" stroke="" stroke-width="1.5" fill="none" opacity=".7"></path>
-
-      </svg>
-```
-
-Transformer 上下文编码
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**水果相关表示**
-[0.82, 0.15, …]
-
-```widget
-<div class="d-row" style="justify-content:center;gap:calc(var(--d-unit)*2);"></div>
-```
-
-```svg
-<svg viewBox="0 0 300 45" width="100%">
-
-          <path d="" stroke="" stroke-width="1.5" fill="none" opacity=".7"></path>
-
-          <path d="" stroke="" stroke-width="1.5" fill="none" opacity=".7"></path>
-
-          <path d="" stroke="" stroke-width="1.5" fill="none" opacity=".7"></path>
-
-      </svg>
-```
-
-Transformer 上下文编码
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**科技公司相关表示**
-[0.21, 0.89, …]
-
-向量为教学示意。真实上下文表示由训练后的模型计算产生。
 
 这就是上下文相关表示与传统静态词向量之间的重要区别。
 
@@ -553,28 +506,8 @@ $$
 v=[0.4,0.6,0.8]
 $$
 
-Mean Pooling 计算示意
-
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">Token </div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">Token </div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">Token </div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-分别计算每一列的平均值
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">文本向量</div><div class="d-box d-col d-center" style="background:rgba(22,163,74,0.18000000000000002);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>0.4</strong></p></div><div class="d-box d-col d-center" style="background:rgba(22,163,74,0.27);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>0.6</strong></p></div><div class="d-box d-col d-center" style="background:rgba(22,163,74,0.36000000000000004);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>0.8</strong></p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Mean Pooling 计算示意</div><div class="d-row" style="align-items:center;"><div class="d-caption">Token 1</div><div class="d-box d-col d-center" style="background:rgba(37,99,235,0.09000000000000001);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">0.2</p></div><div class="d-box d-col d-center" style="background:rgba(37,99,235,0.18000000000000002);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">0.4</p></div><div class="d-box d-col d-center" style="background:rgba(37,99,235,0.27);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">0.6</p></div></div><div class="d-row" style="align-items:center;"><div class="d-caption">Token 2</div><div class="d-box d-col d-center" style="background:rgba(37,99,235,0.18000000000000002);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">0.4</p></div><div class="d-box d-col d-center" style="background:rgba(37,99,235,0.27);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">0.6</p></div><div class="d-box d-col d-center" style="background:rgba(37,99,235,0.36000000000000004);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">0.8</p></div></div><div class="d-row" style="align-items:center;"><div class="d-caption">Token 3</div><div class="d-box d-col d-center" style="background:rgba(37,99,235,0.27);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">0.6</p></div><div class="d-box d-col d-center" style="background:rgba(37,99,235,0.36000000000000004);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">0.8</p></div><div class="d-box d-col d-center" style="background:rgba(37,99,235,0.45);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">1.0</p></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-caption">分别计算每一列的平均值</div><div class="d-row" style="align-items:center;"><div class="d-caption">文本向量</div><div class="d-box d-col d-center" style="background:rgba(22,163,74,0.18000000000000002);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>0.4</strong></p></div><div class="d-box d-col d-center" style="background:rgba(22,163,74,0.27);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>0.6</strong></p></div><div class="d-box d-col d-center" style="background:rgba(22,163,74,0.36000000000000004);border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>0.8</strong></p></div></div></div>
 ```
 
 真实模型还可能使用 CLS Token Pooling、Last Token Pooling、加权池化等方法。平均池化时通常还需要利用 Attention Mask 排除填充 Token。
@@ -618,10 +551,8 @@ Mean Pooling 计算示意
 
 让查询向量与正样本向量更加接近，同时降低查询向量与负样本向量的相似度。
 
-对比学习的目标
-
-```svg
-<svg viewBox="0 0 340 220" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">对比学习的目标</div><svg viewBox="0 0 340 220" width="100%">
     <defs>
       <marker id="arr29" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#16a34a"></path></marker>
       <marker id="neg29" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#dc2626"></path></marker>
@@ -639,10 +570,8 @@ Mean Pooling 计算示意
     <circle cx="222" cy="169" r="12" fill="#d97706"></circle>
     <path d="M183 122 L211 155" stroke="#dc2626" stroke-width="2" marker-end="url(#neg29)"></path>
     <text x="222" y="195" text-anchor="middle" font-size="11" fill="currentColor">困难负样本</text>
-  </svg>
+  </svg><div class="d-caption">拉近和推远是对训练目标的直观描述。实际训练通过损失函数、反向传播和参数更新实现。</div></div>
 ```
-
-拉近和推远是对训练目标的直观描述。实际训练通过损失函数、反向传播和参数更新实现。
 
 ### 5.3 损失函数如何发挥作用？
 
@@ -734,57 +663,9 @@ $$
 
 企业希望员工不需要记住具体文档名称，只需要描述自己遇到的问题，就能找到相关资料。
 
-企业知识库的两个处理阶段
-阶段一：离线建立索引
-企业内部文档
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">企业知识库的两个处理阶段</div><div class="d-caption">阶段一：离线建立索引</div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">企业内部文档</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">文本清洗与分块</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Embedding 模型</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon" style="font-size:1.5em;">🗄️</span><p class="d-p"><strong>向量索引</strong></p><div class="d-caption">向量 + 文档ID + 权限元数据</div></div><hr class="d-divider"/><div class="d-caption">阶段二：在线查询</div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">员工提出问题</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">兼容的 Embedding 编码</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">授权范围内的向量检索</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#9333ea12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">LLM 根据检索资料生成回答</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">回答员工问题并附资料来源</p></div></div>
 ```
-
-文本清洗与分块
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-Embedding 模型
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**向量索引**
-向量 + 文档ID + 权限元数据
-
----
-
-阶段二：在线查询
-员工提出问题
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-兼容的 Embedding 编码
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-授权范围内的向量检索
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-LLM 根据检索资料生成回答
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-回答员工问题并附资料来源
 
 在这个系统中，Agent 可以负责理解任务、选择检索工具、组织结果以及判断是否需要进一步查询。
 
@@ -1167,8 +1048,9 @@ Embedding 并不是万能的。
 
 ## 十一、今日知识结构图
 
-Embedding
-将对象映射为数值向量表示
+```widget
+<div class="d-box d-center" style="background:#2563eb15;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Embedding</div><div class="d-caption">将对象映射为数值向量表示</div></div>
+```
 
 ```widget
 <div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:20px;border-radius:999px;"></div><p class="d-p">****</p></div>

@@ -92,31 +92,7 @@ Agent 任务同样如此。我们不能因为大模型输出了一条“继续�
 ### 2.2 状态机的五个核心概念
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;">01</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>State · 状态</strong><br/>系统当前所处的阶段。</p><div class="d-caption">例如：RUNNING（运行中）</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;">02</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Event · 事件</strong><br/>触发状态变化的输入。</p><div class="d-caption">例如：APPROVE（批准）</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;">03</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Transition · 转换</strong><br/>规定某个状态收到某个事件后，可以进入哪个状态。</p><div class="d-caption">例如：等待审批 → 运行中</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;">04</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Guard · 守卫条件</strong><br/>决定某个转换是否满足额外的业务约束。</p><div class="d-caption">例如：审批人必须拥有审批权限</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span style="font-weight:600;">05</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Action · 动作或副作用</strong><br/>状态转换过程中需要执行的其他操作。</p><div class="d-caption">例如：记录审计日志、投递任务消息</div></div></div></div>
 ```
 
 一个基本的有限状态机可以用下面的函数表示：
@@ -326,9 +302,9 @@ task.status = "completed"
 <div class="d-row" style=""><div class="d-title" style="font-size:1.14em">Agent 生命周期实验台</div><div style="flex:1;min-width:4px"></div><button class="d-btn d-btn-ghost" type="button"  data-bsid="b1"><span class="d-icon">🔄</span> 重置</button></div>
 ```
 
-当前任务状态
-
-状态版本：
+```widget
+<div class="d-box d-center" style="background:var(--d-panel2);border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 4);"><div class="d-caption">当前任务状态</div><div class="d-title" style="font-size:1.55em"></div><div class="d-caption">状态版本：</div></div>
+```
 
 事件提交者身份
 
@@ -818,19 +794,7 @@ class TaskStore:
 这段代码有三个非常重要的工程设计。
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>数据库事务</strong></p><p class="d-p"><code class="il-code">BEGIN IMMEDIATE</code> 提前开启 SQLite 写事务，使其他写入者不能同时修改任务状态。状态更新和历史记录写入位于同一个事务中。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">↔️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>版本控制</strong></p><p class="d-p">每次成功转换，<code class="il-code">version</code> 增加 1。调用者可以提交自己之前读取的版本，避免基于过期状态执行操作。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🕰️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>状态历史</strong></p><p class="d-p">每次成功转换都会记录旧状态、事件、新状态、角色、版本和时间，为后续故障调查和审计提供基础。</p></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>数据库事务</strong></p><p class="d-p"><code class="il-code">BEGIN IMMEDIATE</code> 提前开启 SQLite 写事务，使其他写入者不能同时修改任务状态。状态更新和历史记录写入位于同一个事务中。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">↔️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>版本控制</strong></p><p class="d-p">每次成功转换，<code class="il-code">version</code> 增加 1。调用者可以提交自己之前读取的版本，避免基于过期状态执行操作。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🕰️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>状态历史</strong></p><p class="d-p">每次成功转换都会记录旧状态、事件、新状态、角色、版本和时间，为后续故障调查和审计提供基础。</p></div></div></div>
 ```
 
 如果状态更新成功，但历史记录插入失败，事务会回滚，从而避免两者出现不一致。

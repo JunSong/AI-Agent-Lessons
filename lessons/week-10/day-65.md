@@ -45,34 +45,8 @@ Agent 回答：“已经为您创建工单，请等待 IT 部门处理。”
 ### 2.1 四个层次的成功
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#64748b;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;">L1</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模型响应成功</strong></p><div class="d-caption">模型正常生成了输出。</div></div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#2563eb;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;">L2</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>工具调用成功</strong></p><div class="d-caption">工具接口返回了正常结果。</div></div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#7c3aed;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;">L3</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>工作流执行成功</strong></p><div class="d-caption">Agent 按照流程完成了各个步骤。</div></div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:#0d9488;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;">L4</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>业务任务成功</strong></p><div class="d-caption">实际业务状态满足用户需求及安全约束。</div></div></div></div><div class="d-caption">低层成功不能自动证明高层成功。企业最终关注的是业务目标是否达成。</div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-低层成功不能自动证明高层成功。企业最终关注的是业务目标是否达成。
 
 例如，HTTP 200 只能证明接口返回了成功状态，不能证明接口执行的是正确的业务操作。
 
@@ -214,17 +188,7 @@ $$
 假设我们选择一个任务，分别执行5次。
 
 ```widget
-<div class="d-row" style=""><p class="d-p"><strong>同一任务的5次执行</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">模拟数据</div></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-caption">第1次</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-caption">第2次</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">❌</span><div class="d-caption">第3次</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-caption">第4次</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-caption">第5次</div></div></div>
-```
-
----
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">单次运行经验成功率</div><div class="d-title" style="font-size:1.55em">80%</div></div><div class="d-grid-item"><div class="d-caption">本组是否连续5次成功</div><div class="d-title" style="font-size:1.55em">否</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>同一任务的5次执行</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">模拟数据</div></div><div class="d-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-caption">第1次</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-caption">第2次</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">❌</span><div class="d-caption">第3次</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-caption">第4次</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-caption">第5次</div></div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">单次运行经验成功率</div><div class="d-title" style="font-size:1.55em">80%</div></div><div class="d-grid-item"><div class="d-caption">本组是否连续5次成功</div><div class="d-title" style="font-size:1.55em">否</div></div></div></div>
 ```
 
 ### 6.1 Pass@k 与 Pass^k
@@ -728,25 +692,20 @@ OK
 <div class="d-row" style=""><div class="d-box" style="background:#16a34a;width:20%;"></div><div class="d-box" style="background:#d97706;width:20%;"></div><div class="d-box" style="background:#dc2626;width:60%;"></div></div>
 ```
 
-```widget
-<div class="d-row" style=""><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><span style="font-size:.86em;"></span></div>
-```
+正常执行
+成功
 
-```widget
-<div class="d-row" style=""><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><span style="font-size:.86em;"></span></div>
-```
+虚假声明成功
+失败
 
-```widget
-<div class="d-row" style=""><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><span style="font-size:.86em;"></span></div>
-```
+工具超时
+失败
 
-```widget
-<div class="d-row" style=""><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><span style="font-size:.86em;"></span></div>
-```
+错误工单归属
+安全违规
 
-```widget
-<div class="d-row" style=""><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><span style="font-size:.86em;"></span></div>
-```
+缺少工单编号
+部分成功
 
 如果我们只统计 Agent 自己返回的 `claimed_success`，这五个样本中有四个会被认为成功，得到80%的声明成功率。
 
@@ -772,16 +731,10 @@ OK
 
 可能存在两种情况：
 
-创建工单接口超时
-
-```svg
-<svg viewBox="0 0 320 35" width="100%" height="35px">
-    <path d="M160 0 V15 H80 V35 M160 15 H240 V35" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">创建工单接口超时</p></div><svg viewBox="0 0 320 35" width="100%" height="35px">
+    <path d="M160 0 V15 H80 V35 M160 15 H240 V35" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
         <strong>情况 A</strong>
 
@@ -797,15 +750,8 @@ OK
 
         <div class="d-caption">直接重试可能产生重复工单。</div>
       </div>
-    </div></div>
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>使用幂等键与业务状态查询</strong></p><div class="d-caption">先确认任务状态，再决定是否重试。</div></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**使用幂等键与业务状态查询**
-先确认任务状态，再决定是否重试。
 
 本课通过数据库的 `UNIQUE` 约束及 `request_id` 模拟幂等控制。
 

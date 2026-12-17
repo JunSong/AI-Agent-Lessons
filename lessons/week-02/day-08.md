@@ -773,25 +773,7 @@ Python 会将非空字符串 `"false"` 判断为真，从而产生错误的业�
 所以我们必须区分：
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>语法合法</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">能否解析为 JSON</div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>结构合法</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">字段与数据类型是否正确</div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>业务合法</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">是否符合企业规则</div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p"><strong>语义正确</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">是否真实理解了故障</div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>语法合法</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">能否解析为 JSON</div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>结构合法</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">字段与数据类型是否正确</div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>业务合法</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">是否符合企业规则</div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p"><strong>语义正确</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">是否真实理解了故障</div></div></div>
 ```
 
 前三层可以在相当程度上通过确定性程序检查。第四层通常需要标注样本、模型评测或人工审核。

@@ -155,27 +155,7 @@ Workflow Orchestration 是指根据预先定义或运行时生成的任务关系
 其中包含六个核心概念。
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong> · </strong></p><span style="font-size:.86em;"></span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📜</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Workflow Definition · 工作流定义</strong></p><span style="font-size:.86em;">规定有哪些任务、任务之间有什么关系、什么条件下可以执行。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔀</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Orchestrator · 编排器</strong></p><span style="font-size:.86em;">根据工作流定义和当前运行状态，决定接下来应该做什么。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Scheduler · 调度器</strong></p><span style="font-size:.86em;">决定满足条件的任务什么时候执行，以及如何分配执行资源。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🖥️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Executor · 执行器</strong></p><span style="font-size:.86em;">真正执行任务函数、模型请求或外部业务 API。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🗄️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>State Store · 状态存储</strong></p><span style="font-size:.86em;">记录工作流实例、节点状态、输入输出及执行检查点。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🌿</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Transition · 状态转换</strong></p><span style="font-size:.86em;">描述任务完成、失败或等待时，工作流如何进入下一阶段。</span></div></div></div>
 ```
 
 这些是逻辑职责，并不意味着每个模块都必须部署为独立服务。
@@ -455,10 +435,8 @@ DAG 不是工作流编排的唯一形式。工作流还可以使用状态机、�
 
 在企业开发中，可以将两者结合成三种架构。
 
-**模式一：工作流调用 Agent**
-
-```svg
-<svg viewBox="0 0 350 105" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>模式一：工作流调用 Agent</strong></p><svg viewBox="0 0 350 105" width="100%">
 
       <rect x="5" y="30" width="100" height="40" rx="5" stroke="#64748b" fill="#64748b12"></rect>
       <text x="55" y="54" font-size="12" text-anchor="middle" fill="currentColor">读取数据</text>
@@ -472,17 +450,7 @@ DAG 不是工作流编排的唯一形式。工作流还可以使用状态机、�
     <path d="M105 50 H125 M225 50 H245" stroke="#94a3b8"></path>
     <rect x="1" y="5" width="348" height="95" rx="7" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"></rect>
     <text x="175" y="90" text-anchor="middle" font-size="10" fill="currentColor">Workflow 控制整个执行路径</text>
-  </svg>
-```
-
-适用于财务、审批、报表等流程相对明确的业务。
-
----
-
-**模式二：Agent 调用工作流**
-
-```svg
-<svg viewBox="0 0 350 145" width="100%">
+  </svg><div class="d-caption">适用于财务、审批、报表等流程相对明确的业务。</div><hr class="d-divider"/><p class="d-p"><strong>模式二：Agent 调用工作流</strong></p><svg viewBox="0 0 350 145" width="100%">
     <rect x="105" y="5" width="140" height="35" rx="6" stroke="#8b5cf6" fill="#8b5cf612"></rect>
     <text x="175" y="27" text-anchor="middle" font-size="12" fill="currentColor">Agent 决策</text>
     <path d="M175 40 V60 H60 V80 M175 60 V80 M175 60 H290 V80" stroke="#94a3b8" fill="none"></path>
@@ -496,17 +464,7 @@ DAG 不是工作流编排的唯一形式。工作流还可以使用状态机、�
       <rect x="235" y="80" width="110" height="40" rx="5" stroke="#2563eb" fill="#2563eb10"></rect>
       <text x="290" y="104" font-size="11" text-anchor="middle" fill="currentColor">创建工单流程</text>
 
-  </svg>
-```
-
-适用于需要理解自然语言，并在多个受控业务流程之间选择的场景。
-
----
-
-**模式三：工作流与 Agent 混合编排**
-
-```svg
-<svg viewBox="0 0 350 160" width="100%">
+  </svg><div class="d-caption">适用于需要理解自然语言，并在多个受控业务流程之间选择的场景。</div><hr class="d-divider"/><p class="d-p"><strong>模式三：工作流与 Agent 混合编排</strong></p><svg viewBox="0 0 350 160" width="100%">
     <rect x="5" y="5" width="340" height="150" rx="8" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"></rect>
 
       <rect x="20" y="25" width="90" height="35" rx="5" stroke="#64748b" fill="#64748b12"></rect>
@@ -529,10 +487,8 @@ DAG 不是工作流编排的唯一形式。工作流还可以使用状态机、�
       <rect x="240" y="100" width="90" height="30" rx="5" stroke="#16a34a" fill="#16a34a10"></rect>
       <text x="285" y="119" font-size="10" text-anchor="middle" fill="currentColor">模型服务</text>
 
-  </svg>
+  </svg><div class="d-caption">在明确的业务边界内，允许局部 Agent 进行动态推理和工具选择。</div></div>
 ```
-
-在明确的业务边界内，允许局部 Agent 进行动态推理和工具选择。
 
 对于企业系统，我建议优先从第一种模式开始，在业务确实需要动态决策时，再引入第二种或第三种模式。
 
@@ -1159,10 +1115,8 @@ Status: SUCCEEDED
 
 ### 11.1 查看经营报告结果
 
-教学模拟数据 · 经营分析报告
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">教学模拟数据 · 经营分析报告</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-caption">营业收入</div>
       <div class="d-title" style="font-size:1.55em">¥120,000</div>
     </div><div class="d-grid-item">
@@ -1174,18 +1128,8 @@ Status: SUCCEEDED
     </div><div class="d-grid-item">
       <div class="d-caption">利润率</div>
       <div class="d-title" style="font-size:1.55em">29.17%</div>
-    </div></div>
+    </div></div><div class="d-box" style=""><div class="d-row" style=""><div class="d-caption">收入构成</div><div style="flex:1;min-width:4px"></div><div class="d-caption">100%</div></div><div class="d-row" style=""><div class="d-box d-center" style="background:#64748b;width:70.833%;text-align:center;"><span style="color:#ffffff;font-size:.86em;">成本 70.83%</span></div><div class="d-box d-center" style="background:#16a34a;width:29.167%;text-align:center;"><span style="color:#ffffff;font-size:.86em;">利润 29.17%</span></div></div></div><div class="d-caption">这里使用收入减成本作为教学简化利润口径，不等同于完整企业财务报表中的净利润。</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><div class="d-caption">收入构成</div><div style="flex:1;min-width:4px"></div><div class="d-caption">100%</div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-center" style="background:#64748b;width:70.833%;text-align:center;"><span style="color:#ffffff;font-size:.86em;">成本 70.83%</span></div><div class="d-box d-center" style="background:#16a34a;width:29.167%;text-align:center;"><span style="color:#ffffff;font-size:.86em;">利润 29.17%</span></div></div>
-```
-
-这里使用收入减成本作为教学简化利润口径，不等同于完整企业财务报表中的净利润。
 
 ---
 
@@ -1497,25 +1441,7 @@ idempotency_key = f"{run_id}:create_expense"
 今天先了解定位，不急于安装。
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">**</p><p class="d-p">**</p><span style="font-size:.86em;">主要用于批处理、数据工程和任务依赖调度，典型使用方式是定义 DAG。</span><div class="d-caption"><a href="https://airflow.apache.org/docs/" target="_blank" rel="noopener">官方文档</a></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">**</p><p class="d-p">**</p><span style="font-size:.86em;">强调持久化执行、故障恢复和长时间运行的业务工作流。</span><div class="d-caption"><a href="https://docs.temporal.io/" target="_blank" rel="noopener">官方文档</a></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">**</p><p class="d-p">**</p><span style="font-size:.86em;">面向有状态的 Agent 编排，支持条件路由、循环和检查点等能力。</span><div class="d-caption"><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">官方文档</a></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">**</p><p class="d-p">**</p><span style="font-size:.86em;">面向可视化工作流与系统集成，适合连接多个业务应用和自动化服务。</span><div class="d-caption"><a href="https://docs.n8n.io/" target="_blank" rel="noopener">官方文档</a></div></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">**</p><p class="d-p">**</p><span style="font-size:.86em;">主要用于批处理、数据工程和任务依赖调度，典型使用方式是定义 DAG。</span><div class="d-caption"><a href="https://airflow.apache.org/docs/" target="_blank" rel="noopener">官方文档</a></div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">**</p><p class="d-p">**</p><span style="font-size:.86em;">强调持久化执行、故障恢复和长时间运行的业务工作流。</span><div class="d-caption"><a href="https://docs.temporal.io/" target="_blank" rel="noopener">官方文档</a></div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">**</p><p class="d-p">**</p><span style="font-size:.86em;">面向有状态的 Agent 编排，支持条件路由、循环和检查点等能力。</span><div class="d-caption"><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">官方文档</a></div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">**</p><p class="d-p">**</p><span style="font-size:.86em;">面向可视化工作流与系统集成，适合连接多个业务应用和自动化服务。</span><div class="d-caption"><a href="https://docs.n8n.io/" target="_blank" rel="noopener">官方文档</a></div></div></div></div>
 ```
 
 | 框架 | 主要关注点 | 典型场景 |

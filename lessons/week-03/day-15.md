@@ -49,25 +49,7 @@ license: CC-BY-NC-SA-4.0
 不同类型的 AI 系统会如何处理这个需求？
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">💬</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>普通大模型</strong></p><span style="font-size:.86em;">根据已有知识告诉你应该检查 CPU、内存、数据库连接池和慢查询。</span><div class="d-caption">提供排查建议，但没有实际排查。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">🔧</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>工具调用助理</strong></p><span style="font-size:.86em;">调用监控 API，获取订单服务的 CPU 使用率。</span><div class="d-caption">执行具体操作，但不一定会主动继续排查。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">🔀</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>固定工作流</strong></p><span style="font-size:.86em;">按照预先编写的流程，依次查询 CPU、内存、数据库和日志，再生成报告。</span><div class="d-caption">执行路径主要由开发人员预先定义。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-theme-dark d-dot d-center" style="background:#0d9488;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">🧠</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>自主 Agent</strong></p><span style="font-size:.86em;">先检查监控，根据异常指标决定下一步排查方向；发现数据库异常后继续查询慢 SQL，收集证据，最后生成报告。</span><div class="d-caption">根据目标、环境和执行结果动态决定后续行动。</div></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">💬</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>普通大模型</strong></p><span style="font-size:.86em;">根据已有知识告诉你应该检查 CPU、内存、数据库连接池和慢查询。</span><div class="d-caption">提供排查建议，但没有实际排查。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">🔧</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>工具调用助理</strong></p><span style="font-size:.86em;">调用监控 API，获取订单服务的 CPU 使用率。</span><div class="d-caption">执行具体操作，但不一定会主动继续排查。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-code-bg);width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">🔀</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>固定工作流</strong></p><span style="font-size:.86em;">按照预先编写的流程，依次查询 CPU、内存、数据库和日志，再生成报告。</span><div class="d-caption">执行路径主要由开发人员预先定义。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-theme-dark d-dot d-center" style="background:#0d9488;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon">🧠</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>自主 Agent</strong></p><span style="font-size:.86em;">先检查监控，根据异常指标决定下一步排查方向；发现数据库异常后继续查询慢 SQL，收集证据，最后生成报告。</span><div class="d-caption">根据目标、环境和执行结果动态决定后续行动。</div></div></div></div>
 ```
 
 这四类系统之间的主要区别，不是使用的大模型有多强，而是**系统如何控制任务的执行过程**。
@@ -806,51 +788,7 @@ python3 -m unittest -v test_agent.py
 ## 十、距离企业级 Agent 还有多远？
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">任务目标</span></div><div class="d-caption">原型已包含</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">状态感知</span></div><div class="d-caption">原型已包含</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">动态行动选择</span></div><div class="d-caption">原型已包含</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">工具注册表</span></div><div class="d-caption">原型已包含</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">执行步数限制</span></div><div class="d-caption">原型已包含</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">基础执行记录</span></div><div class="d-caption">原型已包含</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">真实 LLM 决策</span></div><div class="d-caption">后续学习</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">持久化状态与记忆</span></div><div class="d-caption">后续学习</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">用户身份认证与 RBAC</span></div><div class="d-caption">后续学习</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">人工审批与恢复执行</span></div><div class="d-caption">后续学习</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">生产级评测与监控</span></div><div class="d-caption">后续学习</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">◌</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">成本预算与部署</span></div><div class="d-caption">后续学习</div></div></div>
 ```
 
 不必急着一次性实现所有功能。后续十周的课程，就是将这个最小原型逐步演进成可供企业使用的 Agent 系统。

@@ -1171,25 +1171,7 @@ api_key = Path(
 ## 十二、生产环境的部署演进
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💻</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段一：本地开发</strong></p><div class="d-caption">Python + SQLite + Mock Model</div><p class="d-p">验证业务逻辑与任务执行流程。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📦</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段二：容器化部署</strong></p><div class="d-caption">Docker + Compose + Named Volume</div><p class="d-p">实现可重复构建、启动和环境配置。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🖥️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段三：企业单机或多服务部署</strong></p><div class="d-caption">PostgreSQL + Redis + Broker + Registry</div><p class="d-p">引入可靠任务系统、数据库备份和服务治理。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔗</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段四：规模化部署</strong></p><div class="d-caption">Kubernetes 等容器编排平台</div><p class="d-p">根据实际规模引入自动调度、弹性伸缩、滚动发布和高可用。</p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💻</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段一：本地开发</strong></p><div class="d-caption">Python + SQLite + Mock Model</div><p class="d-p">验证业务逻辑与任务执行流程。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📦</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段二：容器化部署</strong></p><div class="d-caption">Docker + Compose + Named Volume</div><p class="d-p">实现可重复构建、启动和环境配置。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🖥️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段三：企业单机或多服务部署</strong></p><div class="d-caption">PostgreSQL + Redis + Broker + Registry</div><p class="d-p">引入可靠任务系统、数据库备份和服务治理。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔗</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段四：规模化部署</strong></p><div class="d-caption">Kubernetes 等容器编排平台</div><p class="d-p">根据实际规模引入自动调度、弹性伸缩、滚动发布和高可用。</p></div></div></div>
 ```
 
 并不是所有企业 Agent 都需要 Kubernetes。对于规模较小、并发有限的内部系统，经过安全加固、备份和监控的单机 Compose 部署，也可能满足实际业务需求。

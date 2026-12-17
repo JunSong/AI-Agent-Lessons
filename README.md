@@ -7,7 +7,7 @@
 > 一套 84 课、12 周的中文 AI Agent 系统课程：从大模型基础原理，
 > 一路走到企业级 Agent 的架构、安全、评测、部署与 Capstone 实战。
 
-> 全部课文约 113.6 万字，纯 Markdown，可直接用 GitHub / Obsidian / VS Code 阅读。
+> 全部课文约 122.2 万字，纯 Markdown，可直接用 GitHub / Obsidian / VS Code 阅读。
 
 ## 这套课程讲什么
 

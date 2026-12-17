@@ -328,10 +328,8 @@ Checkpoint 是任务执行过程中某个时刻的可恢复状态记录。
 交互实验：任务状态机
 点击操作，观察合法状态转换与终止状态。
 
-当前任务状态
-
 ```widget
-<div class="d-row" style="flex-wrap:wrap;"></div>
+<div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 4);"><div class="d-caption">当前任务状态</div><div class="d-title" style="font-size:1.55em"></div></div>
 ```
 
 ---
@@ -1157,22 +1155,9 @@ OK
 
 生产环境通常需要拆分执行过程。
 
-事务一
-领取任务、记录执行权、提交事务
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;">事务一</span><div class="d-caption">领取任务、记录执行权、提交事务</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;">事务之外</span><div class="d-caption">调用模型或外部工具</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;">事务二</span><div class="d-caption">校验执行权、保存结果、推进状态</div></div></div>
 ```
-
-事务之外
-调用模型或外部工具
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-事务二
-校验执行权、保存结果、推进状态
 
 这种拆分还需要处理任务租约、执行超时、过期 Worker 和重复执行等问题。
 
@@ -1226,63 +1211,7 @@ WHERE task_id = ?
 ## 14. 常见错误与工程风险
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
-```
-
-模型可能错误地认为某个步骤已经完成。
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
-```
-
-长任务中断后需要重新执行全部步骤。
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
-```
-
-本地事务回滚并不会撤销已经发生的外部退款。
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
-```
-
-下游服务可能将重试识别为新的业务操作。
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
-```
-
-模型可能跳过审批、伪造完成状态。
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p">****</p></div>
-```
-
-可能出现状态覆盖或重复副作用。
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div></div>
+<div class="d-box" style=""><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p"><strong>把聊天历史当成任务状态</strong></p></div><span style="font-size:.86em;">模型可能错误地认为某个步骤已经完成。</span><div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">使用经过验证的工具结果更新任务状态。</span></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p"><strong>只在任务结束时保存状态</strong></p></div><span style="font-size:.86em;">长任务中断后需要重新执行全部步骤。</span><div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">在具有恢复价值的步骤边界保存检查点。</span></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p"><strong>认为数据库事务可以保护外部 API</strong></p></div><span style="font-size:.86em;">本地事务回滚并不会撤销已经发生的外部退款。</span><div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">使用下游幂等机制、结果查询和必要的人工确认。</span></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p"><strong>重试时生成新的幂等键</strong></p></div><span style="font-size:.86em;">下游服务可能将重试识别为新的业务操作。</span><div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">对同一逻辑操作复用稳定的幂等键。</span></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p"><strong>让模型任意修改任务状态</strong></p></div><span style="font-size:.86em;">模型可能跳过审批、伪造完成状态。</span><div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">由 Runtime 校验状态转换和执行权限。</span></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#d97706;">⚠️</span><p class="d-p"><strong>多个 Worker 无协调地执行任务</strong></p></div><span style="font-size:.86em;">可能出现状态覆盖或重复副作用。</span><div class="d-row" style="align-items:start;"><span class="d-icon" style="color:#16a34a;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">结合任务领取、租约、版本控制及业务幂等。</span></div></div></div></div>
 ```
 
 ---
@@ -1335,17 +1264,10 @@ WHERE task_id = ?
 
 ## 17. 本课知识结构图
 
-**Agent Session & State Management**
-让任务具有连续性、可恢复性和可控性
-
-```svg
-<svg viewBox="0 0 340 28" width="100%" height="28px">
-    <path d="M170 0 V14 H85 V28 M170 14 H255 V28" stroke="currentColor" opacity=".4" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent Session &amp; State Management</strong></p><div class="d-caption">让任务具有连续性、可恢复性和可控性</div></div><svg viewBox="0 0 340 28" width="100%" height="28px">
+    <path d="M170 0 V14 H85 V28 M170 14 H255 V28" stroke="currentColor" opacity=".4" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
           **核心概念**
 
@@ -1465,7 +1387,7 @@ WHERE task_id = ?
             </div>
 
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 本课最重要的三个认知：

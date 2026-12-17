@@ -764,22 +764,8 @@ python3 task_queue.py status
 预期最终状态：
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"> · 执行  次</div></div><span style="font-size:.86em;font-weight:600;"></span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>生成月度报告</strong></p><div class="d-caption">req-001 · 执行 1 次</div></div><span style="color:#16a34a;font-size:.86em;font-weight:600;">SUCCEEDED</span></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模拟临时失败</strong></p><div class="d-caption">req-002 · 执行 2 次</div></div><span style="color:#16a34a;font-size:.86em;font-weight:600;">SUCCEEDED</span></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">❌</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模拟持续失败</strong></p><div class="d-caption">req-003 · 执行 3 次</div></div><span style="color:#dc2626;font-size:.86em;font-weight:600;">FAILED</span></div><div class="d-caption">根据源码逻辑推导的预期结果，并非本次实际运行记录。</div></div>
 ```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"> · 执行  次</div></div><span style="font-size:.86em;font-weight:600;"></span></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"> · 执行  次</div></div><span style="font-size:.86em;font-weight:600;"></span></div>
-```
-
-根据源码逻辑推导的预期结果，并非本次实际运行记录。
 
 ### 9.2 验证重复提交
 

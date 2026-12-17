@@ -26,7 +26,7 @@ license: CC-BY-NC-SA-4.0
 ```
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:91.67%;height:8px;border-radius:999px;"></div></div><div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-center" style="text-align:center;">
           <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
             <span class="d-icon">✓</span>
@@ -110,9 +110,8 @@ license: CC-BY-NC-SA-4.0
           </div>
           <div class="d-caption">W12</div>
         </div>
-      </div></div>
+      </div></div><div class="d-caption">正文推送进度91.67%，不代表作业完成率。</div>
 ```
-91.67%，不代表作业完成率。
 
 ## 二、为什么 Agent 部署比普通 Web 服务复杂？
 
@@ -258,10 +257,8 @@ license: CC-BY-NC-SA-4.0
 
 ### 4.2 同步执行与异步执行
 
-**同步模式**
-
-```svg
-<svg viewBox="0 0 330 110" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>同步模式</strong></p><svg viewBox="0 0 330 110" width="100%">
     <text x="35" y="12" font-size="11" text-anchor="middle" fill="currentColor">客户端</text>
     <text x="165" y="12" font-size="11" text-anchor="middle" fill="currentColor">API</text>
     <text x="295" y="12" font-size="11" text-anchor="middle" fill="currentColor">Agent</text>
@@ -278,15 +275,7 @@ license: CC-BY-NC-SA-4.0
     <rect x="10" y="38" width="50" height="54" rx="3" fill="#d97706" fill-opacity=".13"></rect>
     <text x="35" y="67" font-size="10" text-anchor="middle" fill="#d97706">等待中</text>
     <text x="100" y="96" font-size="10" text-anchor="middle" fill="currentColor">最终结果</text>
-  </svg>
-```
-
----
-
-**异步模式**
-
-```svg
-<svg viewBox="0 0 330 150" width="100%">
+  </svg><hr class="d-divider"/><p class="d-p"><strong>异步模式</strong></p><svg viewBox="0 0 330 150" width="100%">
     <text x="35" y="12" font-size="11" text-anchor="middle" fill="currentColor">客户端</text>
     <text x="165" y="12" font-size="11" text-anchor="middle" fill="currentColor">API / DB</text>
     <text x="295" y="12" font-size="11" text-anchor="middle" fill="currentColor">Worker</text>
@@ -307,10 +296,8 @@ license: CC-BY-NC-SA-4.0
     <path d="M35 125 H165 V140 H35" stroke="#059669" stroke-width="1.5" fill="none"></path>
     <text x="100" y="122" font-size="10" text-anchor="middle" fill="currentColor">查询任务状态</text>
     <text x="100" y="137" font-size="10" text-anchor="middle" fill="currentColor">返回结果</text>
-  </svg>
+  </svg><div class="d-caption">图3：异步任务使 HTTP 请求生命周期与 Agent 执行生命周期分离。</div></div>
 ```
-
-图3：异步任务使 HTTP 请求生命周期与 Agent 执行生命周期分离。
 
 需要注意的是，Python 的 `async/await` 和任务队列不是同一个概念。
 
@@ -1208,41 +1195,9 @@ Agent 的 CI/CD 与普通软件最大的不同之一，是除了验证代码逻�
 
 对于 Agent 系统而言，这通常还不够。
 
-Agent 发布版本清单
-
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent 发布版本清单</div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">应用镜像</span></div><span style="color:var(--d-t2);font-size:.86em;">enterprise-agent:1.0.0</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">模型配置</span></div><span style="color:var(--d-t2);font-size:.86em;">model-config-v3</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">系统提示词</span></div><span style="color:var(--d-t2);font-size:.86em;">prompt-v12</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">工具 Schema</span></div><span style="color:var(--d-t2);font-size:.86em;">tools-v4</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">数据库结构</span></div><span style="color:var(--d-t2);font-size:.86em;">schema-v2</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">知识库索引</span></div><span style="color:var(--d-t2);font-size:.86em;">index-v8</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">安全策略</span></div><span style="color:var(--d-t2);font-size:.86em;">policy-v5</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">评测数据集</span></div><span style="color:var(--d-t2);font-size:.86em;">eval-v6</span></div><div class="d-caption">示例版本清单。生产环境应记录各组件的不可变版本或摘要。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📚</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span style="color:var(--d-t2);font-size:.86em;"></span></div>
-```
-
-示例版本清单。生产环境应记录各组件的不可变版本或摘要。
 
 假设应用代码没有变化，但系统提示词从 v12 升级到了 v13，导致 Agent 大量调用不必要的工具。
 
@@ -1372,43 +1327,7 @@ Agent 发布版本清单
 ## 十七、第11周知识总结
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-caption"></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>架构分层</strong></p><div class="d-caption">让不同组件承担明确职责</div></div><div class="d-caption">Day71</div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>任务队列与异步</strong></p><div class="d-caption">解耦任务接收和执行</div></div><div class="d-caption">Day72</div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>数据库与消息系统</strong></p><div class="d-caption">保障状态持久化与消息传递</div></div><div class="d-caption">Day73</div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Docker 部署</strong></p><div class="d-caption">建立可复现的运行环境</div></div><div class="d-caption">Day74</div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>CI/CD</strong></p><div class="d-caption">建立自动化交付与发布门禁</div></div><div class="d-caption">Day75</div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>监控与告警</strong></p><div class="d-caption">发现异常并定位故障</div></div><div class="d-caption">Day76</div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>综合部署实践</strong></p><div class="d-caption">将所有组件整合成服务</div></div><div class="d-caption">Day77</div></div></div>
 ```
 
 至此，第11周课程正文全部推送完毕。

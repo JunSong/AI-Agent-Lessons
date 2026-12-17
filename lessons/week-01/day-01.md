@@ -100,10 +100,8 @@ def is_spam(email):
 
 机器学习则采用另一种思路：提供大量已经标注为正常邮件或垃圾邮件的样本，通过训练算法学习其中的规律。
 
-**传统编程**
-
-```svg
-<svg viewBox="0 0 320 142" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>传统编程</strong></p><svg viewBox="0 0 320 142" width="100%">
     <rect x="8" y="4" width="140" height="34" rx="6" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
     <rect x="172" y="4" width="140" height="34" rx="6" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
     <text x="78" y="25" font-size="12" fill="currentColor" text-anchor="middle">输入数据</text>
@@ -115,15 +113,7 @@ def is_spam(email):
     <path d="M160 90 V104 M155 99 L160 105 L165 99" stroke="#64748b" fill="none"></path>
     <rect x="90" y="106" width="140" height="30" rx="6" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
     <text x="160" y="125" font-size="12" fill="currentColor" text-anchor="middle">输出结果</text>
-  </svg>
-```
-
----
-
-**机器学习：训练阶段**
-
-```svg
-<svg viewBox="0 0 320 142" width="100%">
+  </svg><hr class="d-divider"/><p class="d-p"><strong>机器学习：训练阶段</strong></p><svg viewBox="0 0 320 142" width="100%">
     <rect x="8" y="4" width="140" height="34" rx="6" fill="#3b82f6" fill-opacity=".10" stroke="#3b82f6"></rect>
     <rect x="172" y="4" width="140" height="34" rx="6" fill="#3b82f6" fill-opacity=".10" stroke="#3b82f6"></rect>
     <text x="78" y="25" font-size="12" fill="currentColor" text-anchor="middle">训练数据</text>
@@ -135,13 +125,7 @@ def is_spam(email):
     <path d="M160 90 V104 M155 99 L160 105 L165 99" stroke="#3b82f6" fill="none"></path>
     <rect x="90" y="106" width="140" height="30" rx="6" fill="#3b82f6" fill-opacity=".16" stroke="#3b82f6"></rect>
     <text x="160" y="125" font-size="12" fill="currentColor" text-anchor="middle">训练好的模型</text>
-  </svg>
-```
-
-**机器学习：推理阶段**
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">新数据</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-theme-dark d-col d-center" style="background:#3b82f6;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">模型</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">预测结果</span></div></div>
+  </svg><p class="d-p"><strong>机器学习：推理阶段</strong></p><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">新数据</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-theme-dark d-col d-center" style="background:#3b82f6;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">模型</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">预测结果</span></div></div></div>
 ```
 
 上图采用的是监督学习的例子。机器学习还有无监督学习、强化学习等其他方式。
@@ -304,20 +288,8 @@ def is_spam(email):
 
 一个具备相关工具和权限的 Agent，则可以尝试通过多步骤执行完成任务。
 
-普通 LLM 应用
-用户输入问题
-
-LLM 生成回答
-
-返回文本
-
----
-
-具备工具的 AI Agent
-用户提出业务目标
-
-```svg
-<svg viewBox="0 0 320 205" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">普通 LLM 应用</div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">用户输入问题</p></div><div class="d-box d-center" style="text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">LLM 生成回答</p></div><div class="d-box d-center" style="text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">返回文本</p></div><hr class="d-divider"/><div class="d-title" style="font-size:1.14em">具备工具的 AI Agent</div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">用户提出业务目标</p></div><div class="d-box d-center" style="text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><svg viewBox="0 0 320 205" width="100%">
     <rect x="65" y="5" width="190" height="42" rx="8" fill="#3b82f6" fill-opacity=".13" stroke="#3b82f6"></rect>
     <text x="160" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">LLM 决策</text>
     <text x="160" y="37" text-anchor="middle" font-size="10" fill="currentColor">决定下一步操作</text>
@@ -332,10 +304,8 @@ LLM 生成回答
     <text x="293" y="85" font-size="10" fill="#3b82f6" text-anchor="middle" transform="rotate(-90 293 85)">需要时继续执行</text>
     <path d="M160 160 V181 M155 176 L160 182 L165 176" stroke="#64748b" fill="none"></path>
     <text x="160" y="198" text-anchor="middle" font-size="11" fill="currentColor">完成 / 失败 / 请求人工协助</text>
-  </svg>
+  </svg><div class="d-box d-center" style="background:var(--d-panel2);border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">返回有数据依据的报告</p></div></div>
 ```
-
-返回有数据依据的报告
 
 你可以先用一个简化的工程公式理解 Agent：
 
@@ -372,25 +342,7 @@ $$
 同一个业务，可以有四种不同的实现方案。
 
 ```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">💻</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>方案 A：传统规则系统</strong></p><p class="d-p">根据关键词匹配，将工单分配给不同部门。</p><div class="d-caption">优点：行为确定、成本低、容易测试。缺点：复杂语义处理能力有限。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🔗</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>方案 B：机器学习系统</strong></p><p class="d-p">利用历史工单训练分类模型，自动预测工单类型。</p><div class="d-caption">优点：能够学习数据中的规律。缺点：依赖训练数据，任务范围较固定。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">💬</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>方案 C：LLM 应用</strong></p><p class="d-p">理解员工的自然语言，提取故障信息，生成解决建议。</p><div class="d-caption">优点：自然语言理解能力较强。缺点：没有工具时无法实际查询或处理工单。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🤖</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>方案 D：AI Agent</strong></p><p class="d-p">理解问题、查询内部知识库、检查工单状态、调用授权工具，必要时转交人工。</p><div class="d-caption">优点：能够处理多步骤任务。缺点：系统复杂度、安全风险和测试成本更高。</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">💻</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>方案 A：传统规则系统</strong></p><p class="d-p">根据关键词匹配，将工单分配给不同部门。</p><div class="d-caption">优点：行为确定、成本低、容易测试。缺点：复杂语义处理能力有限。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🔗</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>方案 B：机器学习系统</strong></p><p class="d-p">利用历史工单训练分类模型，自动预测工单类型。</p><div class="d-caption">优点：能够学习数据中的规律。缺点：依赖训练数据，任务范围较固定。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">💬</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>方案 C：LLM 应用</strong></p><p class="d-p">理解员工的自然语言，提取故障信息，生成解决建议。</p><div class="d-caption">优点：自然语言理解能力较强。缺点：没有工具时无法实际查询或处理工单。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">🤖</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>方案 D：AI Agent</strong></p><p class="d-p">理解问题、查询内部知识库、检查工单状态、调用授权工具，必要时转交人工。</p><div class="d-caption">优点：能够处理多步骤任务。缺点：系统复杂度、安全风险和测试成本更高。</div></div></div></div>
 ```
 
 在真实企业中，通常不是用方案 D 全面替代前三种方案，而是将它们组合起来。
@@ -560,10 +512,7 @@ python3 main.py
 预期输出：
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">⌨️</span><div class="d-caption">Terminal · 预期结果</div></div>
-```
-
-vpn 无法 连接 =&gt; network [PASS]
+<div class="d-box d-theme-dark" style="background:#111827;border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">⌨️</span><div class="d-caption">Terminal · 预期结果</div></div><span style="font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">vpn 无法 连接 =&gt; network [PASS]
 
 账号 密码 重置 =&gt; account [PASS]
 
@@ -571,11 +520,8 @@ wifi 网络 超时 =&gt; network [PASS]
 
 权限 申请 =&gt; account [PASS]
 
-打印机 卡纸 =&gt; unknown [PASS]
-
----
-
-测试通过: 5/5
+打印机 卡纸 =&gt; unknown [PASS]</span><hr class="d-divider"/><span style="color:#4ade80;font-size:.86em;font-weight:600;">测试通过: 5/5</span></div>
+```
 
 ### 6.4 这段代码到底做了什么？
 
@@ -706,6 +652,10 @@ ai-agent-course/
 这些就是未来 12 周我们要逐步掌握的知识。
 
 ---
+
+```widget
+<div class="d-box" style=""><div class="d-caption">下一课预告 · W1 Day 2</div><div class="d-title" style="font-size:1.28em">大语言模型到底是怎么生成文字的？</div><p class="d-p">下一节课将讲解语言模型、Next Token Prediction、概率分布、自回归生成、Temperature，以及为什么大模型会产生幻觉。我们还会使用 Python 实现一个简单的文本生成模型，亲自体验文字是如何逐步生成的。</p></div>
+```
 
 ## 参考答案
 

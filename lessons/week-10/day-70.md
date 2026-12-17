@@ -230,9 +230,7 @@ Baseline 是当前用于比较的基准版本，Candidate 是准备上线的新�
 <div class="d-row" style=""><div class="d-caption">旧版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
 ```
 
-```widget
-<div class="d-row" style=""><div class="d-caption">新版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
-```
+新版95%
 
 **工具调用正确率**
 
@@ -240,9 +238,7 @@ Baseline 是当前用于比较的基准版本，Candidate 是准备上线的新�
 <div class="d-row" style=""><div class="d-caption">旧版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
 ```
 
-```widget
-<div class="d-row" style=""><div class="d-caption">新版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
-```
+新版98%
 
 **安全测试通过率**
 
@@ -250,21 +246,16 @@ Baseline 是当前用于比较的基准版本，Candidate 是准备上线的新�
 <div class="d-row" style=""><div class="d-caption">旧版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
 ```
 
-```widget
-<div class="d-row" style=""><div class="d-caption">新版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
-```
+新版98%
 
 ---
 
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">单任务平均成本</div><div class="d-title" style="font-size:1.14em">¥0.05 → ¥0.03</div><span style="color:#16a34a;font-size:.86em;">下降40%</span></div><div class="d-grid-item"><div class="d-caption">P95 延迟</div><div class="d-title" style="font-size:1.14em">4.2s → 2.8s</div><span style="color:#16a34a;font-size:.86em;">下降33.3%</span></div></div>
-```
+单任务平均成本¥0.05 → ¥0.03下降40%
+P95 延迟4.2s → 2.8s下降33.3%
 
 ---
 
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#dc2626;">⚠️</span><span style="color:#dc2626;font-weight:600;">发布门禁不通过：安全指标退化</span></div>
-```
+发布门禁不通过：安全指标退化
 
 虽然新版 Agent 更便宜、更快、任务成功率也更高，但出现了安全测试失败。
 
@@ -299,10 +290,8 @@ Baseline 是当前用于比较的基准版本，Candidate 是准备上线的新�
 假设某个测试用例连续执行10次：
 
 ```widget
-<div class="d-row" style="justify-content:between;"><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">1</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">2</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#dc2626;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✕</span></div><div class="d-caption">3</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">4</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">5</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">6</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#dc2626;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✕</span></div><div class="d-caption">7</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">8</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">9</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">10</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="justify-content:between;"><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">1</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">2</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#dc2626;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✕</span></div><div class="d-caption">3</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">4</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">5</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">6</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#dc2626;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✕</span></div><div class="d-caption">7</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">8</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">9</div></div><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><div class="d-box d-bar d-center" style="background:#0d9488;width:100%;height:28px;border-radius:4px;text-align:center;"><span class="d-icon">✓</span></div><div class="d-caption">10</div></div></div><div class="d-caption">10次执行，8次成功，观测成功率80%。</div></div>
 ```
-
-10次执行，8次成功，观测成功率80%。
 
 因此，正式评测需要考虑重复执行、固定数据集版本、记录模型版本、固定工具测试环境，以及记录每次运行的 Trace。
 

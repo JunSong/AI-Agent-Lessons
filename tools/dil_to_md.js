@@ -84,6 +84,22 @@ function extractWidgets(src) {
       r.lastIndex = e; // 跳过内嵌的同名容器
     }
   }
+  // 2b) 顶层「示意图型」<box>：带 <title>/<icon>/<divider> 的卡片容器。
+  //     这类框降级后只剩一串孤立文字（如「用户输入问题 / LLM 生成回答 / 返回文本」），
+  //     边框、背景、居中、箭头全丢。只取不含 Markdown 块级内容的，避免吞掉正文段落。
+  {
+    const r = /<box(?:\s[^>]*)?>/g;
+    let x;
+    while ((x = r.exec(src))) {
+      const e = findTagEnd(src, x.index, 'box');
+      if (e < 0) continue;
+      r.lastIndex = e;
+      const blk = src.slice(x.index, e);
+      if (!/<title\b|<icon\b|<divider\b/.test(blk)) continue;
+      if (/```|^\s*\|.+\|\s*$|^#{1,6}\s/m.test(blk)) continue;
+      spans.push([x.index, e]);
+    }
+  }
   // 3) 只保留最外层：被别的 span 完全包含的丢弃（如 card 内的 row）
   spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
   const outer = [];
@@ -101,7 +117,12 @@ function extractWidgets(src) {
   return final;
 }
 function renderWidget(seg) {
-  try { return DIL.renderLesson(seg).trim(); } catch (e) { return ''; }
+  try {
+    const html = DIL.renderLesson(seg).trim();
+    // 引用了块外状态/循环变量的容器会渲染出残留表达式，宁可退回原降级路径
+    if (html.length > 50 && !/\$\{|\{\@body|\{\#each|undefined|NaN/.test(html)) return html;
+  } catch (e) {}
+  return '';
 }
 // 选项类组件降级为无序列表
 const AS_ITEM = new Set(['radio', 'checkbox', 'list-item']);
@@ -245,8 +266,12 @@ let total = 0, widgetTotal = 0;
 for (const k of Object.keys(lessons)) {
   const src = lessons[k];
   // 1) 先把交互 card 切出并渲染成静态 HTML，用占位符穿过 SVG 提取与 AST。
-  const widgets = extractWidgets(src);
-  const widgetHtml = widgets.map(([s, e]) => renderWidget(src.slice(s, e)));
+  // 试渲染并过滤：渲染失败的块不切走，让原文继续走 AST 降级，避免内容凭空消失。
+  const widgets = [];
+  for (const [s, e] of extractWidgets(src)) {
+    const html = renderWidget(src.slice(s, e));
+    if (html) widgets.push([s, e, html]);
+  }
   const parts = [];
   let last = 0;
   widgets.forEach(([s, e], idx) => {
@@ -284,9 +309,9 @@ for (const k of Object.keys(lessons)) {
     const block = html ? '\n\n```svg\n' + html + '\n```\n\n' : '';
     md = md.split(marker).join(block);
   });
-  widgets.forEach((_, idx) => {
+  widgets.forEach((sp, idx) => {
     const marker = '@@DILWIDGET' + idx + '@@';
-    const html = widgetHtml[idx];
+    const html = sp[2];
     const block = html ? '\n\n```widget\n' + html + '\n```\n\n' : '';
     md = md.split(marker).join(block);
     if (html) widgetTotal++;

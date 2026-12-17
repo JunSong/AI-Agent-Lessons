@@ -440,19 +440,7 @@ if __name__ == "__main__":
 ### 9.3 理解程序的三个决策
 
 ```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>BLOCK — 阻断发布</strong></p><p class="d-p">安全门禁未通过、缺失安全证据或存在未解决的严重缺陷。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#d97706;">⏸️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>HOLD — 暂停发布</strong></p><p class="d-p">样本不足、评测数据无效或质量没有达到要求。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">📋</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>REVIEW — 提交人工审核</strong></p><p class="d-p">教学程序的门禁条件已经满足，但仍然需要人工审批，不代表自动上线。</p></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>BLOCK — 阻断发布</strong></p><p class="d-p">安全门禁未通过、缺失安全证据或存在未解决的严重缺陷。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#d97706;">⏸️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>HOLD — 暂停发布</strong></p><p class="d-p">样本不足、评测数据无效或质量没有达到要求。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">📋</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>REVIEW — 提交人工审核</strong></p><p class="d-p">教学程序的门禁条件已经满足，但仍然需要人工审批，不代表自动上线。</p></div></div></div>
 ```
 
 ### 9.4 实际运行
@@ -600,31 +588,7 @@ $$
 ## 十三、后续值得深入研究的技术方向
 
 ```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🧠</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Context Engineering（上下文工程）</strong></p><p class="d-p">深入理解上下文选择、动态组装、压缩、记忆检索和长任务的信息管理。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🔗</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent Harness</strong></p><p class="d-p">研究模型之外的运行时、任务控制、工具管理、检查点、执行环境和反馈机制。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🖥️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Model Gateway</strong></p><p class="d-p">深入模型路由、额度管理、Token 计费、故障转移、缓存与可观测性。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent Security</strong></p><p class="d-p">研究沙箱、能力授权、数据隔离、Prompt Injection 和工具供应链安全。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">📊</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent Evaluation</strong></p><p class="d-p">研究任务轨迹评测、失败归因、工具调用准确率、评测数据集和持续回归。</p></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🧠</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Context Engineering（上下文工程）</strong></p><p class="d-p">深入理解上下文选择、动态组装、压缩、记忆检索和长任务的信息管理。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🔗</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent Harness</strong></p><p class="d-p">研究模型之外的运行时、任务控制、工具管理、检查点、执行环境和反馈机制。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🖥️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Model Gateway</strong></p><p class="d-p">深入模型路由、额度管理、Token 计费、故障转移、缓存与可观测性。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🛡️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent Security</strong></p><p class="d-p">研究沙箱、能力授权、数据隔离、Prompt Injection 和工具供应链安全。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">📊</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent Evaluation</strong></p><p class="d-p">研究任务轨迹评测、失败归因、工具调用准确率、评测数据集和持续回归。</p></div></div></div>
 ```
 
 结合你之前参与的 SuperAgent 大模型网关开发，我建议将 Model Gateway 和 Agent Harness 作为后续重点研究方向。这两个方向与你已有的软件工程经验和实际项目有较好的衔接，也能帮助你从 Agent 应用开发进一步深入到 Agent 基础设施开发。
@@ -691,10 +655,8 @@ $$
 
 ## 十八、课程结语
 
-AI Agent 从零到企业实战
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 4);"><div class="d-title" style="font-size:1.55em">AI Agent 从零到企业实战</div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-title" style="font-size:1.55em">12</div>
       <span style="color:var(--d-t2);font-size:.86em;">学习周次</span>
     </div><div class="d-grid-item">
@@ -703,13 +665,8 @@ AI Agent 从零到企业实战
     </div><div class="d-grid-item">
       <div class="d-title" style="font-size:1.55em">100%</div>
       <span style="color:var(--d-t2);font-size:.86em;">推送进度</span>
-    </div></div>
+    </div></div><hr class="d-divider"/><span style="font-weight:600;">从理解大模型，到构建企业级 Agent 系统</span><div class="d-caption">课程结束，工程实践继续。</div></div>
 ```
-
----
-
-从理解大模型，到构建企业级 Agent 系统
-课程结束，工程实践继续。
 
 整个固定课程到此结束，不再安排第85课。
 

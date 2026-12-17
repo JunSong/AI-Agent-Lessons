@@ -133,61 +133,10 @@ def query_order(order_id):
 
 ## 三、工具执行层的完整架构
 
-**Agent Runtime / LLM**
-生成工具名称与参数
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-Tool Execution Layer
-
-**1. 工具注册表**
-查找允许调用的工具
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div>
-```
-
-**2. 权限检查**
-确认当前身份是否有权执行
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div>
-```
-
-**3. 参数校验**
-检查类型、格式、允许字段
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div>
-```
-
-**4. 执行控制**
-租户隔离、超时、并发限制
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div>
-```
-
-**5. 结果标准化**
-统一成功与失败响应
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div>
-```
-
-**6. 执行记录**
-调用ID、耗时、结果码
-
-```svg
-<svg viewBox="0 0 320 32" width="100%">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent Runtime / LLM</strong></p><div class="d-caption">生成工具名称与参数</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Tool Execution Layer</div><div class="d-box" style="background:#0d94880c;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>1. 工具注册表</strong></p><div class="d-caption">查找允许调用的工具</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-box" style="background:#0d94880c;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>2. 权限检查</strong></p><div class="d-caption">确认当前身份是否有权执行</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-box" style="background:#0d94880c;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>3. 参数校验</strong></p><div class="d-caption">检查类型、格式、允许字段</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-box" style="background:#0d94880c;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>4. 执行控制</strong></p><div class="d-caption">租户隔离、超时、并发限制</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-box" style="background:#0d94880c;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>5. 结果标准化</strong></p><div class="d-caption">统一成功与失败响应</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-box" style="background:#0d94880c;border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>6. 执行记录</strong></p><div class="d-caption">调用ID、耗时、结果码</div></div></div><svg viewBox="0 0 320 32" width="100%">
     <path d="M160 0 V14 H53 V32 M160 14 V32 M160 14 H267 V32" fill="none" stroke="currentColor" opacity=".5"></path>
-  </svg>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.5em;">🗄️</span>
           <span style="font-size:.86em;">数据库</span>
@@ -202,10 +151,8 @@ Tool Execution Layer
           <span class="d-icon" style="font-size:1.5em;">📁</span>
           <span style="font-size:.86em;">文件系统</span>
         </div>
-      </div></div>
+      </div></div><div class="d-caption">完整目标架构。本课实现注册、授权、参数校验、租户隔离与基础结果封装。</div></div>
 ```
-
-完整目标架构。本课实现注册、授权、参数校验、租户隔离与基础结果封装。
 
 工具执行层不仅仅是一个函数调用器，它还是 Agent 系统的重要安全边界。
 
@@ -291,7 +238,7 @@ REGISTRY = {
 但是如果当前用户没有 `orders:read` 权限，系统仍然必须拒绝执行。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon">📄</span>
         <strong>参数校验</strong>
@@ -303,18 +250,12 @@ REGISTRY = {
         <strong>权限校验</strong>
         <div class="d-caption">当前用户是否有权执行？</div>
       </div>
-    </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 42" width="100%">
+    </div></div><svg viewBox="0 0 320 42" width="100%">
     <path d="M80 0 V14 H160 V42 M240 0 V14 H160" stroke="currentColor" fill="none" opacity=".5"></path>
     <circle cx="160" cy="14" r="9" fill="#64748b"></circle>
     <text x="160" y="18" fill="white" text-anchor="middle" font-size="10">&amp;</text>
-  </svg>
+  </svg><div class="d-box d-center" style="background:#0d948815;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>两项均通过后，才允许进入业务执行</strong></p></div></div>
 ```
-
-**两项均通过后，才允许进入业务执行**
 
 在企业 Agent 中，权限应该来自可信的认证上下文，而不是来自模型生成的消息。
 
@@ -493,27 +434,7 @@ Agent 没有收到成功响应，但业务操作可能已经完成。
 完整执行过程如下。
 
 ```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">👤</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>客服提交请求</strong></p><div class="d-caption">查询订单 A100</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🧠</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent 理解任务</strong></p><div class="d-caption">判断需要调用订单查询工具</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💻</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模型生成 Tool Call</strong></p><div class="d-caption">get_order(order_id="A100")</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:#0d948815;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🛡️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>工具执行层检查</strong></p><div class="d-caption">工具注册、权限、参数、租户</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🗄️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>订单系统返回数据</strong></p><div class="d-caption">企业 A 的订单状态：已发货</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent 生成回复</strong></p><div class="d-caption">该订单已发货</div></div></div></div>
 ```
 
 在这个案例中，Agent 可以理解客服的自然语言、选择查询工具、获取授权范围内的数据，并生成客服回复。
@@ -749,38 +670,8 @@ print(result)
 文件中已经包含以下六项测试。
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">本次实际测试结果</div><div class="d-title" style="font-size:1.55em">6 / 6 通过</div></div><span class="d-icon" style="color:#16a34a;">✅</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">本次实际测试结果</div><div class="d-title" style="font-size:1.55em">6 / 6 通过</div></div><span class="d-icon" style="color:#16a34a;">✅</span></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>test_allowed</strong></p><div class="d-caption">授权用户正常查询订单</div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>test_tenant</strong></p><div class="d-caption">不同租户获得各自的订单数据</div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>test_denied</strong></p><div class="d-caption">无权限用户被拒绝</div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>test_injection</strong></p><div class="d-caption">额外租户参数被拒绝</div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>test_unknown</strong></p><div class="d-caption">未注册退款工具被拒绝</div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>test_missing</strong></p><div class="d-caption">其他租户资源不可见</div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><hr class="d-divider"/><div class="d-caption">实际验证环境：Python 3.13.5。源码按 Python 3.11+ 兼容语法编写，但未单独在 3.11 环境运行。</div></div>
 ```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
----
-
-实际验证环境：Python 3.13.5。源码按 Python 3.11+ 兼容语法编写，但未单独在 3.11 环境运行。
 
 例如，越权参数测试的源码如下：
 
@@ -834,30 +725,8 @@ OK
 
 ## 十、如何从教学版本演进到生产版本？
 
-**阶段一：最小执行器（本课）**
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">工具注册</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">权限检查</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">参数校验</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">租户隔离</span></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**阶段二：可靠执行**
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">独立验证器</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">异常转换</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行超时</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">并发限制</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">结果大小限制</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">调用记录</span></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**阶段三：企业级治理**
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">RBAC 权限体系</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">人工审批</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">幂等与对账</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">审计日志</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">沙箱隔离</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">敏感数据保护</span></div></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box" style="background:#2563eb12;border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>阶段一：最小执行器（本课）</strong></p><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">工具注册</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">权限检查</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">参数校验</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">租户隔离</span></div></div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>阶段二：可靠执行</strong></p><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">独立验证器</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">异常转换</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行超时</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">并发限制</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">结果大小限制</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">调用记录</span></div></div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>阶段三：企业级治理</strong></p><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">RBAC 权限体系</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">人工审批</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">幂等与对账</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">审计日志</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">沙箱隔离</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">敏感数据保护</span></div></div></div></div></div>
 ```
 
 本课的执行器还不是生产可用的企业级执行器。
@@ -910,17 +779,10 @@ OK
 
 ## 十三、本课知识总结
 
-Tool Execution Layer
-模型与真实业务系统之间的控制边界
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
-    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Tool Execution Layer</div><div class="d-caption">模型与真实业务系统之间的控制边界</div></div><svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           **执行契约**
 
@@ -953,7 +815,7 @@ Tool Execution Layer
             <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">审计记录</span></div>
 
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 今天最值得记住的一句话：
@@ -965,19 +827,7 @@ Tool Execution Layer
 ## 十四、参考资料
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/dataclasses.html" target="_blank" rel="noopener">Python 3.11 — dataclasses</a></strong></p><div class="d-caption">数据类与 frozen 参数的行为。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/unittest.html" target="_blank" rel="noopener">Python 3.11 — unittest</a></strong></p><div class="d-caption">标准库单元测试框架。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 — 2023</a></strong></p><div class="d-caption">对象级授权、身份认证、资源消耗与功能级授权等安全问题。</div></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/dataclasses.html" target="_blank" rel="noopener">Python 3.11 — dataclasses</a></strong></p><div class="d-caption">数据类与 frozen 参数的行为。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/unittest.html" target="_blank" rel="noopener">Python 3.11 — unittest</a></strong></p><div class="d-caption">标准库单元测试框架。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 — 2023</a></strong></p><div class="d-caption">对象级授权、身份认证、资源消耗与功能级授权等安全问题。</div></div></div></div>
 ```
 
 以上为延伸阅读资料，本次未进行实时网页检索。本课不依赖变化频繁的模型 SDK，核心实践源码已经实际运行验证。

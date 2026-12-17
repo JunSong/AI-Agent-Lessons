@@ -414,25 +414,7 @@ def model(question, evidence) -> str:
 ### 8.1 四个不同层次的校验
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">01</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>语法校验</strong></p><div class="d-caption">是否是合法 JSON？</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">02</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>结构校验</strong></p><div class="d-caption">字段、类型、长度是否符合约定？</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">03</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>证据校验</strong></p><div class="d-caption">事实声明是否得到对应证据支持？</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><div class="d-title" style="font-size:1.14em">04</div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>业务安全校验</strong></p><div class="d-caption">是否越权、泄露信息或触发危险操作？</div></div></div></div>
 ```
 
 今天的原型采用一种非常严格但简单的证据验证方法：要求事实声明与监控证据的原始文本完全一致。
@@ -837,15 +819,7 @@ def test_forged(self):
 这里需要区分三个工程成熟度阶段。
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段一：可运行原型</strong></p><div class="d-caption">验证核心业务链路和确定性控制逻辑</div></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段二：可交付 MVP</strong></p><div class="d-caption">真实模型、API、持久化、认证与基础评测</div></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段三：生产级系统</strong></p><div class="d-caption">完整安全验收、监控、容量、灰度和回滚</div></div></div></div>
 ```
 
 今天达到的是可运行教学原型，而不是已经能够上线的生产级企业 Agent。

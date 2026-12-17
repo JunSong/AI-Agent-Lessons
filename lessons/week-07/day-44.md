@@ -52,10 +52,8 @@ Agent 系统尤其如此。
 
 假设一个企业助手需要获取三个系统的数据。
 
-**同步执行：总耗时约 9 秒**
-
-```svg
-<svg viewBox="0 0 340 142" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>同步执行：总耗时约 9 秒</strong></p><svg viewBox="0 0 340 142" width="100%">
 
       <line x1="65" y1="15" x2="65" y2="115" stroke="currentColor" opacity=".1"></line>
       <text x="65" y="133" font-size="10" text-anchor="middle" fill="currentColor">0s</text>
@@ -99,15 +97,7 @@ Agent 系统尤其如此。
       <rect x="233" y="88" width="84" height="24" rx="4" fill="#d97706" fill-opacity=".8"></rect>
       <text x="275" y="104" font-size="10" text-anchor="middle" fill="white">3 秒</text>
 
-  </svg>
-```
-
----
-
-**异步并发执行：总耗时约 3 秒**
-
-```svg
-<svg viewBox="0 0 340 142" width="100%">
+  </svg><hr class="d-divider"/><p class="d-p"><strong>异步并发执行：总耗时约 3 秒</strong></p><svg viewBox="0 0 340 142" width="100%">
 
       <line x1="65" y1="15" x2="65" y2="115" stroke="currentColor" opacity=".1"></line>
       <text x="65" y="133" font-size="10" text-anchor="middle" fill="currentColor">0s</text>
@@ -153,10 +143,8 @@ Agent 系统尤其如此。
 
     <line x1="149" y1="10" x2="149" y2="115" stroke="#16a34a" stroke-dasharray="4 3"></line>
     <text x="158" y="110" font-size="10" fill="#16a34a">全部完成</text>
-  </svg>
+  </svg><div class="d-caption">假设三个请求互相独立，外部服务允许并发，且忽略调度开销。</div></div>
 ```
-
-假设三个请求互相独立，外部服务允许并发，且忽略调度开销。
 
 注意，异步并没有让单个请求变快，而是让多个请求的等待时间发生重叠。
 

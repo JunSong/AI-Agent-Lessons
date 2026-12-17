@@ -270,7 +270,7 @@ get_inventory_summary()
 正确做法是从认证上下文获取租户信息。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon" style="font-size:1.5em;color:#16a34a;">🛡️</span>
         <strong>可信身份上下文</strong>
@@ -288,18 +288,10 @@ get_inventory_summary()
         <span style="font-size:.86em;">tenant: B</span>
         <span style="color:#dc2626;font-size:.86em;">非法额外参数</span>
       </div>
-    </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 35" width="100%">
+    </div></div><svg viewBox="0 0 320 35" width="100%">
     <path d="M80 0 V17 H160 M240 0 V17 H160 M160 17 V35" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
-  </svg>
+  </svg><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>安全控制层</strong></p><span style="color:#dc2626;font-weight:600;">拒绝不符合工具 Schema 的调用</span><div class="d-caption">不允许模型覆盖可信租户信息</div></div></div>
 ```
-
-**安全控制层**
-拒绝不符合工具 Schema 的调用
-不允许模型覆盖可信租户信息
 
 ### 4.3 RBAC 与租户隔离是两件事
 
@@ -381,7 +373,7 @@ $$
 ```
 
 ```widget
-<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>完整项目源码</strong></p><div class="d-caption">包含 Mock 模型、权限控制、数据查询及8项自动化测试</div><p class="d-p"><a href="sandbox:/mnt/data/day56.py" target="_blank" rel="noopener">下载 day56.py</a></p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>完整项目源码</strong></p><div class="d-caption">包含 Mock 模型、权限控制、数据查询及8项自动化测试</div><p class="d-p"><a href="sandbox:/mnt/data/day56.py" target="_blank" rel="noopener">下载 day56.py</a></p></div></div></div>
 ```
 
 ### 6.1 项目数据设计
@@ -652,44 +644,10 @@ python3 day56.py -v
 本次已实际运行完整源码。
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">实际自动化测试结果</div><div class="d-title" style="font-size:1.55em">8 / 8 通过</div><div class="d-caption">Python 3.13.5 · 耗时 0.004 秒</div></div><svg viewBox="0 0 90 90" size="80px">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">实际自动化测试结果</div><div class="d-title" style="font-size:1.55em">8 / 8 通过</div><div class="d-caption">Python 3.13.5 · 耗时 0.004 秒</div></div><svg viewBox="0 0 90 90" size="80px">
       <circle cx="45" cy="45" r="36" stroke="#16a34a" stroke-width="7" fill="none"></circle>
       <text x="45" y="49" text-anchor="middle" font-size="19" font-weight="600" fill="currentColor">100%</text>
-    </svg></div>
-```
-
----
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+    </svg></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">A公司销售额查询正确</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">B公司数据独立查询</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">guest 角色越权拒绝</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">未知工具拒绝</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">模型额外租户参数拒绝</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">数据库删除操作被阻止</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">授权与执行审计事件关联</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">数据库故障正确记录</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div></div>
 ```
 
 这里的 100% 仅代表本次编写的八项测试全部通过，不代表系统已经不存在安全漏洞。

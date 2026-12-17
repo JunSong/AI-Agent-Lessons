@@ -12,13 +12,7 @@ license: CC-BY-NC-SA-4.0
 ```
 
 ```widget
-<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Markdown 课程讲义</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图示、源码及作业</div><p class="d-p"><a href="sandbox:/mnt/data/Day55-审计日志.md" target="_blank" rel="noopener">下载 Day55-审计日志.md</a></p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实践源码</strong></p><div class="d-caption">无需 API Key，已实际运行，5项测试通过</div><p class="d-p"><a href="sandbox:/mnt/data/audit55.py" target="_blank" rel="noopener">下载 audit55.py</a></p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Markdown 课程讲义</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图示、源码及作业</div><p class="d-p"><a href="sandbox:/mnt/data/Day55-审计日志.md" target="_blank" rel="noopener">下载 Day55-审计日志.md</a></p></div></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实践源码</strong></p><div class="d-caption">无需 API Key，已实际运行，5项测试通过</div><p class="d-p"><a href="sandbox:/mnt/data/audit55.py" target="_blank" rel="noopener">下载 audit55.py</a></p></div></div></div>
 ```
 
 上一课，我们学习了审批链，解决了 Agent 能否执行某一次高风险业务操作的问题。
@@ -111,44 +105,8 @@ INFO Query completed in 82ms
 ```
 
 ```widget
-<div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:13px;border-radius:4px;"></div></div><div class="d-caption">ms</div></div>
+<div class="d-box" style=""><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">Agent 请求</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:100%;height:13px;border-radius:4px;"></div></div><div class="d-caption">920ms</div></div><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">↳ LLM 决策</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:70.65217391304348%;height:13px;border-radius:4px;"></div></div><div class="d-caption">650ms</div></div><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">↳ 权限检查</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:2%;height:13px;border-radius:4px;"></div></div><div class="d-caption">12ms</div></div><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">↳ 订单查询</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:8.91304347826087%;height:13px;border-radius:4px;"></div></div><div class="d-caption">82ms</div></div><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">↳ 结果生成</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:17.391304347826086%;height:13px;border-radius:4px;"></div></div><div class="d-caption">160ms</div></div></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">🛡️</span><p class="d-p"><strong>审计日志</strong></p></div><table class="d-table"><tr><td><div class="d-caption">操作人</div></td><td><p class="d-p">user-001</p></td></tr><tr><td><div class="d-caption">所属租户</div></td><td><p class="d-p">tenant-A</p></td></tr><tr><td><div class="d-caption">操作</div></td><td><p class="d-p">order.read</p></td></tr><tr><td><div class="d-caption">目标资源</div></td><td><p class="d-p">order-1001</p></td></tr><tr><td><div class="d-caption">授权结果</div></td><td><p class="d-p">Allowed</p></td></tr><tr><td><div class="d-caption">执行结果</div></td><td><p class="d-p">Success</p></td></tr></table><div class="d-caption">以上为教学模拟数据。</div>
 ```
-
-```widget
-<div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:13px;border-radius:4px;"></div></div><div class="d-caption">ms</div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:13px;border-radius:4px;"></div></div><div class="d-caption">ms</div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:13px;border-radius:4px;"></div></div><div class="d-caption">ms</div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:13px;border-radius:4px;"></div></div><div class="d-caption">ms</div></div>
-```
-
----
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">🛡️</span><p class="d-p"><strong>审计日志</strong></p></div>
-```
-
-操作人user-001
-
-所属租户tenant-A
-
-操作order.read
-
-目标资源order-1001
-
-授权结果Allowed
-
-执行结果Success
-
-以上为教学模拟数据。
 
 三种机制并不是相互替代的关系。一个成熟的企业 Agent 系统通常需要同时具备这三种能力。
 
@@ -418,23 +376,9 @@ $$
 
 因此，生产系统需要引入独立的可信检查点。
 
-**业务审计数据库**
-Event 1 → Event 2 → Event 3
-当前链头：H3，记录数：3
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">定期签名并保存检查点</div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>业务审计数据库</strong></p><div class="d-caption">Event 1 → Event 2 → Event 3</div><div class="d-caption">当前链头：H3，记录数：3</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">定期签名并保存检查点</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon" style="color:#16a34a;">🛡️</span><p class="d-p"><strong>独立可信存储</strong></p><div class="d-caption">保存签名、链头、记录数及时间</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>独立校验服务</strong></p><div class="d-caption">比较实际日志与可信检查点</div></div></div>
 ```
-
-**独立可信存储**
-保存签名、链头、记录数及时间
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**独立校验服务**
-比较实际日志与可信检查点
 
 这类机制能够提高篡改检测能力，但仍需要权限隔离、签名密钥保护、可靠备份及适当的检查点频率。
 
@@ -620,10 +564,8 @@ JSON 对象的字段顺序通常不影响其业务含义，但字段顺序变化
 
 假设两个 Worker 同时追加审计日志，如果它们都读取到相同的上一条哈希值，就可能形成错误的哈希链。
 
-没有正确的并发控制
-
-```svg
-<svg viewBox="0 0 320 120" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><span style="color:#dc2626;font-weight:600;">没有正确的并发控制</span><svg viewBox="0 0 320 120" width="100%">
     <rect x="110" y="4" width="100" height="30" rx="6" fill="#64748b" fill-opacity=".1" stroke="#94a3b8"></rect>
     <text x="160" y="23" text-anchor="middle" font-size="11" fill="currentColor">已有记录 H1</text>
     <path d="M160 34 V47 H80 V60 M160 47 H240 V60" stroke="#94a3b8" fill="none"></path>
@@ -636,15 +578,7 @@ JSON 对象的字段顺序通常不影响其业务含义，但字段顺序变化
       <text x="240" y="79" text-anchor="middle" font-size="11" fill="currentColor">Worker B</text>
       <text x="240" y="96" text-anchor="middle" font-size="10" fill="currentColor">均基于 H1 写入</text>
 
-  </svg>
-```
-
----
-
-事务内串行追加
-
-```svg
-<svg viewBox="0 0 320 65" width="100%">
+  </svg><hr class="d-divider"/><span style="color:#16a34a;font-weight:600;">事务内串行追加</span><svg viewBox="0 0 320 65" width="100%">
 
       <rect x="5" y="10" width="90" height="40" rx="6" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
       <text x="50" y="34" text-anchor="middle" font-size="13" fill="currentColor">H1</text>
@@ -657,10 +591,8 @@ JSON 对象的字段顺序通常不影响其业务含义，但字段顺序变化
       <rect x="225" y="10" width="90" height="40" rx="6" fill="#16a34a" fill-opacity=".08" stroke="#16a34a"></rect>
       <text x="270" y="34" text-anchor="middle" font-size="13" fill="currentColor">H3</text>
 
-  </svg>
+  </svg><div class="d-caption">SQLite 写事务控制使读取上一条哈希与追加记录处于同一个受控事务中。</div></div>
 ```
-
-SQLite 写事务控制使读取上一条哈希与追加记录处于同一个受控事务中。
 
 `BEGIN IMMEDIATE` 会尝试立即开启写事务。其他写入者需要等待或处理数据库繁忙错误。
 
@@ -687,33 +619,11 @@ python3 audit55.py -v
 完整源码包含五项自动化测试。
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">本次实际运行结果</div><div class="d-title" style="font-size:1.55em">5 / 5 通过</div><div class="d-caption">Python 3.13.5 · 0.004 秒</div></div><svg viewBox="0 0 90 90" size="84px">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">本次实际运行结果</div><div class="d-title" style="font-size:1.55em">5 / 5 通过</div><div class="d-caption">Python 3.13.5 · 0.004 秒</div></div><svg viewBox="0 0 90 90" size="84px">
       <circle cx="45" cy="45" r="36" fill="none" stroke="#16a34a" stroke-width="7"></circle>
       <text x="45" y="43" font-size="18" font-weight="600" text-anchor="middle" fill="currentColor">100%</text>
       <text x="45" y="57" font-size="10" text-anchor="middle" fill="currentColor">测试通过</text>
-    </svg></div>
-```
-
----
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div>
+    </svg></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">正常追加与哈希链校验</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">检测事件内容篡改</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">检测中间记录删除</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">拒绝非法事件结果</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div><div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">验证尾部删除无法被本地哈希链发现</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">PASS</span></div></div>
 ```
 
 第五项测试尤其重要。它通过并不意味着系统能够检测尾部删除，而是证明了当前实现确实存在这一已知局限。
@@ -758,31 +668,9 @@ Agent 系统处理的数据可能包含企业机密、用户隐私、模型提�
 ### 6.3 审计系统的生产架构
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">🖥️</span><span style="font-size:.86em;font-weight:600;">Agent 服务</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">🖥️</span><span style="font-size:.86em;font-weight:600;">权限服务</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">🖥️</span><span style="font-size:.86em;font-weight:600;">业务服务</span></div></div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 28" width="100%">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">🖥️</span><span style="font-size:.86em;font-weight:600;">Agent 服务</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">🖥️</span><span style="font-size:.86em;font-weight:600;">权限服务</span></div></div><div class="d-grid-item"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">🖥️</span><span style="font-size:.86em;font-weight:600;">业务服务</span></div></div></div><svg viewBox="0 0 320 28" width="100%">
     <path d="M50 0 V13 H160 M270 0 V13 H160 M160 0 V28" stroke="#94a3b8" fill="none" stroke-width="1.5"></path>
-  </svg>
-```
-
-**审计事件采集层**
-统一 Schema · 字段过滤 · 身份校验
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**可靠事件投递**
-Outbox · 消息队列 · 重试与去重
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+  </svg><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>审计事件采集层</strong></p><div class="d-caption">统一 Schema · 字段过滤 · 身份校验</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>可靠事件投递</strong></p><div class="d-caption">Outbox · 消息队列 · 重试与去重</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon" style="font-size:1.5em;">🗄️</span>
         <strong>审计存储</strong>
@@ -794,15 +682,8 @@ Outbox · 消息队列 · 重试与去重
         <strong>可信检查点</strong>
         <div class="d-caption">独立存储 · 签名校验</div>
       </div>
-    </div></div>
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>安全审计与分析平台</strong></p><div class="d-caption">检索 · 异常检测 · 告警 · 合规分析</div></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**安全审计与分析平台**
-检索 · 异常检测 · 告警 · 合规分析
 
 实际生产系统还应考虑审计日志保留期限、数据归档、查询权限、跨系统一致性以及灾难恢复。
 

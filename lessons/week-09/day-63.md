@@ -31,7 +31,7 @@ Agent 则引入了一个具有概率性的决策组件——大语言模型。
 **模型拥有提出行动建议的能力，但不天然拥有执行行动的权限。**
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box" style="">
         <strong>不安全的架构</strong>
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求</div>
@@ -55,7 +55,7 @@ Agent 则引入了一个具有概率性的决策组件——大语言模型。
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">企业业务系统</div>
         <div class="d-caption">模型提出建议，可信代码决定是否执行。</div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 ### 2.1 什么是纵深防御？
@@ -590,38 +590,9 @@ sqlite3.connect(uri, uri=True)
 
 本项目直接在 SQL 中指定允许读取的字段。
 
-**数据最小化演示**
-数据库原始记录
-
 ```widget
-<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;"></span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span class="d-icon">○</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>数据最小化演示</strong></p><div class="d-caption">数据库原始记录</div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">id</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">1</span></div><span class="d-icon" style="color:#16a34a;">✅</span></div><div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">tenant_id</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">company_a</span></div><span class="d-icon" style="color:var(--d-t2);">🔒</span></div><div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">title</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">Printer offline</span></div><span class="d-icon" style="color:#16a34a;">✅</span></div><div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">status</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">open</span></div><span class="d-icon" style="color:#16a34a;">✅</span></div><div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">phone</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">TEST_PHONE_A</span></div><span class="d-icon" style="color:var(--d-t2);">🔒</span></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><p class="d-p">SQL 字段白名单</p></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">id: 1</span><span style="font-size:.86em;">title: Printer offline</span><span style="font-size:.86em;">status: open</span></div><div class="d-caption">不需要的数据尽量不读取，而不是读取之后才尝试隐藏。</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;"></span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span class="d-icon">○</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;"></span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span class="d-icon">○</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;"></span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span class="d-icon">○</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;"></span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><span class="d-icon">○</span></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><p class="d-p">SQL 字段白名单</p></div>
-```
-
-id: 1
-title: Printer offline
-status: open
-
-不需要的数据尽量不读取，而不是读取之后才尝试隐藏。
 
 不过，字段白名单无法识别工单标题内部可能包含的电话号码等敏感内容。真实项目还需要内容级的数据分类、脱敏及输出检查。
 
@@ -982,43 +953,7 @@ OK
 ## 十四、第9周知识复盘
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;">57</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Prompt Injection</strong></p><div class="d-caption">理解不可信上下文带来的风险</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;">58</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>工具与权限隔离</strong></p><div class="d-caption">模型决策与实际执行分离</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;">59</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>敏感数据与 PII</strong></p><div class="d-caption">控制敏感信息的读取与传播</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;">60</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>沙箱与最小权限</strong></p><div class="d-caption">限制工具能够造成的影响</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;">61</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>输出校验</strong></p><div class="d-caption">不直接信任模型生成结果</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;">62</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>红队测试</strong></p><div class="d-caption">主动验证安全边界</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="font-weight:600;">63</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>企业 Agent 安全加固</strong></p><div class="d-caption">整合安全控制与测试体系</div></div><div class="d-caption">本课</div></div></div>
 ```
 
 第9周需要建立的核心工程认知是：企业 Agent 的安全不是依靠某一个模型、某一段 Prompt 或某一个安全组件实现的，而是由整个系统架构共同保障的。

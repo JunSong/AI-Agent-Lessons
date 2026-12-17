@@ -58,36 +58,9 @@ license: CC-BY-NC-SA-4.0
 
 RBAC 解决的是某个人是否具备执行某类操作的资格，而审批解决的是某一次具体操作是否被允许执行。
 
-**身份认证 Authentication**
-你是谁？
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>身份认证 Authentication</strong></p><div class="d-caption">你是谁？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>权限控制 RBAC</strong></p><div class="d-caption">你有资格发起退款吗？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>租户隔离 Tenant Isolation</strong></p><div class="d-caption">这是你所在企业的订单吗？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>业务审批 Approval</strong></p><div class="d-caption">这笔具体的退款是否被批准？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>工具执行 Tool Execution</strong></p><div class="d-caption">重新校验并执行已批准的操作</div></div></div>
 ```
-
-**权限控制 RBAC**
-你有资格发起退款吗？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**租户隔离 Tenant Isolation**
-这是你所在企业的订单吗？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**业务审批 Approval**
-这笔具体的退款是否被批准？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**工具执行 Tool Execution**
-重新校验并执行已批准的操作
 
 这几层机制并不是互相替代的关系，而是共同组成企业 Agent 的安全执行体系。
 
@@ -237,7 +210,7 @@ RBAC 解决的是某个人是否具备执行某类操作的资格，而审批解
 但执行之前，金额被修改成了 10000 元。如果执行器只检查申请是否已经批准，就可能造成严重损失。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
         <div class="d-caption">审批时的金额</div>
         <div class="d-title" style="font-size:1.28em">¥100</div>
@@ -249,12 +222,8 @@ RBAC 解决的是某个人是否具备执行某类操作的资格，而审批解
         <div class="d-title" style="font-size:1.28em">¥10,000</div>
         <span style="color:#dc2626;font-size:.86em;"><span class="d-icon">❌</span> 参数已变化</span>
       </div>
-    </div></div>
+    </div></div><hr class="d-divider"/><p class="d-p"><strong>正确处理：拒绝执行，重新审批。</strong></p></div>
 ```
-
----
-
-**正确处理：拒绝执行，重新审批。**
 
 真实系统中的审批记录应绑定申请 ID、操作类型、目标资源、金额、币种、申请版本、审批人及有效期等信息。
 
@@ -316,28 +285,8 @@ Agent 可以理解用户需求、查询订单、整理退款理由、创建退�
 
 ### 系统架构
 
-**客户退款请求**
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**Agent Runtime**
-理解需求 · 查询订单 · 提出退款申请
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**审批工作流服务**
-持久化申请 · 计算审批策略
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="font-size:1.25em;">💬</span><p class="d-p"><strong>客户退款请求</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent Runtime</strong></p><div class="d-caption">理解需求 · 查询订单 · 提出退款申请</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>审批工作流服务</strong></p><div class="d-caption">持久化申请 · 计算审批策略</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon" style="font-size:1.5em;">👤</span>
         <strong>人工审批</strong>
@@ -349,27 +298,7 @@ Agent 可以理解用户需求、查询订单、整理退款理由、创建退�
         <strong>审批数据库</strong>
         <div class="d-caption">状态及业务参数</div>
       </div>
-    </div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**受控业务执行器**
-状态检查 · 参数校验 · 幂等控制
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**支付系统 API**
-实际产生业务副作用
-
----
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">📋</span><p class="d-p"><strong>全链路审计与异常恢复</strong></p></div>
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>受控业务执行器</strong></p><div class="d-caption">状态检查 · 参数校验 · 幂等控制</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>支付系统 API</strong></p><div class="d-caption">实际产生业务副作用</div></div><hr class="d-divider"/><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">📋</span><p class="d-p"><strong>全链路审计与异常恢复</strong></p></div></div>
 ```
 
 这个架构的关键在于，Agent Runtime 与实际业务执行器之间存在一个独立的审批控制边界。
@@ -378,11 +307,8 @@ Agent 可以理解用户需求、查询订单、整理退款理由、创建退�
 
 企业退款审批实验室
 
-退款申请 REFUND-001
-¥50.00
-
 ```widget
-<div class="d-row" style=""><div class="d-caption">申请状态</div><div style="flex:1;min-width:4px"></div><span style="font-weight:600;"></span></div>
+<div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">退款申请 REFUND-001</div><div class="d-title" style="font-size:1.55em">¥50.00</div><div class="d-row" style=""><div class="d-caption">申请状态</div><div style="flex:1;min-width:4px"></div><span style="font-weight:600;"></span></div></div>
 ```
 
 当前操作身份
@@ -589,10 +515,8 @@ WHERE id = ?
 
 这种方式可以避免典型的检查与执行之间的竞争问题。
 
-错误实现：先检查，再无条件执行
-
-```svg
-<svg viewBox="0 0 330 130" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><span style="color:#dc2626;font-weight:600;">错误实现：先检查，再无条件执行</span><svg viewBox="0 0 330 130" width="100%">
 
       <rect x="10" y="5" width="140" height="26" rx="5" fill="#64748b" fill-opacity=".1" stroke="#94a3b8"></rect>
       <text x="80" y="22" font-size="11" text-anchor="middle" fill="currentColor">请求 A</text>
@@ -612,17 +536,7 @@ WHERE id = ?
       <rect x="180" y="89" width="140" height="29" rx="5" fill="#dc2626" fill-opacity=".1" stroke="#dc2626"></rect>
       <text x="250" y="107" font-size="11" text-anchor="middle" fill="#dc2626">执行退款</text>
 
-  </svg>
-```
-
-两个请求可能同时读取到已批准状态，进而重复执行。
-
----
-
-正确实现：原子条件更新
-
-```svg
-<svg viewBox="0 0 330 145" width="100%">
+  </svg><div class="d-caption">两个请求可能同时读取到已批准状态，进而重复执行。</div><hr class="d-divider"/><span style="color:#16a34a;font-weight:600;">正确实现：原子条件更新</span><svg viewBox="0 0 330 145" width="100%">
     <rect x="10" y="5" width="140" height="28" rx="5" fill="#64748b" fill-opacity=".1" stroke="#94a3b8"></rect>
     <rect x="180" y="5" width="140" height="28" rx="5" fill="#64748b" fill-opacity=".1" stroke="#94a3b8"></rect>
     <text x="80" y="23" font-size="11" text-anchor="middle" fill="currentColor">请求 A</text>
@@ -635,7 +549,7 @@ WHERE id = ?
     <rect x="180" y="111" width="140" height="28" rx="5" fill="#64748b" fill-opacity=".1" stroke="#94a3b8"></rect>
     <text x="80" y="129" font-size="11" text-anchor="middle" fill="#16a34a">成功：影响 1 行</text>
     <text x="250" y="129" font-size="11" text-anchor="middle" fill="currentColor">拒绝：影响 0 行</text>
-  </svg>
+  </svg></div>
 ```
 
 **第三处：状态变更与账本写入必须在同一个事务中。**

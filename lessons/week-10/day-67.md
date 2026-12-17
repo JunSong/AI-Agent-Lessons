@@ -334,33 +334,9 @@ Span 表示追踪过程中的一个具体操作。
 
 假设 Agent 系统采用微服务架构。
 
-**Agent Gateway**
-创建或接收追踪上下文
-Trace: abc123 · Span: S1
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">传播上下文</div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Agent Gateway</strong></p><div class="d-caption">创建或接收追踪上下文</div><span style="color:var(--d-t2);font-size:.86em;">Trace: abc123 · Span: S1</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">传播上下文</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Agent Runtime</strong></p><div class="d-caption">继承 Trace ID，创建新的 Span</div><span style="color:var(--d-t2);font-size:.86em;">Trace: abc123 · Span: S2</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">传播上下文</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Tool Service</strong></p><div class="d-caption">继续传播追踪上下文</div><span style="color:var(--d-t2);font-size:.86em;">Trace: abc123 · Span: S3</span></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">传播上下文</div></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Database Client</strong></p><div class="d-caption">记录数据库操作 Span</div><span style="color:var(--d-t2);font-size:.86em;">Trace: abc123 · Span: S4</span></div></div>
 ```
-
-**Agent Runtime**
-继承 Trace ID，创建新的 Span
-Trace: abc123 · Span: S2
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">传播上下文</div></div>
-```
-
-**Tool Service**
-继续传播追踪上下文
-Trace: abc123 · Span: S3
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span><div class="d-caption">传播上下文</div></div>
-```
-
-**Database Client**
-记录数据库操作 Span
-Trace: abc123 · Span: S4
 
 如果每个服务都独立生成新的 Trace ID，那么一次完整请求就会被拆成多个无法直接关联的追踪。
 
@@ -412,7 +388,7 @@ Agent 故障定位模拟器
 ```
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><div class="d-caption"></div></div>
+<div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 ```
 
 ```widget
@@ -420,7 +396,23 @@ Agent 故障定位模拟器
 ```
 
 ```widget
+<div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
 <div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><div class="d-caption"></div></div>
+```
+
+```widget
+<div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+```
+
+```widget
+<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="flex:1 1 0%;"></div><div class="d-caption"></div></div>
+```
+
+```widget
+<div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
 ```
 
 ```widget

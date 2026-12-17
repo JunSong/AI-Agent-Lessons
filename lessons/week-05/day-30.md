@@ -262,10 +262,8 @@ $$
 
 这意味着点积的大小同时受到三个因素影响：向量 A 的长度、向量 B 的长度，以及两个向量之间的夹角。
 
-为什么点积可能偏好较长的向量？
-
-```svg
-<svg viewBox="0 0 340 220" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">为什么点积可能偏好较长的向量？</div><svg viewBox="0 0 340 220" width="100%">
     <path d="M35 190 H320 M35 190 V15" stroke="currentColor" opacity=".5" fill="none"></path>
     <path d="M35 190 L115 110" stroke="#2563eb" stroke-width="5"></path>
     <path d="M35 190 L285 35" stroke="#d97706" stroke-width="3"></path>
@@ -276,10 +274,8 @@ $$
     <text x="62" y="101" font-size="12" fill="#2563eb">查询 Q</text>
     <text x="110" y="58" font-size="12" fill="#16a34a">文档 A</text>
     <text x="245" y="23" font-size="12" fill="#d97706">文档 B</text>
-  </svg>
+  </svg><div class="d-caption">虽然 A 与查询方向一致，但 B 的长度更大，仍可能获得更高的点积分数。</div></div>
 ```
-
-虽然 A 与查询方向一致，但 B 的长度更大，仍可能获得更高的点积分数。
 
 在深度学习中，点积是一种非常基础的运算。神经网络中的矩阵乘法、Transformer 的注意力分数计算，以及许多检索系统都涉及点积。
 
@@ -434,10 +430,8 @@ $$
 \|\hat A\|=\sqrt{0.6^2+0.8^2}=1
 $$
 
-归一化前后对比
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">归一化前后对比</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-center" style="text-align:center;">
         <strong>归一化前</strong>
         <svg viewBox="0 0 160 170" width="100%">
@@ -461,10 +455,8 @@ $$
           <span style="">长度 1</span>
         </svg>
       </div>
-    </div></div>
+    </div></div><div class="d-caption">使用相同坐标比例绘制。归一化改变向量长度，不改变方向。</div></div>
 ```
-
-使用相同坐标比例绘制。归一化改变向量长度，不改变方向。
 
 ### 6.1 为什么归一化后可以用点积代替余弦相似度？
 
@@ -561,21 +553,8 @@ $$
 
 当员工询问“电脑无法开机怎么办”时，系统需要执行以下流程。
 
-员工提交问题
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**身份认证与权限检查**
-确定可访问的文档范围
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">员工提交问题</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>身份认证与权限检查</strong></p><div class="d-caption">确定可访问的文档范围</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon" style="font-size:1.5em;">🖥️</span>
         <strong>查询向量</strong>
@@ -587,27 +566,7 @@ $$
         <strong>文档向量</strong>
         <div class="d-caption">授权范围内的索引</div>
       </div>
-    </div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**相似度计算与 Top-K 排序**
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-相关性评估与证据检查
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#9333ea12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>相似度计算与 Top-K 排序</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">相关性评估与证据检查</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <strong>证据充分</strong>
         <div class="d-caption">组织答案并引用来源</div>
@@ -617,7 +576,7 @@ $$
         <strong>证据不足</strong>
         <div class="d-caption">继续检索或转人工</div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 ### 8.1 Agent 应该做什么？
@@ -795,41 +754,39 @@ python3 day30.py
 
 ### 9.4 实际测试结果
 
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span><div class="d-title" style="font-size:1.14em">7 / 7 项检查通过</div></div>
-```
+7 / 7 项检查通过
 
 本次已实际执行 Python 源码
 
 ---
 
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
-```
+余弦相似度排序
 
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
-```
+PASS
 
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
-```
+点积排序
 
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
-```
+PASS
 
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
-```
+欧氏距离排序
 
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
-```
+PASS
 
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✓</span><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption">PASS</div></div>
-```
+正交向量计算
+
+PASS
+
+零向量异常处理
+
+PASS
+
+维度不一致处理
+
+PASS
+
+NaN 非法数值处理
+
+PASS
 
 实际运行结果整理如下：
 
@@ -931,8 +888,9 @@ GiB
 
 ## 十二、本课知识结构
 
-向量相似度
-衡量向量之间的关系
+```widget
+<div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">向量相似度</div><div class="d-caption">衡量向量之间的关系</div></div>
+```
 
 ```widget
 <div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:19px;border-radius:999px;"></div><p class="d-p">****</p></div>

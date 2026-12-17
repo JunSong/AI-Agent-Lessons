@@ -156,10 +156,8 @@ $$
 
 表示从0到当前退避上限之间随机选择等待时间。
 
-没有随机抖动
-
-```svg
-<svg viewBox="0 0 320 110" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;font-weight:600;">没有随机抖动</span><svg viewBox="0 0 320 110" width="100%">
 
       <text x="0" y="17" font-size="10" fill="currentColor">Agent 1</text>
       <line x1="55" x2="310" y1="13" y2="13" stroke="currentColor" opacity=".13"></line>
@@ -216,15 +214,7 @@ $$
 
         <circle cx="285" cy="85" r="4" fill="#dc2626"></circle>
 
-  </svg>
-```
-
----
-
-加入随机抖动
-
-```svg
-<svg viewBox="0 0 320 110" width="100%">
+  </svg><hr class="d-divider"/><span style="font-size:.86em;font-weight:600;">加入随机抖动</span><svg viewBox="0 0 320 110" width="100%">
 
       <text x="0" y="17" font-size="10" fill="currentColor">Agent 1</text>
       <line x1="55" x2="310" y1="13" y2="13" stroke="currentColor" opacity=".13"></line>
@@ -281,10 +271,8 @@ $$
 
         <circle cx="246" cy="85" r="4" fill="#16a34a"></circle>
 
-  </svg>
+  </svg><div class="d-caption">示意图：横轴表示时间，圆点表示请求。随机抖动有助于分散重试压力。</div></div>
 ```
-
-示意图：横轴表示时间，圆点表示请求。随机抖动有助于分散重试压力。
 
 对于 HTTP 429 等响应，如果服务端提供有效的 `Retry-After` 信息，还应结合该信息决定等待时间，而不是只依赖自己的退避算法。
 
@@ -320,10 +308,8 @@ Agent 看到的结果是超时，而不是创建成功。
 
 如果它直接重试，就可能创建第二张相同的工单。
 
-没有幂等保护的写入重试
-
-```svg
-<svg viewBox="0 0 340 245" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">没有幂等保护的写入重试</div><svg viewBox="0 0 340 245" width="100%">
 
       <rect x="8" y="5" width="94" height="30" rx="6" fill="#64748b15" stroke="#94a3b8"></rect>
       <text x="55" y="24" text-anchor="middle" font-size="12" fill="currentColor">Agent</text>
@@ -358,7 +344,7 @@ Agent 看到的结果是超时，而不是创建成功。
       <text x="227.5" y="191" font-size="11" text-anchor="middle" fill="#dc2626">写入工单 B</text>
 
     <text x="285" y="225" text-anchor="middle" font-size="11" fill="#dc2626">产生重复工单</text>
-  </svg>
+  </svg></div>
 ```
 
 ### 4.2 使用幂等键解决重复写入
@@ -373,17 +359,8 @@ Idempotency-Key: ticket-task-1001
 
 后续重试使用相同的标识，服务端发现该操作已经成功，就直接返回之前的结果，而不是再次创建工单。
 
-**创建工单请求**
-携带稳定的 Idempotency-Key
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**检查幂等记录**
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>创建工单请求</strong></p><div class="d-caption">携带稳定的 Idempotency-Key</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>检查幂等记录</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-center" style="text-align:center;">
         <span class="d-icon" style="color:var(--d-t2);">↓</span>
         <div class="d-caption">不存在</div>
@@ -401,7 +378,7 @@ Idempotency-Key: ticket-task-1001
           <div class="d-caption">不重复写入</div>
         </div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 生产环境还需要处理并发请求、相同幂等键但不同参数、执行中状态以及事务一致性。
@@ -961,18 +938,8 @@ OK
 
 将今天的知识与之前学习的状态机、工具注册中心、模型调用结合起来，可以得到下面的系统架构。
 
-具有安全保护的 Agent Runtime
-
-**用户 / 企业业务系统**
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-Agent Controller
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">具有安全保护的 Agent Runtime</div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>用户 / 企业业务系统</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent Controller</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
             <span style="font-size:.86em;">任务状态机</span>
           </div>
@@ -996,15 +963,7 @@ Agent Controller
           <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
             <span style="font-size:.86em;">取消与终止</span>
           </div>
-        </div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        </div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↕️</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon">🧠</span>
         <strong>LLM Adapter</strong>
@@ -1016,17 +975,7 @@ Agent Controller
         <strong>Tool Registry</strong>
         <div class="d-caption">工具发现</div>
       </div>
-    </div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-Tool Executor
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="background:var(--d-panel2);border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Tool Executor</div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
             <span style="font-size:.86em;">参数校验</span>
           </div>
@@ -1050,15 +999,7 @@ Tool Executor
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
             <span style="font-size:.86em;">人工审批</span>
           </div>
-        </div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+        </div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.25em;">🖥️</span>
           <span style="font-size:.86em;">业务 API</span>
@@ -1073,13 +1014,7 @@ Tool Executor
           <span class="d-icon" style="font-size:1.25em;">🔌</span>
           <span style="font-size:.86em;">外部工具</span>
         </div>
-      </div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="flex-wrap:wrap;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">📈</span><p class="d-p"><strong>横向保障：日志 · Trace · 审计 · 指标监控</strong></p></div>
+      </div></div><hr class="d-divider"/><div class="d-row" style="flex-wrap:wrap;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">📈</span><p class="d-p"><strong>横向保障：日志 · Trace · 审计 · 指标监控</strong></p></div></div>
 ```
 
 这里需要特别关注多层重试叠加的问题。
@@ -1133,16 +1068,10 @@ Tool Executor
 
 ## 十一、本课知识总结
 
-可靠的 Agent 执行机制
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
-    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">可靠的 Agent 执行机制</div></div><svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" opacity=".5" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           **故障恢复**
 
@@ -1193,7 +1122,7 @@ Tool Executor
             </div>
 
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 学习完今天的课程，你应该逐渐认识到，Agent 开发并不是简单地把大模型、Prompt 和工具拼接起来。

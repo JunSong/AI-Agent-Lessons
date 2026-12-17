@@ -47,10 +47,8 @@ license: CC-BY-NC-SA-4.0
 
 这类问题涉及**权限提升和混淆代理（Confused Deputy）**风险。
 
-错误的架构
-
-```svg
-<svg viewBox="0 0 340 180" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><span style="color:#dc2626;font-weight:600;">错误的架构</span><svg viewBox="0 0 340 180" width="100%">
     <rect x="90" y="5" width="160" height="36" rx="7" fill="#64748b" fill-opacity=".13" stroke="#94a3b8"></rect>
     <text x="170" y="28" text-anchor="middle" font-size="12" fill="currentColor">普通员工</text>
     <path d="M170 41 V62" stroke="#94a3b8" stroke-width="1.5"></path>
@@ -62,15 +60,7 @@ license: CC-BY-NC-SA-4.0
     <path d="M165 125 L170 131 L175 125" fill="none" stroke="#dc2626"></path>
     <rect x="65" y="132" width="210" height="38" rx="7" fill="#dc2626" fill-opacity=".09" stroke="#dc2626"></rect>
     <text x="170" y="155" text-anchor="middle" font-size="12" fill="currentColor">薪资系统：全部员工数据</text>
-  </svg>
-```
-
----
-
-正确的架构
-
-```svg
-<svg viewBox="0 0 340 285" width="100%">
+  </svg><hr class="d-divider"/><span style="color:#16a34a;font-weight:600;">正确的架构</span><svg viewBox="0 0 340 285" width="100%">
 
       <rect x="65" y="5" width="210" height="43" rx="7" fill="#64748b" fill-opacity=".10" stroke="#94a3b8"></rect>
       <text x="170" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">普通员工</text>
@@ -102,7 +92,7 @@ license: CC-BY-NC-SA-4.0
 
     <path d="M275 191 H310 V219" stroke="#dc2626" fill="none" stroke-dasharray="4 3"></path>
     <text x="307" y="230" font-size="10" text-anchor="middle" fill="#dc2626">拒绝越权</text>
-  </svg>
+  </svg></div>
 ```
 
 企业 Agent 必须遵守一个基本原则：**模型负责理解任务和提出操作建议，确定性的程序负责判断该操作是否被允许。**
@@ -225,19 +215,7 @@ RBAC 在用户和权限之间引入了角色这一层。
 企业 Agent 通常涉及三类身份。
 
 ```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:var(--d-t2);">👤</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>用户身份（User Identity）</strong></p><span style="font-size:.86em;">代表发起任务的真实用户，决定该用户允许访问哪些业务资源。</span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:var(--d-t2);">🤖</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent 服务身份（Service Identity）</strong></p><span style="font-size:.86em;">代表 Agent 后端服务，用于服务间认证及限制 Agent 自身的能力。</span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="color:var(--d-t2);">🔑</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>委托授权（Delegated Authorization）</strong></p><span style="font-size:.86em;">在受控范围内代表用户执行操作，而不是直接继承服务账号的全部权限。</span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><span class="d-icon" style="color:var(--d-t2);">👤</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>用户身份（User Identity）</strong></p><span style="font-size:.86em;">代表发起任务的真实用户，决定该用户允许访问哪些业务资源。</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="color:var(--d-t2);">🤖</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent 服务身份（Service Identity）</strong></p><span style="font-size:.86em;">代表 Agent 后端服务，用于服务间认证及限制 Agent 自身的能力。</span></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><span class="d-icon" style="color:var(--d-t2);">🔑</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>委托授权（Delegated Authorization）</strong></p><span style="font-size:.86em;">在受控范围内代表用户执行操作，而不是直接继承服务账号的全部权限。</span></div></div></div>
 ```
 
 对于代表用户执行的普通任务，可以将有效权限理解为：
@@ -596,48 +574,8 @@ OK
 
 从软件开发者的角度，可以将权限体系拆分为以下几个层次。
 
-API Gateway / 身份认证层
-OIDC、Token 验证、用户身份解析
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-Agent Runtime
-任务理解、模型推理、工具选择
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-Policy Enforcement Point（PEP）
-拦截每一次工具执行请求
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-Policy Decision Point（PDP）
-RBAC、ABAC、资源归属、业务策略
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-Tool Executor
-使用受限凭据执行已授权操作
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-Enterprise Business API
-业务系统再次检查权限与数据范围
-
----
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">📋</span><span style="font-size:.86em;font-weight:600;">全链路审计与可观测性</span></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;">API Gateway / 身份认证层</span><div class="d-caption">OIDC、Token 验证、用户身份解析</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;">Agent Runtime</span><div class="d-caption">任务理解、模型推理、工具选择</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;">Policy Enforcement Point（PEP）</span><div class="d-caption">拦截每一次工具执行请求</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;">Policy Decision Point（PDP）</span><div class="d-caption">RBAC、ABAC、资源归属、业务策略</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;">Tool Executor</span><div class="d-caption">使用受限凭据执行已授权操作</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;">Enterprise Business API</span><div class="d-caption">业务系统再次检查权限与数据范围</div></div><hr class="d-divider"/><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">📋</span><span style="font-size:.86em;font-weight:600;">全链路审计与可观测性</span></div></div>
 ```
 
 PEP 是策略执行点，负责拦截请求并落实授权结果；PDP 是策略决策点，负责根据策略判断是否允许请求。两者是逻辑职责，在小型系统中可以位于同一个服务，在大型企业中可以拆分部署。

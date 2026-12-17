@@ -162,19 +162,7 @@ LangGraph 是面向有状态、长时间运行的 Agent 和工作流的编排框
 ### 3.1 LangChain、LangGraph、LangSmith 有什么区别？
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#64748b15;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">🧱</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>LangChain</strong></p><div class="d-caption">模型集成与高层 Agent 开发</div><p class="d-p">提供模型接口、工具集成和 Agent 抽象。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#64748b15;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">🔀</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>LangGraph</strong></p><div class="d-caption">工作流编排与执行运行时</div><p class="d-p">负责状态图、控制流、任务恢复和人工介入。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#64748b15;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">📈</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>LangSmith</strong></p><div class="d-caption">可观测性、评测与部署平台</div><p class="d-p">用于追踪执行过程、评估输出和监控应用。</p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#64748b15;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">🧱</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>LangChain</strong></p><div class="d-caption">模型集成与高层 Agent 开发</div><p class="d-p">提供模型接口、工具集成和 Agent 抽象。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#64748b15;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">🔀</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>LangGraph</strong></p><div class="d-caption">工作流编排与执行运行时</div><p class="d-p">负责状态图、控制流、任务恢复和人工介入。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#64748b15;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon">📈</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>LangSmith</strong></p><div class="d-caption">可观测性、评测与部署平台</div><p class="d-p">用于追踪执行过程、评估输出和监控应用。</p></div></div></div>
 ```
 
 LangGraph 可以独立使用，并不要求你必须采用 LangChain 的高层 Agent 接口。
@@ -930,13 +918,7 @@ class WorkflowEngine(Protocol):
 本节已实际查阅以下官方文档：
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">LangGraph Overview</a></strong></p><div class="d-caption">框架定位、能力边界及 LangChain 生态关系。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener">Graph API Overview</a></strong></p><div class="d-caption">State、Node、Edge、Reducer、Super-step 及图编译机制。</div></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">LangGraph Overview</a></strong></p><div class="d-caption">框架定位、能力边界及 LangChain 生态关系。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener">Graph API Overview</a></strong></p><div class="d-caption">State、Node、Edge、Reducer、Super-step 及图编译机制。</div></div></div></div>
 ```
 
 文档核对日期：2026年12月14日。

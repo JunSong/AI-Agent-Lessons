@@ -48,19 +48,7 @@ license: CC-BY-NC-SA-4.0
 假设你正在开发一个企业内部的 IT 运维助手。
 
 ```widget
-<div class="d-row" style="justify-content:end;"><div class="d-box" style="background:var(--d-code-bg);border-radius:12px;padding:calc(var(--d-unit) * 3);"><p class="d-p">我叫张三，负责订单系统。</p></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🤖</span><div class="d-box d-border d-col" style="background:var(--d-panel);border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">你好，张三。请问有什么可以帮助你的？</p></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:end;"><div class="d-box" style="background:var(--d-code-bg);border-radius:12px;padding:calc(var(--d-unit) * 3);"><p class="d-p">帮我检查一下我负责的系统。</p></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🤖</span><div class="d-box d-border d-col" style="background:var(--d-panel);border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">好的，我将检查订单系统。</p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="justify-content:end;"><div class="d-box" style="background:var(--d-code-bg);border-radius:12px;padding:calc(var(--d-unit) * 3);"><p class="d-p">我叫张三，负责订单系统。</p></div></div><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🤖</span><div class="d-box d-border d-col" style="background:var(--d-panel);border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">你好，张三。请问有什么可以帮助你的？</p></div></div><div class="d-row" style="justify-content:end;"><div class="d-box" style="background:var(--d-code-bg);border-radius:12px;padding:calc(var(--d-unit) * 3);"><p class="d-p">帮我检查一下我负责的系统。</p></div></div><div class="d-row" style="align-items:start;"><span class="d-icon" style="font-size:1.5em;">🤖</span><div class="d-box d-border d-col" style="background:var(--d-panel);border-radius:8px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p">好的，我将检查订单系统。</p></div></div></div>
 ```
 
 这个过程看起来很自然，但从软件开发的角度来看，有一个值得思考的问题：
@@ -94,10 +82,8 @@ chat("我负责什么系统？")
 
 如果两次请求完全独立，并且服务端没有提供任何会话状态，第二次调用就缺少回答问题所需的信息。
 
-无状态调用与有记忆调用
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">无状态调用与有记忆调用</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box d-center" style="text-align:center;">
         <strong>无状态调用</strong>
         <div class="d-box d-border" style="width:100%;border-radius:6px;padding:calc(var(--d-unit) * 2);">
@@ -148,7 +134,7 @@ chat("我负责什么系统？")
           <span style="color:#16a34a;font-size:.86em;">你负责订单系统</span>
         </div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 部分模型 API 提供会话对象、历史响应引用等服务端状态管理机制，但这并不意味着模型本身在普通推理过程中完成了持续训练。
@@ -251,10 +237,8 @@ Self-Attention（自注意力）机制允许当前位置结合可访问的前序
 
 模型可以利用前面的文字，建立“他”与“张三”之间的关联。
 
-上下文信息关联示意
-
-```svg
-<svg viewBox="0 0 340 210" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">上下文信息关联示意</div><svg viewBox="0 0 340 210" width="100%">
 
       <rect x="12" y="140" width="48" height="36" rx="6" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
       <text x="36" y="162" text-anchor="middle" font-size="10" fill="currentColor">张三</text>
@@ -277,10 +261,8 @@ Self-Attention（自注意力）机制允许当前位置结合可访问的前序
     <rect x="85" y="12" width="170" height="32" rx="6" fill="#3b82f6" fill-opacity=".09"></rect>
     <text x="170" y="32" text-anchor="middle" font-size="11" fill="currentColor">结合前序上下文形成表示</text>
     <text x="170" y="199" text-anchor="middle" font-size="10" fill="currentColor">文字单元仅用于教学示意</text>
-  </svg>
+  </svg><div class="d-caption">连线不是实际模型的注意力权重。真实模型具有多层、多注意力头及更复杂的内部计算。</div></div>
 ```
-
-连线不是实际模型的注意力权重。真实模型具有多层、多注意力头及更复杂的内部计算。
 
 这就是为什么历史信息进入上下文之后，模型可以表现出类似记忆的能力。
 
@@ -450,24 +432,8 @@ U = 用户消息，A = 助手消息。历史输入随轮数不断增长。
 当历史过长时，可以将较早的对话压缩成摘要，再与最近几轮消息组合。
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:#64748b18;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>早期历史</strong></p><div class="d-caption">第1至20轮</div></div><span class="d-icon">→</span><div class="d-box d-border d-col" style="background:#8b5cf616;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>摘要记忆</strong></p><div class="d-caption">提取相关事实</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="background:#64748b18;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>早期历史</strong></p><div class="d-caption">第1至20轮</div></div><span class="d-icon">→</span><div class="d-box d-border d-col" style="background:#8b5cf616;border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>摘要记忆</strong></p><div class="d-caption">提取相关事实</div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">下一次模型调用</div><div class="d-box" style="background:#64748b18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">系统规则与权限约束</span></div><div class="d-box" style="background:#d9770618;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">结构化任务状态</span></div><div class="d-box" style="background:#8b5cf618;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">早期对话摘要</span></div><div class="d-box" style="background:#16a34a18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">最近几轮完整消息</span></div><div class="d-box" style="background:#3b82f618;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">当前用户输入</span></div></div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-下一次模型调用
-
-系统规则与权限约束
-
-结构化任务状态
-
-早期对话摘要
-
-最近几轮完整消息
-
-当前用户输入
 
 摘要可以降低上下文占用，但也可能遗漏关键细节，甚至引入新的错误。
 
@@ -492,17 +458,9 @@ U = 用户消息，A = 助手消息。历史输入随轮数不断增长。
 
 假设我们要开发一个只读运维助手，协助工程师分析生产环境故障。
 
-运维 Agent 的任务演进
-
-- **用户描述故障** 订单系统最近响应缓慢，不允许执行重启操作。 记录目标与约束 系统：订单系统 权限：只读诊断
-
-- **Agent 查询监控指标** 模拟工具结果 CPU 使用率：35% 数据库连接池使用率：98%
-
-- **用户继续提问** 那接下来应该检查什么？
-
-- **Agent 结合记忆生成建议** 建议检查数据库连接等待时间、慢查询以及连接泄漏情况。
-
-- **用户要求处理故障** Agent 可以继续执行授权范围内的只读查询，但不能自行重启服务或修改数据库。
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">运维 Agent 的任务演进</div><ul class="d-list"><li><p class="d-p"><strong>用户描述故障</strong></p><p class="d-p">订单系统最近响应缓慢，不允许执行重启操作。</p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">记录目标与约束</div><span style="font-size:.86em;">系统：订单系统</span><span style="font-size:.86em;">权限：只读诊断</span></div></li><li><p class="d-p"><strong>Agent 查询监控指标</strong></p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">模拟工具结果</div><span style="font-size:.86em;">CPU 使用率：35%</span><span style="font-size:.86em;">数据库连接池使用率：98%</span></div></li><li><p class="d-p"><strong>用户继续提问</strong></p><p class="d-p">那接下来应该检查什么？</p></li><li><p class="d-p"><strong>Agent 结合记忆生成建议</strong></p><p class="d-p">建议检查数据库连接等待时间、慢查询以及连接泄漏情况。</p></li><li><p class="d-p"><strong>用户要求处理故障</strong></p><p class="d-p">Agent 可以继续执行授权范围内的只读查询，但不能自行重启服务或修改数据库。</p></li></ul></div>
+```
 
 这个案例中，至少存在三类需要分别管理的信息。
 
@@ -528,21 +486,8 @@ U = 用户消息，A = 助手消息。历史输入随轮数不断增长。
 
 ### 8.1 技术架构
 
-用户 / CLI
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**ChatService**
-组织对话请求
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">用户 / CLI</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>ChatService</strong></p><div class="d-caption">组织对话请求</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <strong>MemoryStore</strong>
         <div class="d-caption">保存会话历史</div>
@@ -552,22 +497,7 @@ U = 用户消息，A = 助手消息。历史输入随轮数不断增长。
         <strong>ContextBuilder</strong>
         <div class="d-caption">构建模型上下文</div>
       </div>
-    </div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**Model Adapter**
-统一模型调用接口
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Model Adapter</strong></p><div class="d-caption">统一模型调用接口</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon" style="color:#16a34a;">✅</span>
         Mock Model
@@ -579,7 +509,7 @@ U = 用户消息，A = 助手消息。历史输入随轮数不断增长。
         Real Model
         <div class="d-caption">后续替换</div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 ### 8.2 环境准备
@@ -932,10 +862,8 @@ session_key = (
 
 如果只使用 `session_id`，不同租户或用户之间可能发生标识冲突，进而导致记忆串线。
 
-多租户记忆隔离
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">多租户记忆隔离</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
         <strong>企业 A</strong>
         <div class="d-box" style="background:#3b82f612;border-radius:6px;padding:calc(var(--d-unit) * 2);">
@@ -959,17 +887,8 @@ session_key = (
           物流系统
         </div>
       </div>
-    </div></div>
+    </div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Memory Store</strong></p><div class="d-caption">tenant_id + user_id + session_id</div></div><div class="d-caption">即使 Session ID 相同，也应访问不同的记忆空间。</div></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**Memory Store**
-tenant_id + user_id + session_id
-
-即使 Session ID 相同，也应访问不同的记忆空间。
 
 不过，复合标识只能解决存储层面的命名隔离，不能代替身份认证和访问授权。
 
@@ -1100,17 +1019,10 @@ tenant_id + user_id + session_id
 
 ## 十四、本课知识结构图
 
-**Agent Short-term Memory**
-维持当前任务的连续性
-
-```svg
-<svg viewBox="0 0 340 28" width="100%" height="28px">
-    <path d="M170 0 V14 H85 V28 M170 14 H255 V28" fill="none" stroke="currentColor" opacity=".4"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent Short-term Memory</strong></p><div class="d-caption">维持当前任务的连续性</div></div><svg viewBox="0 0 340 28" width="100%" height="28px">
+    <path d="M170 0 V14 H85 V28 M170 14 H255 V28" fill="none" stroke="currentColor" opacity=".4"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
           **模型基础**
 
@@ -1235,7 +1147,7 @@ tenant_id + user_id + session_id
             </div>
 
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 今天最重要的知识点是：**Agent 记忆不是简单地让模型记住更多文字，而是由应用系统管理信息的保存、选择、使用和遗忘。**

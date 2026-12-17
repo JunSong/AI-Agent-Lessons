@@ -404,21 +404,14 @@ $$
 
 Agent 完成一个任务时，可能需要进行任务规划、工具选择、工具结果分析、失败重试以及最终总结。
 
-单次任务的累计 Token 消耗
-假设性企业 Agent 执行过程
-
-```chart
-{"chartType":"bar","xKey":"step","series":[{"dataKey":"input","label":"输入 Token"},{"dataKey":"output","label":"输出 Token"}],"data":[{"step":"任务规划","input":2000,"output":500},{"step":"工具选择","input":3000,"output":300},{"step":"结果分析","input":5000,"output":800},{"step":"失败重试","input":6000,"output":600},{"step":"最终总结","input":8000,"output":1000}]}
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">单次任务的累计 Token 消耗</div><div class="d-caption">假设性企业 Agent 执行过程</div><div class="d-chart"><svg viewBox="0 0 560 280" preserveAspectRatio="xMidYMid meet" role="img"><line x1="54" y1="228.0" x2="544" y2="228.0" stroke="currentColor" stroke-opacity=".13" stroke-width="1"/><text x="46" y="232.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">0</text><line x1="54" y1="175.0" x2="544" y2="175.0" stroke="currentColor" stroke-opacity=".13" stroke-width="1"/><text x="46" y="179.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">2000</text><line x1="54" y1="122.0" x2="544" y2="122.0" stroke="currentColor" stroke-opacity=".13" stroke-width="1"/><text x="46" y="126.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">4000</text><line x1="54" y1="69.0" x2="544" y2="69.0" stroke="currentColor" stroke-opacity=".13" stroke-width="1"/><text x="46" y="73.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">6000</text><line x1="54" y1="16.0" x2="544" y2="16.0" stroke="currentColor" stroke-opacity=".13" stroke-width="1"/><text x="46" y="20.0" text-anchor="end" font-size="11" fill="currentColor" fill-opacity=".6">8000</text><text x="103.0" y="246" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".7">任务规划</text><text x="201.0" y="246" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".7">工具选择</text><text x="299.0" y="246" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".7">结果分析</text><text x="397.0" y="246" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".7">失败重试</text><text x="495.0" y="246" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".7">最终总结</text><rect x="67.7" y="175.0" width="33.3" height="53.0" rx="3" fill="#6ea8fe" fill-opacity=".9"/><text x="84.4" y="170.0" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">2000</text><rect x="103.0" y="214.8" width="33.3" height="13.3" rx="3" fill="#4ade80" fill-opacity=".9"/><text x="119.6" y="209.8" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">500</text><rect x="165.7" y="148.5" width="33.3" height="79.5" rx="3" fill="#6ea8fe" fill-opacity=".9"/><text x="182.4" y="143.5" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">3000</text><rect x="201.0" y="220.1" width="33.3" height="7.9" rx="3" fill="#4ade80" fill-opacity=".9"/><text x="217.6" y="215.1" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">300</text><rect x="263.7" y="95.5" width="33.3" height="132.5" rx="3" fill="#6ea8fe" fill-opacity=".9"/><text x="280.4" y="90.5" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">5000</text><rect x="299.0" y="206.8" width="33.3" height="21.2" rx="3" fill="#4ade80" fill-opacity=".9"/><text x="315.6" y="201.8" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">800</text><rect x="361.7" y="69.0" width="33.3" height="159.0" rx="3" fill="#6ea8fe" fill-opacity=".9"/><text x="378.4" y="64.0" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">6000</text><rect x="397.0" y="212.1" width="33.3" height="15.9" rx="3" fill="#4ade80" fill-opacity=".9"/><text x="413.6" y="207.1" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">600</text><rect x="459.7" y="16.0" width="33.3" height="212.0" rx="3" fill="#6ea8fe" fill-opacity=".9"/><text x="476.4" y="11.0" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">8000</text><rect x="495.0" y="201.5" width="33.3" height="26.5" rx="3" fill="#4ade80" fill-opacity=".9"/><text x="511.6" y="196.5" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".8">1000</text><line x1="54" y1="228" x2="544" y2="228" stroke="currentColor" stroke-opacity=".3" stroke-width="1"/></svg><div class="d-chart-legends"><span class="d-chart-legend"><i style="background:#6ea8fe"></i>输入 Token</span><span class="d-chart-legend"><i style="background:#4ade80"></i>输出 Token</span></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-caption">模型调用次数</div>
       <div class="d-title" style="font-size:1.28em">5 次</div>
     </div><div class="d-grid-item">
       <div class="d-caption">累计消耗</div>
       <div class="d-title" style="font-size:1.28em">27,200 Token</div>
-    </div></div>
+    </div></div></div>
 ```
 
 每次调用模型，都可能需要重新传入系统指令、历史消息和工具结果。
@@ -437,28 +430,8 @@ Agent 完成一个任务时，可能需要进行任务规划、工具选择、�
 
 这些重复计算存在优化空间。
 
-**三次模型请求**
-
-请求 1
-
 ```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统指令</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">固定知识</span></div><div class="d-box d-col" style="background:#d97706;border-radius:4px;flex:2 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;"></span></div></div>
-```
-
-请求 2
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统指令</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">固定知识</span></div><div class="d-box d-col" style="background:#d97706;border-radius:4px;flex:2 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;"></span></div></div>
-```
-
-请求 3
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统指令</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">固定知识</span></div><div class="d-box d-col" style="background:#d97706;border-radius:4px;flex:2 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">↑</span><span style="color:#16a34a;font-size:.86em;">相同前缀可能复用已有计算结果</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>三次模型请求</strong></p><div class="d-caption">请求 1</div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统指令</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">固定知识</span></div><div class="d-box d-col" style="background:#d97706;border-radius:4px;flex:2 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">用户问题 A</span></div></div><div class="d-caption">请求 2</div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统指令</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">固定知识</span></div><div class="d-box d-col" style="background:#d97706;border-radius:4px;flex:2 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">用户问题 B</span></div></div><div class="d-caption">请求 3</div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col" style="background:#2563eb;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">系统指令</span></div><div class="d-box d-col" style="background:#0d9488;border-radius:4px;flex:3 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">固定知识</span></div><div class="d-box d-col" style="background:#d97706;border-radius:4px;flex:2 1 0%;padding:calc(var(--d-unit) * 2);"><span style="color:#ffffff;font-size:.86em;">用户问题 C</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">↑</span><span style="color:#16a34a;font-size:.86em;">相同前缀可能复用已有计算结果</span></div></div>
 ```
 
 Prompt Caching 的一种常见实现思路是复用相同输入前缀对应的推理中间状态，从而减少重复计算。
@@ -1352,34 +1325,8 @@ assert total_cost == Decimal("0.0336")
 ## 十八、课程累计进度
 
 ```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 01</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">AI、机器学习与深度学习</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 02</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">大语言模型如何生成文字</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 03</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">Token 与上下文窗口</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 04</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">提示词与角色消息</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 05</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">结构化输出 JSON</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 06</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;">模型 API 与成本管理</span></div><div class="d-caption">本课</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-caption">Day 07</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">项目：LLM 问答 CLI</span></div></div><hr class="d-divider"/><div class="d-caption">第一周课程内容推送进度：6 / 7。不是作业完成进度。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-caption">Day 0</div><div class="d-box d-col" style="flex:1 1 0%;"><span style=""></span></div></div>
-```
-
----
 
 ## 十九、参考资料
 

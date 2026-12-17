@@ -55,7 +55,7 @@ license: CC-BY-NC-SA-4.0
 Agent 则可能根据用户问题、模型判断以及工具返回结果，动态选择下一步操作。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box" style="">
         <div class="d-title" style="font-size:1.14em">传统应用</div>
         <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">用户请求</div>
@@ -101,7 +101,7 @@ Agent 则可能根据用户问题、模型判断以及工具返回结果，动�
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">继续调用或结束</div>
         <div class="d-caption">动态执行路径与循环</div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 同样一个用户问题，Agent 可能只调用一次模型，也可能调用多次模型和多个工具。
@@ -131,16 +131,10 @@ Agent 则可能根据用户问题、模型判断以及工具返回结果，动�
 
 ## 三、可观测性的三类核心信号
 
-Observability
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
-    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" fill="none" stroke="currentColor" opacity=".5"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Observability</div><svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" fill="none" stroke="currentColor" opacity=".5"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:#2563eb10;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
         <span class="d-icon">📄</span>
         <strong>Logs</strong>
@@ -164,7 +158,7 @@ Observability
         <hr class="d-divider"/>
         <span style="font-size:.86em;">请求经历了什么？</span>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 ### 3.1 Logs：日志
@@ -505,26 +499,8 @@ time.perf_counter()
 
 系统运行过程中发生了文件读取失败。
 
-失败请求的执行链路
-
 ```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">失败请求的执行链路</div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Agent 接收请求</strong></p><div class="d-caption">创建 Trace ID</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模型判断</strong></p><div class="d-caption">决定查询差旅制度</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:#dc262612;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;color:#dc2626;">❌</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>文件读取工具</strong></p><div class="d-caption">FileNotFoundError</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">➖</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模型生成答案</strong></p><div class="d-caption">未执行</div></div></div><div class="d-box" style="padding:calc(var(--d-unit) * 1);"><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">↓</span></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.5em;color:#16a34a;">✅</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>返回降级结果</strong></p><div class="d-caption">当前证据不足，无法确认报销标准</div></div></div></div>
 ```
 
 通过 Trace，开发者可以快速判断：
@@ -555,7 +531,7 @@ Agent 的日志与传统应用日志相比，可能包含更多敏感信息。
 例如完整 Prompt、客户合同、企业制度、API Key、数据库查询结果以及用户身份信息。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box" style="">
         <div class="d-row" style=""><span class="d-icon" style="color:#16a34a;">✅</span> <strong>建议记录</strong></div>
 
@@ -589,7 +565,7 @@ Agent 的日志与传统应用日志相比，可能包含更多敏感信息。
           <div class="d-box" style="background:var(--d-panel2);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">未脱敏的异常原文</span></div>
 
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 更安全的做法是采用字段允许列表，只记录明确允许的字段，而不是将所有数据记录下来之后再尝试删除敏感内容。
@@ -958,40 +934,16 @@ python3 -m unittest -v
 
 生产环境通常会采用更加成熟的可观测性基础设施。
 
-**Agent 应用层**
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box" style="background:#2563eb12;border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent 应用层</strong></p><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">LLM调用</span></div>
         </div><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">工具执行</span></div>
         </div><div class="d-grid-item">
           <div class="d-box d-center" style="background:var(--d-panel);border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">业务API</span></div>
-        </div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**Instrumentation · 埋点层**
-生成 Logs、Metrics、Traces
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**OpenTelemetry Collector**
-接收、处理、导出遥测数据
-
-```svg
-<svg viewBox="0 0 320 35" width="100%">
+        </div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Instrumentation · 埋点层</strong></p><div class="d-caption">生成 Logs、Metrics、Traces</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#0d948815;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>OpenTelemetry Collector</strong></p><div class="d-caption">接收、处理、导出遥测数据</div></div><svg viewBox="0 0 320 35" width="100%">
     <path d="M160 0 V15 H53 V35 M160 15 V35 M160 15 H267 V35" stroke="currentColor" fill="none" opacity=".5"></path>
-  </svg>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.5em;">🗄️</span>
           <span style="font-size:.86em;font-weight:600;">日志存储</span>
@@ -1009,17 +961,10 @@ python3 -m unittest -v
           <span style="font-size:.86em;font-weight:600;">链路存储</span>
           <div class="d-caption">Tempo / Jaeger</div>
         </div>
-      </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
+      </div></div><svg viewBox="0 0 320 30" width="100%">
     <path d="M53 0 V15 H267 V0 M160 0 V30" stroke="currentColor" fill="none" opacity=".5"></path>
-  </svg>
+  </svg><div class="d-box d-center" style="background:var(--d-panel2);border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>可视化、故障排查与告警</strong></p><div class="d-caption">例如 Grafana</div></div></div>
 ```
-
-**可视化、故障排查与告警**
-例如 Grafana
 
 ### 常见工具及其职责
 
@@ -1086,17 +1031,10 @@ python3 -m unittest -v
 
 ## 十四、本课知识结构图
 
-Agent 可观测性
-Observability
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
-    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" fill="none" opacity=".5"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent 可观测性</div><div class="d-caption">Observability</div></div><svg viewBox="0 0 320 30" width="100%">
+    <path d="M160 0 V12 H53 V30 M160 12 V30 M160 12 H267 V30" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           **日志**
 
@@ -1135,36 +1073,17 @@ Observability
             <div class="d-box d-center" style="background:var(--d-panel2);width:100%;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">工具失败率</span></div>
 
         </div>
-      </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
+      </div></div><svg viewBox="0 0 320 30" width="100%">
     <path d="M53 0 V15 H267 V0 M160 0 V30" stroke="currentColor" fill="none" opacity=".5"></path>
-  </svg>
+  </svg><div class="d-box d-center" style="background:#0d948815;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>可定位、可度量、可治理的 Agent</strong></p><div class="d-caption">企业级 Agent 工程基础</div></div></div>
 ```
-
-**可定位、可度量、可治理的 Agent**
-企业级 Agent 工程基础
 
 本课需要建立的核心认知是：一个 Agent 能够完成任务，只能说明它具备一定的功能；一个 Agent 能够解释其执行过程、定位故障并衡量运行质量，才具备进一步走向企业生产环境的基础。
 
 ## 十五、参考资料
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://opentelemetry.io/docs/concepts/signals/traces/" target="_blank" rel="noopener">OpenTelemetry — Traces</a></strong></p><div class="d-caption">Trace、Span 与分布式链路追踪的基础概念。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/contextlib.html" target="_blank" rel="noopener">Python 3.11 — contextlib</a></strong></p><div class="d-caption">上下文管理器与 contextmanager 装饰器。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/time.html#time.perf_counter" target="_blank" rel="noopener">Python 3.11 — time.perf_counter</a></strong></p><div class="d-caption">高精度时间间隔测量。</div></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://opentelemetry.io/docs/concepts/signals/traces/" target="_blank" rel="noopener">OpenTelemetry — Traces</a></strong></p><div class="d-caption">Trace、Span 与分布式链路追踪的基础概念。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/contextlib.html" target="_blank" rel="noopener">Python 3.11 — contextlib</a></strong></p><div class="d-caption">上下文管理器与 contextmanager 装饰器。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/time.html#time.perf_counter" target="_blank" rel="noopener">Python 3.11 — time.perf_counter</a></strong></p><div class="d-caption">高精度时间间隔测量。</div></div></div></div>
 ```
 
 本课采用稳定的 Python 标准库，没有引入变化频繁的第三方 SDK。以上官方资料为理论参考与延伸阅读，本次未实时打开网页逐项核验，不将其描述为最新版本调研结果。

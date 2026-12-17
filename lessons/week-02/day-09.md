@@ -83,57 +83,9 @@ license: CC-BY-NC-SA-4.0
 
 ## 三、Zero-shot、One-shot 和 Few-shot
 
-**Zero-shot · 零样本**
-
-任务：判断工单故障类别。
-
-输入：VPN 无法连接。
-
 ```widget
-<div class="d-row" style="align-items:center;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box" style=""><p class="d-p"><strong>Zero-shot · 零样本</strong></p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">任务：判断工单故障类别。</p><p class="d-p">输入：VPN 无法连接。</p></div><div class="d-row" style="align-items:center;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">输出：network</p></div><div class="d-caption">只有任务指令，没有参考示例。</div></div><hr class="d-divider"/><div class="d-box" style=""><p class="d-p"><strong>One-shot · 单样本</strong></p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">任务：判断工单故障类别。</p><div class="d-box" style="background:#0d948815;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">示例：Wi-Fi 断开 → network</p></div><p class="d-p">输入：VPN 无法连接。</p></div><div class="d-row" style="align-items:center;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">输出：network</p></div><div class="d-caption">提供一个参考示例。</div></div><hr class="d-divider"/><div class="d-box" style=""><p class="d-p"><strong>Few-shot · 少样本</strong></p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">任务：判断工单故障类别。</p><div class="d-box" style="background:#0d948815;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">示例 1：Wi-Fi 断开 → network</p><p class="d-p">示例 2：忘记密码 → account</p><p class="d-p">示例 3：显示器黑屏 → hardware</p></div><p class="d-p">输入：VPN 无法连接。</p></div><div class="d-row" style="align-items:center;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">输出：network</p></div><div class="d-caption">提供多个参考示例，引导模型识别任务模式。</div></div></div>
 ```
-
-输出：network
-
-只有任务指令，没有参考示例。
-
----
-
-**One-shot · 单样本**
-
-任务：判断工单故障类别。
-
-示例：Wi-Fi 断开 → network
-
-输入：VPN 无法连接。
-
-```widget
-<div class="d-row" style="align-items:center;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-输出：network
-提供一个参考示例。
-
----
-
-**Few-shot · 少样本**
-
-任务：判断工单故障类别。
-
-示例 1：Wi-Fi 断开 → network
-
-示例 2：忘记密码 → account
-
-示例 3：显示器黑屏 → hardware
-
-输入：VPN 无法连接。
-
-```widget
-<div class="d-row" style="align-items:center;justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-输出：network
-提供多个参考示例，引导模型识别任务模式。
 
 | 对比维度 | Zero-shot | One-shot | Few-shot |
 |---|---|---|---|

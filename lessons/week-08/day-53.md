@@ -36,7 +36,7 @@ license: CC-BY-NC-SA-4.0
 假设你开发了一套企业 Agent SaaS 平台，同时为三家公司提供服务。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon">🏢</span>
           **A 公司**
@@ -54,25 +54,10 @@ license: CC-BY-NC-SA-4.0
           **C 公司**
           <div class="d-caption">员工 / 业务数据</div>
         </div>
-      </div></div>
-```
-
-```svg
-<svg viewBox="0 0 330 32" width="100%">
+      </div></div><svg viewBox="0 0 330 32" width="100%">
     <path d="M55 0 V12 H275 V0 M165 0 V30" stroke="#94a3b8" stroke-width="1.5" fill="none"></path>
     <path d="M160 24 L165 30 L170 24" stroke="#94a3b8" fill="none"></path>
-  </svg>
-```
-
-**共享企业 Agent 平台**
-模型网关 · Agent Runtime · 工具执行层
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+  </svg><div class="d-box d-border d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span class="d-icon" style="font-size:1.5em;">🖥️</span><p class="d-p"><strong>共享企业 Agent 平台</strong></p><div class="d-caption">模型网关 · Agent Runtime · 工具执行层</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="background:var(--d-panel);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span class="d-icon" style="font-size:1.5em;">🗄️</span>
           **Tenant A**
@@ -90,10 +75,8 @@ license: CC-BY-NC-SA-4.0
           **Tenant C**
           <div class="d-caption">独立数据边界</div>
         </div>
-      </div></div>
+      </div></div><div class="d-caption">共享计算资源，不代表共享数据访问权限。</div></div>
 ```
-
-共享计算资源，不代表共享数据访问权限。
 
 在这个系统中，每家公司都是一个租户。
 
@@ -176,14 +159,8 @@ Agent 增加了数据访问路径的数量，但并没有改变基本的安全�
 
 ### 3.1 独立数据库（Database per Tenant）
 
-共享应用服务
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">共享应用服务</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">
           <span class="d-icon">🗄️</span>
           **DB_A**
@@ -201,7 +178,7 @@ Agent 增加了数据访问路径的数量，但并没有改变基本的安全�
           **DB_C**
           <div class="d-caption">独立数据库</div>
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 每个租户拥有独立的数据库，应用根据可信的租户身份选择对应的数据库连接。
@@ -211,11 +188,7 @@ Agent 增加了数据访问路径的数量，但并没有改变基本的安全�
 ### 3.2 独立 Schema（Schema per Tenant）
 
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:1.25em;">🗄️</span><p class="d-p"><strong>共享数据库实例</strong></p></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="justify-content:center;"><span class="d-icon" style="font-size:1.25em;">🗄️</span><p class="d-p"><strong>共享数据库实例</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
         <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
           <span style="font-weight:600;">schema_a</span>
           <div class="d-box" style="background:var(--d-code-bg);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">users</span></div>
@@ -233,7 +206,7 @@ Agent 增加了数据访问路径的数量，但并没有改变基本的安全�
           <div class="d-box" style="background:var(--d-code-bg);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">users</span></div>
           <div class="d-box" style="background:var(--d-code-bg);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">tickets</span></div>
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 多个租户共享一个数据库，但使用不同的 Schema。相比独立数据库，这种方案减少了部分基础设施成本，但仍需要管理 Schema 迁移、数据库权限和连接上下文。
@@ -285,15 +258,8 @@ C
 
 ## 四、Agent 系统中哪些模块需要租户隔离？
 
-**可信租户上下文 TenantContext**
-tenant_id · user_id · permissions
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>可信租户上下文 TenantContext</strong></p><div class="d-caption">tenant_id · user_id · permissions</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
           <div class="d-row" style="">
             <span class="d-icon" style="color:var(--d-t2);">🗄️</span>
@@ -357,7 +323,7 @@ tenant_id · user_id · permissions
           </div>
           <div class="d-caption">租户归属与查询权限</div>
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 ### 4.1 SQL 数据隔离
@@ -816,33 +782,9 @@ COMMIT;
 
 需要注意，RLS 不是万能的。超级用户和拥有 `BYPASSRLS` 权限的角色可以绕过行级安全策略。应用数据库账号应使用最小权限，并避免让不可信调用者自行设置租户上下文。连接池还必须确保事务与租户上下文不会相互污染。
 
-**纵深防御架构**
-
-第一层：API 身份认证
-确定可信租户身份
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>纵深防御架构</strong></p><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-weight:600;">第一层：API 身份认证</span><div class="d-caption">确定可信租户身份</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-weight:600;">第二层：Agent 工具授权</span><div class="d-caption">检查工具、角色及资源范围</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-weight:600;">第三层：Repository 数据访问</span><div class="d-caption">强制附加租户条件</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-weight:600;">第四层：数据库 RLS</span><div class="d-caption">进一步限制可访问的数据行</div></div><div class="d-caption">各层相互补充，避免单一安全检查失效就导致整个系统的数据泄露。</div></div>
 ```
-
-第二层：Agent 工具授权
-检查工具、角色及资源范围
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-第三层：Repository 数据访问
-强制附加租户条件
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-第四层：数据库 RLS
-进一步限制可访问的数据行
-
-各层相互补充，避免单一安全检查失效就导致整个系统的数据泄露。
 
 SQLite 不提供 PostgreSQL 这种原生 RLS 机制，因此本节实践仅在应用层实现隔离。
 

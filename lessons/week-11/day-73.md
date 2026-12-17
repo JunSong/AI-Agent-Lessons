@@ -238,18 +238,8 @@ WHERE title = '员工报销制度';
 - **Command（命令）**：要求某个服务执行操作，例如 `GenerateReport`。
 - **Event（事件）**：描述已经发生的事实，例如 `ReportGenerated`。
 
-命令：要求执行某个操作
-
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">API</p></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:2 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">GenerateReport</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Worker</p></div></div>
-```
-
----
-
-事件：通知多个服务某件事已经发生
-
-```svg
-<svg viewBox="0 0 330 125" width="100%">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">命令：要求执行某个操作</div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">API</p></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-col d-center" style="background:var(--d-panel2);border-radius:6px;flex:2 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">GenerateReport</span></div><span class="d-icon" style="color:var(--d-t2);">→</span><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">Worker</p></div></div><hr class="d-divider"/><div class="d-caption">事件：通知多个服务某件事已经发生</div><svg viewBox="0 0 330 125" width="100%">
     <rect x="2" y="42" width="78" height="35" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
     <text x="41" y="64" text-anchor="middle" font-size="11" fill="currentColor">Worker</text>
     <path d="M80 59 H100" stroke="#64748b"></path>
@@ -266,7 +256,7 @@ WHERE title = '员工报销制度';
       <rect x="245" y="86" width="83" height="32" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
       <text x="286" y="106" text-anchor="middle" font-size="11" fill="currentColor">统计服务</text>
 
-  </svg>
+  </svg></div>
 ```
 
 命令通常具有明确的执行目标，而事件可以被多个相互独立的服务消费。
@@ -932,25 +922,7 @@ python3 demo.py
 应该根据真实需求逐步演进。
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💻</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段一：原型验证</strong></p><div class="d-caption">Python + SQLite + 本地文件</div><p class="d-p">验证 Agent 能否解决真实业务问题。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🖥️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段二：小规模企业应用</strong></p><div class="d-caption">PostgreSQL + pgvector + 对象存储</div><p class="d-p">支持多用户、持久化、知识库和文件管理。按需求引入任务执行组件。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔗</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段三：分布式企业平台</strong></p><div class="d-caption">增加 Redis、消息中间件、独立 Worker</div><p class="d-p">解决并发、异步任务、限流和服务解耦问题。</p></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📈</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段四：规模化治理</strong></p><div class="d-caption">按需引入 CDC、专业检索集群、可观测性平台</div><p class="d-p">解决吞吐量、可靠性、灾难恢复及运维治理问题。</p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💻</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段一：原型验证</strong></p><div class="d-caption">Python + SQLite + 本地文件</div><p class="d-p">验证 Agent 能否解决真实业务问题。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🖥️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段二：小规模企业应用</strong></p><div class="d-caption">PostgreSQL + pgvector + 对象存储</div><p class="d-p">支持多用户、持久化、知识库和文件管理。按需求引入任务执行组件。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🔗</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段三：分布式企业平台</strong></p><div class="d-caption">增加 Redis、消息中间件、独立 Worker</div><p class="d-p">解决并发、异步任务、限流和服务解耦问题。</p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📈</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>阶段四：规模化治理</strong></p><div class="d-caption">按需引入 CDC、专业检索集群、可观测性平台</div><p class="d-p">解决吞吐量、可靠性、灾难恢复及运维治理问题。</p></div></div></div>
 ```
 
 ### 常见消息技术对比

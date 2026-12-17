@@ -144,25 +144,7 @@ def research_agent(question):
 ### 3.1 State、Checkpoint、Memory、Log
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#3b82f615;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📚</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>State · 当前状态</strong></p><p class="d-p">描述任务现在拥有什么数据，以及处于什么业务阶段。</p><div class="d-caption">例如：已经检索到5份文档。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#16a34a15;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💾</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Checkpoint · 检查点</strong></p><p class="d-p">保存某个一致执行边界上的状态和恢复信息。</p><div class="d-caption">例如：检索完成，下一步执行分析。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#8b5cf615;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🧠</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Memory · 记忆</strong></p><p class="d-p">保存可以在当前或未来任务中复用的信息。</p><div class="d-caption">例如：用户偏好使用中文生成报告。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#d9770615;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📄</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Log · 执行日志</strong></p><p class="d-p">记录任务曾经发生过的事件，用于追踪和排查问题。</p><div class="d-caption">例如：检索工具调用耗时350毫秒。</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#3b82f615;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📚</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>State · 当前状态</strong></p><p class="d-p">描述任务现在拥有什么数据，以及处于什么业务阶段。</p><div class="d-caption">例如：已经检索到5份文档。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#16a34a15;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">💾</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Checkpoint · 检查点</strong></p><p class="d-p">保存某个一致执行边界上的状态和恢复信息。</p><div class="d-caption">例如：检索完成，下一步执行分析。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#8b5cf615;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🧠</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Memory · 记忆</strong></p><p class="d-p">保存可以在当前或未来任务中复用的信息。</p><div class="d-caption">例如：用户偏好使用中文生成报告。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:#d9770615;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📄</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Log · 执行日志</strong></p><p class="d-p">记录任务曾经发生过的事件，用于追踪和排查问题。</p><div class="d-caption">例如：检索工具调用耗时350毫秒。</div></div></div></div>
 ```
 
 | 概念 | 解决的核心问题 | 主要用途 |
@@ -326,19 +308,7 @@ COMMIT;
 - 事务提交后崩溃
 
 ```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">读取旧检查点</span></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行第二个节点</span></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">提交新检查点</span></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">开始第三个节点</span></div></div></div>
 ```
 
 ---
@@ -754,24 +724,8 @@ python day46.py demo.db ticket1
 没有新的 `committed` 输出，说明已经完成的任务不会继续推进。
 
 ```widget
-<div class="d-row" style="align-items:center;"><p class="d-p"><strong>本次实际运行测试</strong></p><div style="flex:1;min-width:4px"></div><span class="d-badge">通过</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><p class="d-p"><strong>本次实际运行测试</strong></p><div style="flex:1;min-width:4px"></div><span class="d-badge">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>首次进程启动</strong></p><div class="d-caption">Step 0 → Step 1</div></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>第二次独立进程启动</strong></p><div class="d-caption">Step 1 → Step 2</div></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>第三次独立进程启动</strong></p><div class="d-caption">Step 2 → 直接返回</div></div></div><hr class="d-divider"/><div class="d-caption">实际测试环境：Python 3.13.5。三次独立进程运行均符合预期。本次模拟的是正常退出后的恢复，尚未执行强制杀死进程的故障注入测试。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
----
-
-实际测试环境：Python 3.13.5。三次独立进程运行均符合预期。本次模拟的是正常退出后的恢复，尚未执行强制杀死进程的故障注入测试。
 
 ### 7.6 交互式工作流模拟
 
@@ -1055,13 +1009,7 @@ python day46.py demo.db ticket1
 ## 十二、参考资料
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://www.sqlite.org/lang_transaction.html" target="_blank" rel="noopener">SQLite — Transaction</a></strong></p><div class="d-caption">事务类型、读写事务、BEGIN IMMEDIATE 与提交机制。</div></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/sqlite3.html" target="_blank" rel="noopener">Python 3.11 — sqlite3</a></strong></p><div class="d-caption">SQLite 数据库连接、事务管理和 Python 标准库接口。</div></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://www.sqlite.org/lang_transaction.html" target="_blank" rel="noopener">SQLite — Transaction</a></strong></p><div class="d-caption">事务类型、读写事务、BEGIN IMMEDIATE 与提交机制。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="https://docs.python.org/3.11/library/sqlite3.html" target="_blank" rel="noopener">Python 3.11 — sqlite3</a></strong></p><div class="d-caption">SQLite 数据库连接、事务管理和 Python 标准库接口。</div></div></div></div>
 ```
 
 本课未使用变化频繁的第三方 SDK。以上为官方延伸阅读资料，本次未实时访问网页；实践代码已经通过本地运行验证。

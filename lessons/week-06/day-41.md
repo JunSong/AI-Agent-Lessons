@@ -65,35 +65,9 @@ Agent 分析日志后，认为重启服务可能解决问题。但这个判断�
 
 这三个问题不能混为一谈。
 
-**Agent 提出操作**
-建议重启订单服务
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent 提出操作</strong></p><div class="d-caption">建议重启订单服务</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>能力与参数校验</strong></p><div class="d-caption">操作是否合理、参数是否合法？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>权限校验</strong></p><div class="d-caption">当前用户和 Agent 是否有权执行？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="background:#d9770612;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>人工授权</strong></p><div class="d-caption">本次高风险操作是否获得批准？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>执行操作并记录审计日志</strong></p></div></div>
 ```
-
-**能力与参数校验**
-操作是否合理、参数是否合法？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**权限校验**
-当前用户和 Agent 是否有权执行？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**人工授权**
-本次高风险操作是否获得批准？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**执行操作并记录审计日志**
 
 人工审批不能代替权限校验。没有权限的操作，即使有人点击了批准，也不应该执行。
 
@@ -111,10 +85,8 @@ Human-in-the-loop 是指在自动化系统的运行过程中，将人类判断�
 
 ## 03. 人类参与 AI 系统的三种模式
 
-**Human-in-the-loop（人在环路）**
-
-```svg
-<svg viewBox="0 0 340 105" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box" style=""><p class="d-p"><strong>Human-in-the-loop（人在环路）</strong></p><svg viewBox="0 0 340 105" width="100%">
       <rect x="5" y="15" width="90" height="38" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
       <rect x="125" y="15" width="90" height="38" rx="6" fill="#d9770615" stroke="#d97706"></rect>
       <rect x="245" y="15" width="90" height="38" rx="6" fill="#16a34a15" stroke="#16a34a"></rect>
@@ -124,43 +96,21 @@ Human-in-the-loop 是指在自动化系统的运行过程中，将人类判断�
       <g stroke="#94a3b8" fill="none"><path d="M95 34 H125 l-6 -4 m6 4 l-6 4"></path><path d="M215 34 H245 l-6 -4 m6 4 l-6 4"></path></g>
       <path d="M170 53 V75" stroke="#dc2626"></path>
       <text x="170" y="91" fill="#dc2626" font-size="11" text-anchor="middle">拒绝则停止或调整计划</text>
-    </svg>
-```
-
-指定操作必须等待人类参与，例如退款审批、生产环境变更。
-
----
-
-**Human-on-the-loop（人在监督环路）**
-
-```svg
-<svg viewBox="0 0 340 115" width="100%">
+    </svg><div class="d-caption">指定操作必须等待人类参与，例如退款审批、生产环境变更。</div></div><hr class="d-divider"/><div class="d-box" style=""><p class="d-p"><strong>Human-on-the-loop（人在监督环路）</strong></p><svg viewBox="0 0 340 115" width="100%">
       <rect x="115" y="4" width="110" height="32" rx="6" fill="#d9770615" stroke="#d97706"></rect>
       <rect x="20" y="65" width="110" height="35" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
       <rect x="210" y="65" width="110" height="35" rx="6" fill="#16a34a15" stroke="#16a34a"></rect>
       <g fill="currentColor" font-size="12" text-anchor="middle"><text x="170" y="24">人工监督</text><text x="75" y="87">Agent</text><text x="265" y="87">自动执行</text></g>
       <path d="M130 82 H210 l-6 -4 m6 4 l-6 4" stroke="#94a3b8" fill="none"></path>
       <path d="M170 36 V48 H75 V65 M170 48 H265 V65" stroke="#d97706" stroke-dasharray="4 3" fill="none"></path>
-    </svg>
-```
-
-系统默认自动运行，人类监控运行过程，必要时暂停或干预。
-
----
-
-**Human-out-of-the-loop（人不在实时环路）**
-
-```svg
-<svg viewBox="0 0 340 65" width="100%">
+    </svg><div class="d-caption">系统默认自动运行，人类监控运行过程，必要时暂停或干预。</div></div><hr class="d-divider"/><div class="d-box" style=""><p class="d-p"><strong>Human-out-of-the-loop（人不在实时环路）</strong></p><svg viewBox="0 0 340 65" width="100%">
       <rect x="15" y="12" width="120" height="40" rx="6" fill="#2563eb15" stroke="#2563eb"></rect>
       <rect x="205" y="12" width="120" height="40" rx="6" fill="#16a34a15" stroke="#16a34a"></rect>
       <text x="75" y="36" font-size="12" text-anchor="middle" fill="currentColor">Agent</text>
       <text x="265" y="36" font-size="12" text-anchor="middle" fill="currentColor">自动执行</text>
       <path d="M135 32 H205 l-6 -4 m6 4 l-6 4" stroke="#94a3b8" fill="none"></path>
-    </svg>
+    </svg><div class="d-caption">单次运行不需要人工实时参与，例如低风险的文本分类、格式转换。</div></div></div>
 ```
-
-单次运行不需要人工实时参与，例如低风险的文本分类、格式转换。
 
 | 对比维度 | In-the-loop | On-the-loop | Out-of-the-loop |
 |---|---|---|---|
@@ -179,23 +129,7 @@ Human-in-the-loop 是指在自动化系统的运行过程中，将人类判断�
 ## 04. HITL 的五种应用场景
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;">场景：</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：</span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;">场景：</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：</span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;">场景：</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：</span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;">场景：</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：</span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;">场景：</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：</span></div></div>
+<div class="d-box" style=""><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">○</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Clarification · 信息补充</strong></p><span style="font-size:.86em;">场景：用户要求生成销售报表，但没有指定统计时间范围。</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：暂停任务，请用户补充时间范围。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📋</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Plan Review · 计划审核</strong></p><span style="font-size:.86em;">场景：Agent 制定了包含生产环境操作的故障处理计划。</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：在执行前由运维负责人审核计划。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">🛡️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Action Approval · 行动审批</strong></p><span style="font-size:.86em;">场景：客服 Agent 准备发起一笔退款。</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：展示退款金额、订单及原因，等待批准。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">📄</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Output Review · 结果审核</strong></p><span style="font-size:.86em;">场景：Agent 生成一份对外发布的企业公告。</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：由人工审核内容后再发布。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;text-align:center;"><span class="d-icon" style="font-size:1.5em;">⚠️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Exception Escalation · 异常升级</strong></p><span style="font-size:.86em;">场景：Agent 无法获取关键证据，或者多次执行失败。</span><span style="color:var(--d-t2);font-size:.86em;">处理方式：将任务与已有证据交给人工处理。</span></div></div></div>
 ```
 
 今天的编程实践重点研究第三种：行动审批。这是企业 Agent 中非常重要的安全控制机制。
@@ -342,10 +276,9 @@ if answer == "yes":
 <div class="d-row" style=""><div class="d-title" style="font-size:1.14em">客服 Agent 退款审批模拟器</div><div style="flex:1;min-width:4px"></div><span class="d-badge"></span></div>
 ```
 
-模拟订单 ORD-10086
-¥299.00
-退款原因：商品存在质量问题。
-此处仅为交互教学，不涉及真实退款。
+```widget
+<div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">模拟订单 ORD-10086</div><div class="d-title" style="font-size:1.55em">¥299.00</div><p class="d-p">退款原因：商品存在质量问题。</p><div class="d-caption">此处仅为交互教学，不涉及真实退款。</div></div>
+```
 
 ---
 
@@ -952,19 +885,8 @@ SQLite 会尝试立即开启写事务。对于这个教学程序，审批判断�
 
 尤其重要的是，模拟退款记录和任务成功状态处于同一个数据库事务中。
 
-**SQLite Transaction**
-1. 检查审批状态与有效期
-2. 校验操作参数摘要
-3. 检查是否已经退款
-4. 写入模拟退款记录
-5. 更新任务状态与审计记录
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">COMMIT<div class="d-caption">提交变更</div></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#dc262612;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">ROLLBACK<div class="d-caption">撤销未提交变更</div></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>SQLite Transaction</strong></p><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><ol class="d-list"><li>检查审批状态与有效期</li></ol></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><ol class="d-list"><li>校验操作参数摘要</li></ol></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><ol class="d-list"><li>检查是否已经退款</li></ol></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><ol class="d-list"><li>写入模拟退款记录</li></ol></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><ol class="d-list"><li>更新任务状态与审计记录</li></ol></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-box d-center" style="background:#16a34a12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">COMMIT<div class="d-caption">提交变更</div></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#dc262612;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">ROLLBACK<div class="d-caption">撤销未提交变更</div></div></div></div></div>
 ```
 
 但如果真正的退款发生在外部支付系统中，SQLite 事务就不能保证外部退款与本地状态更新的原子性。

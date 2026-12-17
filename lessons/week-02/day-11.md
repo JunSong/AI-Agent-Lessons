@@ -266,29 +266,9 @@ $$
 
 因此，Schema 校验、业务校验和权限校验是三个不同层次。
 
-**第一层：结构校验**
-ticket_id 是否存在？是否为字符串？
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>第一层：结构校验</strong></p><div class="d-caption">ticket_id 是否存在？是否为字符串？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>第二层：业务校验</strong></p><div class="d-caption">工单编号格式是否正确？工单是否存在？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>第三层：权限校验</strong></p><div class="d-caption">当前登录用户是否有权查看这张工单？</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>第四层：受控执行</strong></p><div class="d-caption">调用预先注册的只读查询函数。</div></div></div>
 ```
-
-**第二层：业务校验**
-工单编号格式是否正确？工单是否存在？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**第三层：权限校验**
-当前登录用户是否有权查看这张工单？
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div>
-```
-
-**第四层：受控执行**
-调用预先注册的只读查询函数。
 
 ## 六、Tool Calling 与传统 RPC 有什么区别？
 
