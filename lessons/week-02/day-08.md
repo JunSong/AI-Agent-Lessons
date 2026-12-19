@@ -332,22 +332,14 @@ messages = [
 
 ### 5.1 三种不同版本的 Prompt
 
-**Prompt 版本对比实验**
-
-输入工单
-在家办公时，VPN 无法连接公司内网。
-
-示例模型输出
-
-任务明确
-
-JSON 输出
-
-字段完整
-
-包含异常处理规则
-
-以上输出是人工构造的教学示例，不是真实模型 A/B 测试结果。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>Prompt 版本对比实验</strong></p><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="0">V1</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="1">V2</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="2">V3</button></div><div class="d-caption">输入工单</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">在家办公时，VPN 无法连接公司内网。</p></div><div class="d-caption">V3 工程化指令</div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p">根据企业分类规则判断工单类别。仅输出包含 category、priority、summary、requires_human 的JSON对象。信息不足时使用 other 并要求人工介入，不得编造故障原因。</p></div><div class="d-caption">示例模型输出</div><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
+  "category": "network",
+  "priority": "medium",
+  "summary": "员工无法通过VPN访问内网",
+  "requires_human": true
+}</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">任务明确</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">JSON 输出</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">字段完整</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">包含异常处理规则</span></div><div class="d-caption">结果更适合应用程序消费，但仍需要程序校验和真实模型评测。</div><div class="d-caption">以上输出是人工构造的教学示例，不是真实模型 A/B 测试结果。</div></div>
+```
 
 ### 5.2 如何处理业务规则冲突？
 

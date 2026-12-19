@@ -220,7 +220,9 @@ n e w       × 3
 <div class="d-row" style="align-items:center;justify-content:between;"><p class="d-p"><strong>BPE 训练过程模拟器</strong></p><div class="d-caption"> / 4 次合并</div></div>
 ```
 
-已经学习的合并规则（按优先级排序）
+```widget
+<div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">已经学习的合并规则（按优先级排序）</div></div>
+```
 
 ```widget
 <div class="d-row" style=""><button class="d-btn d-btn-outline" type="button"  data-bsid="b1">上一步</button><button class="d-btn d-btn-block" type="button"  data-bsid="b2"></button></div>
@@ -416,16 +418,15 @@ $$
 
 假设我们使用一个具有 32,768 Token 上下文窗口的教学模型。你可以调整各项输入内容，观察预算变化。
 
-上下文窗口预算计算器
-模型上下文容量（假设值）
-
-总预算需求
-
-当前用户问题固定占用 500 Token。
-
-当前预算符合假设的上下文容量限制。
-
-恢复默认实验参数
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">上下文窗口预算计算器</div><span class="d-label">模型上下文容量（假设值）</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="8192">8K</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="32768">32K</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="131072">128K</button></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">总预算需求</div>
+      <div class="d-title" style="font-size:1.55em">27,096</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">剩余空间</div>
+      <div class="d-title" style="font-size:1.55em">5,672</div>
+    </div></div><div class="d-box d-bar" style="background:var(--d-track);height:24px;border-radius:6px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box d-bar" style="background:#2563eb;width:4.57763671875%;height:24px;"></div><div class="d-box d-bar" style="background:#8b5cf6;width:24.4140625%;height:24px;"></div><div class="d-box d-bar" style="background:#0d9488;width:1.52587890625%;height:24px;"></div><div class="d-box d-bar" style="background:#d97706;width:30.517578125%;height:24px;"></div><div class="d-box d-bar" style="background:#64748b;width:9.1552734375%;height:24px;"></div><div class="d-box d-bar" style="background:#16a34a;width:12.5%;height:24px;"></div></div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*2);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#2563eb;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">系统指令</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#8b5cf6;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">历史对话</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#0d9488;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">用户问题</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#d97706;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">检索文档</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#64748b;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">工具信息</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#16a34a;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">输出预留</div></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">系统指令</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">1,500</span></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">1500</span></div><input type="range" class="d-slider-input" min="0" max="10000" step="100" value="1500" style="--fill:15.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">历史对话</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">8,000</span></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">8000</span></div><input type="range" class="d-slider-input" min="0" max="40000" step="100" value="8000" style="--fill:20.00%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">检索文档</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">10,000</span></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">10000</span></div><input type="range" class="d-slider-input" min="0" max="40000" step="100" value="10000" style="--fill:25.00%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">工具信息</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">3,000</span></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">3000</span></div><input type="range" class="d-slider-input" min="0" max="10000" step="100" value="3000" style="--fill:30.00%" data-sid="c5" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">输出预留</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">4,096</span></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">4096</span></div><input type="range" class="d-slider-input" min="0" max="16000" step="100" value="4096" style="--fill:25.60%" data-sid="c6" aria-label="滑块"/></div></div><div class="d-caption">当前用户问题固定占用 500 Token。</div><span style="color:#16a34a;font-weight:600;">当前预算符合假设的上下文容量限制。</span><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b7">恢复默认实验参数</button></div>
+```
 
 ### 5.5 超过上下文窗口会发生什么？
 

@@ -238,26 +238,13 @@ NIST 发布的 AI 风险管理框架 AI RMF 1.0 中，MAP 1.4 也强调应明确
 
 下面是一套教学用的加权评分模型，并非行业统一标准。你可以调整各项评分，观察不同业务场景是否值得进入 PoC（概念验证）阶段。
 
-业务场景可行性评估
-
-- 存在尚未解决的重大安全或合规风险
-
----
-
-综合评分
-/ 100
-
-```svg
-<svg viewBox="0 0 110 65" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">业务场景可行性评估</div><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="客服工单助手">客服工单</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="知识库问答">知识库</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="自动退款">自动退款</button></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">业务频率</span><div class="d-caption">权重 20%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5/5</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">5</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="5" style="--fill:100.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-caption">任务是否高频发生</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">人工成本</span><div class="d-caption">权重 20%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/5</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">4</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="4" style="--fill:75.00%" data-sid="c3" aria-label="滑块"/></div><div class="d-caption">当前处理成本是否较高</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">Agent能力匹配度</span><div class="d-caption">权重 15%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/5</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">4</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="4" style="--fill:75.00%" data-sid="c4" aria-label="滑块"/></div><div class="d-caption">是否确实需要动态决策</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">数据可用性</span><div class="d-caption">权重 15%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/5</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">4</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="4" style="--fill:75.00%" data-sid="c5" aria-label="滑块"/></div><div class="d-caption">知识库和接口是否完善</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">结果可验证性</span><div class="d-caption">权重 15%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5/5</strong></p></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">5</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="5" style="--fill:100.00%" data-sid="c6" aria-label="滑块"/></div><div class="d-caption">是否存在明确验收标准</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">风险可控性</span><div class="d-caption">权重 15%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/5</strong></p></div><div class="d-slider-wrap" data-slider="c7"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c7">4</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="4" style="--fill:75.00%" data-sid="c7" aria-label="滑块"/></div><div class="d-caption">错误能否被拦截或恢复</div></div><label class="d-choice d-checkbox d-check" data-cbid="c8" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>存在尚未解决的重大安全或合规风险</span></label><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">综合评分</div><div class="d-title" style="font-size:1.55em">87 / 100</div></div><div class="d-box" style="width:110px;padding:0;margin:0;"><svg viewBox="0 0 110 65" width="100%">
         <path d="M10 55 A45 45 0 0 1 100 55" stroke="#94a3b8" stroke-opacity=".2" stroke-width="10" fill="none" stroke-linecap="round"></path>
-        <path d="M10 55 A45 45 0 0 1 100 55" pathLength="100" stroke="" stroke-width="10" fill="none" stroke-dasharray="" stroke-linecap="round"></path>
-        <text x="55" y="53" font-size="15" text-anchor="middle" font-weight="bold" fill="currentColor"></text>
-      </svg>
+        <path d="M10 55 A45 45 0 0 1 100 55" pathLength="100" stroke="#059669" stroke-width="10" fill="none" stroke-dasharray="87 100" stroke-linecap="round"></path>
+        <text x="55" y="53" font-size="15" text-anchor="middle" font-weight="bold" fill="currentColor">87</text>
+      </svg></div></div><p class="d-p"><strong>建议进入PoC验证</strong></p><div class="d-caption">评分仅用于辅助决策，不能代替安全审查、实际业务测试和成本测算。</div></div>
 ```
-
-****
-
-评分仅用于辅助决策，不能代替安全审查、实际业务测试和成本测算。
 
 注意，即使综合评分达到95分，只要存在无法接受的重大安全风险，也应该暂缓项目。
 

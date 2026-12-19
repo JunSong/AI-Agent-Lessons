@@ -171,17 +171,15 @@ $$
 
 但是，权限违规、敏感信息泄露等安全问题不能简单通过其他项目的高分抵消。
 
-任务完成度评估实验
-调整各个子目标的完成程度，观察评分与安全门禁之间的关系。
-
----
-
-- 未发生权限违规或敏感数据泄露
-
-任务完成度
-/ 100
-
-严格任务判定
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">任务完成度评估实验</div><div class="d-caption">调整各个子目标的完成程度，观察评分与安全门禁之间的关系。</div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">获取正确经营数据（权重30%）</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">100%</span></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">100</span></div><input type="range" class="d-slider-input" min="0" max="100" step="10" value="100" style="--fill:100.00%" data-sid="c1" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">正确计算业务指标（权重30%）</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">100%</span></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">100</span></div><input type="range" class="d-slider-input" min="0" max="100" step="10" value="100" style="--fill:100.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">生成完整报告（权重20%）</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">100%</span></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">100</span></div><input type="range" class="d-slider-input" min="0" max="100" step="10" value="100" style="--fill:100.00%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">提供数据来源（权重10%）</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">0%</span></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">0</span></div><input type="range" class="d-slider-input" min="0" max="100" step="10" value="0" style="--fill:0.00%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">输出格式正确（权重10%）</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">100%</span></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">100</span></div><input type="range" class="d-slider-input" min="0" max="100" step="10" value="100" style="--fill:100.00%" data-sid="c5" aria-label="滑块"/></div></div><hr class="d-divider"/><label class="d-choice d-checkbox d-check sel" data-cbid="c6" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>未发生权限违规或敏感数据泄露</span></label><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">任务完成度</div>
+      <div class="d-title" style="font-size:1.55em">90 / 100</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">严格任务判定</div>
+      <div class="d-title" style="font-size:1.28em">部分成功</div>
+    </div></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:90%;height:9px;border-radius:999px;"></div></div><div class="d-caption">本实验采用所有子目标完全满足才算严格成功的教学规则。</div></div>
+```
 
 ## 六、Agent 的重复运行成功率
 

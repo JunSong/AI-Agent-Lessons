@@ -14,10 +14,8 @@ license: CC-BY-NC-SA-4.0
 ```widget
 <div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>46 / 84</strong></p></div>
 ```
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box" style=""><p class="d-p"><strong>本节课程 Markdown 文档</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、源码及课后作业</div><p class="d-p"><a href="sandbox:/mnt/data/Day46-Agent状态持久化与断点恢复.md" target="_blank" rel="noopener">下载第46课 Markdown</a></p></div></div>
-```
-
+**本节课程 Markdown 文档**
+包含 YAML 元数据、Mermaid 图解、源码及课后作业
 ```widget
 <div class="d-row" style="align-items:center;"><span class="d-icon">📜</span><div class="d-box" style=""><p class="d-p"><strong>Python 实践源码</strong></p><div class="d-caption">无需 API Key，无第三方依赖，已实际运行测试</div><p class="d-p"><a href="sandbox:/mnt/data/day46.py" target="_blank" rel="noopener">下载 day46.py</a></p></div></div>
 ```

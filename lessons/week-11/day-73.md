@@ -368,6 +368,10 @@ def create_task(prompt):
 
 ---
 
+```widget
+<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"></div>
+```
+
 改变执行顺序，并不能从根本上消除两个系统之间的故障窗口。
 
 ## 五、Transactional Outbox：事务发件箱模式
@@ -891,21 +895,15 @@ python3 demo.py
 
 ## 九、交互实验：消息重复与业务幂等
 
-消费幂等模拟器
-
-同一个事件的投递次数
-
-**次**
-
-- 启用 Inbox 幂等检查
-
----
-
-消息投递记录
-
-消息投递次数
-
-业务操作次数
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">消费幂等模拟器</div><div class="d-row" style="align-items:center;"><span class="d-label">同一个事件的投递次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3 次</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">3</span></div><input type="range" class="d-slider-input" min="1" max="10" step="1" value="3" style="--fill:22.22%" data-sid="c1" aria-label="滑块"/></div><label class="d-choice d-checkbox d-check sel" data-cbid="c2" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>启用 Inbox 幂等检查</span></label><hr class="d-divider"/><div class="d-caption">消息投递记录</div><div class="d-box" style="display:flex;flex-direction:row;"><div class="d-box d-border d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:#16a34a;">✉️</span><span style="font-size:.86em;">E001</span><div class="d-caption">执行</div></div><div class="d-box d-border d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">✉️</span><span style="font-size:.86em;">E001</span><div class="d-caption">跳过</div></div><div class="d-box d-border d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">✉️</span><span style="font-size:.86em;">E001</span><div class="d-caption">跳过</div></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">消息投递次数</div>
+      <div class="d-title" style="font-size:1.55em">3</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">业务操作次数</div>
+      <div class="d-title" style="font-size:1.55em">1</div>
+    </div></div><span style="color:var(--d-t2);font-size:.86em;">重复消息仍然存在，但受本地事务保护的业务操作只产生一次效果。</span></div>
+```
 
 ## 十、企业 Agent 的存储选型路线
 

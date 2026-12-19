@@ -189,31 +189,23 @@ $$
 
 来看两个模型方案。
 
-模型方案经济性对比实验
-假设两个方案分别执行10000个相同任务。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">模型方案经济性对比实验</div><div class="d-caption">假设两个方案分别执行10000个相同任务。</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <strong>方案 A：低价模型</strong>
 
-**方案 A：低价模型**
+      <span class="d-label">平均任务成本（元）</span>
+      <input class="d-field d-input" type="number" data-sid="c1" value="0.04" placeholder=""/>
+      <div class="d-row" style=""><div class="d-caption">成功率</div><div style="flex:1;min-width:4px"></div>**60%**</div>
+      <div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">60</span></div><input type="range" class="d-slider-input" min="10" max="100" step="0.9" value="60" style="--fill:55.56%" data-sid="c2" aria-label="滑块"/></div>
+    </div><div class="d-grid-item">
+      <strong>方案 B：高价模型</strong>
 
-平均任务成本（元）
-
-成功率**%**
-
-**方案 B：高价模型**
-
-平均任务成本（元）
-
-成功率**%**
-
----
-
-指标方案 A方案 B
-总费用¥¥
-成功任务
-成功任务成本¥¥
-
-****
-
-最终模型选型仍需满足安全、准确率、延迟和业务验收要求。
+      <span class="d-label">平均任务成本（元）</span>
+      <input class="d-field d-input" type="number" data-sid="c3" value="0.06" placeholder=""/>
+      <div class="d-row" style=""><div class="d-caption">成功率</div><div style="flex:1;min-width:4px"></div>**95%**</div>
+      <div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">95</span></div><input type="range" class="d-slider-input" min="10" max="100" step="0.9" value="95" style="--fill:94.44%" data-sid="c4" aria-label="滑块"/></div>
+    </div></div><hr class="d-divider"/><table class="d-table"><tr><td><p class="d-p">指标</p></td><td><p class="d-p">方案 A</p></td><td><p class="d-p">方案 B</p></td></tr><tr><td><p class="d-p">总费用</p></td><td><p class="d-p">¥400</p></td><td><p class="d-p">¥600</p></td></tr><tr><td><p class="d-p">成功任务</p></td><td><p class="d-p">6000</p></td><td><p class="d-p">9500</p></td></tr><tr><td><p class="d-p">成功任务成本</p></td><td><p class="d-p">¥0.0667</p></td><td><p class="d-p">¥0.0632</p></td></tr></table><div class="d-row" style=""><span style="font-size:.86em;">方案 A</span><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:100%;height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">¥0.0667</span></div><div class="d-row" style=""><span style="font-size:.86em;">方案 B</span><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:94.73684210526316%;height:20px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">¥0.0632</span></div><p class="d-p"><strong>方案 B 的成功任务成本更低。</strong></p><div class="d-caption">最终模型选型仍需满足安全、准确率、延迟和业务验收要求。</div></div>
+```
 
 这就是为什么不能仅仅根据模型 API 的价格表进行企业模型选型。
 

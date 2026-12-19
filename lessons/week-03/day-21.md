@@ -302,21 +302,9 @@ Agent 需要自动完成统计与风险识别。
 
 点击下面的执行按钮，观察任务之间的依赖关系以及状态变化。
 
-Agent 执行模拟器
-
-/4
-
----
-
-- 模拟首次查询失败
-
-累计执行尝试
-
-**次**
-
-重置
-
-这是前端教学模拟，不会调用真实模型、数据库或业务系统。
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">Agent 执行模拟器</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4</div></div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">▶️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>获取工单数据</strong></p><div class="d-caption">fetch_tickets · 依赖：无</div><div class="d-caption">就绪</div></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>统计投诉类型</strong></p><div class="d-caption">count_categories · 依赖：t1</div><div class="d-caption">等待前置任务</div></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>识别高风险工单</strong></p><div class="d-caption">find_high_risk · 依赖：t1</div><div class="d-caption">等待前置任务</div></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>生成分析报告</strong></p><div class="d-caption">build_report · 依赖：t2, t3</div><div class="d-caption">等待前置任务</div></div></div><hr class="d-divider"/><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>模拟首次查询失败</span></label><div class="d-row" style=""><div class="d-caption">累计执行尝试</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0 次</strong></p></div><div class="d-row" style=""><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b2">重置</button><button class="d-btn d-btn-block" type="button"  data-bsid="b3">执行下一步</button></div><div class="d-caption">这是前端教学模拟，不会调用真实模型、数据库或业务系统。</div></div>
+```
 
 注意观察：如果获取工单失败，后续统计和风险识别任务都不能提前执行。
 

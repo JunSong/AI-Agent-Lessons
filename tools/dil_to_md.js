@@ -153,6 +153,26 @@ function extractWidgets(src) {
   }
   return final;
 }
+// 提取"无条件可见的静态中文"，用于 widget 渲染完整性校验。
+// 带状态的交互 card 里，条件分支（{#if}/{#each}）、三元表达式引号串、
+// {@body} 状态定义里的文字，在默认状态渲染时本就不会出现，不能算作"被吞"。
+// 若把这些动态文字计入校验，会误伤第17课 Agent Runtime 模拟器这类核心教学卡片。
+function staticVisibleText(seg) {
+  let s = seg.split('\n').filter(l => !/^\s*\{\@body\b/.test(l)).join('\n');
+  // 整段去掉条件块（含其 body）
+  const re = /\{#(?:each|if)\b|\{\/(?:each|if)\}|\{:else\b[^}]*\}/g;
+  let out = '', last = 0, depth = 0, m;
+  while ((m = re.exec(s))) {
+    if (m[0].startsWith('{#')) { if (depth === 0) out += s.slice(last, m.index); depth++; }
+    else if (m[0].startsWith('{/')) { depth--; if (depth <= 0) { depth = 0; last = re.lastIndex; } }
+  }
+  if (depth === 0) out += s.slice(last);
+  return out.replace(/"[^"]*"|'[^']*'/g, ' ')   // 引号字符串（三元分支文字、数组字面量）
+            .replace(/`[^`]*`/g, ' ')            // 反引号
+            .replace(/<[^>]*>/g, ' ')            // 标签（含属性 URL）
+            .replace(/\{[^}]*\}/g, ' ')          // 残留简单表达式
+            .replace(/\s+/g, ' ');
+}
 function renderWidget(seg) {
   try {
     const html = DIL.renderLesson(seg).trim();
@@ -160,15 +180,12 @@ function renderWidget(seg) {
     // "****" 是 **{d.t}** 这类加粗表达式求值失败后的 Markdown 残片，
     // 出现即说明该片段引用了块外循环变量，不能当作完整快照落地。
     if (html.length <= 50 || /\$\{|\{\@body|\{\#each|undefined|NaN|\*\*\*\*/.test(html)) return '';
-    // 完整性兜底：原文里的中文字符串若未在渲染结果中出现，说明该块
-    // 有内容被吞，宁可退回 AST 降级路径，也不要凭空丢正文。
-    if (/\{#each\b/.test(seg)) {
-      const srcText = seg.replace(/\{[#\/@][^}]*\}|`[^`]*`|<[^>]*>/g, ' ')
-                         .replace(/\s+/g, ' ');
-      const outText = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
-      for (const s of srcText.match(/[\u4e00-\u9fa5]{6,}/g) || []) {
-        if (!outText.includes(s)) return '';
-      }
+    // 完整性兜底：无条件可见的静态中文若未在渲染结果里出现，说明该块
+    // 有正文被吞，宁可退回 AST 降级路径，也不要凭空丢正文。
+    // 只校验静态文字；条件分支/三元表达式文字在默认状态本就不渲染，不计入。
+    const outText = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+    for (const s of staticVisibleText(seg).match(/[\u4e00-\u9fa5]{6,}/g) || []) {
+      if (!outText.includes(s)) return '';
     }
     return html;
   } catch (e) {}

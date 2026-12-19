@@ -284,12 +284,15 @@ $$
 
 其中输出部分是提前预留的预算。
 
-**上下文窗口实验室**
-模型上下文容量
-
-总预算需求
-
-当前请求处于模拟上下文预算内。
+```widget
+<div class="d-box d-card" style=""><p class="d-p"><strong>上下文窗口实验室</strong></p><span class="d-label">模型上下文容量</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="4096">4K</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="8192">8K</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="16384">16K</button></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#2563eb;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span class="d-label">系统指令</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>500</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">500</span></div><input type="range" class="d-slider-input" min="100" max="2000" step="100" value="500" style="--fill:21.05%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#7c3aed;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span class="d-label">历史消息</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4,000</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">4000</span></div><input type="range" class="d-slider-input" min="100" max="14000" step="100" value="4000" style="--fill:28.06%" data-sid="c3" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#0d9488;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span class="d-label">当前问题</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>500</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">500</span></div><input type="range" class="d-slider-input" min="100" max="3000" step="100" value="500" style="--fill:13.79%" data-sid="c4" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#d97706;width:9px;height:9px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span class="d-label">输出预留</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1,000</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">1000</span></div><input type="range" class="d-slider-input" min="100" max="4000" step="100" value="1000" style="--fill:23.08%" data-sid="c5" aria-label="滑块"/></div><div class="d-box d-bar" style="background:var(--d-track);height:26px;border-radius:4px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#2563eb;width:6.103515625%;"></div><div class="d-box" style="background:#7c3aed;width:48.828125%;"></div><div class="d-box" style="background:#0d9488;width:6.103515625%;"></div><div class="d-box" style="background:#d97706;width:12.20703125%;"></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">总预算需求</div>
+      <div class="d-title" style="font-size:1.28em">6,000</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">剩余容量</div>
+      <div class="d-title" style="font-size:1.28em">2,192</div>
+    </div></div><span style="color:#16a34a;font-size:.86em;">当前请求处于模拟上下文预算内。</span></div>
+```
 
 ### 7.2 历史消息裁剪策略
 

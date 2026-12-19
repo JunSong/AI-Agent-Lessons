@@ -223,11 +223,9 @@ $$
 
 ### 4.2 交互实验：任务依赖调度
 
-任务调度模拟器
-
-/5
-
-重新实验
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">任务调度模拟器</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">▶️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>A · 理解问题</strong></p><div class="d-caption">无前置依赖</div></div><button class="d-btn d-btn-outline" type="button"  data-bsid="b1">执行</button></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🔒</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>B · 获取监控</strong></p><div class="d-caption">依赖：A</div></div><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b2">执行</button></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🔒</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>C · 获取日志</strong></p><div class="d-caption">依赖：A</div></div><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b3">执行</button></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🔒</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>D · 综合分析</strong></p><div class="d-caption">依赖：B、C</div></div><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b4">执行</button></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🔒</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>E · 生成报告</strong></p><div class="d-caption">依赖：D</div></div><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b5">执行</button></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b6">重新实验</button></div>
+```
 
 完成 A 后，你可以先执行 B，也可以先执行 C。但只有 B 和 C 都完成后，D 才能开始。
 

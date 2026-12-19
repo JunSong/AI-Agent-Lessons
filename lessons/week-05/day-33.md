@@ -578,35 +578,9 @@ Reranker 不是每套 RAG 系统都必须具备的组件。是否引入，应由
 
 下面是一个简化的交互实验。你可以调整检索参数和制度过滤规则，观察知识证据如何影响最终结果。
 
-企业 RAG 检索生成实验
-当前用户：企业 A 员工
-用户问题
-
-- 住宿报销上限是多少？
-
-- 如何申请年假？
-
-- 公司停车收费标准是多少？
-
-Top-K****
-
-相似度阈值****
-
-- 仅检索生效制度
-
-- 启用租户权限过滤
-
----
-
-**第一阶段：检索证据（条）**
-
----
-
-**第二阶段：模拟生成答案**
-
-根据首条检索证据：。来源：[]
-
-这是确定性 Mock 实验，不是真实 Embedding 或 LLM 推理。相似度及企业数据均为教学构造。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业 RAG 检索生成实验</div><div class="d-caption">当前用户：企业 A 员工</div><span class="d-label">用户问题</span><div class="d-radiogroup" data-rgid="c1" data-value="hotel" style=""><label class="d-choice d-radio" data-rval="hotel"><span class="d-radio-dot"></span><span>住宿报销上限是多少？</span></label><label class="d-choice d-radio" data-rval="leave"><span class="d-radio-dot"></span><span>如何申请年假？</span></label><label class="d-choice d-radio" data-rval="parking"><span class="d-radio-dot"></span><span>公司停车收费标准是多少？</span></label></div><div class="d-row" style=""><span class="d-label">Top-K</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="3" style="--fill:50.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">相似度阈值</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0.70</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">0.7</span></div><input type="range" class="d-slider-input" min="0" max="1" step="0.05" value="0.7" style="--fill:70.00%" data-sid="c3" aria-label="滑块"/></div><label class="d-choice d-checkbox d-check sel" data-cbid="c4" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>仅检索生效制度</span></label><label class="d-choice d-checkbox d-check sel" data-cbid="c5" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>启用租户权限过滤</span></label><hr class="d-divider"/><p class="d-p"><strong>第一阶段：检索证据（2条）</strong></p><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span style="font-size:.86em;font-weight:600;">[S1] 住宿报销上限400元/晚</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.96</span></div><div class="d-caption">企业 A · 生效</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span style="font-size:.86em;font-weight:600;">[S2] 住宿报销需要提供有效发票</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.85</span></div><div class="d-caption">企业 A · 生效</div></div><hr class="d-divider"/><p class="d-p"><strong>第二阶段：模拟生成答案</strong></p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p">根据首条检索证据：住宿报销上限400元/晚。来源：[S1]</p></div><div class="d-caption">这是确定性 Mock 实验，不是真实 Embedding 或 LLM 推理。相似度及企业数据均为教学构造。</div></div>
+```
 
 建议重点观察三个现象：关闭租户过滤后会发生什么；关闭制度状态过滤后会发生什么；当知识库没有停车收费制度时，系统是否应该继续生成一个具体金额。
 

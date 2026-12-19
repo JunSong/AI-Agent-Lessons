@@ -392,30 +392,18 @@ WHERE status = ?
 
 ### 6.3 交互实验：参数化查询能解决越权吗？
 
-数据库安全边界模拟器
-当前登录用户所属租户
-
-- 使用参数化查询
-
-- 强制租户隔离
-
----
-
-生成的查询示意
-
-订单
-所属租户
-金额
-
-查询返回金额
-¥
-
-正确授权范围金额
-¥
-
----
-
-模拟器使用固定教学数据，不连接真实数据库。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">数据库安全边界模拟器</div><span class="d-label">当前登录用户所属租户</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="A">企业 A</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="B">企业 B</button></div><label class="d-choice d-checkbox d-check sel" data-cbid="c2" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>使用参数化查询</span></label><label class="d-choice d-checkbox d-check sel" data-cbid="c3" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>强制租户隔离</span></label><hr class="d-divider"/><div class="d-caption">生成的查询示意</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">SELECT SUM(amount_cents)
+FROM orders
+WHERE status = ?
+AND tenant_id = ?;</span></div><table class="d-table"><tr><td><p class="d-p">订单</p></td><td><p class="d-p">所属租户</p></td><td><p class="d-p">金额</p></td></tr><tr><td><span style="color:default;">1001</span></td><td><span style="color:default;">企业 A</span></td><td><span style="color:default;">¥120</span></td></tr><tr><td><span style="color:default;">1002</span></td><td><span style="color:default;">企业 A</span></td><td><span style="color:default;">¥80</span></td></tr><tr><td><span style="color:tertiary;">1003</span></td><td><span style="color:tertiary;">企业 B</span></td><td><span style="color:tertiary;">不可见</span></td></tr><tr><td><span style="color:tertiary;">1004</span></td><td><span style="color:tertiary;">企业 B</span></td><td><span style="color:tertiary;">不可见</span></td></tr></table><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">查询返回金额</div>
+      <div class="d-title" style="font-size:1.55em">¥200</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">正确授权范围金额</div>
+      <div class="d-title" style="font-size:1.55em">¥200</div>
+    </div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">已对示例值使用参数绑定</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">已限制租户数据范围</span></div><div class="d-caption">模拟器使用固定教学数据，不连接真实数据库。</div></div>
+```
 
 试着关闭租户隔离，但保留参数化查询。你会发现查询仍然能够返回其他企业的数据。
 
@@ -1191,11 +1179,39 @@ finally:
 
 ## 十四、课后作业
 
-第50课作业验收清单
-
-/6
-
-提交作业自查记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">第50课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **必做 A：运行数据库查询工具**
+        <div class="d-caption">验收标准：企业 A 查询金额为200元，企业 B 为450元，两个结果不得混合。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **必做 B：执行安全测试**
+        <div class="d-caption">验收标准：七项单元测试全部通过，并保留终端输出。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **必做 C：新增业务指标**
+        <div class="d-caption">验收标准：增加 refunded_amount 指标，企业 A 查询结果为5000分。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **必做 D：验证只读限制**
+        <div class="d-caption">验收标准：尝试使用只读连接更新数据，必须失败，原始订单金额保持不变。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **选做 E：扩展审计日志**
+        <div class="d-caption">验收标准：增加请求 ID、执行耗时、失败原因分类，不记录客户敏感信息。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **选做 F：封装 FastAPI**
+        <div class="d-caption">验收标准：提供受控查询接口，身份上下文由服务端构建，不允许请求体覆盖租户 ID。</div>
+      </div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b7">提交作业自查记录</button></div>
+```
 
 ## 十五、课后自测
 

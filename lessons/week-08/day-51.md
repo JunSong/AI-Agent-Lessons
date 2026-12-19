@@ -1246,11 +1246,39 @@ Content-Type: application/json
 
 ## 十五、课后作业
 
-第51课作业验收清单
-
-/6
-
-提交作业自查记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第51课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **必做 A：运行工单 Agent**
+        <div class="d-caption">验收标准：输入故障描述，拒绝确认时不创建工单；确认后成功创建。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **必做 B：运行自动化测试**
+        <div class="d-caption">验收标准：七项测试全部通过，保留真实终端输出。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **必做 C：模拟响应丢失**
+        <div class="d-caption">验收标准：第一次创建成功后主动抛出 TimeoutError，使用原 Action ID 重试，数据库只有一张工单。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **必做 D：分析标识设计**
+        <div class="d-caption">验收标准：画出一个 Turn 包含两个 Action，每个 Action 包含多个 Attempt 的结构图。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **选做 E：实现执行状态持久化**
+        <div class="d-caption">验收标准：支持 PENDING、EXECUTING、UNKNOWN、SUCCEEDED 等状态，进程重启后仍可恢复原 Action ID。</div>
+      </div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      <div class="d-box" style="">
+        **选做 F：封装 HTTP API**
+        <div class="d-caption">验收标准：使用 FastAPI 暴露工单接口，支持幂等请求头、权限校验和参数冲突响应。</div>
+      </div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b7">提交作业自查记录</button></div>
+```
 
 ## 十六、课后自测
 

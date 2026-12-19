@@ -17,10 +17,12 @@ license: CC-BY-NC-SA-4.0
 
 40.48% · 推送进度，不代表实际学习完成度
 
-```widget
-<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>第34课 Markdown 课程文档</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、完整源码、作业及答案</div><p class="d-p"><a href="sandbox:/mnt/data/Day34-引用溯源与幻觉.md" target="_blank" rel="noopener">下载 Markdown 文档</a></p></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📦</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>完整课程资源包</strong></p><div class="d-caption">Markdown + Python 实践源码 · 已实际通过7项测试</div><p class="d-p"><a href="sandbox:/mnt/data/Day34.zip" target="_blank" rel="noopener">下载 ZIP 资源包</a></p></div></div></div>
-```
+**第34课 Markdown 课程文档**
+包含 YAML 元数据、Mermaid 图解、完整源码、作业及答案
+---
 
+**完整课程资源包**
+Markdown + Python 实践源码 · 已实际通过7项测试
 上一节课，我们已经实现了一套最小 RAG 系统。但是，这套系统存在一个非常严重的缺陷：即使模型引用了正确的文档，也可能给出错误的答案。
 
 例如，公司制度明确规定住宿报销上限为400元，模型却回答500元，并附上真实的文档引用。

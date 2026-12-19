@@ -737,28 +737,39 @@ DOC-005 办公电脑采购申请流程 0.5
 
 下面的实验复现了上面 Python 代码的主要逻辑。
 
-企业知识库语义检索实验室
-输入你的问题
-
-电脑坏了
-
-我想请假
-
-VPN连不上
-
-差旅报销
-
-购买电脑
-
-天气怎么样
-
-查询文本的六维特征向量
-
----
-
-**检索结果**
-
-本实验使用人工定义的六维特征与余弦相似度，不调用真实模型。相似度不是正确率。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业知识库语义检索实验室</div><span class="d-label">输入你的问题</span><input class="d-field d-input" type="text" data-sid="c1" value="我的笔记本电脑坏了怎么办" placeholder="输入员工遇到的问题"/><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><button class="d-btn d-btn-outline" type="button"  data-bsid="b2">电脑坏了</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b3">我想请假</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4">VPN连不上</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b5">差旅报销</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b6">购买电脑</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b7">天气怎么样</button></div><div class="d-box" style=""><div class="d-caption">查询文本的六维特征向量</div><div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+          <div class="d-box d-center" style="background:#2563eb25;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <div class="d-caption">设备</div>
+            <div class="d-title" style="font-size:1.14em">1</div>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:#2563eb25;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <div class="d-caption">维修</div>
+            <div class="d-title" style="font-size:1.14em">1</div>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <div class="d-caption">休假</div>
+            <div class="d-title" style="font-size:1.14em">0</div>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <div class="d-caption">网络</div>
+            <div class="d-title" style="font-size:1.14em">0</div>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <div class="d-caption">报销</div>
+            <div class="d-title" style="font-size:1.14em">0</div>
+          </div>
+        </div><div class="d-grid-item">
+          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
+            <div class="d-caption">采购</div>
+            <div class="d-title" style="font-size:1.14em">0</div>
+          </div>
+        </div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><p class="d-p"><strong>检索结果</strong></p><div style="flex:1;min-width:4px"></div><select class="d-select" data-sid="c8" data-size="sm"><option value="1">Top 1</option><option value="3" selected>Top 3</option><option value="5">Top 5</option></select></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">#1 · DOC-001</div><p class="d-p"><strong>办公设备维修申请流程</strong></p></div><div class="d-title" style="font-size:1.14em">1.000</div></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:99.99999999999997%;height:10px;border-radius:4px;"></div></div><div class="d-caption">文档向量：[1, 1, 0, 0, 0, 0]</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">#2 · DOC-005</div><p class="d-p"><strong>办公电脑采购申请流程</strong></p></div><div class="d-title" style="font-size:1.14em">0.500</div></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:49.999999999999986%;height:10px;border-radius:4px;"></div></div><div class="d-caption">文档向量：[1, 0, 0, 0, 0, 1]</div></div><div class="d-caption">本实验使用人工定义的六维特征与余弦相似度，不调用真实模型。相似度不是正确率。</div></div>
+```
 
 建议你输入“我的机器不能开机了”。
 

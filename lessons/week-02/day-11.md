@@ -302,23 +302,20 @@ Tool Calling 并不是一种替代 RPC 的通信协议。
 
 ### 交互实验：体验工具选择与权限校验
 
-当前登录用户
-
-用户请求
-
-查询 IT-1001
-
-查询 IT-1003
-
-关闭 IT-1001
-
-计算 128 * 36
-
-计算 100 / 0
-
-执行工具调用模拟
-
-教学模拟：工具选择采用关键词规则，不调用真实大模型或企业数据库。
+```widget
+<div class="d-box d-card" style=""><span class="d-label">当前登录用户</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="alice">alice</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="bob">bob</button></div><span class="d-label">用户请求</span><textarea class="d-field d-textarea" data-sid="c2" rows="2" placeholder="">帮我查询 IT-1001 的状态</textarea><div class="d-row" style="flex-wrap:wrap;"><button class="d-btn d-btn-outline" type="button"  data-bsid="b3">查询 IT-1001</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4">查询 IT-1003</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b5">关闭 IT-1001</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b6">计算 128 * 36</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b7">计算 100 / 0</button></div><button class="d-btn d-btn-block" type="button"  data-bsid="b8">执行工具调用模拟</button><span class="d-cond" data-cond="run" data-on="0"><span class="d-cond-t" style="display:none"><hr class="d-divider"/><div class="d-caption">模型提出的工具请求</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
+  "call_id": "call_001",
+  "name": "get_ticket",
+  "arguments": {
+    "ticket_id": "IT-1001"
+  }
+}</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:#16a34a;">🛡️</span><p class="d-p"><strong>执行成功</strong></p></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
+  "ok": true,
+  "ticket_id": "IT-1001",
+  "status": "处理中",
+  "title": "VPN 无法连接"
+}</span></div><p class="d-p"><strong>最终回答</strong></p><p class="d-p">工单 IT-1001 当前状态为：处理中。</p></span><span class="d-cond-f" style="display:inline"></span></span><div class="d-caption">教学模拟：工具选择采用关键词规则，不调用真实大模型或企业数据库。</div></div>
+```
 
 建议你重点测试 alice 查询 IT-1003，以及切换成 bob 后再次查询。
 

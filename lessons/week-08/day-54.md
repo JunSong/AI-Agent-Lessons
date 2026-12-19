@@ -182,24 +182,9 @@ RBAC 解决的是某个人是否具备执行某类操作的资格，而审批解
 
 假设一家企业制定了以下虚构退款审批制度。
 
-多级审批模拟实验
-调整退款金额，观察审批链如何变化。
-¥
-
-¥0
-¥20,000
-
----
-
-**Agent 创建退款申请**
-
-**业务执行层**
-
-所需人工审批节点
-
-**个**
-
-以上金额阈值仅为教学示例，不代表真实企业财务制度。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">多级审批模拟实验</div><div class="d-caption">调整退款金额，观察审批链如何变化。</div><div class="d-title" style="font-size:1.55em">¥3,500</div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">3500</span></div><input type="range" class="d-slider-input" min="0" max="20000" step="100" value="3500" style="--fill:17.50%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="justify-content:between;"><div class="d-caption">¥0</div><div class="d-caption">¥20,000</div></div><hr class="d-divider"/><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Agent 创建退款申请</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">👤</span><p class="d-p"><strong>客服主管</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">第 1 级</div></div><div class="d-caption">校验审批资格、金额、订单和申请内容</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">👤</span><p class="d-p"><strong>财务主管</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">第 2 级</div></div><div class="d-caption">校验审批资格、金额、订单和申请内容</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>业务执行层</strong></p><div class="d-caption">全部审批通过且执行前校验通过后执行</div></div><div class="d-row" style=""><div class="d-caption">所需人工审批节点</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2 个</strong></p></div><div class="d-caption">以上金额阈值仅为教学示例，不代表真实企业财务制度。</div></div>
+```
 
 审批链可以是串行审批，也可以是并行审批、会签审批或条件审批。
 

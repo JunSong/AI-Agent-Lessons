@@ -792,40 +792,32 @@ python3 task_queue.py submit "删除报告" req-001
 
 ## 十、交互实验：Worker 如何影响任务积压
 
-Agent 任务队列容量模拟器
-每分钟新任务个
-
-Worker 数量个
-
-平均任务耗时秒
-
----
-
-理论处理能力 / 分钟
-
-10分钟后预计积压
-个
-
-```svg
-<svg viewBox="0 0 330 170" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 任务队列容量模拟器</div><div class="d-row" style=""><span class="d-label">每分钟新任务</span><div style="flex:1;min-width:4px"></div><p class="d-p">12 个</p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">12</span></div><input type="range" class="d-slider-input" min="1" max="60" step="1" value="12" style="--fill:18.64%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">Worker 数量</span><div style="flex:1;min-width:4px"></div><p class="d-p">2 个</p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">2</span></div><input type="range" class="d-slider-input" min="1" max="16" step="1" value="2" style="--fill:6.67%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">平均任务耗时</span><div style="flex:1;min-width:4px"></div><p class="d-p">15 秒</p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">15</span></div><input type="range" class="d-slider-input" min="5" max="120" step="5" value="15" style="--fill:8.70%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">理论处理能力 / 分钟</div>
+      <div class="d-title" style="font-size:1.55em">8.0</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">10分钟后预计积压</div>
+      <div class="d-title" style="font-size:1.55em">40 个</div>
+    </div></div><svg viewBox="0 0 330 170" width="100%">
 
       <line x1="40" y1="15" x2="315" y2="15" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="19" font-size="9" text-anchor="end" fill="currentColor"></text>
+      <text x="33" y="19" font-size="9" text-anchor="end" fill="currentColor">40</text>
 
       <line x1="40" y1="47" x2="315" y2="47" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="51" font-size="9" text-anchor="end" fill="currentColor"></text>
+      <text x="33" y="51" font-size="9" text-anchor="end" fill="currentColor">30</text>
 
       <line x1="40" y1="79" x2="315" y2="79" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="83" font-size="9" text-anchor="end" fill="currentColor"></text>
+      <text x="33" y="83" font-size="9" text-anchor="end" fill="currentColor">20</text>
 
       <line x1="40" y1="111" x2="315" y2="111" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="115" font-size="9" text-anchor="end" fill="currentColor"></text>
+      <text x="33" y="115" font-size="9" text-anchor="end" fill="currentColor">10</text>
 
       <line x1="40" y1="143" x2="315" y2="143" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="147" font-size="9" text-anchor="end" fill="currentColor"></text>
+      <text x="33" y="147" font-size="9" text-anchor="end" fill="currentColor">0</text>
 
-    <path d="" fill="#2563eb" fill-opacity=".09"></path>
-    <polyline points="" fill="none" stroke="#2563eb" stroke-width="2.5"></polyline>
+    <path d="M40 143 L40 143 L67.5 130.2 L95 117.4 L122.5 104.6 L150 91.8 L177.5 79 L205 66.2 L232.5 53.400000000000006 L260 40.599999999999994 L287.5 27.799999999999997 L315 15 L315 143 Z" fill="#2563eb" fill-opacity=".09"></path>
+    <polyline points="40,143 67.5,130.2 95,117.4 122.5,104.6 150,91.8 177.5,79 205,66.2 232.5,53.400000000000006 260,40.599999999999994 287.5,27.799999999999997 315,15" fill="none" stroke="#2563eb" stroke-width="2.5"></polyline>
 
       <text x="40" y="160" font-size="10" text-anchor="middle" fill="currentColor">0m</text>
 
@@ -839,10 +831,8 @@ Worker 数量个
 
       <text x="315" y="160" font-size="10" text-anchor="middle" fill="currentColor">10m</text>
 
-  </svg>
+  </svg><span style="color:#dc2626;">任务到达速率超过处理能力，队列将持续积压。</span><div class="d-caption">简化的流体容量模型，假设每个 Worker 同时处理一个任务，不考虑任务耗时波动、模型限流、重试及其他资源瓶颈。</div></div>
 ```
-
-简化的流体容量模型，假设每个 Worker 同时处理一个任务，不考虑任务耗时波动、模型限流、重试及其他资源瓶颈。
 
 实际企业系统不能只根据 Worker 数量进行扩容。
 

@@ -977,17 +977,23 @@ python agent.py task-002
 
 ## 11. 交互实验：观察检查点与任务恢复
 
-Agent 断点恢复模拟器
-
-/4
-
-内存执行进度
-
-数据库检查点
-
-所有步骤已成功提交，任务完成。
-
-重置实验
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">Agent 断点恢复模拟器</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4</div></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:8px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">读取工单</p></div><div class="d-caption">待执行</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">分析问题</p></div><div class="d-caption">待执行</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">生成建议</p></div><div class="d-caption">待执行</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">保存报告</p></div><div class="d-caption">待执行</div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <div class="d-caption">内存执行进度</div>
+        <div class="d-title" style="font-size:1.28em">0</div>
+      </div>
+    </div><div class="d-grid-item">
+      <div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);">
+        <div class="d-caption">数据库检查点</div>
+        <div class="d-title" style="font-size:1.28em">0</div>
+      </div>
+    </div></div><span class="d-cond" data-cond="offline" data-on="0"><span class="d-cond-t" style="display:none"><button class="d-btn d-btn-block" type="button"  data-bsid="b1">重启并恢复任务</button><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+        <button class="d-btn d-btn-block" type="button"  data-bsid="b2">执行下一步</button>
+      </div><div class="d-grid-item">
+        <button class="d-btn d-btn-outline d-btn-block" type="button" disabled data-bsid="b3">提交检查点</button>
+      </div></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b4">模拟服务器崩溃</button></span><span class="d-cond-f" style="display:inline"><span style="color:#16a34a;font-weight:600;">所有步骤已成功提交，任务完成。</span></span></span><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="color:var(--d-t2);font-size:.86em;">1. 任务已创建，Checkpoint=0</span></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b5">重置实验</button></div>
+```
 
 建议你先执行并提交前两个步骤，然后执行第三步但不要提交检查点，直接模拟服务器崩溃。
 

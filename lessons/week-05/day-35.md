@@ -190,42 +190,21 @@ RAG 的价值就在于连接这两种能力。
 
 ## 六、交互实验：模拟企业知识检索
 
-企业知识库检索实验室
-使用虚构制度与预设相似度，观察过滤条件对检索结果的影响。
-
-当前租户
-
-- 企业 A
-
-- 企业 B
-
-员工身份
-
-- 普通员工
-
-- 高管
-
-用户问题
-
-- 住宿报销上限是多少？
-
-- 报销需要什么发票？
-
-- 启用租户与角色权限过滤
-
-- 过滤失效文档
-
-Top-K 检索数量****
-
----
-
-**检索结果：条**
-
----
-
-**模拟生成结果**
-
-。来源：。
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业知识库检索实验室</div><div class="d-caption">使用虚构制度与预设相似度，观察过滤条件对检索结果的影响。</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+      <span class="d-label">当前租户</span>
+      <div class="d-radiogroup" data-rgid="c1" data-value="A" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;">
+        <label class="d-choice d-radio" data-rval="A"><span class="d-radio-dot"></span><span>企业 A</span></label>
+        <label class="d-choice d-radio" data-rval="B"><span class="d-radio-dot"></span><span>企业 B</span></label>
+      </div>
+    </div><div class="d-grid-item">
+      <span class="d-label">员工身份</span>
+      <div class="d-radiogroup" data-rgid="c2" data-value="employee" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;">
+        <label class="d-choice d-radio" data-rval="employee"><span class="d-radio-dot"></span><span>普通员工</span></label>
+        <label class="d-choice d-radio" data-rval="executive"><span class="d-radio-dot"></span><span>高管</span></label>
+      </div>
+    </div></div><span class="d-label">用户问题</span><div class="d-radiogroup" data-rgid="c3" data-value="hotel" style=""><label class="d-choice d-radio" data-rval="hotel"><span class="d-radio-dot"></span><span>住宿报销上限是多少？</span></label><label class="d-choice d-radio" data-rval="invoice"><span class="d-radio-dot"></span><span>报销需要什么发票？</span></label></div><label class="d-choice d-checkbox d-check sel" data-cbid="c4" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>启用租户与角色权限过滤</span></label><label class="d-choice d-checkbox d-check sel" data-cbid="c5" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>过滤失效文档</span></label><div class="d-row" style=""><span class="d-label">Top-K 检索数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3</strong></p></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">3</span></div><input type="range" class="d-slider-input" min="1" max="6" step="1" value="3" style="--fill:40.00%" data-sid="c6" aria-label="滑块"/></div><hr class="d-divider"/><p class="d-p"><strong>检索结果：1 条</strong></p><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>C1</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">相似度 0.96</div></div><p class="d-p">普通员工住宿上限400元/晚</p><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;width:96%;height:6px;border-radius:999px;"></div></div><div class="d-caption">企业 A · 普通员工 · 现行有效</div></div><hr class="d-divider"/><p class="d-p"><strong>模拟生成结果</strong></p><p class="d-p">普通员工住宿上限400元/晚。来源：C1。</p></div>
+```
 
 建议你分别关闭版本过滤和权限过滤，观察检索结果如何变化。
 
@@ -795,11 +774,44 @@ RAG 主要解决的是知识获取问题，Agent 主要解决的是任务执行�
 
 ## 十四、课后作业
 
-第五周项目验收清单
-
-/7
-
-复制作业记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第五周项目验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/7</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行完整知识库原型**
+      <div class="d-caption">验收：8个测试场景全部通过，并保留实际终端输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现持久化知识库**
+      <div class="d-caption">验收：程序重启后仍可检索原有知识，重复启动不重复导入演示数据。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：新增IT权限管理制度**
+      <div class="d-caption">验收：至少新增5个知识片段，并能够返回相关证据及引用。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：实现文档版本切换**
+      <div class="d-caption">验收：V4生效后V3不再参与现行问答，切换操作使用数据库事务。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：增加证据冲突检测**
+      <div class="d-caption">验收：同范围、同业务事实存在冲突时拒答，而不是简单选择第一条证据。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入真实Embedding模型**
+      <div class="d-caption">验收：替换向量化模块，重新构建索引，并比较至少20条问题的检索效果。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：封装FastAPI服务**
+      <div class="d-caption">验收：提供问答接口、输入校验及自动化接口测试。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第五周项目作业记录
+- [ ] 运行完整知识库原型
+验收：8个测试场景全部通过，并保留实际终端输出。
+- [ ] 实现持久化知识库
+验收：程序重启后仍可检索原有知识，重复启动不重复导入演示数据。
+- [ ] 新增IT权限管理制度
+验收：至少新增5个知识片段，并能够返回相关证据及引用。
+- [ ] 实现文档版本切换
+验收：V4生效后V3不再参与现行问答，切换操作使用数据库事务。
+- [ ] 增加证据冲突检测
+验收：同范围、同业务事实存在冲突时拒答，而不是简单选择第一条证据。
+- [ ] 接入真实Embedding模型
+验收：替换向量化模块，重新构建索引，并比较至少20条问题的检索效果。
+- [ ] 封装FastAPI服务
+验收：提供问答接口、输入校验及自动化接口测试。">复制作业记录</button></div>
+```
 
 建议将这个项目保留在自己的代码仓库中。后续学习 Agent 记忆、工具调用、企业权限和系统部署时，可以继续扩展，而不需要每周都从零创建一个互不相关的项目。
 

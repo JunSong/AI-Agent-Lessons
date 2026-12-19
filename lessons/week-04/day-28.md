@@ -1048,17 +1048,51 @@ OK
 
 ## 十三、课后作业与验收标准
 
-第四周项目验收清单
-
-/9
-
-必做完成情况
-/6
-
-选做完成情况
-/3
-
-复制验收记录
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第四周项目验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/9</div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+      <div class="d-caption">必做完成情况</div>
+      <div class="d-title" style="font-size:1.55em">0/6</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">选做完成情况</div>
+      <div class="d-title" style="font-size:1.55em">0/3</div>
+    </div></div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：完成项目搭建**
+      <div class="d-caption">所有源码文件创建完成，依赖安装成功。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：启动 API 服务**
+      <div class="d-caption">/health 返回200，能够打开 /docs。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证业务功能**
+      <div class="d-caption">个人工单查询、知识查询均返回正确数据。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：验证安全边界**
+      <div class="d-caption">他人工单不可访问、删除操作被拒绝、未认证请求返回401。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：运行自动化测试**
+      <div class="d-caption">7项基础测试全部通过，并保留终端输出。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **必做：检查 Trace 日志**
+      <div class="d-caption">同一请求的日志具有相同 Trace ID，不记录认证 Token。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：支持第二个用户**
+      <div class="d-caption">为 Bob 配置独立认证凭证，验证 Alice 与 Bob 的工单访问隔离。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c8" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：新增计算器工具**
+      <div class="d-caption">支持有限的数学运算，进行参数校验，不使用 eval。</div>
+    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c9" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
+      **选做：接入真实模型**
+      <div class="d-caption">实现 Model 接口，使用真实模型生成工具决策，保留全部安全检查。</div>
+    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第28课项目验收记录
+- [ ] 完成项目搭建：所有源码文件创建完成，依赖安装成功。
+- [ ] 启动 API 服务：/health 返回200，能够打开 /docs。
+- [ ] 验证业务功能：个人工单查询、知识查询均返回正确数据。
+- [ ] 验证安全边界：他人工单不可访问、删除操作被拒绝、未认证请求返回401。
+- [ ] 运行自动化测试：7项基础测试全部通过，并保留终端输出。
+- [ ] 检查 Trace 日志：同一请求的日志具有相同 Trace ID，不记录认证 Token。
+- [ ] 支持第二个用户：为 Bob 配置独立认证凭证，验证 Alice 与 Bob 的工单访问隔离。
+- [ ] 新增计算器工具：支持有限的数学运算，进行参数校验，不使用 eval。
+- [ ] 接入真实模型：实现 Model 接口，使用真实模型生成工具决策，保留全部安全检查。"><span class="d-icon" style="font-size:0.9em;">⧉</span> 复制验收记录</button></div>
+```
 
 本周作业建议提交项目源码、测试结果、接口调用记录，以及你在开发过程中遇到的问题。
 

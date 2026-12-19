@@ -163,21 +163,9 @@ Token 可以暂时理解为模型处理文字的基本单位，它可能是一�
 
 ### 2.4 自回归生成是如何运行的？
 
-**自回归生成模拟器**
-步骤 / 5
-
-当前上下文
-
-?
-
-**语言模型**
-计算下一个 Token 的概率
-
-本轮选择（贪心解码示例）
-
-上一步
-
-概率与 Token 切分均为教学简化示例。
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;justify-content:between;"><p class="d-p"><strong>自回归生成模拟器</strong></p><div class="d-caption">步骤 1 / 5</div></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">当前上下文</div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><div class="d-box d-border" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-weight:600;">员工</span></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="color:#0d9488;font-weight:600;">?</span></div></div></div><div class="d-box d-center" style="text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>语言模型</strong></p><div class="d-caption">计算下一个 Token 的概率</div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">需要</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:65%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">65%</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">正在</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:20%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">20%</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">已经</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:15%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">15%</span></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">本轮选择（贪心解码示例）</div><div class="d-title" style="font-size:1.28em">需要</div><span style="font-size:.86em;">将选中的 Token 追加到上下文，再进行下一轮预测。</span></div><div class="d-row" style=""><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b1">上一步</button><button class="d-btn d-btn-block" type="button"  data-bsid="b2">生成下一个 Token</button></div><div class="d-caption">概率与 Token 切分均为教学简化示例。</div></div>
+```
 
 实际模型生成文本时，通常会持续执行以下逻辑：
 

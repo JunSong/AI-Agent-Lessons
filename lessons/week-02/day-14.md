@@ -15,10 +15,8 @@ license: CC-BY-NC-SA-4.0
 <div class="d-row" style="align-items:center;"><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>14 / 84（16.7%）</strong></p></div>
 ```
 
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>本课 Markdown 讲义</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、源码及课后作业</div><p class="d-p"><a href="sandbox:/mnt/data/Day14-天气与计算器助理.md" target="_blank" rel="noopener">下载 Markdown 文档</a></p></div></div>
-```
-
+**本课 Markdown 讲义**
+包含 YAML 元数据、Mermaid 图解、源码及课后作业
 ```widget
 <div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实战源码</strong></p><div class="d-caption">已实际运行，5 项测试通过</div><p class="d-p"><a href="sandbox:/mnt/data/day14.py" target="_blank" rel="noopener">下载 day14.py</a></p></div></div>
 ```

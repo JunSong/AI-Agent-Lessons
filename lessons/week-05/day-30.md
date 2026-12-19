@@ -310,13 +310,8 @@ $$
 
 下面是一个可以直接操作的向量实验。你可以调整向量 B 的方向和长度，观察三种计算结果如何变化。
 
-向量相似度实验室
-
-向量 A = (2, 0)
-向量 B
-
-```svg
-<svg viewBox="0 0 340 250" width="100%">
+```widget
+<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">向量相似度实验室</div><div class="d-row" style="flex-wrap:wrap;align-items:center;"><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#2563eb;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">向量 A = (2, 0)</div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#16a34a;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">向量 B</div></div></div><svg viewBox="0 0 340 250" width="100%">
 
       <path d="M62 10 V240 M45 17 H295" stroke="currentColor" opacity=".07"></path>
 
@@ -339,37 +334,30 @@ $$
     <path d="M20 125 H320 M170 10 V240" stroke="currentColor" opacity=".35"></path>
     <path d="M170 125 H224" stroke="#2563eb" stroke-width="4"></path>
     <path d="M216 120 L224 125 L216 130" fill="#2563eb"></path>
-    <path d="" stroke="#16a34a" stroke-width="3.5"></path>
-    <g transform="">
+    <path d="M170 125 L240.14805770653953 84.5" stroke="#16a34a" stroke-width="3.5"></path>
+    <g transform="translate(240.14805770653953 84.5) rotate(-30)">
       <path d="M-8 -5 L0 0 L-8 5" fill="#16a34a"></path>
     </g>
-    <path d="" stroke="#d97706" stroke-dasharray="5 4" stroke-width="1.8"></path>
+    <path d="M224 125 L240.14805770653953 84.5" stroke="#d97706" stroke-dasharray="5 4" stroke-width="1.8"></path>
+
+      <path d="M197 125 A27 27 0 0 0 193.38268590217984 111.5" stroke="#9333ea" stroke-width="1.5" fill="none"></path>
 
     <text x="232" y="140" font-size="12" fill="#2563eb">A</text>
-    <text x="" y="" font-size="12" fill="#16a34a">B</text>
+    <text x="248.14805770653953" y="76.5" font-size="12" fill="#16a34a">B</text>
     <text x="175" y="141" font-size="10" fill="currentColor">O</text>
     <text x="315" y="118" font-size="10" fill="currentColor">x</text>
     <text x="177" y="14" font-size="10" fill="currentColor">y</text>
-  </svg>
+  </svg><div class="d-row" style=""><span class="d-label">向量夹角</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>30°</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">30</span></div><input type="range" class="d-slider-input" min="0" max="180" step="5" value="30" style="--fill:16.67%" data-sid="c1" aria-label="滑块"/><div class="d-slider-marks"><span class="d-slider-mark" style="left:0%">0°</span><span class="d-slider-mark" style="left:50%">90°</span><span class="d-slider-mark" style="left:100%">180°</span></div></div><div class="d-row" style=""><span class="d-label">向量 B 的长度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3.0</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="0.5" max="4" step="0.1" value="3" style="--fill:71.43%" data-sid="c2" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+      <div class="d-caption">余弦相似度</div>
+      <div class="d-title" style="font-size:1.28em">0.866</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">点积</div>
+      <div class="d-title" style="font-size:1.28em">5.196</div>
+    </div><div class="d-grid-item">
+      <div class="d-caption">欧氏距离</div>
+      <div class="d-title" style="font-size:1.28em">1.615</div>
+    </div></div><div class="d-caption">向量 B = (2.598, 1.500)</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p">保持夹角不变，只调整向量长度，观察哪个指标始终不变。</p></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b3">重置实验</button></div>
 ```
-
-向量夹角**°**
-
-向量 B 的长度****
-
----
-
-余弦相似度
-
-点积
-
-欧氏距离
-
-向量 B = (, )
-
-保持夹角不变，只调整向量长度，观察哪个指标始终不变。
-
-重置实验
 
 建议你重点观察夹角为0°时的情况。
 

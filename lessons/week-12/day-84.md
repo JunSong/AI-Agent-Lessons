@@ -15,10 +15,8 @@ W12 Day7 · AI Agent 从零到企业实战 · 2026年12月16日
 
 固定课程全部推送完毕。课程推送完成不等于学习、作业及项目验收完成。
 
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>第84课 Markdown 课程文档</strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 架构图、实践源码及课后作业</div><p class="d-p"><a href="sandbox:/mnt/data/day84/Day84-最终答辩与后续路线图.md" target="_blank" rel="noopener">下载 Markdown 文档</a></p></div></div>
-```
-
+**第84课 Markdown 课程文档**
+包含 YAML 元数据、Mermaid 架构图、实践源码及课后作业
 ```widget
 <div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>企业 Agent 验收门禁源码</strong></p><div class="d-caption">Python · 无第三方依赖 · 已执行5项测试</div><p class="d-p"><a href="sandbox:/mnt/data/day84/defense.py" target="_blank" rel="noopener">下载 defense.py</a></p></div></div>
 ```
@@ -284,14 +282,18 @@ W12 Day7 · AI Agent 从零到企业实战 · 2026年12月16日
 
 下面是一份教学用的综合评估工具。你可以根据自己实际完成的项目进行评分。
 
-毕业项目自评
-0分：未验证；5分：有充分验收证据
-
-/100
-
----
-
-复制自评结果
+```widget
+<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-title" style="font-size:1.14em">毕业项目自评</div><div class="d-caption">0分：未验证；5分：有充分验收证据</div></div><div class="d-title" style="font-size:1.55em">0/100</div></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#2563eb;width:0%;height:8px;border-radius:999px;"></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>业务需求与价值</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">目标明确，有真实业务需求和收益依据</div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c1" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>系统架构设计</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">模块职责清晰，架构复杂度合理</div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>模型与工具调用</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">模型可替换，工具调用有校验</div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>RAG 与数据质量</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">检索有效，引用可追溯</div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>任务编排与状态管理</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">任务可终止、恢复，状态可追踪</div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c5" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>安全与权限控制</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/20</span></div><div class="d-caption">授权、隔离、注入防护及人工审批</div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c6" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>评测与可观测性</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/15</span></div><div class="d-caption">存在可复现的评测与运行记录</div><div class="d-slider-wrap" data-slider="c7"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c7">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c7" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>部署与回滚</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">具备发布、恢复和回滚证据</div><div class="d-slider-wrap" data-slider="c8"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c8">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c8" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>成本与性能</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/5</span></div><div class="d-caption">有实际成本和延迟统计</div><div class="d-slider-wrap" data-slider="c9"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c9">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c9" aria-label="滑块"/></div></div><hr class="d-divider"/><div class="d-caption">请根据实际项目证据填写，不要仅凭课程阅读情况评分。</div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="业务需求与价值：0/10
+系统架构设计：0/10
+模型与工具调用：0/10
+RAG 与数据质量：0/10
+任务编排与状态管理：0/10
+安全与权限控制：0/20
+评测与可观测性：0/15
+部署与回滚：0/10
+成本与性能：0/5
+总分：0/100">复制自评结果</button></div>
+```
 
 注意：综合评分只是辅助工具。即使总分达到95分，只要存在严重越权、跨租户泄露等安全缺陷，依然不能上线。
 
