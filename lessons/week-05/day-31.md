@@ -47,8 +47,8 @@ Chunk 是从原始文档中切分出来、可以独立处理的内容片段。
 
 Chunking 则是将原始文档拆分为多个内容片段的过程。
 
-```svg
-<svg viewBox="0 0 340 230" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 230" width="100%">
     <rect x="12" y="25" width="100" height="180" rx="6" fill="#64748b12" stroke="#94a3b8"></rect>
     <text x="62" y="16" font-size="12" text-anchor="middle" fill="currentColor">员工手册</text>
 
@@ -87,10 +87,8 @@ Chunking 则是将原始文档拆分为多个内容片段的过程。
       <text x="188" y="183" font-size="11" fill="#9333ea">Chunk 4 · 离职制度</text>
       <path d="M188 191 H317 M188 198 H280" stroke="#9333ea" opacity=".35"></path>
 
-  </svg>
+  </svg><div class="d-caption">原始文档被拆分为多个可以独立向量化、检索和引用的内容单元。</div></div>
 ```
-
-原始文档被拆分为多个可以独立向量化、检索和引用的内容单元。
 
 从软件开发的角度看，可以将 Chunk 理解为知识库中的最小检索记录。它通常不仅包含文本，还包含来源、文档版本、章节、位置和访问权限等元数据。
 
@@ -138,19 +136,9 @@ Embedding 模型也有自己的最大输入 Token 数量。超过限制的文本
 
 如果分块过大，又可能将住宿、交通、餐饮、发票管理等不同规定混在一起。
 
-分块过大：多个无关主题混合
-
-住宿报销规定
-
-交通费用规定
-
-餐饮补贴规定
-
-发票管理规定
-
-审批权限规定
-
-查询只涉及住宿报销，但系统需要携带整个内容块。
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">分块过大：多个无关主题混合</div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-box" style="background:#16a34a20;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">住宿报销规定</p></div><div class="d-box" style="background:#94a3b820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">交通费用规定</p></div><div class="d-box" style="background:#94a3b820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">餐饮补贴规定</p></div><div class="d-box" style="background:#94a3b820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">发票管理规定</p></div><div class="d-box" style="background:#94a3b820;border-radius:4px;padding:calc(var(--d-unit) * 2);"><p class="d-p">审批权限规定</p></div></div><span style="color:var(--d-t2);font-size:.86em;">查询只涉及住宿报销，但系统需要携带整个内容块。</span></div>
+```
 
 合理的分块策略应该尽量保留完整的语义单元，同时减少无关内容。
 
@@ -300,8 +288,8 @@ Overlap 的作用是降低重要信息恰好被切断在两个 Chunk 边界上�
 
 按照固定的字符数或 Token 数进行切分，不考虑句子、段落和主题边界。
 
-```svg
-<svg viewBox="0 0 340 90" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 90" width="100%">
 
       <rect x="5" y="10" width="20" height="28" rx="2" fill="#2563eb" opacity=".5"></rect>
 
@@ -342,10 +330,8 @@ Overlap 的作用是降低重要信息恰好被切断在两个 Chunk 边界上�
       <path d="M225 45 V52 H332 V45" stroke="currentColor" opacity=".6" fill="none"></path>
       <text x="278" y="70" font-size="11" text-anchor="middle" fill="currentColor">Chunk 3</text>
 
-  </svg>
+  </svg><div class="d-caption">不关心内容语义，只根据长度切分。</div></div>
 ```
-
-不关心内容语义，只根据长度切分。
 
 它的优点是实现简单、处理速度快、块大小容易控制，适合作为系统的基线方案。
 

@@ -89,8 +89,8 @@ RBAC 解决的是某个人是否具备执行某类操作的资格，而审批解
 
 审批流程本质上可以使用有限状态机实现。
 
-```svg
-<svg viewBox="0 0 340 360" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 2);"><svg viewBox="0 0 340 360" width="100%">
     <defs>
       <marker id="approvalArrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#94a3b8"></path></marker>
     </defs>
@@ -136,10 +136,8 @@ RBAC 解决的是某个人是否具备执行某类操作的资格，而审批解
     </g>
     <rect x="25" y="329" width="290" height="24" rx="5" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="345" text-anchor="middle" font-size="10" fill="currentColor">禁止 Pending 直接转换为 Executed</text>
-  </svg>
+  </svg><div class="d-caption">完整业务状态机示意。本课最小代码实现其中四个核心状态。</div></div>
 ```
-
-完整业务状态机示意。本课最小代码实现其中四个核心状态。
 
 为什么不能让大模型管理审批状态？
 
@@ -184,9 +182,24 @@ RBAC 解决的是某个人是否具备执行某类操作的资格，而审批解
 
 假设一家企业制定了以下虚构退款审批制度。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">多级审批模拟实验</div><div class="d-caption">调整退款金额，观察审批链如何变化。</div><div class="d-title" style="font-size:1.55em">¥3,500</div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">3500</span></div><input type="range" class="d-slider-input" min="0" max="20000" step="100" value="3500" style="--fill:17.50%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="justify-content:between;"><div class="d-caption">¥0</div><div class="d-caption">¥20,000</div></div><hr class="d-divider"/><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Agent 创建退款申请</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">👤</span><p class="d-p"><strong>客服主管</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">第 1 级</div></div><div class="d-caption">校验审批资格、金额、订单和申请内容</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">👤</span><p class="d-p"><strong>财务主管</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">第 2 级</div></div><div class="d-caption">校验审批资格、金额、订单和申请内容</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>业务执行层</strong></p><div class="d-caption">全部审批通过且执行前校验通过后执行</div></div><div class="d-row" style=""><div class="d-caption">所需人工审批节点</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2 个</strong></p></div><div class="d-caption">以上金额阈值仅为教学示例，不代表真实企业财务制度。</div></div>
-```
+多级审批模拟实验
+调整退款金额，观察审批链如何变化。
+¥
+
+¥0
+¥20,000
+
+---
+
+**Agent 创建退款申请**
+
+**业务执行层**
+
+所需人工审批节点
+
+**个**
+
+以上金额阈值仅为教学示例，不代表真实企业财务制度。
 
 审批链可以是串行审批，也可以是并行审批、会签审批或条件审批。
 

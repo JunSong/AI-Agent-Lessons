@@ -205,8 +205,8 @@ Tool Registry（工具注册中心）负责维护工具名称、Schema、实际�
 
 我们将第二周学过的 Tool Calling 与今天的工具注册中心结合起来。
 
-```svg
-<svg viewBox="0 0 340 375" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 375" width="100%">
 
       <rect x="8" y="8" width="72" height="30" rx="6" fill="#64748b" fill-opacity=".15" stroke="#94a3b8"></rect>
       <text x="44" y="27" font-size="11" text-anchor="middle" fill="currentColor">用户</text>
@@ -259,10 +259,8 @@ Tool Registry（工具注册中心）负责维护工具名称、Schema、实际�
     <rect x="226" y="208" width="106" height="30" rx="5" fill="#16a34a20" stroke="#16a34a"></rect>
     <text x="279" y="220" font-size="9" text-anchor="middle" fill="currentColor">查找工具、校验参数</text>
     <text x="279" y="231" font-size="9" text-anchor="middle" fill="currentColor">鉴权、执行函数</text>
-  </svg>
+  </svg><div class="d-caption">简化时序图：一次成功的工具调用</div></div>
 ```
-
-简化时序图：一次成功的工具调用
 
 这里最重要的知识点是：
 
@@ -347,9 +345,7 @@ Tool Registry 模拟实验台
 
 模拟执行过程
 
-```widget
-<div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;">○</span><p class="d-p">****</p></div><span style="font-size:.86em;"></span></div>
-```
+****
 
 本实验仅在界面内模拟校验，不连接真实业务系统。
 

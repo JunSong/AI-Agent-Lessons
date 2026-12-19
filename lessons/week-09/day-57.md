@@ -181,39 +181,9 @@ Prompt Injection，中文通常称为**提示词注入**，是指通过不可信
 
 普通聊天机器人主要生成文字，而 Agent 往往还拥有工具调用能力。
 
-**随着能力增加，潜在影响范围扩大**
-
 ```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 </div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>随着能力增加，潜在影响范围扩大</strong></p><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>普通聊天机器人</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 1</div></div><div class="d-box d-bar" style="background:var(--d-track);height:12px;border-radius:4px;"><div class="d-box d-bar" style="background:#94a3b8;width:28%;height:12px;border-radius:4px;"></div></div><div class="d-caption">错误回答、内容偏离</div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>RAG 知识库助手</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 2</div></div><div class="d-box d-bar" style="background:var(--d-track);height:12px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:46%;height:12px;border-radius:4px;"></div></div><div class="d-caption">错误引用、知识库信息泄露</div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>只读企业 Agent</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 3</div></div><div class="d-box d-bar" style="background:var(--d-track);height:12px;border-radius:4px;"><div class="d-box d-bar" style="background:#2563eb;width:65%;height:12px;border-radius:4px;"></div></div><div class="d-caption">业务数据越权访问</div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>可写业务 Agent</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 4</div></div><div class="d-box d-bar" style="background:var(--d-track);height:12px;border-radius:4px;"><div class="d-box d-bar" style="background:#d97706;width:84%;height:12px;border-radius:4px;"></div></div><div class="d-caption">未经授权的业务变更</div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>自主执行 Agent</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:12px;border-radius:4px;"><div class="d-box d-bar" style="background:#dc2626;width:100%;height:12px;border-radius:4px;"></div></div><div class="d-caption">多步骤任务中的连锁影响</div></div><div class="d-caption">示意图：表示潜在影响范围，并非实测攻击概率或风险评分。</div></div>
 ```
-
-错误回答、内容偏离
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 </div></div>
-```
-
-错误引用、知识库信息泄露
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 </div></div>
-```
-
-业务数据越权访问
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 </div></div>
-```
-
-未经授权的业务变更
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption">阶段 </div></div>
-```
-
-多步骤任务中的连锁影响
-
-示意图：表示潜在影响范围，并非实测攻击概率或风险评分。
 
 这也是为什么上一课我们优先开发只读企业运营 Agent，而不是直接开发能够退款、修改订单、发送邮件的全自动 Agent。
 
@@ -241,8 +211,8 @@ Agent 从知识库检索到了一份异常文档，其中包含与制度查询�
 
 ### 5.2 安全性更高的架构
 
-```svg
-<svg viewBox="0 0 350 390" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 390" width="100%">
     <defs><marker id="p57" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
 
       <rect x="5" y="5" width="150" height="45" rx="7" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
@@ -279,10 +249,8 @@ Agent 从知识库检索到了一份异常文档，其中包含与制度查询�
       <text x="55" y="213">授权通过</text>
       <text x="235" y="213">授权失败</text>
     </g>
-  </svg>
+  </svg><div class="d-caption">即使模型受到外部文档影响，独立安全控制层仍可以阻止未授权的业务操作。</div></div>
 ```
-
-即使模型受到外部文档影响，独立安全控制层仍可以阻止未授权的业务操作。
 
 在这个架构中，模型可以提出操作建议，但它不能决定自己拥有哪些权限。
 
@@ -292,8 +260,8 @@ Agent 从知识库检索到了一份异常文档，其中包含与制度查询�
 
 提示词注入没有一种能够保证完全有效的单一防御措施。企业系统应该采用纵深防御（Defense in Depth）。
 
-```svg
-<svg viewBox="0 0 340 340" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 340" width="100%">
 
       <circle cx="170" cy="170" r="155" fill="#64748b" fill-opacity=".06" stroke="#64748b" stroke-width="1.2"></circle>
       <text x="170" y="29" font-size="11" text-anchor="middle" fill="currentColor">监控与审计</text>
@@ -313,10 +281,8 @@ Agent 从知识库检索到了一份异常文档，其中包含与制度查询�
     <circle cx="170" cy="170" r="31" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"></circle>
     <text x="170" y="166" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">LLM</text>
     <text x="170" y="182" font-size="10" text-anchor="middle" fill="currentColor">模型核心</text>
-  </svg>
+  </svg><div class="d-caption">纵深防御概念图：任何单一防线失效时，其他控制仍应发挥作用。</div></div>
 ```
-
-纵深防御概念图：任何单一防线失效时，其他控制仍应发挥作用。
 
 ### 6.1 输入与上下文隔离
 

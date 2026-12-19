@@ -49,8 +49,8 @@ W12 Day3 · AI Agent 从零到企业实战 · 2026年12月16日
 
 这些回答可能具有参考价值，但它们不能证明你的企业今天究竟发生了什么。
 
-```svg
-<svg viewBox="0 0 340 285" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 285" width="100%">
     <rect x="80" y="5" width="180" height="38" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
     <text x="170" y="28" font-size="12" text-anchor="middle" fill="currentColor">订单系统为什么连接超时？</text>
     <path d="M170 43 V62 H80 V80 M170 62 H260 V80" stroke="#94a3b8" fill="none"></path>
@@ -80,10 +80,8 @@ W12 Day3 · AI Agent 从零到企业实战 · 2026年12月16日
     <text x="80" y="251" font-size="12" text-anchor="middle" fill="#d97706">通用知识与可能性</text>
     <text x="260" y="251" font-size="12" text-anchor="middle" fill="#059669">企业证据与分析</text>
     <text x="170" y="278" font-size="10" text-anchor="middle" fill="currentColor">右侧数据均为教学模拟数据</text>
-  </svg>
+  </svg><div class="d-caption">图1：企业 Agent 的价值不仅来自模型能力，还来自获取真实业务信息的能力。</div></div>
 ```
-
-图1：企业 Agent 的价值不仅来自模型能力，还来自获取真实业务信息的能力。
 
 大模型可以提供分析能力，但企业业务系统才是许多业务事实的权威来源。
 
@@ -91,8 +89,8 @@ W12 Day3 · AI Agent 从零到企业实战 · 2026年12月16日
 
 ### 2.2 企业 Agent 的能力组成
 
-```svg
-<svg viewBox="0 0 340 210" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 210" width="100%">
 
       <rect x="4" y="8" width="104" height="65" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
       <text x="56" y="34" font-size="12" font-weight="bold" text-anchor="middle" fill="#7c3aed">大语言模型</text>
@@ -115,10 +113,8 @@ W12 Day3 · AI Agent 从零到企业实战 · 2026年12月16日
     <path d="M170 157 V174" stroke="#94a3b8"></path>
     <rect x="65" y="174" width="210" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="193" font-size="12" text-anchor="middle" fill="currentColor">完成具体企业业务任务</text>
-  </svg>
+  </svg><div class="d-caption">图2：企业 Agent 的核心能力组成。</div></div>
 ```
-
-图2：企业 Agent 的核心能力组成。
 
 从软件架构的角度理解，大模型更接近一个具备语言理解与推理能力的组件，而不是整个应用系统。
 
@@ -136,8 +132,8 @@ W12 Day3 · AI Agent 从零到企业实战 · 2026年12月16日
 
 典型接入方式是 RAG。
 
-```svg
-<svg viewBox="0 0 340 220" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 220" width="100%">
     <text x="8" y="15" font-size="11" font-weight="bold" fill="#2563eb">离线知识处理</text>
 
       <rect x="5" y="30" width="75" height="40" rx="4" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
@@ -177,10 +173,8 @@ W12 Day3 · AI Agent 从零到企业实战 · 2026年12月16日
     <path d="M302 155 V177 H170 V185" stroke="#94a3b8" fill="none"></path>
     <rect x="85" y="185" width="170" height="30" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
     <text x="170" y="204" font-size="11" text-anchor="middle" fill="currentColor">带引用来源的回答</text>
-  </svg>
+  </svg><div class="d-caption">图3：典型向量检索式 RAG。实际 RAG 也可以使用关键词或混合检索。</div></div>
 ```
-
-图3：典型向量检索式 RAG。实际 RAG 也可以使用关键词或混合检索。
 
 RAG 不需要每次都重新训练大模型，而是将检索到的相关知识放入模型的上下文中。
 
@@ -237,8 +231,8 @@ RAG 不需要每次都重新训练大模型，而是将检索到的相关知识�
 
 工程师提交数据库连接超时工单，系统可以按以下方式收集信息。
 
-```svg
-<svg viewBox="0 0 340 340" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 340" width="100%">
     <rect x="55" y="5" width="230" height="38" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="29" font-size="12" text-anchor="middle" fill="currentColor">分析数据库连接超时</text>
     <path d="M170 43 V63" stroke="#94a3b8"></path>
@@ -266,10 +260,8 @@ RAG 不需要每次都重新训练大模型，而是将检索到的相关知识�
     <path d="M170 275 V294" stroke="#94a3b8"></path>
     <rect x="45" y="294" width="250" height="40" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
     <text x="170" y="319" font-size="12" text-anchor="middle" fill="currentColor">模型综合分析 → 人工审核</text>
-  </svg>
+  </svg><div class="d-caption">图4：多数据源协同分析。图中省略了每次工具调用前的权限校验。</div></div>
 ```
-
-图4：多数据源协同分析。图中省略了每次工具调用前的权限校验。
 
 这里需要特别注意：历史工单中曾发生连接泄漏，并不代表当前故障也是连接泄漏。
 
@@ -301,8 +293,8 @@ get_service_metrics(service_id)
 
 ### 5.2 分层架构
 
-```svg
-<svg viewBox="0 0 340 400" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 400" width="100%">
 
       <rect x="25" y="5" width="290" height="45" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
       <text x="170" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="#64748b">Application Layer</text>
@@ -351,10 +343,8 @@ get_service_metrics(service_id)
       <text x="283" y="353" font-size="11" text-anchor="middle" fill="currentColor">监控平台</text>
 
     <text x="170" y="390" font-size="11" text-anchor="middle" fill="currentColor">数据源可以替换，安全边界必须保留</text>
-  </svg>
+  </svg><div class="d-caption">图5：OpsAgent 数据集成目标架构。</div></div>
 ```
-
-图5：OpsAgent 数据集成目标架构。
 
 对于具有软件开发经验的学习者，这里可以借鉴传统的 Adapter Pattern（适配器模式）。
 
@@ -443,8 +433,8 @@ AND service = ?
 
 答案是经过认证的服务端身份上下文，而不是大模型。
 
-```svg
-<svg viewBox="0 0 340 270" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 270" width="100%">
     <rect x="15" y="5" width="145" height="38" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
     <text x="87" y="28" font-size="12" text-anchor="middle" fill="currentColor">企业 A 用户</text>
     <rect x="180" y="5" width="145" height="38" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
@@ -467,10 +457,8 @@ AND service = ?
     <circle cx="170" cy="197" r="9" fill="#dc2626"></circle>
     <path d="M165 202 L175 192" stroke="white" stroke-width="2"></path>
     <text x="170" y="254" font-size="11" text-anchor="middle" fill="#dc2626">禁止未经授权的跨租户访问</text>
-  </svg>
+  </svg><div class="d-caption">图6：权限必须在数据检索之前确定。</div></div>
 ```
-
-图6：权限必须在数据检索之前确定。
 
 Python 官方文档建议通过 SQL 参数绑定传递变量，而不是使用字符串拼接构造查询。
 
@@ -887,8 +875,8 @@ python3 -m unittest -v
 
 传统软件中，一个接口调用失败可能直接导致整个请求失败。但 Agent 的任务往往涉及多个数据源，有些情况下可以保留部分结果。
 
-```svg
-<svg viewBox="0 0 340 260" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 260" width="100%">
 
       <rect x="4" y="5" width="106" height="55" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
       <text x="57" y="27" font-size="12" text-anchor="middle" fill="currentColor">知识库</text>
@@ -913,10 +901,8 @@ python3 -m unittest -v
     <text x="170" y="190" font-size="12" text-anchor="middle" fill="currentColor">生成受限分析报告</text>
     <text x="170" y="207" font-size="10" text-anchor="middle" fill="currentColor">披露缺失证据，必要时转人工</text>
     <text x="170" y="248" font-size="11" text-anchor="middle" fill="#dc2626">不可用 ≠ 0 ≠ 正常</text>
-  </svg>
+  </svg><div class="d-caption">图7：数据源部分失败时的降级处理。</div></div>
 ```
-
-图7：数据源部分失败时的降级处理。
 
 例如，监控接口超时，并不代表连接池使用率为0%，也不代表系统正常。
 

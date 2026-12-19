@@ -57,50 +57,9 @@ license: CC-BY-NC-SA-4.0
 
 接下来，需要计算查询向量与各个文档向量之间的相关程度。
 
-员工提问
-**我的笔记本电脑无法开机怎么办？**
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-caption">员工提问</div><p class="d-p"><strong>我的笔记本电脑无法开机怎么办？</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>Embedding 模型</strong></p><div class="d-caption">将查询转换为向量</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">查询向量 [0.82, 0.36, 0.51, …]</p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:#9333ea12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>向量相似度计算</strong></p><div class="d-caption">与授权范围内的文档向量进行比较</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box" style=""><div class="d-row" style=""><div class="d-caption">1.</div><span style="font-size:.86em;">办公设备维修申请流程</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0.95</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:95%;height:10px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><div class="d-caption">2.</div><span style="font-size:.86em;">办公电脑采购流程</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0.72</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:72%;height:10px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><div class="d-caption">3.</div><span style="font-size:.86em;">企业 VPN 配置指南</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0.31</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:31%;height:10px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><div class="d-caption">4.</div><span style="font-size:.86em;">员工休假管理制度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0.12</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:12%;height:10px;border-radius:4px;"></div></div></div><div class="d-caption">教学示意数据，并非真实模型输出。相似度分数不等于答案正确率。</div></div>
 ```
-
-**Embedding 模型**
-将查询转换为向量
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-查询向量 [0.82, 0.36, 0.51, …]
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**向量相似度计算**
-与授权范围内的文档向量进行比较
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-caption">.</div><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-caption">.</div><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-caption">.</div><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-caption">.</div><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p">****</p></div>
-```
-
-教学示意数据，并非真实模型输出。相似度分数不等于答案正确率。
 
 这个过程与传统数据库查询存在明显区别。
 
@@ -128,8 +87,8 @@ $$
 \|A\|=\sqrt{3^2+4^2}=5
 $$
 
-```svg
-<svg viewBox="0 0 340 260" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 260" width="100%">
 
       <path d="M45 220 H300 M45 20 V220" stroke="currentColor" opacity=".08"></path>
       <text x="45" y="238" font-size="11" text-anchor="middle" fill="currentColor">0</text>
@@ -167,10 +126,8 @@ $$
     <text x="90" y="199" font-size="13" fill="#d97706">θ</text>
     <text x="315" y="224" font-size="12" fill="currentColor">x</text>
     <text x="40" y="12" font-size="12" fill="currentColor">y</text>
-  </svg>
+  </svg><div class="d-caption">向量具有方向和长度。不同度量算法对这两个属性的关注程度不同。</div></div>
 ```
-
-向量具有方向和长度。不同度量算法对这两个属性的关注程度不同。
 
 对于真实的 Embedding 模型，向量可能有768维、1536维甚至更多维度。虽然人类无法直接绘制高维空间，但这些数学计算仍然适用。
 
@@ -353,8 +310,13 @@ $$
 
 下面是一个可以直接操作的向量实验。你可以调整向量 B 的方向和长度，观察三种计算结果如何变化。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">向量相似度实验室</div><div class="d-row" style="flex-wrap:wrap;align-items:center;"><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#2563eb;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">向量 A = (2, 0)</div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#16a34a;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-caption">向量 B</div></div></div><svg viewBox="0 0 340 250" width="100%">
+向量相似度实验室
+
+向量 A = (2, 0)
+向量 B
+
+```svg
+<svg viewBox="0 0 340 250" width="100%">
 
       <path d="M62 10 V240 M45 17 H295" stroke="currentColor" opacity=".07"></path>
 
@@ -377,30 +339,37 @@ $$
     <path d="M20 125 H320 M170 10 V240" stroke="currentColor" opacity=".35"></path>
     <path d="M170 125 H224" stroke="#2563eb" stroke-width="4"></path>
     <path d="M216 120 L224 125 L216 130" fill="#2563eb"></path>
-    <path d="M170 125 L240.14805770653953 84.5" stroke="#16a34a" stroke-width="3.5"></path>
-    <g transform="translate(240.14805770653953 84.5) rotate(-30)">
+    <path d="" stroke="#16a34a" stroke-width="3.5"></path>
+    <g transform="">
       <path d="M-8 -5 L0 0 L-8 5" fill="#16a34a"></path>
     </g>
-    <path d="M224 125 L240.14805770653953 84.5" stroke="#d97706" stroke-dasharray="5 4" stroke-width="1.8"></path>
-
-      <path d="M197 125 A27 27 0 0 0 193.38268590217984 111.5" stroke="#9333ea" stroke-width="1.5" fill="none"></path>
+    <path d="" stroke="#d97706" stroke-dasharray="5 4" stroke-width="1.8"></path>
 
     <text x="232" y="140" font-size="12" fill="#2563eb">A</text>
-    <text x="248.14805770653953" y="76.5" font-size="12" fill="#16a34a">B</text>
+    <text x="" y="" font-size="12" fill="#16a34a">B</text>
     <text x="175" y="141" font-size="10" fill="currentColor">O</text>
     <text x="315" y="118" font-size="10" fill="currentColor">x</text>
     <text x="177" y="14" font-size="10" fill="currentColor">y</text>
-  </svg><div class="d-row" style=""><span class="d-label">向量夹角</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>30°</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">30</span></div><input type="range" class="d-slider-input" min="0" max="180" step="5" value="30" style="--fill:16.67%" data-sid="c1" aria-label="滑块"/><div class="d-slider-marks"><span class="d-slider-mark" style="left:0%">0°</span><span class="d-slider-mark" style="left:50%">90°</span><span class="d-slider-mark" style="left:100%">180°</span></div></div><div class="d-row" style=""><span class="d-label">向量 B 的长度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3.0</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="0.5" max="4" step="0.1" value="3" style="--fill:71.43%" data-sid="c2" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
-      <div class="d-caption">余弦相似度</div>
-      <div class="d-title" style="font-size:1.28em">0.866</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">点积</div>
-      <div class="d-title" style="font-size:1.28em">5.196</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">欧氏距离</div>
-      <div class="d-title" style="font-size:1.28em">1.615</div>
-    </div></div><div class="d-caption">向量 B = (2.598, 1.500)</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p">保持夹角不变，只调整向量长度，观察哪个指标始终不变。</p></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b3">重置实验</button></div>
+  </svg>
 ```
+
+向量夹角**°**
+
+向量 B 的长度****
+
+---
+
+余弦相似度
+
+点积
+
+欧氏距离
+
+向量 B = (, )
+
+保持夹角不变，只调整向量长度，观察哪个指标始终不变。
+
+重置实验
 
 建议你重点观察夹角为0°时的情况。
 
@@ -889,47 +858,67 @@ GiB
 ## 十二、本课知识结构
 
 ```widget
-<div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">向量相似度</div><div class="d-caption">衡量向量之间的关系</div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:19px;border-radius:999px;"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:19px;border-radius:999px;"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:19px;border-radius:999px;"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:19px;border-radius:999px;"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:19px;border-radius:999px;"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">向量相似度</div><div class="d-caption">衡量向量之间的关系</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><div class="d-box d-bar" style="background:#2563eb;width:4px;height:19px;border-radius:999px;"></div><p class="d-p"><strong>数学基础</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#2563eb12;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">向量长度</span>
+            </div>
+          </div><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#2563eb12;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">向量方向</span>
+            </div>
+          </div><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#2563eb12;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">向量夹角</span>
+            </div>
+          </div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><div class="d-box d-bar" style="background:#9333ea;width:4px;height:19px;border-radius:999px;"></div><p class="d-p"><strong>核心算法</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#9333ea12;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">余弦相似度</span>
+            </div>
+          </div><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#9333ea12;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">点积</span>
+            </div>
+          </div><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#9333ea12;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">欧氏距离</span>
+            </div>
+          </div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><div class="d-box d-bar" style="background:#d97706;width:4px;height:19px;border-radius:999px;"></div><p class="d-p"><strong>预处理</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#d9770612;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">L2归一化</span>
+            </div>
+          </div><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#d9770612;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">维度校验</span>
+            </div>
+          </div><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#d9770612;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">零向量处理</span>
+            </div>
+          </div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><div class="d-box d-bar" style="background:#16a34a;width:4px;height:19px;border-radius:999px;"></div><p class="d-p"><strong>检索策略</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#16a34a12;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">Top-K</span>
+            </div>
+          </div><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#16a34a12;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">阈值过滤</span>
+            </div>
+          </div><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#16a34a12;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">候选排序</span>
+            </div>
+          </div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><div class="d-box d-bar" style="background:#64748b;width:4px;height:19px;border-radius:999px;"></div><p class="d-p"><strong>企业工程</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#64748b12;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">权限控制</span>
+            </div>
+          </div><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#64748b12;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">质量评测</span>
+            </div>
+          </div><div class="d-grid-item">
+            <div class="d-box d-center" style="background:#64748b12;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);">
+              <span style="font-size:.86em;">ANN索引</span>
+            </div>
+          </div></div></div></div>
 ```
 
 如果将上一课和今天的课程结合起来，我们已经初步掌握了语义检索的两个核心组成部分：Embedding 负责学习和生成向量表示，相似度算法负责比较向量并进行排序。

@@ -49,8 +49,8 @@ license: CC-BY-NC-SA-4.0
 
 一个订单从创建到完成，通常会经历多个状态。
 
-```svg
-<svg viewBox="0 0 340 245" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 245" width="100%">
     <defs><marker id="order18" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
 
       <rect x="5" y="10" width="90" height="48" rx="8" fill="#64748b" fill-opacity=".12" stroke="#64748b"></rect>
@@ -78,10 +78,8 @@ license: CC-BY-NC-SA-4.0
     <path d="M165 149 L175 159 M175 149 L165 159" stroke="white" stroke-width="2"></path>
     <text x="170" y="193" text-anchor="middle" fill="#dc2626" font-size="12">禁止已完成订单直接变成已取消</text>
     <text x="170" y="222" text-anchor="middle" font-size="11" fill="currentColor">退款等其他业务流程需要独立定义</text>
-  </svg>
+  </svg><div class="d-caption">简化的订单状态机：不是任意两个状态之间都允许转换。</div></div>
 ```
-
-简化的订单状态机：不是任意两个状态之间都允许转换。
 
 我们不会允许一个尚未支付的订单直接变成已发货，也不会允许一个已经完成的订单随意回到待支付状态。
 
@@ -228,8 +226,8 @@ task.status = "completed"
 
 ### 4.2 完整状态转换图
 
-```svg
-<svg viewBox="0 0 340 365" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 365" width="100%">
     <defs><marker id="life18" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
 
       <rect x="110" y="5" width="120" height="48" rx="7" fill="#64748b" fill-opacity=".13" stroke="#64748b"></rect>
@@ -269,10 +267,8 @@ task.status = "completed"
     <text x="24" y="265" font-size="10" fill="currentColor">COMPLETE</text>
     <text x="180" y="265" font-size="10" fill="currentColor">FAIL</text>
     <text x="273" y="265" font-size="10" fill="currentColor">CANCEL</text>
-  </svg>
+  </svg><div class="d-caption">主要转换示意。为保持图示清晰，部分取消、失败和拒绝审批分支未绘制，完整规则以下表为准。</div></div>
 ```
-
-主要转换示意。为保持图示清晰，部分取消、失败和拒绝审批分支未绘制，完整规则以下表为准。
 
 ### 4.3 状态转换表
 

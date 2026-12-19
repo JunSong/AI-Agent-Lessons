@@ -57,8 +57,8 @@ text = "请帮我重置密码"
 
 字符串需要经过编码和向量化，才能参与这些计算。
 
-```svg
-<svg viewBox="0 0 340 390" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 390" width="100%">
 
       <rect x="25" y="5" width="290" height="57" rx="9" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
       <text x="170" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748b">原始文本</text>
@@ -89,10 +89,8 @@ text = "请帮我重置密码"
       <path d="M170 290 V309 M165 304 L170 309 L175 304" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
 
     <text x="170" y="383" font-size="10" text-anchor="middle" fill="currentColor">分词结果及 ID 均为教学模拟</text>
-  </svg>
+  </svg><div class="d-caption">图 2-1：文本进入大语言模型之前的转换过程。</div></div>
 ```
-
-图 2-1：文本进入大语言模型之前的转换过程。
 
 这里有几个非常容易混淆的概念。
 
@@ -138,27 +136,9 @@ print(len(text.encode("utf-8")))
 
 答案取决于具体的 Tokenizer。
 
-**同一段文本的三种表示方式**
-原始文本：你好AI
-Unicode 字符 · 4 个
-
 ```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">你</p></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">好</p></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">A</p></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">I</p></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>同一段文本的三种表示方式</strong></p><div class="d-caption">原始文本：你好AI</div><span style="font-size:.86em;font-weight:600;">Unicode 字符 · 4 个</span><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">你</p></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">好</p></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">A</p></div><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p">I</p></div></div><span style="font-size:.86em;font-weight:600;">UTF-8 字节 · 8 个</span><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">E4</span></div><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">BD</span></div><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">A0</span></div><div class="d-box d-col d-center" style="background:#0d948820;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">E5</span></div><div class="d-box d-col d-center" style="background:#0d948820;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">A5</span></div><div class="d-box d-col d-center" style="background:#0d948820;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">BD</span></div><div class="d-box d-col d-center" style="background:#d9770620;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">41</span></div><div class="d-box d-col d-center" style="background:#d9770620;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">49</span></div></div><span style="font-size:.86em;font-weight:600;">一种可能的 Token 切分 · 2 个</span><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">你好</p></div><div class="d-box d-col d-center" style="background:#0d948820;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">AI</p></div></div><div class="d-caption">最后一行为假设的分词结果，不代表某个真实模型的实测数据。</div></div>
 ```
-
-UTF-8 字节 · 8 个
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">E4</span></div><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">BD</span></div><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">A0</span></div><div class="d-box d-col d-center" style="background:#0d948820;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">E5</span></div><div class="d-box d-col d-center" style="background:#0d948820;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">A5</span></div><div class="d-box d-col d-center" style="background:#0d948820;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">BD</span></div><div class="d-box d-col d-center" style="background:#d9770620;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">41</span></div><div class="d-box d-col d-center" style="background:#d9770620;border-radius:4px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">49</span></div></div>
-```
-
-一种可能的 Token 切分 · 2 个
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-center" style="background:#2563eb20;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">你好</p></div><div class="d-box d-col d-center" style="background:#0d948820;border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p">AI</p></div></div>
-```
-
-最后一行为假设的分词结果，不代表某个真实模型的实测数据。
 
 因此，以下三个等式都不能普遍成立：
 
@@ -310,8 +290,8 @@ a b c → a bc
 
 任何有效 UTF-8 文本都可以表示为字节序列，因此即使遇到训练时没有见过的汉字或 Emoji，也可以回退到基础字节进行编码。
 
-```svg
-<svg viewBox="0 0 340 290" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 290" width="100%">
     <rect x="20" y="5" width="300" height="43" rx="8" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
     <text x="170" y="31" font-size="14" text-anchor="middle" fill="currentColor">原始文本：你好</text>
     <path d="M170 48 V69" stroke="#64748b"></path>
@@ -347,10 +327,8 @@ a b c → a bc
     <text x="87" y="240" text-anchor="middle" font-size="13" fill="currentColor">Token ID 300</text>
     <text x="252" y="240" text-anchor="middle" font-size="13" fill="currentColor">Token ID 301</text>
     <text x="170" y="281" text-anchor="middle" font-size="10" fill="currentColor">合并结果与编号为教学模拟</text>
-  </svg>
+  </svg><div class="d-caption">图 4-1：字节级 BPE 编码过程示意。</div></div>
 ```
-
-图 4-1：字节级 BPE 编码过程示意。
 
 需要注意，一个 Token 对应的字节序列不一定能够独立解码为完整字符。正确做法通常是先拼接全部 Token 对应的字节，再进行 UTF-8 解码。
 
@@ -382,10 +360,8 @@ response = llm(
 
 ### 5.2 上下文窗口里面都有什么？
 
-**企业 Agent 的上下文组成**
-
-```svg
-<svg viewBox="0 0 340 310" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>企业 Agent 的上下文组成</strong></p><svg viewBox="0 0 340 310" width="100%">
     <rect x="5" y="5" width="330" height="295" rx="12" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"></rect>
     <text x="170" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">上下文窗口</text>
 
@@ -407,10 +383,8 @@ response = llm(
       <rect x="19" y="234" width="302" height="48" rx="5" fill="#16a34a" fill-opacity=".13" stroke="#16a34a"></rect>
       <text x="170" y="262" font-size="12" text-anchor="middle" fill="currentColor">预留模型输出空间</text>
 
-  </svg>
+  </svg><div class="d-caption">图 5-1：典型上下文预算组成。不同模型及 API 的具体计量方式可能不同。</div></div>
 ```
-
-图 5-1：典型上下文预算组成。不同模型及 API 的具体计量方式可能不同。
 
 未来开发 Agent 时，工具定义本身也可能占用大量 Token。
 
@@ -442,15 +416,16 @@ $$
 
 假设我们使用一个具有 32,768 Token 上下文窗口的教学模型。你可以调整各项输入内容，观察预算变化。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">上下文窗口预算计算器</div><span class="d-label">模型上下文容量（假设值）</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="8192">8K</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="32768">32K</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="131072">128K</button></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-caption">总预算需求</div>
-      <div class="d-title" style="font-size:1.55em">27,096</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">剩余空间</div>
-      <div class="d-title" style="font-size:1.55em">5,672</div>
-    </div></div><div class="d-box d-bar" style="background:var(--d-track);height:24px;border-radius:6px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box d-bar" style="background:#2563eb;width:4.57763671875%;height:24px;"></div><div class="d-box d-bar" style="background:#8b5cf6;width:24.4140625%;height:24px;"></div><div class="d-box d-bar" style="background:#0d9488;width:1.52587890625%;height:24px;"></div><div class="d-box d-bar" style="background:#d97706;width:30.517578125%;height:24px;"></div><div class="d-box d-bar" style="background:#64748b;width:9.1552734375%;height:24px;"></div><div class="d-box d-bar" style="background:#16a34a;width:12.5%;height:24px;"></div></div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*2);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#2563eb;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">系统指令</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#8b5cf6;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">历史对话</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#0d9488;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">用户问题</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#d97706;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">检索文档</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#64748b;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">工具信息</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#16a34a;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">输出预留</div></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">系统指令</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">1,500</span></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">1500</span></div><input type="range" class="d-slider-input" min="0" max="10000" step="100" value="1500" style="--fill:15.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">历史对话</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">8,000</span></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">8000</span></div><input type="range" class="d-slider-input" min="0" max="40000" step="100" value="8000" style="--fill:20.00%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">检索文档</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">10,000</span></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">10000</span></div><input type="range" class="d-slider-input" min="0" max="40000" step="100" value="10000" style="--fill:25.00%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">工具信息</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">3,000</span></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">3000</span></div><input type="range" class="d-slider-input" min="0" max="10000" step="100" value="3000" style="--fill:30.00%" data-sid="c5" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;justify-content:between;"><span class="d-label">输出预留</span><span style="font-size:.86em;font-variant-numeric:tabular-nums;">4,096</span></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">4096</span></div><input type="range" class="d-slider-input" min="0" max="16000" step="100" value="4096" style="--fill:25.60%" data-sid="c6" aria-label="滑块"/></div></div><div class="d-caption">当前用户问题固定占用 500 Token。</div><span style="color:#16a34a;font-weight:600;">当前预算符合假设的上下文容量限制。</span><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b7">恢复默认实验参数</button></div>
-```
+上下文窗口预算计算器
+模型上下文容量（假设值）
+
+总预算需求
+
+当前用户问题固定占用 500 Token。
+
+当前预算符合假设的上下文容量限制。
+
+恢复默认实验参数
 
 ### 5.5 超过上下文窗口会发生什么？
 
@@ -476,7 +451,7 @@ $$
 在标准全注意力机制中，序列里的不同位置需要计算相互之间的关联。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-box d-center" style="text-align:center;">
         <svg viewBox="0 0 150 150" width="100%">
 
@@ -652,10 +627,8 @@ $$
         <strong>8 个 Token</strong>
         <div class="d-caption">36 个因果注意力位置对</div>
       </div>
-    </div></div>
+    </div></div><div class="d-caption">图 6-1：标准因果全注意力的有效位置对。灰色区域表示被因果掩码屏蔽的位置。</div></div>
 ```
-
-图 6-1：标准因果全注意力的有效位置对。灰色区域表示被因果掩码屏蔽的位置。
 
 标准因果全注意力中，有效位置对的数量为：
 
@@ -803,8 +776,8 @@ $$
 
 ### 8.2 正确的处理方式
 
-```svg
-<svg viewBox="0 0 340 405" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 405" width="100%">
 
       <rect x="20" y="5" width="300" height="46" rx="8" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
       <text x="170" y="23" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">组装模型输入</text>
@@ -834,10 +807,8 @@ $$
     <rect x="185" y="353" width="150" height="43" rx="7" fill="#dc2626" fill-opacity=".06" stroke="#dc2626"></rect>
     <text x="260" y="370" text-anchor="middle" font-size="11" fill="currentColor">必要内容仍超限</text>
     <text x="260" y="385" text-anchor="middle" font-size="11" fill="currentColor">拒绝或转人工处理</text>
-  </svg>
+  </svg><div class="d-caption">图 8-1：企业 Agent 的上下文预算控制流程。</div></div>
 ```
-
-图 8-1：企业 Agent 的上下文预算控制流程。
 
 我们可以设计如下优先级：
 
@@ -1501,8 +1472,8 @@ sentence.split()
 
 现在可以将语言模型的数据流升级为：
 
-```svg
-<svg viewBox="0 0 340 230" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 230" width="100%">
 
       <rect x="20" y="5" width="300" height="33" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
       <text x="170" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">原始训练文本</text>
@@ -1527,10 +1498,8 @@ sentence.split()
 
       <path d="M170 173 V185" stroke="#64748b" stroke-width="1.5"></path>
 
-  </svg>
+  </svg><div class="d-caption">图 13-1：将 Day 02 的语言模型升级为 Token ID 驱动的模型。</div></div>
 ```
-
-图 13-1：将 Day 02 的语言模型升级为 Token ID 驱动的模型。
 
 为了不修改上一课的原始代码，可以先实现一个适配器。
 
@@ -1665,8 +1634,8 @@ with open("tokenizer.json", "w") as f:
 
 ## 十六、本节知识全景图
 
-```svg
-<svg viewBox="0 0 340 465" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);"><svg viewBox="0 0 340 465" width="100%">
     <rect x="65" y="5" width="210" height="40" rx="8" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
     <text x="170" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">Token 与上下文窗口</text>
     <path d="M170 45 V60 H83 V75 M170 60 H257 V75" fill="none" stroke="#64748b"></path>
@@ -1722,10 +1691,8 @@ with open("tokenizer.json", "w") as f:
     <text x="170" y="416" text-anchor="middle" font-size="13" font-weight="bold" fill="#d97706">企业 Agent 工程能力</text>
     <text x="170" y="433" text-anchor="middle" font-size="11" fill="currentColor">上下文管理 · 模型网关 · 成本控制</text>
     <text x="170" y="446" text-anchor="middle" font-size="10" fill="currentColor">保留安全约束与必要业务信息</text>
-  </svg>
+  </svg><div class="d-caption">Day 03 知识结构总览。</div></div>
 ```
-
-Day 03 知识结构总览。
 
 今天最重要的三个认知是：Token 是模型处理文本的基本单元；Tokenizer 决定文本如何被编码；上下文窗口是有限的推理资源，需要通过软件工程手段主动管理。
 

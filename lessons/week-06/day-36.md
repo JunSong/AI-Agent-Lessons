@@ -295,35 +295,33 @@ KV Cache 可能保留上下文相关的内部计算状态，但它不能直接�
 
 它还需要容纳系统提示词、工具定义、RAG 检索结果、用户当前问题，以及模型输出所需的空间。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">上下文预算模拟器</div><div class="d-caption">假设模型采用输入与输出共享总容量的限制方式。</div><span class="d-label">上下文容量</span><div class="d-radiogroup" data-rgid="c1" data-value="32768" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;"><label class="d-choice d-radio" data-rval="8192"><span class="d-radio-dot"></span><span>8K</span></label><label class="d-choice d-radio" data-rval="32768"><span class="d-radio-dot"></span><span>32K</span></label><label class="d-choice d-radio" data-rval="131072"><span class="d-radio-dot"></span><span>128K</span></label></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">系统提示词与工具定义</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">2,000</span></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">2000</span></div><input type="range" class="d-slider-input" min="0" max="8000" step="500" value="2000" style="--fill:25.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">历史消息</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">16,000</span></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">16000</span></div><input type="range" class="d-slider-input" min="0" max="64000" step="500" value="16000" style="--fill:25.00%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">当前问题与检索证据</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">6,000</span></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">6000</span></div><input type="range" class="d-slider-input" min="0" max="24000" step="500" value="6000" style="--fill:25.00%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">预留输出空间</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">4,000</span></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">4000</span></div><input type="range" class="d-slider-input" min="0" max="16000" step="500" value="4000" style="--fill:25.00%" data-sid="c5" aria-label="滑块"/></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-caption">总预算占用</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>85.4%</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:24px;border-radius:6px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#3b82f6;width:6.103515625%;"></div><div class="d-box" style="background:#8b5cf6;width:48.828125%;"></div><div class="d-box" style="background:#16a34a;width:18.310546875%;"></div><div class="d-box" style="background:#d97706;width:12.20703125%;"></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
-        <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
-          <div class="d-box d-dot" style="background:#3b82f6;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div>
-          <div class="d-caption">系统与工具</div>
-        </div>
-      </div><div class="d-grid-item">
-        <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
-          <div class="d-box d-dot" style="background:#8b5cf6;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div>
-          <div class="d-caption">历史消息</div>
-        </div>
-      </div><div class="d-grid-item">
-        <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
-          <div class="d-box d-dot" style="background:#16a34a;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div>
-          <div class="d-caption">问题与证据</div>
-        </div>
-      </div><div class="d-grid-item">
-        <div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);">
-          <div class="d-box d-dot" style="background:#d97706;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div>
-          <div class="d-caption">预留输出</div>
-        </div>
-      </div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-caption">总预算</div>
-      <div class="d-title" style="font-size:1.28em">28,000</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">剩余容量</div>
-      <div class="d-title" style="font-size:1.28em">4,768</div>
-    </div></div><span style="color:#16a34a;font-size:.86em;">当前预算未超过假设的上下文容量。</span></div>
-```
+上下文预算模拟器
+假设模型采用输入与输出共享总容量的限制方式。
+上下文容量
+
+- 8K
+
+- 32K
+
+- 128K
+
+---
+
+总预算占用
+
+**%**
+
+系统与工具
+
+历史消息
+
+问题与证据
+
+预留输出
+
+总预算
+
+当前预算未超过假设的上下文容量。
 
 上下文过长主要会带来四类问题：模型调用成本增加、推理延迟增加、无关信息干扰，以及超过模型或服务端限制。
 
@@ -341,25 +339,9 @@ KV Cache 可能保留上下文相关的内部计算状态，但它不能直接�
 
 每次调用模型，都传入当前会话的所有历史消息。
 
-第一次调用
-
 ```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box" style="background:#64748b18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">System</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U1</span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">第一次调用</div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box" style="background:#64748b18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">System</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U1</span></div></div><div class="d-caption">第二次调用</div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box" style="background:#64748b18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">System</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U1</span></div><div class="d-box" style="background:#16a34a20;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">A1</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U2</span></div></div><div class="d-caption">第三次调用</div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><div class="d-box" style="background:#64748b18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">System</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U1</span></div><div class="d-box" style="background:#16a34a20;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">A1</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U2</span></div><div class="d-box" style="background:#16a34a20;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">A2</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U3</span></div></div><div class="d-caption">U = 用户消息，A = 助手消息。历史输入随轮数不断增长。</div></div>
 ```
-
-第二次调用
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box" style="background:#64748b18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">System</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U1</span></div><div class="d-box" style="background:#16a34a20;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">A1</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U2</span></div></div>
-```
-
-第三次调用
-
-```widget
-<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><div class="d-box" style="background:#64748b18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">System</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U1</span></div><div class="d-box" style="background:#16a34a20;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">A1</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U2</span></div><div class="d-box" style="background:#16a34a20;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">A2</span></div><div class="d-box" style="background:#3b82f620;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">U3</span></div></div>
-```
-
-U = 用户消息，A = 助手消息。历史输入随轮数不断增长。
 
 这种方式实现简单、信息保留较完整，适合短对话原型。
 

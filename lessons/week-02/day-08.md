@@ -139,39 +139,9 @@ Prompt 是已有上下文的一部分。
 
 改变 Prompt，就改变了模型生成后续内容时所依据的条件。
 
-**实验示意：改变输入条件**
-
-Prompt A：苹果是一种
-
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>实验示意：改变输入条件</strong></p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">Prompt A：苹果是一种</p></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;">水果</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:75%;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">75%</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;">植物</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:15%;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">15%</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;">公司</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:10%;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">10%</span></div><hr class="d-divider"/><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">Prompt B：从科技行业角度看，苹果是一种类型的</p></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;">公司</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:85%;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">85%</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;">品牌</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:12%;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">12%</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;">水果</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:3%;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">3%</span></div><div class="d-caption">概率为教学假设，候选项为词语级简化示意，并非真实模型的 Token 概率测量。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
-```
-
----
-
-Prompt B：从科技行业角度看，苹果是一种类型的
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:48px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:100%;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
-```
-
-概率为教学假设，候选项为词语级简化示意，并非真实模型的 Token 概率测量。
 
 在 Transformer 模型中，输入内容经过 Tokenization、向量表示和多层神经网络计算。注意力机制使模型能够利用上下文中的相关信息，最终影响后续 Token 的概率分布。
 
@@ -224,27 +194,7 @@ Prompt B：从科技行业角度看，苹果是一种类型的
 这是今天最重要的知识点。
 
 ```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:#64748b;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;">01</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Role · 角色</strong></p><div class="d-caption">明确模型在当前系统中的职责</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:#2563eb;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;">02</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Task · 任务</strong></p><div class="d-caption">明确需要完成什么工作</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:#0d9488;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;">03</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Context · 上下文</strong></p><div class="d-caption">提供完成任务所需的业务知识</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:#d97706;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;">04</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Constraints · 约束</strong></p><div class="d-caption">明确允许、禁止和异常处理规则</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:#7c3aed;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;">05</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Input · 输入</strong></p><div class="d-caption">明确本次需要处理的数据</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:#0891b2;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><span style="color:#ffffff;font-weight:600;">06</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Output · 输出</strong></p><div class="d-caption">明确结果格式与验收条件</div></div></div></div>
 ```
 
 这是本课程采用的教学设计模板，不是行业强制标准。实际项目可以根据任务复杂程度增减组成部分。
@@ -382,14 +332,22 @@ messages = [
 
 ### 5.1 三种不同版本的 Prompt
 
-```widget
-<div class="d-box d-card" style=""><p class="d-p"><strong>Prompt 版本对比实验</strong></p><div class="d-seg" data-sid="c1"><button class="d-seg-btn" type="button" data-sid="c1" data-val="0">V1</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="1">V2</button><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="2">V3</button></div><div class="d-caption">输入工单</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><p class="d-p">在家办公时，VPN 无法连接公司内网。</p></div><div class="d-caption">V3 工程化指令</div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p">根据企业分类规则判断工单类别。仅输出包含 category、priority、summary、requires_human 的JSON对象。信息不足时使用 other 并要求人工介入，不得编造故障原因。</p></div><div class="d-caption">示例模型输出</div><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
-  "category": "network",
-  "priority": "medium",
-  "summary": "员工无法通过VPN访问内网",
-  "requires_human": true
-}</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">任务明确</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">JSON 输出</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">字段完整</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:0.9em;color:#16a34a;">✅</span><span style="font-size:.86em;">包含异常处理规则</span></div><div class="d-caption">结果更适合应用程序消费，但仍需要程序校验和真实模型评测。</div><div class="d-caption">以上输出是人工构造的教学示例，不是真实模型 A/B 测试结果。</div></div>
-```
+**Prompt 版本对比实验**
+
+输入工单
+在家办公时，VPN 无法连接公司内网。
+
+示例模型输出
+
+任务明确
+
+JSON 输出
+
+字段完整
+
+包含异常处理规则
+
+以上输出是人工构造的教学示例，不是真实模型 A/B 测试结果。
 
 ### 5.2 如何处理业务规则冲突？
 

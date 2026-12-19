@@ -67,7 +67,7 @@ if result.valid:
 这时，程序就不再只是处理业务逻辑，还需要管理整个业务过程的生命周期。
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-box" style="">
         <strong>传统函数调用</strong>
         <svg viewBox="0 0 155 230" width="100%">
@@ -121,7 +121,7 @@ if result.valid:
         </svg>
         <div class="d-caption">控制逻辑由独立的编排层统一管理。</div>
       </div>
-    </div></div>
+    </div></div></div>
 ```
 
 工作流编排并没有消灭业务逻辑，而是将业务逻辑与执行控制逻辑分离。

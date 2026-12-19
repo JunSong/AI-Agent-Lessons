@@ -166,7 +166,7 @@ PAGE = """<!DOCTYPE html>
 
   <section class="intro" aria-labelledby="intro-title">
     <h2 id="intro-title">关于这套课程</h2>
-    <p>这是一套 84 课、12 周、约 122 万字的中文 AI Agent 系统课程。从 Token、上下文窗口与 Prompt 讲起，
+    <p>这是一套 84 课、12 周、约 111 万字的中文 AI Agent 系统课程。从 Token、上下文窗口与 Prompt 讲起，
        一路走到 Agent 控制循环、RAG 与知识库、MCP、企业系统集成、安全、评测与成本、部署运维，
        最后以 Capstone 企业实战收尾。</p>
     <p>内容取向是<strong>工程化</strong>而非「调包演示」：控制权边界、状态与持久化、结构化输出、
@@ -174,7 +174,7 @@ PAGE = """<!DOCTYPE html>
        都有专门篇幅。</p>
     <div class="intro-stats">
       <div><b>84 课</b><span>12 周 · 每周 7 课</span></div>
-      <div><b>122 万字</b><span>纯中文课文</span></div>
+      <div><b>111 万字</b><span>纯中文课文</span></div>
       <div><b>0 元起</b><span>多数课可无密钥运行</span></div>
       <div><b>5 题 / 课</b><span>课后自测含答案解析</span></div>
     </div>

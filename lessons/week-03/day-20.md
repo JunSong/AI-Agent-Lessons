@@ -409,8 +409,8 @@ Idempotency-Key: ticket-task-1001
 
 Agent 应该具有明确的结束状态，而不是简单地返回一个布尔值。
 
-```svg
-<svg viewBox="0 0 340 235" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 235" width="100%">
     <rect x="110" y="5" width="120" height="34" rx="7" fill="#64748b18" stroke="#94a3b8"></rect>
     <text x="170" y="26" font-size="12" text-anchor="middle" fill="currentColor">PENDING</text>
     <path d="M170 39 V62" stroke="currentColor"></path>
@@ -439,10 +439,8 @@ Agent 应该具有明确的结束状态，而不是简单地返回一个布尔�
     <text x="290" y="21" font-size="10" text-anchor="middle" fill="currentColor">WAITING</text>
     <text x="290" y="35" font-size="10" text-anchor="middle" fill="currentColor">等待人工审批</text>
     <text x="170" y="218" font-size="11" text-anchor="middle" fill="currentColor">保留任务状态、终止原因与已完成结果</text>
-  </svg>
+  </svg><div class="d-caption">教学用任务状态模型。WAITING 是可恢复的暂停状态，并非最终终止状态。</div></div>
 ```
-
-教学用任务状态模型。WAITING 是可恢复的暂停状态，并非最终终止状态。
 
 例如，任务因 Token 预算耗尽而停止，但已经成功查询了订单和物流信息。这些中间结果仍然具有价值。
 

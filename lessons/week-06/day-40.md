@@ -223,9 +223,11 @@ $$
 
 ### 4.2 交互实验：任务依赖调度
 
-```widget
-<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">任务调度模拟器</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/5</div></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">▶️</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>A · 理解问题</strong></p><div class="d-caption">无前置依赖</div></div><button class="d-btn d-btn-outline" type="button"  data-bsid="b1">执行</button></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🔒</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>B · 获取监控</strong></p><div class="d-caption">依赖：A</div></div><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b2">执行</button></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🔒</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>C · 获取日志</strong></p><div class="d-caption">依赖：A</div></div><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b3">执行</button></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🔒</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>D · 综合分析</strong></p><div class="d-caption">依赖：B、C</div></div><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b4">执行</button></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">🔒</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>E · 生成报告</strong></p><div class="d-caption">依赖：D</div></div><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b5">执行</button></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b6">重新实验</button></div>
-```
+任务调度模拟器
+
+/5
+
+重新实验
 
 完成 A 后，你可以先执行 B，也可以先执行 C。但只有 B 和 C 都完成后，D 才能开始。
 
@@ -1073,17 +1075,10 @@ OK
 
 ## 16. 本课知识结构图
 
-**Agent Planning**
-从自然语言目标到可控的任务执行
-
-```svg
-<svg viewBox="0 0 340 25" width="100%" height="25px">
-    <path d="M170 0 V12 H85 V25 M170 12 H255 V25" stroke="currentColor" opacity=".4" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Agent Planning</strong></p><div class="d-caption">从自然语言目标到可控的任务执行</div></div><svg viewBox="0 0 340 25" width="100%" height="25px">
+    <path d="M170 0 V12 H85 V25 M170 12 H255 V25" stroke="currentColor" opacity=".4" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
           **任务建模**
 
@@ -1149,7 +1144,7 @@ OK
             <span style="font-size:.86em;">· 人工审批</span>
 
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 今天最重要的认知是：**任务规划不是让模型拥有无限自主权，而是让模型在明确的工程约束下，动态提出实现目标的行动方案。**

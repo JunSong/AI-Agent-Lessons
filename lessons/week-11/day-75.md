@@ -29,8 +29,8 @@ license: CC-BY-NC-SA-4.0
 
 ### 2.1 传统软件交付的问题
 
-```svg
-<svg viewBox="0 0 340 245" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 245" width="100%">
 
       <rect x="5" y="5" width="100" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
       <text x="55" y="24" font-size="11" text-anchor="middle" fill="currentColor">开发人员 A</text>
@@ -63,10 +63,8 @@ license: CC-BY-NC-SA-4.0
     <path d="M105 154 H120 M220 154 H235 M285 173 V190 H170 V202" stroke="#94a3b8" fill="none"></path>
     <rect x="65" y="202" width="210" height="35" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".07"></rect>
     <text x="170" y="224" text-anchor="middle" font-size="12" fill="#dc2626">生产环境：结果依赖人工操作</text>
-  </svg>
+  </svg><div class="d-caption">图1：传统人工交付模式。</div></div>
 ```
-
-图1：传统人工交付模式。
 
 人工交付主要存在四类问题：
 
@@ -83,8 +81,8 @@ license: CC-BY-NC-SA-4.0
 
 CI/CD 并不是某个特定的软件，而是一套软件工程实践。
 
-```svg
-<svg viewBox="0 0 340 260" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 260" width="100%">
 
       <rect x="45" y="4" width="250" height="41" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
       <text x="170" y="20" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">代码提交</text>
@@ -110,10 +108,8 @@ CI/CD 并不是某个特定的软件，而是一套软件工程实践。
       <text x="170" y="228" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">部署生产环境</text>
       <text x="170" y="243" font-size="10" text-anchor="middle" fill="currentColor">Deployment</text>
 
-  </svg>
+  </svg><div class="d-caption">图2：从代码提交到生产部署的完整过程。</div></div>
 ```
-
-图2：从代码提交到生产部署的完整过程。
 
 ### 3.1 CI：Continuous Integration（持续集成）
 
@@ -155,8 +151,8 @@ agent:1.3.0
 
 ### 4.1 GitHub Actions 是如何工作的？
 
-```svg
-<svg viewBox="0 0 340 250" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 250" width="100%">
     <rect x="90" y="5" width="160" height="37" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
     <text x="170" y="28" text-anchor="middle" font-size="12" fill="currentColor">GitHub Repository</text>
     <path d="M170 42 V67" stroke="#94a3b8"></path>
@@ -190,10 +186,8 @@ agent:1.3.0
         <rect x="190" y="214" width="135" height="19" rx="3" fill="#64748b" fill-opacity=".09"></rect>
         <text x="257" y="227" font-size="10" text-anchor="middle" fill="currentColor">镜像验证</text>
 
-  </svg>
+  </svg><div class="d-caption">图3：事件触发、工作流调度与任务执行。</div></div>
 ```
-
-图3：事件触发、工作流调度与任务执行。
 
 GitHub Actions 中有五个核心概念。
 
@@ -251,8 +245,8 @@ GitHub Actions 的工作流语法还支持通过 `permissions` 控制任务令�
 
 但 Agent 的行为边界可能已经发生变化。
 
-```svg
-<svg viewBox="0 0 340 225" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 225" width="100%">
     <rect x="70" y="5" width="200" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">Agent Prompt / Model 变更</text>
     <path d="M170 40 V60 H85 V75 M170 60 H255 V75" stroke="#94a3b8" fill="none"></path>
@@ -277,31 +271,13 @@ GitHub Actions 的工作流语法还支持通过 `permissions` 控制任务令�
 
     <path d="M82 180 V195 H257 V180" stroke="#94a3b8" fill="none"></path>
     <text x="170" y="216" font-size="13" font-weight="bold" text-anchor="middle" fill="#dc2626">发布门禁：拒绝发布</text>
-  </svg>
+  </svg><div class="d-caption">图4：传统软件测试通过，不代表 Agent 行为符合业务要求。图中结果为假设场景。</div></div>
 ```
-
-图4：传统软件测试通过，不代表 Agent 行为符合业务要求。图中结果为假设场景。
 
 企业 Agent 的发布验证应当覆盖以下层次。
 
 ```widget
-<div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;"></span><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;"></span><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;"></span><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;"></span><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;"></span><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="background:#05966912;width:100%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="color:#059669;font-weight:600;">L5 · 发布与运行验证</span><div class="d-caption">健康检查、灰度、回滚能力</div></div></div><div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="background:#dc262612;width:94%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="color:#dc2626;font-weight:600;">L4 · 安全评测</span><div class="d-caption">越权、Prompt Injection、敏感数据</div></div></div><div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="background:#7c3aed12;width:88%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="color:#7c3aed;font-weight:600;">L3 · Agent 行为评测</span><div class="d-caption">任务成功率、幻觉、工具选择</div></div></div><div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="background:#0891b212;width:82%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="color:#0891b2;font-weight:600;">L2 · 集成测试</span><div class="d-caption">模型适配器、工具、数据库</div></div></div><div class="d-row" style="justify-content:center;"><div class="d-box d-center" style="background:#2563eb12;width:76%;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><span style="color:#2563eb;font-weight:600;">L1 · 单元测试</span><div class="d-caption">函数、状态机、参数校验</div></div></div></div>
 ```
 
 其中，安全测试与关键业务约束不应简单地参与平均分计算。
@@ -330,8 +306,8 @@ GitHub Actions 的工作流语法还支持通过 `permissions` 控制任务令�
 
 正确的工程思想是：**构建一次，验证同一份制品，再将其逐级推广到不同环境。**
 
-```svg
-<svg viewBox="0 0 340 260" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 260" width="100%">
     <rect x="95" y="5" width="150" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
     <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">Git Commit abc123</text>
     <path d="M170 40 V60" stroke="#94a3b8"></path>
@@ -354,10 +330,8 @@ GitHub Actions 的工作流语法还支持通过 `permissions` 控制任务令�
       <text x="170" y="228" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">生产环境</text>
       <text x="170" y="242" font-size="10" text-anchor="middle" fill="currentColor">部署同一镜像 Digest</text>
 
-  </svg>
+  </svg><div class="d-caption">图5：使用同一不可变镜像标识逐级发布。</div></div>
 ```
-
-图5：使用同一不可变镜像标识逐级发布。
 
 ### 7.2 Tag 与 Digest 的区别
 
@@ -404,8 +378,8 @@ agent@sha256:...
 
 假设一家电商企业需要上线新版客服 Agent，新增订单查询、物流查询和退款政策解释能力。
 
-```svg
-<svg viewBox="0 0 340 365" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 365" width="100%">
 
       <rect x="5" y="5" width="220" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
       <text x="115" y="26" font-size="11" text-anchor="middle" fill="currentColor">开发人员提交 PR</text>
@@ -447,10 +421,8 @@ agent@sha256:...
 
     <path d="M225 322 H292 V245" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
     <text x="278" y="344" font-size="10" text-anchor="middle" fill="#dc2626">失败时回滚</text>
-  </svg>
+  </svg><div class="d-caption">图6：企业客服 Agent 的发布流程及失败处理路径。</div></div>
 ```
-
-图6：企业客服 Agent 的发布流程及失败处理路径。
 
 Agent 可以辅助生成测试用例、分析 CI 日志、总结发布风险、生成变更说明，但不应拥有绕过审批、擅自降低评测标准或直接获取生产管理员凭据的权限。
 
@@ -926,8 +898,8 @@ deploy:
 
 但如果这次更新还修改了 Prompt、工具 Schema、知识库索引和数据库结构，仅回滚镜像可能无法恢复系统行为。
 
-```svg
-<svg viewBox="0 0 340 225" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 225" width="100%">
 
       <rect x="5" y="5" width="150" height="175" rx="7" stroke="#059669" fill="#059669" fill-opacity=".04"></rect>
       <text x="80" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="#059669">稳定版本 V1</text>
@@ -967,10 +939,8 @@ deploy:
 
     <path d="M260 180 V195 H80 V180 l-4 5 m4 -5 l4 5" stroke="#059669" stroke-width="1.5" fill="none"></path>
     <text x="170" y="216" text-anchor="middle" font-size="11" fill="currentColor">恢复兼容的完整发布组合</text>
-  </svg>
+  </svg><div class="d-caption">图7：Agent 的回滚需要考虑多个相互依赖的版本。</div></div>
 ```
-
-图7：Agent 的回滚需要考虑多个相互依赖的版本。
 
 数据库回滚尤其需要谨慎。如果新版数据库已经删除旧字段或者进行了不可逆的数据转换，直接启动旧版应用可能导致新的故障。
 

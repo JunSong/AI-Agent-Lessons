@@ -58,8 +58,8 @@ def research_agent(question):
 
 当进程退出时，内存中的变量和调用栈也随之消失。
 
-```svg
-<svg viewBox="0 0 340 270" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 270" width="100%">
     <rect x="5" y="5" width="330" height="157" rx="8" fill="#3b82f6" fill-opacity=".05" stroke="#3b82f6"></rect>
     <text x="20" y="25" font-size="12" font-weight="bold" fill="currentColor">进程 A · 内存</text>
 
@@ -81,10 +81,8 @@ def research_agent(question):
     <text x="20" y="212" font-size="12" font-weight="bold" fill="currentColor">进程 B · 新内存</text>
     <text x="170" y="234" font-size="12" text-anchor="middle" fill="#dc2626">之前的执行位置和中间结果丢失</text>
     <text x="170" y="251" font-size="10" text-anchor="middle" fill="currentColor">无法直接从原来的位置继续</text>
-  </svg>
+  </svg><div class="d-caption">图1：没有持久化机制的 Agent 在进程重启后丢失执行状态。</div></div>
 ```
-
-图1：没有持久化机制的 Agent 在进程重启后丢失执行状态。
 
 传统 Web 应用中的一次请求通常持续几百毫秒到几秒钟，失败后客户端可以重新发起请求。
 
@@ -94,8 +92,8 @@ def research_agent(question):
 
 ### 2.2 有了持久化之后会发生什么？
 
-```svg
-<svg viewBox="0 0 340 290" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 290" width="100%">
     <rect x="5" y="5" width="330" height="145" rx="7" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".04"></rect>
     <text x="18" y="23" font-size="11" font-weight="bold" fill="currentColor">进程 A</text>
 
@@ -128,10 +126,8 @@ def research_agent(question):
     <rect x="182" y="220" width="140" height="40" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".09"></rect>
     <text x="252" y="244" font-size="11" text-anchor="middle" fill="currentColor">继续生成报告</text>
     <path d="M323 84 H337 V177 H87 V220" stroke="#16a34a" stroke-dasharray="4 3" fill="none"></path>
-  </svg>
+  </svg><div class="d-caption">图2：通过持久化检查点恢复任务，已经提交的步骤不必重新执行。</div></div>
 ```
-
-图2：通过持久化检查点恢复任务，已经提交的步骤不必重新执行。
 
 状态持久化的本质，是将恢复任务所需要的数据保存到独立于当前进程生命周期的存储系统中。
 
@@ -204,8 +200,8 @@ API 密钥、无关个人信息和不必要的大体积数据，不应直接存�
 
 ### 4.1 状态持久化的执行循环
 
-```svg
-<svg viewBox="0 0 340 385" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 385" width="100%">
 
       <rect x="35" y="5" width="210" height="36" rx="5" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6"></rect>
       <text x="140" y="27" font-size="12" text-anchor="middle" fill="currentColor">启动或恢复任务</text>
@@ -236,10 +232,8 @@ API 密钥、无关个人信息和不必要的大体积数据，不应直接存�
     <path d="M245 189 H315 V75 H245" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></path>
     <text x="276" y="92" font-size="9" text-anchor="middle" fill="#dc2626">未提交时</text>
     <text x="276" y="104" font-size="9" text-anchor="middle" fill="#dc2626">崩溃恢复</text>
-  </svg>
+  </svg><div class="d-caption">图3：检查点驱动的工作流执行循环。</div></div>
 ```
-
-图3：检查点驱动的工作流执行循环。
 
 将这个过程抽象成伪代码：
 
@@ -422,8 +416,8 @@ idempotency_key = (
 
 人工审核可能持续数小时，期间 Agent 服务可能进行升级或重启。
 
-```svg
-<svg viewBox="0 0 340 340" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 340" width="100%">
 
       <rect x="10" y="8" width="190" height="45" rx="6" fill="#3b82f6" fill-opacity=".08" stroke="#3b82f6"></rect>
       <text x="105" y="26" font-size="12" text-anchor="middle" fill="currentColor">接收工单</text>
@@ -476,10 +470,8 @@ idempotency_key = (
       <rect x="245" y="254" width="82" height="32" rx="4" fill="#16a34a" fill-opacity=".1"></rect>
       <text x="286" y="274" font-size="9" text-anchor="middle" fill="currentColor">Checkpoint 5</text>
 
-  </svg>
+  </svg><div class="d-caption">图5：企业工单工作流在不同执行边界保存检查点。</div></div>
 ```
-
-图5：企业工单工作流在不同执行边界保存检查点。
 
 | Agent 可以做什么 | Agent 不可以做什么 |
 |---|---|
@@ -731,18 +723,12 @@ python day46.py demo.db ticket1
 
 亲手操作一个可恢复的 Agent
 
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-caption">Agent 进程</div>
-      <div class="d-row" style="align-items:center;">
-        <span class="d-icon">○</span>
-        ****
-      </div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">持久化检查点</div>
-      <div class="d-title" style="font-size:1.28em">Step </div>
-    </div></div>
-```
+Agent 进程
+
+****
+
+持久化检查点
+Step
 
 ```widget
 <div class="d-row" style="align-items:center;"><span class="d-icon">○</span><div class="d-box d-col" style="background:var(--d-panel2);border-radius:6px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
@@ -800,8 +786,8 @@ python day46.py demo.db ticket1
 
 ### 8.2 推荐的企业级持久化架构
 
-```svg
-<svg viewBox="0 0 340 390" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 390" width="100%">
     <rect x="10" y="5" width="320" height="37" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="28" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">API Gateway / 企业应用</text>
     <path d="M170 42 V57" stroke="#64748b"></path>
@@ -844,10 +830,8 @@ python day46.py demo.db ticket1
     <rect x="10" y="327" width="320" height="45" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="345" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">持久化基础设施</text>
     <text x="170" y="360" font-size="10" text-anchor="middle" fill="currentColor">PostgreSQL / Redis / 对象存储</text>
-  </svg>
+  </svg><div class="d-caption">图6：企业级持久化 Agent 的概念架构，具体组件应根据业务规模选择。</div></div>
 ```
-
-图6：企业级持久化 Agent 的概念架构，具体组件应根据业务规模选择。
 
 采用这种架构后，Worker A 执行到一半发生故障，Worker B 可以在获得合法执行权后，读取持久化检查点并继续任务。
 

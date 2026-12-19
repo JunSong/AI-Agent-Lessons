@@ -162,23 +162,7 @@ content = path.read_text(encoding="utf-8")
 假设企业拥有以下目录：
 
 ```widget
-<div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>knowledge/</strong></p></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>knowledge/</strong></p></div><div class="d-row" style=""><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>expense.md</strong></p><div class="d-caption">财务报销制度</div></div></div><div class="d-row" style=""><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>leave.md</strong></p><div class="d-caption">员工请假制度</div></div></div><div class="d-row" style=""><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>security.md</strong></p><div class="d-caption">信息安全制度</div></div></div><div class="d-row" style=""><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>onboarding.md</strong></p><div class="d-caption">员工入职指南</div></div></div></div>
 ```
 
 如果员工询问住宿报销标准，没有必要将全部文件内容都发送给大语言模型。
@@ -255,8 +239,8 @@ PDF 文件不一定包含可以直接提取的文本。如果 PDF 是扫描件�
 
 传统搜索引擎大致包含以下几个阶段。
 
-```svg
-<svg viewBox="0 0 340 270" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 270" width="100%">
 
       <rect x="18" y="8" width="96" height="35" rx="6" fill="#64748b15" stroke="#64748b"></rect>
       <text x="66" y="30" text-anchor="middle" fill="currentColor" font-size="12">网页 A</text>
@@ -284,10 +268,8 @@ PDF 文件不一定包含可以直接提取的文本。如果 PDF 是扫描件�
 
     <rect x="90" y="237" width="160" height="28" rx="6" fill="#64748b15" stroke="#64748b"></rect>
     <text x="170" y="255" text-anchor="middle" fill="currentColor" font-size="12">返回搜索结果</text>
-  </svg>
+  </svg><div class="d-caption">简化的搜索引擎原理图。真实系统还涉及去重、质量评估、语义检索等复杂机制。</div></div>
 ```
-
-简化的搜索引擎原理图。真实系统还涉及去重、质量评估、语义检索等复杂机制。
 
 Agent 调用搜索 API 时，通常不需要自己实现整套搜索引擎，而是使用已有的搜索服务获取候选资源。
 
@@ -473,9 +455,32 @@ Agent 应该先获取适用于该员工的制度，再判断相关条款。
 
 你可以输入问题，观察系统选中了哪些文件，以及这些文件如何成为大语言模型的输入。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">关键词检索 Playground</div><span class="d-label">用户问题</span><input class="d-field d-input" type="text" data-sid="c1" value="出差住宿报销标准是多少？" placeholder=""/><div class="d-row" style="flex-wrap:wrap;"><button class="d-btn d-btn-outline" type="button"  data-bsid="b2">住宿报销</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b3">年假审批</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4">密钥安全</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b5">公司股票价格</button></div><div class="d-row" style=""><span class="d-label">最多返回文档数 Top-K</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>2</strong></p></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">2</span></div><input type="range" class="d-slider-input" min="1" max="4" step="1" value="2" style="--fill:33.33%" data-sid="c6" aria-label="滑块"/></div><hr class="d-divider"/><p class="d-p"><strong>文档相关性排序</strong></p><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">expense.md</span><div style="flex:1;min-width:4px"></div><div class="d-caption">3 个关键词命中</div></div><div class="d-box d-bar" style="background:#88888820;height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:75%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">leave.md</span><div style="flex:1;min-width:4px"></div><div class="d-caption">0 个关键词命中</div></div><div class="d-box d-bar" style="background:#88888820;height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#94a3b8;width:0%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">security.md</span><div style="flex:1;min-width:4px"></div><div class="d-caption">0 个关键词命中</div></div><div class="d-box d-bar" style="background:#88888820;height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#94a3b8;width:0%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">onboarding.md</span><div style="flex:1;min-width:4px"></div><div class="d-caption">0 个关键词命中</div></div><div class="d-box d-bar" style="background:#88888820;height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#94a3b8;width:0%;height:9px;border-radius:999px;"></div></div></div><hr class="d-divider"/><p class="d-p"><strong>传入模型的证据上下文</strong></p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">来源：expense.md</div><span style="font-size:.86em;">出差住宿报销上限为每天500元。餐饮补贴为每天100元。</span></div><div class="d-caption">教学用关键词匹配，不是语义向量检索，也没有实际调用 LLM。</div></div>
-```
+关键词检索 Playground
+用户问题
+
+住宿报销
+
+年假审批
+
+密钥安全
+
+公司股票价格
+
+最多返回文档数 Top-K
+
+****
+
+---
+
+**文档相关性排序**
+
+---
+
+**传入模型的证据上下文**
+
+没有找到相关资料，应当说明证据不足。
+
+教学用关键词匹配，不是语义向量检索，也没有实际调用 LLM。
 
 你会发现，关键词检索存在明显局限。例如用户询问“酒店费用能报多少”，而文档使用的是“住宿报销”，简单的关键词系统就可能匹配失败。
 

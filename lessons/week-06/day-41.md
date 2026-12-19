@@ -1343,17 +1343,10 @@ OK
 
 ## 18. 本课知识结构图
 
-**Human-in-the-loop**
-在自主执行与人工控制之间建立可靠边界
-
-```svg
-<svg viewBox="0 0 340 25" width="100%" height="25px">
-    <path d="M170 0 V12 H85 V25 M170 12 H255 V25" stroke="currentColor" opacity=".4" fill="none"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Human-in-the-loop</strong></p><div class="d-caption">在自主执行与人工控制之间建立可靠边界</div></div><svg viewBox="0 0 340 25" width="100%" height="25px">
+    <path d="M170 0 V12 H85 V25 M170 12 H255 V25" stroke="currentColor" opacity=".4" fill="none"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);">
           **控制模式**
 
@@ -1419,7 +1412,7 @@ OK
             <span style="font-size:.86em;">· 超时与异常升级</span>
 
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 今天最重要的认知是：**人类负责提供必要的判断与授权，而 Agent Runtime 负责可靠地实施这些控制。不能让模型自行决定是否遵守审批规则。**

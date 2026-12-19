@@ -242,17 +242,10 @@ Span 表示 Trace 中一个具有开始时间和结束时间的操作。
 
 一次模型调用可以是一个 Span，一次工具调用也可以是一个 Span。
 
-**Trace：一次 Agent 请求**
-trace_id = T001
-
-```svg
-<svg viewBox="0 0 320 35" width="100%">
-    <path d="M160 0 V15 H53 V35 M160 15 V35 M160 15 H267 V35" stroke="currentColor" fill="none" opacity=".5"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb12;border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Trace：一次 Agent 请求</strong></p><div class="d-caption">trace_id = T001</div></div><svg viewBox="0 0 320 35" width="100%">
+    <path d="M160 0 V15 H53 V35 M160 15 V35 M160 15 H267 V35" stroke="currentColor" fill="none" opacity=".5"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
           <span style="font-size:.86em;font-weight:600;">模型判断</span>
           <div class="d-caption">S002</div>
@@ -267,25 +260,15 @@ trace_id = T001
           <span style="font-size:.86em;font-weight:600;">模型生成</span>
           <div class="d-caption">S004</div>
         </div>
-      </div></div>
-```
-
-```svg
-<svg viewBox="0 0 320 30" width="100%">
+      </div></div><svg viewBox="0 0 320 30" width="100%">
     <path d="M160 0 V30" stroke="currentColor" opacity=".5"></path>
-  </svg>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box" style=""></div></div><div class="d-grid-item">
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item"><div class="d-box" style=""></div></div><div class="d-grid-item">
       <div class="d-box d-center" style="background:#0d948815;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
         <span style="font-size:.86em;">文件读取</span>
         <div class="d-caption">S005</div>
       </div>
-    </div><div class="d-grid-item"><div class="d-box" style=""></div></div></div>
+    </div><div class="d-grid-item"><div class="d-box" style=""></div></div></div><div class="d-caption">一条 Trace 可以包含多个 Span，Span 之间可以存在父子关系。</div></div>
 ```
-
-一条 Trace 可以包含多个 Span，Span 之间可以存在父子关系。
 
 ### 4.3 三种重要的标识符
 
@@ -314,31 +297,8 @@ trace_id = T001
 
 这是开发 Agent 系统时容易混淆的地方。
 
-**Session：会话 S001**
-用户与 Agent 的多轮交互
-
 ```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style=""><p class="d-p">****</p><div style="flex:1;min-width:4px"></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Session：会话 S001</strong></p><div class="d-caption">用户与 Agent 的多轮交互</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><p class="d-p"><strong>Trace T001</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">查询报销标准</div></div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><div class="d-box d-border" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">模型判断</span></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">文件检索</span></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">生成答案</span></div></div></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><p class="d-p"><strong>Trace T002</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">查询年假制度</div></div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><div class="d-box d-border" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">模型判断</span></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">制度检索</span></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">生成答案</span></div></div></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><p class="d-p"><strong>Trace T003</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">总结两项制度</div></div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><div class="d-box d-border" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;">模型生成</span></div></div></div></div></div>
 ```
 
 一个会话可以包含多次请求，每次请求可以包含多个操作。
@@ -355,44 +315,44 @@ trace_id = T001
 
 你可以调整模型和工具的耗时，也可以模拟不同类型的异常，观察 Trace 如何变化。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent Trace Playground</div><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="normal">正常执行</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="tool">工具失败</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="model">模型失败</button></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">模型判断耗时</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">600 ms</span></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">600</span></div><input type="range" class="d-slider-input" min="100" max="3000" step="100" value="600" style="--fill:17.24%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">工具执行耗时</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">300 ms</span></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">300</span></div><input type="range" class="d-slider-input" min="100" max="3000" step="100" value="300" style="--fill:6.90%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">答案生成耗时</span><div style="flex:1;min-width:4px"></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">1200 ms</span></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">1200</span></div><input type="range" class="d-slider-input" min="100" max="3000" step="100" value="1200" style="--fill:37.93%" data-sid="c4" aria-label="滑块"/></div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-caption">请求总耗时</div>
-      <div class="d-title" style="font-size:1.55em">2.10s</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">Trace 状态</div>
-      <div class="d-title" style="font-size:1.28em">SUCCESS</div>
-    </div></div><svg viewBox="0 0 340 160" width="100%">
+Agent Trace Playground
+
+---
+
+请求总耗时
+s
+
+Trace 状态
+
+```svg
+<svg viewBox="0 0 340 160" width="100%">
 
       <line x1="95" x2="95" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
-      <text x="95" y="149" text-anchor="middle" font-size="9" fill="currentColor">0ms</text>
+      <text x="95" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
 
       <line x1="153" x2="153" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
-      <text x="153" y="149" text-anchor="middle" font-size="9" fill="currentColor">525ms</text>
+      <text x="153" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
 
       <line x1="211" x2="211" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
-      <text x="211" y="149" text-anchor="middle" font-size="9" fill="currentColor">1050ms</text>
+      <text x="211" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
 
       <line x1="269" x2="269" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
-      <text x="269" y="149" text-anchor="middle" font-size="9" fill="currentColor">1575ms</text>
+      <text x="269" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
 
       <line x1="327" x2="327" y1="24" y2="132" stroke="currentColor" opacity=".1"></line>
-      <text x="327" y="149" text-anchor="middle" font-size="9" fill="currentColor">2100ms</text>
+      <text x="327" y="149" text-anchor="middle" font-size="9" fill="currentColor">ms</text>
 
     <text x="3" y="17" font-size="11" fill="currentColor">Agent 请求</text>
-    <rect x="95" y="5" width="232" height="16" rx="3" fill="#64748b"></rect>
+    <rect x="95" y="5" width="232" height="16" rx="3" fill=""></rect>
 
-      <text x="3" y="48" font-size="11" fill="currentColor">模型判断</text>
-      <rect x="95" y="35" width="66.28571428571428" height="19" rx="4" fill="#2563eb"></rect>
-
-      <text x="3" y="80" font-size="11" fill="currentColor">文件检索</text>
-      <rect x="161.28571428571428" y="67" width="33.14285714285714" height="19" rx="4" fill="#0d9488"></rect>
-
-      <text x="3" y="112" font-size="11" fill="currentColor">模型生成</text>
-      <rect x="194.42857142857142" y="99" width="132.57142857142856" height="19" rx="4" fill="#2563eb"></rect>
-
-  </svg><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>执行诊断</strong></p><span style="font-size:.86em;">模型生成是当前耗时最大的子操作，占请求耗时约57%。</span></div><div class="d-caption">教学模拟：采用串行执行，不包含网络开销、并发和其他运行时耗时。</div></div>
+  </svg>
 ```
+
+**执行诊断**
+
+是当前耗时最大的子操作，占请求耗时约%。
+
+教学模拟：采用串行执行，不包含网络开销、并发和其他运行时耗时。
 
 ### 一个非常重要的耗时计算问题
 
@@ -708,8 +668,8 @@ if __name__ == "__main__":
 
 ### 9.4 理解父子 Span 的生命周期
 
-```svg
-<svg viewBox="0 0 340 280" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 280" width="100%">
 
       <rect x="8" y="5" width="74" height="28" rx="5" fill="#64748b15" stroke="#64748b"></rect>
       <text x="45" y="23" font-size="11" text-anchor="middle" fill="currentColor">调用方</text>
@@ -737,10 +697,8 @@ if __name__ == "__main__":
     <text x="183" y="227" font-size="10" fill="#2563eb">根 Span 结束</text>
     <path d="M155 242 H45 L51 238 M45 242 L51 246" stroke="currentColor" fill="none"></path>
     <text x="100" y="234" text-anchor="middle" font-size="10" fill="currentColor">返回结果</text>
-  </svg>
+  </svg><div class="d-caption">简化时序图：根 Span 包含子 Span 的执行过程。</div></div>
 ```
-
-简化时序图：根 Span 包含子 Span 的执行过程。
 
 在本课的实现中，Span 在操作结束时输出日志，所以子 Span 的日志通常先于根 Span 出现。
 

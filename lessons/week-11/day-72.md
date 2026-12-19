@@ -30,8 +30,8 @@ license: CC-BY-NC-SA-4.0
 
 但 Agent 系统的一次请求，可能包含多次模型推理、多次工具调用、网页检索、文件分析，甚至等待人工审批。
 
-```svg
-<svg viewBox="0 0 340 275" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 275" width="100%">
 
       <rect x="3" y="5" width="79" height="29" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
       <text x="42" y="24" font-size="11" text-anchor="middle" fill="currentColor">客户端</text>
@@ -69,10 +69,8 @@ license: CC-BY-NC-SA-4.0
 
     <rect x="15" y="65" width="13" height="177" rx="4" fill="#dc2626" fill-opacity=".2"></rect>
     <text x="22" y="155" font-size="10" fill="#dc2626" text-anchor="middle" transform="rotate(-90 22 155)">客户端持续等待</text>
-  </svg>
+  </svg><div class="d-caption">图1：同步 Agent 请求。客户端必须等待整个任务执行结束。</div></div>
 ```
-
-图1：同步 Agent 请求。客户端必须等待整个任务执行结束。
 
 这种设计会带来几个工程问题：
 
@@ -86,8 +84,8 @@ license: CC-BY-NC-SA-4.0
 
 ### 2.2 引入任务队列之后
 
-```svg
-<svg viewBox="0 0 340 310" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 310" width="100%">
     <defs><marker id="a72" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#64748b"></path></marker></defs>
 
       <rect x="5" y="8" width="110" height="32" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
@@ -126,10 +124,8 @@ license: CC-BY-NC-SA-4.0
       <text x="150" y="198" text-anchor="middle">更新状态与结果</text>
       <text x="67" y="75">查询进度</text>
     </g>
-  </svg>
+  </svg><div class="d-caption">图2：异步任务架构。任务提交与实际执行被解耦。</div></div>
 ```
-
-图2：异步任务架构。任务提交与实际执行被解耦。
 
 客户端提交任务后，服务端只需要确认任务已被可靠接收，并返回任务 ID。后台 Worker 随后执行 Agent，用户可以通过任务 ID 查询进度。
 
@@ -232,8 +228,8 @@ Result Store（结果存储）负责保存任务状态、执行结果、错误�
 
 任务队列不能只保存一段待执行的 Prompt，还必须记录任务目前处于什么状态。
 
-```svg
-<svg viewBox="0 0 340 240" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 240" width="100%">
     <defs><marker id="state72" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#94a3b8"></path></marker></defs>
 
       <rect x="10" y="10" width="90" height="40" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
@@ -274,10 +270,8 @@ Result Store（结果存储）负责保存任务状态、执行结果、错误�
       <path d="M215 45 H228 V210 H217"></path>
       <path d="M170 190 V142 H190 V52"></path>
     </g>
-  </svg>
+  </svg><div class="d-caption">图3：企业 Agent 任务状态机示意。今天的代码实现其中的基础状态。</div></div>
 ```
-
-图3：企业 Agent 任务状态机示意。今天的代码实现其中的基础状态。
 
 对于需要人工审批的 Agent，进入 WAITING 状态后，系统应该保存必要的执行上下文，并释放 Worker 资源。
 
@@ -798,32 +792,40 @@ python3 task_queue.py submit "删除报告" req-001
 
 ## 十、交互实验：Worker 如何影响任务积压
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 任务队列容量模拟器</div><div class="d-row" style=""><span class="d-label">每分钟新任务</span><div style="flex:1;min-width:4px"></div><p class="d-p">12 个</p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">12</span></div><input type="range" class="d-slider-input" min="1" max="60" step="1" value="12" style="--fill:18.64%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">Worker 数量</span><div style="flex:1;min-width:4px"></div><p class="d-p">2 个</p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">2</span></div><input type="range" class="d-slider-input" min="1" max="16" step="1" value="2" style="--fill:6.67%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">平均任务耗时</span><div style="flex:1;min-width:4px"></div><p class="d-p">15 秒</p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">15</span></div><input type="range" class="d-slider-input" min="5" max="120" step="5" value="15" style="--fill:8.70%" data-sid="c3" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-caption">理论处理能力 / 分钟</div>
-      <div class="d-title" style="font-size:1.55em">8.0</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">10分钟后预计积压</div>
-      <div class="d-title" style="font-size:1.55em">40 个</div>
-    </div></div><svg viewBox="0 0 330 170" width="100%">
+Agent 任务队列容量模拟器
+每分钟新任务个
+
+Worker 数量个
+
+平均任务耗时秒
+
+---
+
+理论处理能力 / 分钟
+
+10分钟后预计积压
+个
+
+```svg
+<svg viewBox="0 0 330 170" width="100%">
 
       <line x1="40" y1="15" x2="315" y2="15" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="19" font-size="9" text-anchor="end" fill="currentColor">40</text>
+      <text x="33" y="19" font-size="9" text-anchor="end" fill="currentColor"></text>
 
       <line x1="40" y1="47" x2="315" y2="47" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="51" font-size="9" text-anchor="end" fill="currentColor">30</text>
+      <text x="33" y="51" font-size="9" text-anchor="end" fill="currentColor"></text>
 
       <line x1="40" y1="79" x2="315" y2="79" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="83" font-size="9" text-anchor="end" fill="currentColor">20</text>
+      <text x="33" y="83" font-size="9" text-anchor="end" fill="currentColor"></text>
 
       <line x1="40" y1="111" x2="315" y2="111" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="115" font-size="9" text-anchor="end" fill="currentColor">10</text>
+      <text x="33" y="115" font-size="9" text-anchor="end" fill="currentColor"></text>
 
       <line x1="40" y1="143" x2="315" y2="143" stroke="currentColor" stroke-opacity=".1"></line>
-      <text x="33" y="147" font-size="9" text-anchor="end" fill="currentColor">0</text>
+      <text x="33" y="147" font-size="9" text-anchor="end" fill="currentColor"></text>
 
-    <path d="M40 143 L40 143 L67.5 130.2 L95 117.4 L122.5 104.6 L150 91.8 L177.5 79 L205 66.2 L232.5 53.400000000000006 L260 40.599999999999994 L287.5 27.799999999999997 L315 15 L315 143 Z" fill="#2563eb" fill-opacity=".09"></path>
-    <polyline points="40,143 67.5,130.2 95,117.4 122.5,104.6 150,91.8 177.5,79 205,66.2 232.5,53.400000000000006 260,40.599999999999994 287.5,27.799999999999997 315,15" fill="none" stroke="#2563eb" stroke-width="2.5"></polyline>
+    <path d="" fill="#2563eb" fill-opacity=".09"></path>
+    <polyline points="" fill="none" stroke="#2563eb" stroke-width="2.5"></polyline>
 
       <text x="40" y="160" font-size="10" text-anchor="middle" fill="currentColor">0m</text>
 
@@ -837,8 +839,10 @@ python3 task_queue.py submit "删除报告" req-001
 
       <text x="315" y="160" font-size="10" text-anchor="middle" fill="currentColor">10m</text>
 
-  </svg><span style="color:#dc2626;">任务到达速率超过处理能力，队列将持续积压。</span><div class="d-caption">简化的流体容量模型，假设每个 Worker 同时处理一个任务，不考虑任务耗时波动、模型限流、重试及其他资源瓶颈。</div></div>
+  </svg>
 ```
+
+简化的流体容量模型，假设每个 Worker 同时处理一个任务，不考虑任务耗时波动、模型限流、重试及其他资源瓶颈。
 
 实际企业系统不能只根据 Worker 数量进行扩容。
 

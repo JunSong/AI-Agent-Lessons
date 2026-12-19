@@ -215,29 +215,9 @@ Agent 增加了数据访问路径的数量，但并没有改变基本的安全�
 
 所有租户共享数据库和数据表，通过 `tenant_id` 区分数据归属。
 
-**tickets 工单表**
-
-tenant_id
-ticket_id
-title
-
-A
-001
-服务器故障
-
-A
-002
-网络异常
-
-B
-001
-支付异常
-
-C
-001
-系统升级
-
-同一个 ticket_id 可以存在于不同租户中。
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>tickets 工单表</strong></p><table class="d-table"><tr><td><p class="d-p">tenant_id</p></td><td><p class="d-p">ticket_id</p></td><td><p class="d-p">title</p></td></tr><tr><td><span style="color:#2563eb;font-weight:600;">A</span></td><td><p class="d-p">001</p></td><td><p class="d-p">服务器故障</p></td></tr><tr><td><span style="color:#2563eb;font-weight:600;">A</span></td><td><p class="d-p">002</p></td><td><p class="d-p">网络异常</p></td></tr><tr><td><span style="color:#16a34a;font-weight:600;">B</span></td><td><p class="d-p">001</p></td><td><p class="d-p">支付异常</p></td></tr><tr><td><span style="color:#d97706;font-weight:600;">C</span></td><td><p class="d-p">001</p></td><td><p class="d-p">系统升级</p></td></tr></table><div class="d-caption">同一个 ticket_id 可以存在于不同租户中。</div></div>
+```
 
 这种方案资源利用率较高，但必须确保每一次数据访问都受到租户条件约束。
 

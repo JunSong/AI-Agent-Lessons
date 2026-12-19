@@ -46,31 +46,7 @@ W12 Day7 · AI Agent 从零到企业实战 · 2026年12月16日
 ## 二、回顾12周知识体系
 
 ```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box" style="width:5px;padding:0;margin:0;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;"></span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box" style="width:5px;padding:0;margin:0;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;"></span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box" style="width:5px;padding:0;margin:0;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;"></span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box" style="width:5px;padding:0;margin:0;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;"></span></div></div>
-```
-
----
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box" style="width:5px;padding:0;margin:0;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;"></span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-bar" style="background:#2563eb;width:5px;height:90px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="color:#2563eb;font-weight:600;">第一阶段：理解模型</span><div class="d-row" style=""><span style="font-size:.86em;">W1 · 大语言模型基础</span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">✅</span></div><div class="d-row" style=""><span style="font-size:.86em;">W2 · Prompt 与工具调用</span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">✅</span></div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-bar" style="background:#0891b2;width:5px;height:90px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="color:#0891b2;font-weight:600;">第二阶段：构建 Agent</span><div class="d-row" style=""><span style="font-size:.86em;">W3 · Agent 原理</span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">✅</span></div><div class="d-row" style=""><span style="font-size:.86em;">W4 · Agent 工程实现</span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">✅</span></div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-bar" style="background:#7c3aed;width:5px;height:119px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="color:#7c3aed;font-weight:600;">第三阶段：扩展能力</span><div class="d-row" style=""><span style="font-size:.86em;">W5 · RAG 与知识库</span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">✅</span></div><div class="d-row" style=""><span style="font-size:.86em;">W6 · 记忆与任务规划</span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">✅</span></div><div class="d-row" style=""><span style="font-size:.86em;">W7 · 工作流与多 Agent</span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">✅</span></div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-bar" style="background:#d97706;width:5px;height:148px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="color:#d97706;font-weight:600;">第四阶段：企业工程化</span><div class="d-row" style=""><span style="font-size:.86em;">W8 · 企业业务系统集成</span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">✅</span></div><div class="d-row" style=""><span style="font-size:.86em;">W9 · Agent 安全</span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">✅</span></div><div class="d-row" style=""><span style="font-size:.86em;">W10 · 评测与可观测性</span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">✅</span></div><div class="d-row" style=""><span style="font-size:.86em;">W11 · 架构与生产部署</span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">✅</span></div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-bar" style="background:#059669;width:5px;height:61px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="color:#059669;font-weight:600;">第五阶段：综合实战</span><div class="d-row" style=""><span style="font-size:.86em;">W12 · 企业 Agent 项目交付</span><div style="flex:1;min-width:4px"></div><span class="d-icon" style="font-size:0.9em;color:var(--d-t2);">✅</span></div></div></div></div>
 ```
 
 这12周的知识不是彼此独立的技术点，而是一层一层建立起来的系统能力。
@@ -128,8 +104,8 @@ W12 Day7 · AI Agent 从零到企业实战 · 2026年12月16日
 
 ## 四、企业 Agent 完整技术架构
 
-```svg
-<svg viewBox="0 0 350 540" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);"><svg viewBox="0 0 350 540" width="100%">
 
       <rect x="15" y="5" width="320" height="45" rx="6" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
       <text x="175" y="23" text-anchor="middle" font-size="13" font-weight="bold" fill="#64748b">应用接入层</text>
@@ -171,10 +147,8 @@ W12 Day7 · AI Agent 从零到企业实战 · 2026年12月16日
     <rect x="15" y="493" width="320" height="40" rx="6" stroke="#64748b" stroke-dasharray="4 3" fill="#64748b" fill-opacity=".05"></rect>
     <text x="175" y="509" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">贯穿各层的基础设施</text>
     <text x="175" y="524" text-anchor="middle" font-size="10" fill="#64748b">Trace · Audit · Eval · Storage · Monitoring</text>
-  </svg>
+  </svg><div class="d-caption">图2：企业 Agent 参考逻辑架构，实际执行包含多次工具调用及反馈循环。</div></div>
 ```
-
-图2：企业 Agent 参考逻辑架构，实际执行包含多次工具调用及反馈循环。
 
 ### 各模块为什么存在？
 
@@ -310,18 +284,14 @@ W12 Day7 · AI Agent 从零到企业实战 · 2026年12月16日
 
 下面是一份教学用的综合评估工具。你可以根据自己实际完成的项目进行评分。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-title" style="font-size:1.14em">毕业项目自评</div><div class="d-caption">0分：未验证；5分：有充分验收证据</div></div><div class="d-title" style="font-size:1.55em">0/100</div></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#2563eb;width:0%;height:8px;border-radius:999px;"></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>业务需求与价值</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">目标明确，有真实业务需求和收益依据</div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c1" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>系统架构设计</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">模块职责清晰，架构复杂度合理</div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>模型与工具调用</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">模型可替换，工具调用有校验</div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>RAG 与数据质量</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">检索有效，引用可追溯</div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>任务编排与状态管理</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">任务可终止、恢复，状态可追踪</div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c5" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>安全与权限控制</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/20</span></div><div class="d-caption">授权、隔离、注入防护及人工审批</div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c6" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>评测与可观测性</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/15</span></div><div class="d-caption">存在可复现的评测与运行记录</div><div class="d-slider-wrap" data-slider="c7"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c7">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c7" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>部署与回滚</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/10</span></div><div class="d-caption">具备发布、恢复和回滚证据</div><div class="d-slider-wrap" data-slider="c8"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c8">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c8" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>成本与性能</strong></p><div style="flex:1;min-width:4px"></div><span style="color:var(--d-t2);font-variant-numeric:tabular-nums;">0/5</span></div><div class="d-caption">有实际成本和延迟统计</div><div class="d-slider-wrap" data-slider="c9"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c9">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c9" aria-label="滑块"/></div></div><hr class="d-divider"/><div class="d-caption">请根据实际项目证据填写，不要仅凭课程阅读情况评分。</div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="业务需求与价值：0/10
-系统架构设计：0/10
-模型与工具调用：0/10
-RAG 与数据质量：0/10
-任务编排与状态管理：0/10
-安全与权限控制：0/20
-评测与可观测性：0/15
-部署与回滚：0/10
-成本与性能：0/5
-总分：0/100">复制自评结果</button></div>
-```
+毕业项目自评
+0分：未验证；5分：有充分验收证据
+
+/100
+
+---
+
+复制自评结果
 
 注意：综合评分只是辅助工具。即使总分达到95分，只要存在严重越权、跨租户泄露等安全缺陷，依然不能上线。
 
@@ -333,9 +303,8 @@ RAG 与数据质量：0/10
 
 ---
 
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption">勾选仅代表你的自评记录，不能替代真实测试证据和正式审批。</div></div></div>
-```
+****
+勾选仅代表你的自评记录，不能替代真实测试证据和正式审批。
 
 ---
 

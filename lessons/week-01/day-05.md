@@ -408,8 +408,8 @@ $$
 
 一种常见实现思路是将支持的 Schema 转换为可用于约束生成的语法或解析状态，再根据已经生成的内容计算允许的后续 Token。
 
-```svg
-<svg viewBox="0 0 340 370" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 370" width="100%">
 
       <rect x="12" y="5" width="272" height="45" rx="7" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
       <text x="148" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">JSON Schema</text>
@@ -446,10 +446,8 @@ $$
     <text x="148" y="352" text-anchor="middle" font-size="10" fill="currentColor">仍需检查响应状态和业务规则</text>
     <path d="M284 280 H322 V153 H284" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"></path>
     <text x="316" y="220" font-size="10" fill="currentColor" transform="rotate(-90 316 220)">未完成则循环</text>
-  </svg>
+  </svg><div class="d-caption">通用约束解码原理示意，不代表所有模型供应商的具体内部实现。</div></div>
 ```
-
-通用约束解码原理示意，不代表所有模型供应商的具体内部实现。
 
 2023 年 EMNLP 论文《Grammar-Constrained Decoding for Structured NLP Tasks without Finetuning》研究了如何利用形式语法约束语言模型输出，并将其应用于信息抽取、实体消歧和句法分析等任务。
 

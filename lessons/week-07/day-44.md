@@ -238,8 +238,8 @@ async def query_customer():
 
 等订单查询的 I/O 操作完成后，事件循环再安排相应协程恢复执行。
 
-```svg
-<svg viewBox="0 0 340 325" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 325" width="100%">
     <rect x="100" y="5" width="140" height="34" rx="6" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
     <text x="170" y="26" text-anchor="middle" font-size="12" fill="currentColor">创建协程任务</text>
     <path d="M170 39 V60" stroke="currentColor" opacity=".6"></path>
@@ -274,10 +274,8 @@ async def query_customer():
     <text x="170" y="306" text-anchor="middle" font-size="11" fill="currentColor">I/O 完成，任务恢复就绪</text>
     <path d="M260 302 H334 V81 H275" stroke="#3b82f6" stroke-dasharray="4 3" fill="none"></path>
     <path d="M281 77 L275 81 L281 85" fill="#3b82f6"></path>
-  </svg>
+  </svg><div class="d-caption">事件循环不会一直等待某个网络请求，而是调度其他已经就绪的任务。</div></div>
 ```
-
-事件循环不会一直等待某个网络请求，而是调度其他已经就绪的任务。
 
 这里有一个非常重要的细节：`await` 并不保证每次都发生任务切换。如果等待对象已经完成，当前协程可能直接继续执行。
 
@@ -535,8 +533,8 @@ async def process_document(doc):
 
 如果这三个数据源不存在相互依赖关系，就可以并发获取。
 
-```svg
-<svg viewBox="0 0 340 330" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 330" width="100%">
     <rect x="95" y="5" width="150" height="35" rx="6" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
     <text x="170" y="27" text-anchor="middle" font-size="12" fill="currentColor">启动报表工作流</text>
     <path d="M170 40 V60 H55 V78 M170 60 V78 M170 60 H285 V78" stroke="#64748b" fill="none"></path>
@@ -562,10 +560,8 @@ async def process_document(doc):
     <path d="M170 266 V285" stroke="#64748b"></path>
     <rect x="95" y="286" width="150" height="35" rx="6" fill="#16a34a" fill-opacity=".1" stroke="#16a34a"></rect>
     <text x="170" y="308" text-anchor="middle" font-size="12" fill="currentColor">人工复核与交付</text>
-  </svg>
+  </svg><div class="d-caption">三个独立数据查询节点并发执行，报告生成节点必须等待数据汇总完成。</div></div>
 ```
-
-三个独立数据查询节点并发执行，报告生成节点必须等待数据汇总完成。
 
 | 组件 | 职责 |
 |---|---|

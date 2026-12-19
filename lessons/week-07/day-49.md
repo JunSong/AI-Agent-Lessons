@@ -27,22 +27,8 @@ license: CC-BY-NC-SA-4.0
 - 理解并发执行、状态持久化、证据校验与人工审核之间的关系。
 - 独立实现一个不依赖 Agent 框架、能够保存研究进度的最小研究助手。
 
-**学习时间分配**
-
 ```widget
-<div class="d-row" style="align-items:center;"><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"> 分钟</div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"> 分钟</div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"> 分钟</div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><div class="d-caption"> 分钟</div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>学习时间分配</strong></p><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">需求分析与架构设计</span><div style="flex:1;min-width:4px"></div><div class="d-caption">15 分钟</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:50%;height:6px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">核心运行原理</span><div style="flex:1;min-width:4px"></div><div class="d-caption">20 分钟</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:66.66666666666666%;height:6px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">Python 工程实践</span><div style="flex:1;min-width:4px"></div><div class="d-caption">30 分钟</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:100%;height:6px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">测试与课后练习</span><div style="flex:1;min-width:4px"></div><div class="d-caption">10 分钟</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:33.33333333333333%;height:6px;border-radius:999px;"></div></div></div>
 ```
 
 ## 二、为什么研究任务不能只调用一次 LLM？
@@ -68,8 +54,8 @@ license: CC-BY-NC-SA-4.0
 
 因此，我们需要将一次模型问答升级为一个有明确执行过程的研究工作流。
 
-```svg
-<svg viewBox="0 0 340 270" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 270" width="100%">
     <text x="80" y="18" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">普通 LLM 问答</text>
     <text x="255" y="18" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">研究工作流</text>
 
@@ -103,10 +89,8 @@ license: CC-BY-NC-SA-4.0
       <rect x="185" y="210" width="140" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".09"></rect>
       <text x="255" y="229" font-size="11" text-anchor="middle" fill="currentColor">人工审核</text>
 
-  </svg>
+  </svg><div class="d-caption">图1：研究工作流增加了可检查的中间步骤，使研究过程更容易验证和恢复。</div></div>
 ```
-
-图1：研究工作流增加了可检查的中间步骤，使研究过程更容易验证和恢复。
 
 ## 三、项目需求与边界
 
@@ -295,8 +279,8 @@ results = await asyncio.gather(
 
 ### 7.1 研究任务的生命周期
 
-```svg
-<svg viewBox="0 0 350 345" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 345" width="100%">
 
       <rect x="25" y="5" width="170" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
       <text x="110" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">PENDING</text>
@@ -332,10 +316,8 @@ results = await asyncio.gather(
     <text x="287" y="225" font-size="12" text-anchor="middle" fill="currentColor">REJECTED</text>
     <text x="287" y="241" font-size="10" text-anchor="middle" fill="currentColor">审核拒绝</text>
     <path d="M195 228 H235" stroke="#d97706"></path>
-  </svg>
+  </svg><div class="d-caption">图3：研究工作流的目标状态机。最小实践只实现其中的部分状态与人工批准路径。</div></div>
 ```
-
-图3：研究工作流的目标状态机。最小实践只实现其中的部分状态与人工批准路径。
 
 如果一个研究任务包含10个子任务，前9个已经执行完成，第10个由于网络异常而失败，那么我们没有必要重新执行前9个任务。
 
@@ -907,9 +889,9 @@ Research: license
 
 ---
 
-```widget
-<div class="d-row" style=""><div class="d-caption">工作流状态</div><div style="flex:1;min-width:4px"></div><p class="d-p">****</p></div>
-```
+工作流状态
+
+****
 
 ```widget
 <div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">

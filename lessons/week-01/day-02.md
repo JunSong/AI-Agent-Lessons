@@ -92,8 +92,8 @@ $$
 
 语言模型并不是 ChatGPT 出现之后才诞生的。它经历了长期的发展。
 
-```svg
-<svg viewBox="0 0 340 385" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 385" width="100%">
 
       <rect x="15" y="5" width="310" height="57" rx="9" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
       <text x="170" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748b">统计语言模型 N-gram</text>
@@ -122,10 +122,8 @@ $$
     <rect x="15" y="325" width="310" height="55" rx="9" fill="#d97706" fill-opacity=".1" stroke="#d97706"></rect>
     <text x="170" y="347" text-anchor="middle" font-size="14" font-weight="bold" fill="#d97706">现代大语言模型 LLM</text>
     <text x="170" y="365" text-anchor="middle" font-size="11" fill="currentColor">大规模数据、模型参数与训练计算</text>
-  </svg>
+  </svg><div class="d-caption">图 2-1：语言模型的主要技术演进路线，非唯一发展路径。</div></div>
 ```
-
-图 2-1：语言模型的主要技术演进路线，非唯一发展路径。
 
 | 模型类型 | 核心思想 | 主要局限 |
 |---|---|---|
@@ -165,9 +163,21 @@ Token 可以暂时理解为模型处理文字的基本单位，它可能是一�
 
 ### 2.4 自回归生成是如何运行的？
 
-```widget
-<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;justify-content:between;"><p class="d-p"><strong>自回归生成模拟器</strong></p><div class="d-caption">步骤 1 / 5</div></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">当前上下文</div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><div class="d-box d-border" style="background:var(--d-panel);border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-weight:600;">员工</span></div><div class="d-box d-border" style="border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="color:#0d9488;font-weight:600;">?</span></div></div></div><div class="d-box d-center" style="text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>语言模型</strong></p><div class="d-caption">计算下一个 Token 的概率</div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">需要</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:65%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">65%</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">正在</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:20%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">20%</span></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:55px;padding:0;margin:0;"><span style="font-size:.86em;">已经</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:15%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">15%</span></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-caption">本轮选择（贪心解码示例）</div><div class="d-title" style="font-size:1.28em">需要</div><span style="font-size:.86em;">将选中的 Token 追加到上下文，再进行下一轮预测。</span></div><div class="d-row" style=""><button class="d-btn d-btn-outline" type="button" disabled data-bsid="b1">上一步</button><button class="d-btn d-btn-block" type="button"  data-bsid="b2">生成下一个 Token</button></div><div class="d-caption">概率与 Token 切分均为教学简化示例。</div></div>
-```
+**自回归生成模拟器**
+步骤 / 5
+
+当前上下文
+
+?
+
+**语言模型**
+计算下一个 Token 的概率
+
+本轮选择（贪心解码示例）
+
+上一步
+
+概率与 Token 切分均为教学简化示例。
 
 实际模型生成文本时，通常会持续执行以下逻辑：
 
@@ -260,8 +270,8 @@ $$
 
 模型训练的基本过程如下。
 
-```svg
-<svg viewBox="0 0 340 265" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 265" width="100%">
 
       <rect x="25" y="5" width="245" height="43" rx="7" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
       <text x="147" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">训练语料</text>
@@ -293,10 +303,8 @@ $$
 
     <path d="M270 235 H320 V78 H270 M276 73 L270 78 L276 83" fill="none" stroke="#0d9488" stroke-width="1.5"></path>
     <text x="311" y="155" font-size="10" fill="#0d9488" text-anchor="middle" transform="rotate(-90 311 155)">重复训练</text>
-  </svg>
+  </svg><div class="d-caption">图 3-1：神经语言模型训练过程简化示意。</div></div>
 ```
-
-图 3-1：神经语言模型训练过程简化示意。
 
 经过大量训练之后，模型参数中逐渐形成了对语言结构、语义关联、代码模式以及各种知识的表示。
 
@@ -324,8 +332,8 @@ $$
 
 注意力机制允许模型根据当前 Token 的表示，对上下文中其他 Token 的表示进行加权聚合。
 
-```svg
-<svg viewBox="0 0 340 215" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 215" width="100%">
 
       <rect x="8" y="20" width="56" height="32" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
       <text x="36" y="40" text-anchor="middle" font-size="12" fill="currentColor">员工</text>
@@ -360,10 +368,8 @@ $$
     <rect x="265" y="155" width="68" height="35" rx="7" fill="#0d9488" fill-opacity=".13" stroke="#0d9488"></rect>
     <text x="299" y="177" text-anchor="middle" font-size="11" fill="currentColor">他 · 新表示</text>
     <text x="170" y="207" text-anchor="middle" font-size="10" fill="currentColor">根据注意力权重聚合上下文信息</text>
-  </svg>
+  </svg><div class="d-caption">图 4-1：单个注意力头的教学示意。权重为虚构数据，真实注意力权重不能直接等同于语义解释。</div></div>
 ```
-
-图 4-1：单个注意力头的教学示意。权重为虚构数据，真实注意力权重不能直接等同于语义解释。
 
 ### 4.2 Q、K、V 是什么？
 
@@ -398,8 +404,8 @@ $$
 
 ### 4.3 一次大模型推理的内部流程
 
-```svg
-<svg viewBox="0 0 340 430" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 2);"><svg viewBox="0 0 340 430" width="100%">
 
       <rect x="35" y="5" width="270" height="45" rx="8" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
       <text x="170" y="23" font-size="13" font-weight="bold" text-anchor="middle" fill="#64748b">输入文本</text>
@@ -438,10 +444,8 @@ $$
 
       <path d="M170 350 V365 M165 360 L170 365 L175 360" fill="none" stroke="#64748b"></path>
 
-  </svg>
+  </svg><div class="d-caption">图 4-2：典型 Decoder-only Transformer 推理架构。不同模型的具体实现存在差异。</div></div>
 ```
-
-图 4-2：典型 Decoder-only Transformer 推理架构。不同模型的具体实现存在差异。
 
 ---
 
@@ -788,8 +792,8 @@ sentences = [
 
 执行 `fit()` 后，模型会统计相邻 Token 的出现次数。
 
-```svg
-<svg viewBox="0 0 340 190" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 190" width="100%">
 
       <rect x="5" y="76" width="60" height="34" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
       <text x="35" y="98" font-size="12" text-anchor="middle" fill="currentColor">BOS</text>
@@ -816,10 +820,8 @@ sentences = [
     <rect x="294" y="76" width="42" height="34" rx="6" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
     <text x="315" y="97" text-anchor="middle" font-size="10" fill="currentColor">EOS</text>
     <path d="M285 37 Q315 37 315 76 M285 147 Q315 147 315 110" fill="none" stroke="#64748b"></path>
-  </svg>
+  </svg><div class="d-caption">图 8-1：Bigram 模型学习到的 Token 转移关系，连线数字表示出现次数。</div></div>
 ```
-
-图 8-1：Bigram 模型学习到的 Token 转移关系，连线数字表示出现次数。
 
 其中：
 

@@ -257,28 +257,8 @@ $$
 
 现在有四条工单：
 
-我的VPN无法连接，暂时无法办公。
-
 ```widget
-<div class="d-row" style="align-items:center;"><span style="font-weight:600;"></span><span style="color:var(--d-t2);font-size:.86em;"></span></div>
-```
-
-整个财务部门无法连接VPN。
-
-```widget
-<div class="d-row" style="align-items:center;"><span style="font-weight:600;"></span><span style="color:var(--d-t2);font-size:.86em;"></span></div>
-```
-
-想咨询一下VPN客户端怎么下载。
-
-```widget
-<div class="d-row" style="align-items:center;"><span style="font-weight:600;"></span><span style="color:var(--d-t2);font-size:.86em;"></span></div>
-```
-
-VPN偶尔断开，但目前可以正常办公。
-
-```widget
-<div class="d-row" style="align-items:center;"><span style="font-weight:600;"></span><span style="color:var(--d-t2);font-size:.86em;"></span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box" style=""><span style="font-weight:600;">我的VPN无法连接，暂时无法办公。</span><div class="d-row" style="align-items:center;"><span style="color:#d97706;font-weight:600;">medium</span><span style="color:var(--d-t2);font-size:.86em;">单个员工工作受到影响。</span></div></div><div class="d-box" style=""><span style="font-weight:600;">整个财务部门无法连接VPN。</span><div class="d-row" style="align-items:center;"><span style="color:#dc2626;font-weight:600;">high</span><span style="color:var(--d-t2);font-size:.86em;">部门级业务中断。</span></div></div><div class="d-box" style=""><span style="font-weight:600;">想咨询一下VPN客户端怎么下载。</span><div class="d-row" style="align-items:center;"><span style="color:#0d9488;font-weight:600;">low</span><span style="color:var(--d-t2);font-size:.86em;">普通咨询，没有发生业务中断。</span></div></div><div class="d-box" style=""><span style="font-weight:600;">VPN偶尔断开，但目前可以正常办公。</span><div class="d-row" style="align-items:center;"><span style="color:#0d9488;font-weight:600;">low</span><span style="color:var(--d-t2);font-size:.86em;">影响轻微，当前工作未中断。</span></div></div></div>
 ```
 
 如果只给模型一个抽象的优先级定义，它可能将所有包含“VPN 故障”的工单都判断为 medium。
@@ -617,38 +597,8 @@ def classify(
 以 3-shot 为例，消息结构如下：
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;"></span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box" style="background:#7c3aed18;width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="color:#7c3aed;font-size:.86em;">developer</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">固定业务规则</span></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="background:#2563eb18;width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="color:#2563eb;font-size:.86em;">user</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">示例输入 1</span></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="background:#0d948818;width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="color:#0d9488;font-size:.86em;">assistant</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">示例答案 1</span></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="background:#2563eb18;width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="color:#2563eb;font-size:.86em;">user</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">示例输入 2</span></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="background:#0d948818;width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="color:#0d9488;font-size:.86em;">assistant</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">示例答案 2</span></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="background:#2563eb18;width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="color:#2563eb;font-size:.86em;">user</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">示例输入 3</span></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="background:#0d948818;width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="color:#0d9488;font-size:.86em;">assistant</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">示例答案 3</span></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="background:#d9770618;width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="color:#d97706;font-size:.86em;">user</span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">本次真实工单</span></div></div><div class="d-caption">示例由应用程序维护，不应直接信任未经审核的用户历史消息。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;"></span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;"></span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;"></span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;"></span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;"></span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;"></span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:90px;border-radius:4px;padding:calc(var(--d-unit) * 1);"><span style="font-size:.86em;"></span></div><div class="d-box d-col" style="background:var(--d-panel2);border-radius:4px;flex:1 1 0%;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div></div>
-```
-
-示例由应用程序维护，不应直接信任未经审核的用户历史消息。
 
 消息角色是否被支持，需要由实际模型 Provider 负责适配。本课沿用上一课的接口，不新增或假定任何最新 SDK 方法。
 

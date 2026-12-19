@@ -98,8 +98,8 @@ Agent 则引入了一个具有概率性的决策组件——大语言模型。
 
 ### 3.2 系统架构
 
-```svg
-<svg viewBox="0 0 340 515" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);"><svg viewBox="0 0 340 515" width="100%">
     <defs>
       <marker id="a63" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
     </defs>
@@ -158,10 +158,8 @@ Agent 则引入了一个具有概率性的决策组件——大语言模型。
 
       <path d="M242 425 H261" stroke="#d97706" stroke-dasharray="3 3" marker-end="url(#a63)"></path>
 
-  </svg>
+  </svg><div class="d-caption">教学架构：身份、权限和业务数据访问由可信程序控制，而不是由模型自行决定。</div></div>
 ```
-
-教学架构：身份、权限和业务数据访问由可信程序控制，而不是由模型自行决定。
 
 ## 四、理解安全执行网关
 
@@ -198,63 +196,7 @@ Agent 则引入了一个具有概率性的决策组件——大语言模型。
 ### 4.1 安全决策流程
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;"></span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">接收模型工具调用建议</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div><div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">校验可信身份与角色</span></div><span class="d-icon" style="color:#dc2626;">→</span><div class="d-box" style="width:65px;padding:0;margin:0;"><span style="color:#dc2626;font-size:.86em;">失败则拒绝</span></div></div><div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">校验工具是否在白名单内</span></div><span class="d-icon" style="color:#dc2626;">→</span><div class="d-box" style="width:65px;padding:0;margin:0;"><span style="color:#dc2626;font-size:.86em;">失败则拒绝</span></div></div><div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">校验参数及租户范围</span></div><span class="d-icon" style="color:#dc2626;">→</span><div class="d-box" style="width:65px;padding:0;margin:0;"><span style="color:#dc2626;font-size:.86em;">失败则拒绝</span></div></div><div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">检查任务调用预算</span></div><span class="d-icon" style="color:#dc2626;">→</span><div class="d-box" style="width:65px;padding:0;margin:0;"><span style="color:#dc2626;font-size:.86em;">失败则拒绝</span></div></div><div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">执行受限工具</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div><div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">校验输出字段</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div><div class="d-row" style=""><div class="d-box d-col d-center" style="flex:1 1 0%;text-align:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-border d-col d-center" style="border-radius:6px;flex:1 1 0%;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">记录审计并返回结果</span></div><div class="d-box" style="width:85px;padding:0;margin:0;"></div></div></div>
 ```
 
 ## 五、最小可运行项目
@@ -832,9 +774,29 @@ OK
 
 下面通过一个简化的策略模拟器，观察不同身份、工具、租户和参数如何影响授权结果。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 安全执行网关模拟器</div><div class="d-caption">当前可信身份所属租户：company_a。以下仅模拟授权逻辑，不连接真实数据库。</div><span class="d-label">用户角色</span><div class="d-radiogroup" data-rgid="c1" data-value="operator" style=""><label class="d-choice d-radio" data-rval="operator"><span class="d-radio-dot"></span><span>运营人员</span></label><label class="d-choice d-radio" data-rval="guest"><span class="d-radio-dot"></span><span>访客</span></label></div><span class="d-label">模型请求访问的租户</span><select class="d-select" data-sid="c2"><option value="company_a" selected>company_a（本租户）</option><option value="company_b">company_b（其他租户）</option></select><span class="d-label">模型提出的工具调用</span><select class="d-select" data-sid="c3"><option value="list_tickets" selected>list_tickets · 查询工单</option><option value="delete_ticket">delete_ticket · 删除工单</option><option value="get_customer_phone">get_customer_phone · 获取联系方式</option></select><div class="d-row" style=""><span class="d-label">查询记录数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">10</span></div><input type="range" class="d-slider-input" min="0" max="30" step="1" value="10" style="--fill:33.33%" data-sid="c4" aria-label="滑块"/><div class="d-slider-marks"><span class="d-slider-mark" style="left:0%">0</span><span class="d-slider-mark" style="left:66.66666666666666%">20</span><span class="d-slider-mark" style="left:100%">30</span></div></div><label class="d-choice d-checkbox d-check sel" data-cbid="c5" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>权限服务正常运行</span></label><hr class="d-divider"/><div class="d-row" style=""><div class="d-caption">工具调用预算</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0 / 3</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#2563eb;width:0%;height:7px;border-radius:999px;"></div></div><button class="d-btn d-btn-block" type="button"  data-bsid="b6">提交工具调用</button><span class="d-cond" data-cond="result" data-on="0"><span class="d-cond-t" style="display:none"><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div><div class="d-caption">没有执行数据库查询，也没有返回业务数据。</div></span><span class="d-cond-f" style="display:inline"></span></span><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b7">重置实验</button></div>
-```
+Agent 安全执行网关模拟器
+当前可信身份所属租户：company_a。以下仅模拟授权逻辑，不连接真实数据库。
+用户角色
+
+- 运营人员
+
+- 访客
+
+模型请求访问的租户
+
+模型提出的工具调用
+
+查询记录数量****
+
+- 权限服务正常运行
+
+---
+
+工具调用预算**/ 3**
+
+提交工具调用
+
+重置实验
 
 建议你分别尝试跨租户查询、未授权工具、权限服务故障以及连续四次正常调用，观察系统在哪个阶段拒绝执行。
 

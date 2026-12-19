@@ -31,8 +31,8 @@ Docker 不会让 Agent 变得更聪明，但它能够让 Agent 的运行环境�
 
 开发环境使用 Python 3.11、FastAPI、SQLite 和若干 Python 依赖包。现在需要将它部署到测试环境和生产环境。
 
-```svg
-<svg viewBox="0 0 340 245" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 245" width="100%">
 
       <rect x="4" y="5" width="104" height="155" rx="7" stroke="#94a3b8" fill="#64748b" fill-opacity=".05"></rect>
       <text x="56" y="25" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">开发环境</text>
@@ -84,10 +84,8 @@ Docker 不会让 Agent 变得更聪明，但它能够让 Agent 的运行环境�
 
     <path d="M56 190 V205 H284 V190 M170 190 V205 V215" stroke="#94a3b8" fill="none"></path>
     <text x="170" y="235" font-size="12" text-anchor="middle" fill="currentColor">相同源码，不同运行环境，不同结果</text>
-  </svg>
+  </svg><div class="d-caption">图1：传统部署方式中的环境差异问题。</div></div>
 ```
-
-图1：传统部署方式中的环境差异问题。
 
 传统部署往往只交付源码或者编译产物，然后由运维人员安装运行环境。
 
@@ -95,8 +93,8 @@ Docker 不会让 Agent 变得更聪明，但它能够让 Agent 的运行环境�
 
 Docker 的解决思路是：**不仅交付应用程序，还将应用程序所需要的用户态运行环境一起打包。**
 
-```svg
-<svg viewBox="0 0 340 235" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 235" width="100%">
     <rect x="95" y="5" width="150" height="110" rx="7" stroke="#2563eb" fill="#2563eb" fill-opacity=".06"></rect>
     <text x="170" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Agent Docker Image</text>
 
@@ -127,10 +125,8 @@ Docker 的解决思路是：**不仅交付应用程序，还将应用程序所�
       <text x="285" y="190" font-size="11" text-anchor="middle" fill="#059669">相同应用镜像</text>
 
     <text x="170" y="225" text-anchor="middle" font-size="10" fill="currentColor">Build once, deploy consistently</text>
-  </svg>
+  </svg><div class="d-caption">图2：使用统一镜像减少环境差异。仍需保证 CPU 架构、内核能力及外部配置兼容。</div></div>
 ```
-
-图2：使用统一镜像减少环境差异。仍需保证 CPU 架构、内核能力及外部配置兼容。
 
 ## 三、Docker 的底层原理
 
@@ -138,8 +134,8 @@ Docker 的解决思路是：**不仅交付应用程序，还将应用程序所�
 
 很多初学者认为 Docker 容器就是一种轻量级虚拟机。这种理解并不完全准确。
 
-```svg
-<svg viewBox="0 0 340 275" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 275" width="100%">
     <text x="82" y="15" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">虚拟机架构</text>
     <text x="258" y="15" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">容器架构</text>
 
@@ -185,10 +181,8 @@ Docker 的解决思路是：**不仅交付应用程序，还将应用程序所�
       <rect x="180" y="236" width="156" height="33" rx="4" stroke="#64748b" fill="#64748b" fill-opacity=".09"></rect>
       <text x="258" y="257" text-anchor="middle" font-size="11" fill="currentColor">物理硬件</text>
 
-  </svg>
+  </svg><div class="d-caption">图3：典型虚拟机与 Linux 容器的架构对比。</div></div>
 ```
-
-图3：典型虚拟机与 Linux 容器的架构对比。
 
 | 对比维度 | 虚拟机 | Linux 容器 |
 |---|---|---|
@@ -277,8 +271,8 @@ Cgroups（Control Groups）用于对进程组进行资源管理、统计与限�
 
 可以用软件开发中类与实例的关系进行类比。
 
-```svg
-<svg viewBox="0 0 340 220" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 220" width="100%">
     <rect x="100" y="5" width="140" height="40" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
     <text x="170" y="22" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">Dockerfile</text>
     <text x="170" y="36" font-size="10" text-anchor="middle" fill="currentColor">构建说明</text>
@@ -302,10 +296,8 @@ Cgroups（Control Groups）用于对进程组进行资源管理、统计与限�
       <text x="285" y="188" font-size="11" text-anchor="middle" fill="currentColor">Container C</text>
       <text x="285" y="203" font-size="10" text-anchor="middle" fill="currentColor">独立运行实例</text>
 
-  </svg>
+  </svg><div class="d-caption">图4：Dockerfile、Image 与 Container 的关系。</div></div>
 ```
-
-图4：Dockerfile、Image 与 Container 的关系。
 
 Dockerfile 是构建说明，Image 是构建后的应用镜像，Container 是基于镜像创建的运行实例。
 
@@ -315,8 +307,8 @@ Dockerfile 是构建说明，Image 是构建后的应用镜像，Container 是�
 
 假设一个 Agent 镜像包含以下内容。
 
-```svg
-<svg viewBox="0 0 340 250" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 250" width="100%">
 
       <rect x="15" y="5" width="310" height="39" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".09"></rect>
       <text x="170" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Container Writable Layer</text>
@@ -338,10 +330,8 @@ Dockerfile 是构建说明，Image 是构建后的应用镜像，Container 是�
       <text x="170" y="208" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">基础用户态文件系统</text>
       <text x="170" y="223" text-anchor="middle" font-size="10" fill="currentColor">Debian slim</text>
 
-  </svg>
+  </svg><div class="d-caption">图5：镜像只读层与容器可写层的概念示意。</div></div>
 ```
-
-图5：镜像只读层与容器可写层的概念示意。
 
 分层设计有几个重要优势：不同镜像可以共享相同的基础层；构建时可以复用未变化的层；更新应用时不一定需要重新构建所有依赖。
 
@@ -411,8 +401,8 @@ RUN 在构建镜像时执行，而 CMD 是容器启动时的默认命令。
 
 我们开发一个企业报告生成助手：用户提交报告生成任务，API 将任务保存到数据库，Worker 异步执行任务，用户可以查询任务状态与生成结果。
 
-```svg
-<svg viewBox="0 0 340 320" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 320" width="100%">
     <rect x="105" y="5" width="130" height="35" rx="6" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">企业用户 / 客户端</text>
     <path d="M170 40 V68" stroke="#64748b"></path>
@@ -437,10 +427,8 @@ RUN 在构建镜像时执行，而 CMD 是容器启动时的默认命令。
     <path d="M251 165 V270" stroke="#7c3aed" stroke-dasharray="4 3"></path>
     <rect x="180" y="270" width="143" height="30" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".07"></rect>
     <text x="251" y="289" font-size="11" text-anchor="middle" fill="currentColor">Mock Model Adapter</text>
-  </svg>
+  </svg><div class="d-caption">图6：今日实践的单机部署架构。API 与 Worker 使用同一个镜像，但运行不同进程。</div></div>
 ```
-
-图6：今日实践的单机部署架构。API 与 Worker 使用同一个镜像，但运行不同进程。
 
 Agent 负责生成报告内容，不负责管理宿主机、修改 Docker 配置、获取其他容器的密钥或者绕过审批。
 
@@ -470,8 +458,8 @@ Docker Compose 可以使用一个 YAML 文件描述多个服务、网络、数�
 
 ### 7.2 容器之间如何通信？
 
-```svg
-<svg viewBox="0 0 340 205" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 205" width="100%">
     <rect x="100" y="5" width="140" height="35" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">宿主机 localhost</text>
     <path d="M170 40 V68" stroke="#64748b"></path>
@@ -493,10 +481,8 @@ Docker Compose 可以使用一个 YAML 文件描述多个服务、网络、数�
 
     <path d="M60 150 V170 H280 V150 M170 150 V170" stroke="#64748b" fill="none"></path>
     <text x="170" y="188" font-size="10" text-anchor="middle" fill="currentColor">通过服务名称进行内部通信</text>
-  </svg>
+  </svg><div class="d-caption">图7：未来接入 PostgreSQL 时的 Compose 网络示意。</div></div>
 ```
-
-图7：未来接入 PostgreSQL 时的 Compose 网络示意。
 
 在 API 容器中，`localhost` 通常指向 API 容器自身，而不是宿主机或者数据库容器。
 
@@ -512,21 +498,10 @@ Docker Compose 可以使用一个 YAML 文件描述多个服务、网络、数�
 
 - 使用独立 Named Volume
 
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
-        <span class="d-icon" style="color:var(--d-t2);">📦</span>
-        ****
-        <div class="d-caption">Agent API</div>
-      </div>
-    </div><div class="d-grid-item">
-      <div class="d-box d-border d-center" style="border-radius:8px;text-align:center;padding:calc(var(--d-unit) * 3);">
-        <span class="d-icon">🗄️</span>
-        <div class="d-title" style="font-size:1.28em"> 条</div>
-        <div class="d-caption"></div>
-      </div>
-    </div></div>
-```
+****
+Agent API
+
+条
 
 删除容器并重新创建
 
@@ -981,8 +956,8 @@ Worker 处理完成后，预期得到：
 
 ### 9.5 理解整个运行过程
 
-```svg
-<svg viewBox="0 0 340 290" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 290" width="100%">
 
       <rect x="3" y="5" width="78" height="28" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
       <text x="42" y="23" font-size="11" text-anchor="middle" fill="currentColor">Client</text>
@@ -1023,10 +998,8 @@ Worker 处理完成后，预期得到：
 
     <rect x="255" y="165" width="83" height="24" rx="4" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
     <text x="296" y="181" font-size="10" text-anchor="middle" fill="currentColor">Mock Model</text>
-  </svg>
+  </svg><div class="d-caption">图8：Agent 任务从提交到完成的时序图。</div></div>
 ```
-
-图8：Agent 任务从提交到完成的时序图。
 
 ### 9.6 验证数据持久化
 

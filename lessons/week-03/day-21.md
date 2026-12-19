@@ -106,8 +106,8 @@ license: CC-BY-NC-SA-4.0
 
 例如，获取工单之后，统计投诉类型和识别高风险工单可以分别执行。生成最终报告则必须等待这两个任务完成。
 
-```svg
-<svg viewBox="0 0 340 280" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 280" width="100%">
 
       <rect x="100" y="5" width="140" height="36" rx="7" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
       <text x="170" y="28" font-size="12" text-anchor="middle" fill="currentColor">获取工单数据</text>
@@ -127,10 +127,8 @@ license: CC-BY-NC-SA-4.0
     <path d="M170 41 V62 H82 V90 M170 62 H257 V90 M82 126 V149 H170 V175 M257 126 V149 H170 M170 211 V240" stroke="currentColor" opacity=".65" stroke-width="1.5" fill="none"></path>
     <text x="170" y="80" font-size="10" text-anchor="middle" fill="currentColor">可并行</text>
     <text x="170" y="165" font-size="10" text-anchor="middle" fill="currentColor">等待依赖完成</text>
-  </svg>
+  </svg><div class="d-caption">工单分析任务依赖图（DAG）</div></div>
 ```
-
-工单分析任务依赖图（DAG）
 
 这种结构可以用有向无环图（Directed Acyclic Graph，DAG）表示。
 
@@ -304,9 +302,21 @@ Agent 需要自动完成统计与风险识别。
 
 点击下面的执行按钮，观察任务之间的依赖关系以及状态变化。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">Agent 执行模拟器</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4</div></div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">▶️</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>获取工单数据</strong></p><div class="d-caption">fetch_tickets · 依赖：无</div><div class="d-caption">就绪</div></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>统计投诉类型</strong></p><div class="d-caption">count_categories · 依赖：t1</div><div class="d-caption">等待前置任务</div></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>识别高风险工单</strong></p><div class="d-caption">find_high_risk · 依赖：t1</div><div class="d-caption">等待前置任务</div></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-align:center;"><span class="d-icon" style="font-size:1.25em;color:var(--d-t2);">🔒</span></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>生成分析报告</strong></p><div class="d-caption">build_report · 依赖：t2, t3</div><div class="d-caption">等待前置任务</div></div></div><hr class="d-divider"/><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>模拟首次查询失败</span></label><div class="d-row" style=""><div class="d-caption">累计执行尝试</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0 次</strong></p></div><div class="d-row" style=""><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b2">重置</button><button class="d-btn d-btn-block" type="button"  data-bsid="b3">执行下一步</button></div><div class="d-caption">这是前端教学模拟，不会调用真实模型、数据库或业务系统。</div></div>
-```
+Agent 执行模拟器
+
+/4
+
+---
+
+- 模拟首次查询失败
+
+累计执行尝试
+
+**次**
+
+重置
+
+这是前端教学模拟，不会调用真实模型、数据库或业务系统。
 
 注意观察：如果获取工单失败，后续统计和风险识别任务都不能提前执行。
 
@@ -334,31 +344,7 @@ touch test_agent.py
 项目结构如下：
 
 ```widget
-<div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>day21-task-agent/</strong></p></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;"></span><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>day21-task-agent/</strong></p></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;">tools.py</span><div class="d-caption">工具注册与业务逻辑</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;">planner.py</span><div class="d-caption">任务规划与合法性校验</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;">executor.py</span><div class="d-caption">任务调度、重试与状态保存</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;">main.py</span><div class="d-caption">CLI 入口</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;">test_agent.py</span><div class="d-caption">自动化测试</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">🗄️</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;font-weight:600;">agent.db</span><div class="d-caption">运行后自动生成</div></div></div></div>
 ```
 
 ### 8.2 实现业务工具

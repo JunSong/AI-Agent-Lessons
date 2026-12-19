@@ -178,8 +178,8 @@ PII 的全称是 Personally Identifiable Information，通常译为个人身份�
 
 ### 3.2 Agent 的八个潜在泄露位置
 
-```svg
-<svg viewBox="0 0 350 420" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);"><svg viewBox="0 0 350 420" width="100%">
     <defs>
       <marker id="arr59" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
     </defs>
@@ -229,10 +229,8 @@ PII 的全称是 Personally Identifiable Information，通常译为个人身份�
       <path d="M250 223 H349 V339 H347"></path>
       <path d="M150 310 V325"></path>
     </g>
-  </svg>
+  </svg><div class="d-caption">敏感数据可能在 Agent 的整个生命周期中被复制、传输和持久化。</div></div>
 ```
-
-敏感数据可能在 Agent 的整个生命周期中被复制、传输和持久化。
 
 例如，你开发了一个企业知识库 Agent，并且对最终回答进行了手机号脱敏。
 
@@ -421,8 +419,8 @@ Agent 数据保护实验台
 
 ## 六、企业 Agent 数据保护架构
 
-```svg
-<svg viewBox="0 0 350 600" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 600" width="100%">
     <defs>
       <marker id="flow59" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
     </defs>
@@ -490,10 +488,8 @@ Agent 数据保护实验台
 
       <path d="M258 484 H280" stroke="#d97706" stroke-dasharray="3 3"></path>
 
-  </svg>
+  </svg><div class="d-caption">企业 Agent 数据保护参考架构</div></div>
 ```
-
-企业 Agent 数据保护参考架构
 
 ### 6.1 为什么需要输入和输出两道保护层？
 

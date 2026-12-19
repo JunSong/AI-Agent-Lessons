@@ -77,8 +77,8 @@ license: CC-BY-NC-SA-4.0
 
 Agent 不仅可以生成建议，还可以通过宿主程序调用工具、获取真实数据，并根据数据继续决策。
 
-```svg
-<svg viewBox="0 0 340 390" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 390" width="100%">
     <defs><marker id="b17" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
     <rect x="85" y="4" width="170" height="35" rx="6" fill="#64748b"></rect>
     <text x="170" y="26" text-anchor="middle" fill="white" font-size="12">目标：调查 HTTP 500</text>
@@ -109,10 +109,8 @@ Agent 不仅可以生成建议，还可以通过宿主程序调用工具、获�
     <path d="M170 318 V346" stroke="#94a3b8" marker-end="url(#b17)"></path>
     <rect x="85" y="347" width="170" height="35" rx="6" fill="#0d9488"></rect>
     <text x="170" y="369" text-anchor="middle" font-size="12" fill="white">结束并输出调查报告</text>
-  </svg>
+  </svg><div class="d-caption">典型 Agent 控制循环的简化示意。终止条件实际上应在多个执行阶段进行检查。</div></div>
 ```
-
-典型 Agent 控制循环的简化示意。终止条件实际上应在多个执行阶段进行检查。
 
 Agent 与普通 LLM 应用最大的区别之一，就是它建立了一个持续的反馈闭环。
 
@@ -120,8 +118,8 @@ Agent 与普通 LLM 应用最大的区别之一，就是它建立了一个持续
 
 ## 三、深入理解 Agent Loop 的五个环节
 
-```svg
-<svg viewBox="0 0 340 270" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 270" width="100%">
     <defs><marker id="c17" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
 
       <rect x="110" y="5" width="115" height="54" rx="8" fill="#2563eb"></rect>
@@ -146,10 +144,8 @@ Agent 与普通 LLM 应用最大的区别之一，就是它建立了一个持续
     <path d="M170 219 V233" stroke="#94a3b8" marker-end="url(#c17)"></path>
     <rect x="105" y="234" width="130" height="32" rx="6" fill="#d97706" fill-opacity=".15" stroke="#d97706"></rect>
     <text x="170" y="254" text-anchor="middle" font-size="12" fill="currentColor">Stop · 终止控制</text>
-  </svg>
+  </svg><div class="d-caption">本课程采用的五环节教学模型，并非所有 Agent 框架都使用相同的术语。</div></div>
 ```
-
-本课程采用的五环节教学模型，并非所有 Agent 框架都使用相同的术语。
 
 ### 3.1 Observe：观察
 
@@ -378,18 +374,27 @@ Agent 可以收集证据、分析问题并生成调查报告，但不能重启�
 
 点击下面的按钮，逐轮观察 Agent 的运行过程。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent Runtime 模拟器</div><div class="d-caption">使用预设决策与模拟数据，不调用真实模型或生产系统。</div><span class="d-label">故障场景</span><div class="d-radiogroup" data-rgid="c1" data-value="db" style=""><label class="d-choice d-radio" data-rval="db"><span class="d-radio-dot"></span><span>数据库连接异常</span></label><label class="d-choice d-radio" data-rval="api"><span class="d-radio-dot"></span><span>接口参数异常</span></label></div><span class="d-label">最大工具调用次数</span><div class="d-seg" data-sid="c2"><button class="d-seg-btn" type="button" data-sid="c2" data-val="1">1次</button><button class="d-seg-btn" type="button" data-sid="c2" data-val="2">2次</button><button class="d-seg-btn sel" type="button" data-sid="c2" data-val="3">3次</button></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-caption">工具调用</div>
-      <div class="d-title" style="font-size:1.28em">0</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">剩余预算</div>
-      <div class="d-title" style="font-size:1.28em">3</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">运行状态</div>
-      <span style="color:default;font-weight:600;">待启动</span>
-    </div></div><div class="d-box" style="background:var(--d-panel2);border-radius:8px;padding:calc(var(--d-unit) * 3);"><span style="font-weight:600;">任务：调查订单系统 HTTP 500</span><div class="d-caption">等待第一次模型决策。</div></div><div class="d-row" style=""><button class="d-btn d-btn-block" type="button"  data-bsid="b3">启动 Agent</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4"><span class="d-icon">🔄</span> 重置</button></div></div>
-```
+Agent Runtime 模拟器
+使用预设决策与模拟数据，不调用真实模型或生产系统。
+故障场景
+
+- 数据库连接异常
+
+- 接口参数异常
+
+最大工具调用次数
+
+---
+
+工具调用
+
+剩余预算
+
+运行状态
+
+任务：调查订单系统 HTTP 500
+
+重置
 
 建议你分别选择两种故障场景，再将最大工具调用次数设置为1次。
 

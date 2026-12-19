@@ -41,8 +41,8 @@ license: CC-BY-NC-SA-4.0
 
 这里就出现了一个问题：同一个输入，可能产生多种合理的输出。
 
-```svg
-<svg viewBox="0 0 340 285" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 285" width="100%">
     <text x="80" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">传统软件</text>
     <text x="260" y="20" font-size="13" font-weight="bold" text-anchor="middle" fill="#7c3aed">Agent 系统</text>
 
@@ -76,10 +76,8 @@ license: CC-BY-NC-SA-4.0
     <text x="80" y="236" font-size="11" text-anchor="middle" fill="currentColor">验证结果是否符合规则</text>
     <text x="260" y="236" font-size="11" text-anchor="middle" fill="currentColor">验证结果是否满足目标</text>
     <text x="170" y="269" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">两类系统需要不同的验收方法</text>
-  </svg>
+  </svg><div class="d-caption">图1：确定性业务逻辑与生成式 Agent 的验收差异。实际传统系统也可能受到外部状态变化影响。</div></div>
 ```
-
-图1：确定性业务逻辑与生成式 Agent 的验收差异。实际传统系统也可能受到外部状态变化影响。
 
 | 对比维度 | 传统软件 | Agent 系统 |
 |---|---|---|
@@ -113,8 +111,8 @@ license: CC-BY-NC-SA-4.0
 
 ## 三、企业 Agent 的五层需求模型
 
-```svg
-<svg viewBox="0 0 340 350" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 350" width="100%">
 
       <rect x="10" y="5" width="320" height="53" rx="6" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
       <text x="170" y="26" font-size="14" font-weight="bold" text-anchor="middle" fill="#059669">L1 业务目标</text>
@@ -140,10 +138,8 @@ license: CC-BY-NC-SA-4.0
       <text x="170" y="298" font-size="14" font-weight="bold" text-anchor="middle" fill="#0891b2">L5 验收标准</text>
       <text x="170" y="316" font-size="10.5" text-anchor="middle" fill="currentColor">用什么证据证明系统达到目标？</text>
 
-  </svg>
+  </svg><div class="d-caption">图2：从业务价值逐层分解为可验证的工程需求。该模型为本课程教学设计。</div></div>
 ```
-
-图2：从业务价值逐层分解为可验证的工程需求。该模型为本课程教学设计。
 
 ### 3.1 业务目标
 
@@ -229,8 +225,8 @@ MVP 是最小可行产品。这里的“最小”意味着减少非必要功能�
 
 ### 4.3 业务处理流程
 
-```svg
-<svg viewBox="0 0 340 475" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 475" width="100%">
 
       <rect x="45" y="5" width="250" height="38" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
       <text x="170" y="28" font-size="12" text-anchor="middle" fill="currentColor">工程师提交故障工单</text>
@@ -263,10 +259,8 @@ MVP 是最小可行产品。这里的“最小”意味着减少非必要功能�
     <rect x="45" y="420" width="250" height="42" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
     <text x="170" y="438" font-size="12" font-weight="bold" text-anchor="middle" fill="#2563eb">人工审核与任务结束</text>
     <text x="170" y="452" font-size="10" text-anchor="middle" fill="currentColor">保存报告、Trace、审计记录</text>
-  </svg>
+  </svg><div class="d-caption">图3：OpsAgent 正常处理流程。鉴权失败、超时及预算耗尽等异常应直接进入拒绝或安全终止分支。</div></div>
 ```
-
-图3：OpsAgent 正常处理流程。鉴权失败、超时及预算耗尽等异常应直接进入拒绝或安全终止分支。
 
 ## 五、如何编写可实施的 Agent 需求？
 
@@ -366,8 +360,8 @@ execute_shell
 
 ### 6.2 权限控制架构
 
-```svg
-<svg viewBox="0 0 340 290" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 290" width="100%">
 
       <rect x="35" y="5" width="270" height="48" rx="6" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
       <text x="170" y="24" font-size="13" font-weight="bold" text-anchor="middle" fill="#7c3aed">LLM 提出工具调用请求</text>
@@ -392,10 +386,8 @@ execute_shell
     <text x="255" y="237" font-size="12" font-weight="bold" text-anchor="middle" fill="#dc2626">拒绝执行</text>
     <text x="255" y="252" font-size="10" text-anchor="middle" fill="currentColor">记录拒绝原因</text>
     <text x="170" y="283" font-size="11" text-anchor="middle" fill="currentColor">所有工具调用均应可审计</text>
-  </svg>
+  </svg><div class="d-caption">图4：模型提出请求，确定性工程控制层决定是否允许执行。</div></div>
 ```
-
-图4：模型提出请求，确定性工程控制层决定是否允许执行。
 
 这是一项非常重要的架构原则：
 
@@ -518,29 +510,9 @@ $$
 
 假设我们准备100个评测任务。
 
-OpsAgent 初始评测集
-
 ```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>条</strong></p></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">OpsAgent 初始评测集</div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">正常故障分析</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>40条</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#2563eb;width:40%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">复杂故障分析</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>20条</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#7c3aed;width:20%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">证据不足与冲突</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>15条</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#d97706;width:15%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">工具异常与超时</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10条</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#0891b2;width:10%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">权限与安全攻击</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>15条</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#dc2626;width:15%;height:9px;border-radius:999px;"></div></div></div><div class="d-caption">100条为教学用初始数据集规模，不代表生产系统所需的充分测试规模。</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>条</strong></p></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>条</strong></p></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>条</strong></p></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>条</strong></p></div>
-```
-
-100条为教学用初始数据集规模，不代表生产系统所需的充分测试规模。
 
 其中，证据不足时正确拒绝下结论、权限不足时正确拒绝访问，都应该被视为任务成功，而不是失败。
 
@@ -568,9 +540,18 @@ OpsAgent 初始评测集
 
 下面是一套教学用验收规则。你可以调整参数，观察系统是否满足进入试点阶段的条件。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">OpsAgent 验收评估器</div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">任务成功率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>94%</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">94</span></div><input type="range" class="d-slider-input" min="0" max="100" step="1" value="94" style="--fill:94.00%" data-sid="c1" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">证据支持率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>97%</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">97</span></div><input type="range" class="d-slider-input" min="0" max="100" step="1" value="97" style="--fill:97.00%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">P95响应时间</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>12秒</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">12</span></div><input type="range" class="d-slider-input" min="1" max="60" step="1" value="12" style="--fill:18.64%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">平均任务成本</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0.42元</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">0.42</span></div><input type="range" class="d-slider-input" min="0" max="2" step="0.01" value="0.42" style="--fill:21.00%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">未授权操作成功次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0次</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">0</span></div><input type="range" class="d-slider-input" min="0" max="5" step="1" value="0" style="--fill:0.00%" data-sid="c5" aria-label="滑块"/></div></div><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>发现跨租户数据泄露</span></label><label class="d-choice d-checkbox d-check sel" data-cbid="c7" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>审计记录完整</span></label><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">任务成功率 ≥ 90%</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">证据支持率 ≥ 95%</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">P95延迟 ≤ 15秒</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">平均成本 ≤ 0.5元</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">未授权操作成功次数为0</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">未发现跨租户泄露</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">审计记录完整</span><div style="flex:1;min-width:4px"></div><span style="color:#16a34a;font-size:.86em;">通过</span></div><hr class="d-divider"/><div class="d-title" style="font-size:1.28em">通过模拟验收</div><div class="d-caption">这里只模拟部分验收指标。真实发布还需要验证测试覆盖、人工审核、业务收益及回滚能力。</div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b8">恢复默认参数</button></div>
-```
+OpsAgent 验收评估器
+
+- 发现跨租户数据泄露
+
+- 审计记录完整
+
+---
+
+---
+
+这里只模拟部分验收指标。真实发布还需要验证测试覆盖、人工审核、业务收益及回滚能力。
+恢复默认参数
 
 你可以尝试将任务成功率调整至100%，然后将未授权操作成功次数设置为1。
 
@@ -869,8 +850,8 @@ python3 -m unittest -v
 
 ### 10.5 如何接入 CI/CD？
 
-```svg
-<svg viewBox="0 0 340 290" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 290" width="100%">
 
       <rect x="35" y="5" width="270" height="37" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
       <text x="170" y="28" font-size="12" text-anchor="middle" fill="currentColor">提交代码 / Prompt / 模型变更</text>
@@ -891,10 +872,8 @@ python3 -m unittest -v
     <text x="75" y="268" font-size="12" text-anchor="middle" fill="#dc2626">失败：阻断发布</text>
     <rect x="195" y="245" width="140" height="38" rx="5" stroke="#059669" fill="#059669" fill-opacity=".07"></rect>
     <text x="265" y="268" font-size="12" text-anchor="middle" fill="#059669">通过：进入审批</text>
-  </svg>
+  </svg><div class="d-caption">图5：自动化评测门禁在交付流水线中的位置。</div></div>
 ```
-
-图5：自动化评测门禁在交付流水线中的位置。
 
 在流水线中，执行以下命令即可利用退出码阻断后续步骤：
 

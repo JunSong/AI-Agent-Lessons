@@ -251,10 +251,8 @@ Evaluator 负责判断每个任务是否成功。
 
 但逐个任务比较之后，可能发现：
 
-100个任务的配对评测结果
-
-```svg
-<svg viewBox="0 0 300 155" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">100个任务的配对评测结果</div><svg viewBox="0 0 300 155" width="100%">
 
       <rect x="5" y="5" width="12" height="24" rx="2" fill="#94a3b8"></rect>
 
@@ -456,19 +454,7 @@ Evaluator 负责判断每个任务是否成功。
 
       <rect x="284.3" y="117" width="12" height="24" rx="2" fill="#16a34a"></rect>
 
-  </svg>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:11px;height:11px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:11px;height:11px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:11px;height:11px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"></div><p class="d-p">****</p></div>
+  </svg><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#94a3b8;width:11px;height:11px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">两个版本都成功</p></div><p class="d-p"><strong>80</strong></p></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#dc2626;width:11px;height:11px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">旧版成功、新版失败（退化）</p></div><p class="d-p"><strong>10</strong></p></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#16a34a;width:11px;height:11px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">旧版失败、新版成功（改善）</p></div><p class="d-p"><strong>10</strong></p></div></div>
 ```
 
 虽然总成功率没有变化，但新版破坏了10个原本正常的任务。

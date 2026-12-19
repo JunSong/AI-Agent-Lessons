@@ -43,6 +43,21 @@ function findTagEnd(src, from, tag) {
   }
   return -1;
 }
+// 与 findTagEnd 相同，但自闭合 <tag .../> 不计入层级。
+// DIL 里进度条常写成 <box ... width={`${d.v}%`} .../>，旧配对会把它
+// 当成开标签，depth 永远回不到 0，导致整个外层容器无法被提取。
+function findTagEndStrict(src, from, tag) {
+  let depth = 0;
+  const re = new RegExp('<\\/?' + tag + '(?:\\s[^>]*)?>', 'g');
+  re.lastIndex = from;
+  let m;
+  while ((m = re.exec(src))) {
+    if (m[0].endsWith('/>')) continue;
+    depth += m[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) return m.index + m[0].length;
+  }
+  return -1;
+}
 // 向前吞并紧邻的 {@body ...} 单行状态定义（中间只允许空白）
 function absorbBody(src, s) {
   while (true) {
@@ -100,6 +115,28 @@ function extractWidgets(src) {
       spans.push([x.index, e]);
     }
   }
+  // 2c) 含 {#each} 的复合示意图 <box>。
+  //     循环体内的 <row>/<caption>/进度条都依赖 each 变量，若只把内部 row
+  //     单独抽成 widget，渲染器拿不到循环 scope，**{d.t}** 会变成 "****"、
+  //     <text color={d.c}> 会变成空 <span>，卡片结构与风险条全丢。
+  //     这里用 strict 配对整块提取，让 each 在自带 scope 内完整展开。
+  {
+    const r = /<box(?:\s[^>]*)?>/g;
+    let x;
+    while ((x = r.exec(src))) {
+      if (x[0].endsWith('/>')) continue;
+      const e = findTagEndStrict(src, x.index, 'box');
+      // 源里存在不配对的 </box>（部分课文正文重复），配对会一路吞到很远的
+      // 闭合标签。限制跨度，避免把整段正文误判成一个示意图容器。
+      if (e < 0 || e - x.index > 4000) continue;
+      r.lastIndex = e; // 跳过内嵌 box，只取最外层
+      const blk = src.slice(x.index, e);
+      if (!/\{#each\b/.test(blk)) continue;
+      if (!/<row\b|<caption\b|width=\{`\$\{/.test(blk)) continue;
+      if (/```|^\s*\|.+\|\s*$|^#{1,6}\s/m.test(blk)) continue;
+      spans.push([x.index, e]);
+    }
+  }
   // 3) 只保留最外层：被别的 span 完全包含的丢弃（如 card 内的 row）
   spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
   const outer = [];
@@ -120,7 +157,20 @@ function renderWidget(seg) {
   try {
     const html = DIL.renderLesson(seg).trim();
     // 引用了块外状态/循环变量的容器会渲染出残留表达式，宁可退回原降级路径
-    if (html.length > 50 && !/\$\{|\{\@body|\{\#each|undefined|NaN/.test(html)) return html;
+    // "****" 是 **{d.t}** 这类加粗表达式求值失败后的 Markdown 残片，
+    // 出现即说明该片段引用了块外循环变量，不能当作完整快照落地。
+    if (html.length <= 50 || /\$\{|\{\@body|\{\#each|undefined|NaN|\*\*\*\*/.test(html)) return '';
+    // 完整性兜底：原文里的中文字符串若未在渲染结果中出现，说明该块
+    // 有内容被吞，宁可退回 AST 降级路径，也不要凭空丢正文。
+    if (/\{#each\b/.test(seg)) {
+      const srcText = seg.replace(/\{[#\/@][^}]*\}|`[^`]*`|<[^>]*>/g, ' ')
+                         .replace(/\s+/g, ' ');
+      const outText = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+      for (const s of srcText.match(/[\u4e00-\u9fa5]{6,}/g) || []) {
+        if (!outText.includes(s)) return '';
+      }
+    }
+    return html;
   } catch (e) {}
   return '';
 }

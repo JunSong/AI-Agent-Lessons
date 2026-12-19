@@ -98,8 +98,8 @@ license: CC-BY-NC-SA-4.0
 
 ## 三、企业 Agent 的整体架构
 
-```svg
-<svg viewBox="0 0 350 570" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 570" width="100%">
     <defs>
       <marker id="a56" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
     </defs>
@@ -157,10 +157,8 @@ license: CC-BY-NC-SA-4.0
       <path d="M230 420 H256" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4 3"></path>
 
     <text x="175" y="553" font-size="11" text-anchor="middle" fill="currentColor">模型负责提出操作，可信程序负责授权和执行</text>
-  </svg>
+  </svg><div class="d-caption">目标生产架构。本课代码实现其中的核心控制链路，不包含完整网络服务和监控平台。</div></div>
 ```
-
-目标生产架构。本课代码实现其中的核心控制链路，不包含完整网络服务和监控平台。
 
 ### 3.1 七层架构分别解决什么问题？
 
@@ -386,17 +384,9 @@ $$
 | A | 记录2 | ¥25 |
 | B | 记录3 | ¥900 |
 
-**各租户销售额**
-
 ```widget
-<div class="d-row" style=""><div class="d-box" style="width:50px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="height:26px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">¥</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>各租户销售额</strong></p><div class="d-row" style=""><div class="d-box" style="width:50px;padding:0;margin:0;"><span style="font-size:.86em;">A公司</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:13.88888888888889%;height:26px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">¥125</span></div><div class="d-row" style=""><div class="d-box" style="width:50px;padding:0;margin:0;"><span style="font-size:.86em;">B公司</span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:100%;height:26px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">¥900</span></div><div class="d-caption">A公司的用户不应获得 B 公司的销售数据，也不应获得未经授权的全公司汇总数据。</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><div class="d-box" style="width:50px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="height:26px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">¥</span></div>
-```
-
-A公司的用户不应获得 B 公司的销售数据，也不应获得未经授权的全公司汇总数据。
 
 金额在数据库中使用整数分存储，避免浮点数计算造成的金额精度问题。
 

@@ -57,47 +57,9 @@ Prompt 就是影响这个条件概率分布的输入上下文的一部分。
 
 例如，下面两个问题包含相同的数字，但要求不同。
 
-**Prompt A：请计算 1+1**
-假设的下一个 Token 概率分布
-
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Prompt A：请计算 1+1</strong></p><div class="d-caption">假设的下一个 Token 概率分布</div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;">2</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:90%;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">90%</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;">等</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:6%;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">6%</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;">其</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:3%;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">3%</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;">其余</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:1%;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">1%</div></div></div><hr class="d-divider"/><p class="d-p"><strong>Prompt B：请用英文单词回答 1+1</strong></p><div class="d-caption">假设的下一个 Token 概率分布</div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;">two</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:88%;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">88%</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;">Two</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:8%;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">8%</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;">2</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:3%;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">3%</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;">其余</span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:1%;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">1%</div></div></div><div class="d-caption">概率和候选 Token 均为教学假设，并非真实模型实测数据。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
-```
-
----
-
-**Prompt B：请用英文单词回答 1+1**
-假设的下一个 Token 概率分布
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:40px;padding:0;margin:0;"><span style="font-size:.86em;"></span></div><div class="d-box d-col d-bar" style="background:var(--d-track);height:17px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;height:17px;border-radius:4px;"></div></div><div class="d-box" style="width:35px;padding:0;margin:0;"><div class="d-caption">%</div></div></div>
-```
-
-概率和候选 Token 均为教学假设，并非真实模型实测数据。
 
 我们没有修改模型参数，却改变了模型生成内容的倾向。
 
@@ -175,8 +137,8 @@ if not user.is_admin:
 
 为了让模型更适合完成用户任务，现代对话模型通常会经过额外的后训练。
 
-```svg
-<svg viewBox="0 0 340 365" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 365" width="100%">
 
       <rect x="15" y="5" width="310" height="52" rx="8" fill="#2563eb" fill-opacity=".08" stroke="#2563eb"></rect>
       <text x="170" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">预训练 Pretraining</text>
@@ -206,10 +168,8 @@ if not user.is_admin:
 
       <path d="M170 279 V299 M165 294 L170 299 L175 294" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
 
-  </svg>
+  </svg><div class="d-caption">典型的模型训练路线示意。并非所有模型都采用完全相同的训练流程。</div></div>
 ```
-
-典型的模型训练路线示意。并非所有模型都采用完全相同的训练流程。
 
 ### 3.2 指令微调是怎么回事？
 
@@ -325,8 +285,8 @@ model.generate("请帮我分析这个IT工单")
 
 负责按照模型约定格式组织消息的机制，通常称为 Chat Template，即对话模板。
 
-```svg
-<svg viewBox="0 0 340 360" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 360" width="100%">
 
       <rect x="20" y="5" width="300" height="50" rx="8" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
       <text x="170" y="24" font-size="13" font-weight="bold" text-anchor="middle" fill="#64748b">业务应用</text>
@@ -356,10 +316,8 @@ model.generate("请帮我分析这个IT工单")
 
       <path d="M170 268 V287 M165 282 L170 287 L175 282" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
 
-  </svg>
+  </svg><div class="d-caption">结构化消息到模型输入的典型转换过程。</div></div>
 ```
-
-结构化消息到模型输入的典型转换过程。
 
 ### 5.2 亲自体验 Chat Template
 
@@ -504,23 +462,7 @@ Hugging Face Transformers 的官方文档专门介绍了 `add_generation_prompt`
 这个 Prompt 可以拆分成五个组成部分。
 
 ```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="background:#2563eb;width:5px;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>身份 Role</strong></p><div class="d-caption">我是谁？</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="background:#7c3aed;width:5px;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>任务 Task</strong></p><div class="d-caption">我要完成什么？</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="background:#0d9488;width:5px;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>上下文 Context</strong></p><div class="d-caption">我可以依据哪些信息？</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="background:#d97706;width:5px;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>约束 Constraints</strong></p><div class="d-caption">有哪些边界不能突破？</div></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><div class="d-box d-bar" style="background:#64748b;width:5px;height:42px;border-radius:999px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>输出 Output</strong></p><div class="d-caption">最终应该返回什么？</div></div></div></div>
 ```
 
 这不是唯一正确的 Prompt 写法，也不是每个任务都需要五个部分。它是一个便于开发者分析需求和定位问题的设计方法。
@@ -544,8 +486,8 @@ Hugging Face Transformers 的官方文档专门介绍了 `add_generation_prompt`
 
 企业系统应当采用分层防护。
 
-```svg
-<svg viewBox="0 0 340 370" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 370" width="100%">
 
       <rect x="20" y="5" width="300" height="50" rx="8" fill="#64748b" fill-opacity=".08" stroke="#64748b" stroke-width="1"></rect>
       <text x="170" y="24" font-size="13" font-weight="bold" text-anchor="middle" fill="#64748b">用户请求</text>
@@ -575,10 +517,8 @@ Hugging Face Transformers 的官方文档专门介绍了 `add_generation_prompt`
 
       <path d="M170 274 V295 M165 290 L170 295 L175 290" fill="none" stroke="#94a3b8" stroke-width="1.5"></path>
 
-  </svg>
+  </svg><div class="d-caption">模型可以提出操作建议，但最终执行权由可信业务程序控制。</div></div>
 ```
-
-模型可以提出操作建议，但最终执行权由可信业务程序控制。
 
 未来第八周和第九周，我们会真正实现 RBAC、审批、工具权限隔离和安全测试。
 

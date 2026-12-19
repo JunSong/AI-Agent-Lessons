@@ -14,11 +14,7 @@ license: CC-BY-NC-SA-4.0
 **企业为什么要开发 Agent？什么业务值得使用 Agent？又如何证明开发出来的 Agent 能够为企业创造价值？**
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">课程推送进度</div><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">78 / 84</div></div>
-```
-
-```widget
-<div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:92.86%;height:8px;border-radius:999px;"></div></div><div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box" style=""><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">课程推送进度</div><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">78 / 84</div></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:92.86%;height:8px;border-radius:999px;"></div></div><div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-center" style="text-align:center;">
           <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
             <span class="d-icon">✓</span>
@@ -133,8 +129,8 @@ license: CC-BY-NC-SA-4.0
 
 ### 2.2 从技术驱动转向价值驱动
 
-```svg
-<svg viewBox="0 0 340 310" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 310" width="100%">
     <text x="80" y="18" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">技术驱动</text>
     <text x="260" y="18" font-size="13" font-weight="bold" fill="#059669" text-anchor="middle">价值驱动</text>
 
@@ -176,10 +172,8 @@ license: CC-BY-NC-SA-4.0
 
     <text x="80" y="280" font-size="11" fill="#dc2626" text-anchor="middle">容易出现技术与需求脱节</text>
     <text x="260" y="280" font-size="11" fill="#059669" text-anchor="middle">更容易形成商业闭环</text>
-  </svg>
+  </svg><div class="d-caption">图1：两种企业 AI 项目立项思路。</div></div>
 ```
-
-图1：两种企业 AI 项目立项思路。
 
 NIST 发布的 AI 风险管理框架 AI RMF 1.0 中，MAP 1.4 也强调应明确 AI 系统的业务价值或使用场景，MAP 1.5 则要求明确组织的风险容忍度。企业 AI 项目不应该脱离业务目标和风险约束独立建设。
 
@@ -189,8 +183,8 @@ NIST 发布的 AI 风险管理框架 AI RMF 1.0 中，MAP 1.4 也强调应明确
 
 不是所有自动化需求都需要大模型，更不是所有大模型应用都需要 Agent。
 
-```svg
-<svg viewBox="0 0 340 290" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 290" width="100%">
 
       <rect x="80" y="8" width="180" height="52" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".09"></rect>
       <text x="170" y="29" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">自主 Agent</text>
@@ -209,10 +203,8 @@ NIST 发布的 AI 风险管理框架 AI RMF 1.0 中，MAP 1.4 也强调应明确
       <text x="170" y="239" text-anchor="middle" font-size="10" fill="currentColor">复杂判断、责任承担、例外处理</text>
 
     <text x="170" y="278" text-anchor="middle" font-size="11" fill="currentColor">根据业务需要选择，而不是一味追求自主性</text>
-  </svg>
+  </svg><div class="d-caption">图2：企业自动化技术选型层次示意。</div></div>
 ```
-
-图2：企业自动化技术选型层次示意。
 
 | 业务需求 | 优先考虑的技术 |
 |---|---|
@@ -246,13 +238,26 @@ NIST 发布的 AI 风险管理框架 AI RMF 1.0 中，MAP 1.4 也强调应明确
 
 下面是一套教学用的加权评分模型，并非行业统一标准。你可以调整各项评分，观察不同业务场景是否值得进入 PoC（概念验证）阶段。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">业务场景可行性评估</div><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="客服工单助手">客服工单</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="知识库问答">知识库</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="自动退款">自动退款</button></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">业务频率</span><div class="d-caption">权重 20%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5/5</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">5</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="5" style="--fill:100.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-caption">任务是否高频发生</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">人工成本</span><div class="d-caption">权重 20%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/5</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">4</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="4" style="--fill:75.00%" data-sid="c3" aria-label="滑块"/></div><div class="d-caption">当前处理成本是否较高</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">Agent能力匹配度</span><div class="d-caption">权重 15%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/5</strong></p></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">4</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="4" style="--fill:75.00%" data-sid="c4" aria-label="滑块"/></div><div class="d-caption">是否确实需要动态决策</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">数据可用性</span><div class="d-caption">权重 15%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/5</strong></p></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">4</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="4" style="--fill:75.00%" data-sid="c5" aria-label="滑块"/></div><div class="d-caption">知识库和接口是否完善</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">结果可验证性</span><div class="d-caption">权重 15%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>5/5</strong></p></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">5</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="5" style="--fill:100.00%" data-sid="c6" aria-label="滑块"/></div><div class="d-caption">是否存在明确验收标准</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><span style="font-weight:600;">风险可控性</span><div class="d-caption">权重 15%</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>4/5</strong></p></div><div class="d-slider-wrap" data-slider="c7"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c7">4</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="4" style="--fill:75.00%" data-sid="c7" aria-label="滑块"/></div><div class="d-caption">错误能否被拦截或恢复</div></div><label class="d-choice d-checkbox d-check" data-cbid="c8" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>存在尚未解决的重大安全或合规风险</span></label><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">综合评分</div><div class="d-title" style="font-size:1.55em">87 / 100</div></div><div class="d-box" style="width:110px;padding:0;margin:0;"><svg viewBox="0 0 110 65" width="100%">
+业务场景可行性评估
+
+- 存在尚未解决的重大安全或合规风险
+
+---
+
+综合评分
+/ 100
+
+```svg
+<svg viewBox="0 0 110 65" width="100%">
         <path d="M10 55 A45 45 0 0 1 100 55" stroke="#94a3b8" stroke-opacity=".2" stroke-width="10" fill="none" stroke-linecap="round"></path>
-        <path d="M10 55 A45 45 0 0 1 100 55" pathLength="100" stroke="#059669" stroke-width="10" fill="none" stroke-dasharray="87 100" stroke-linecap="round"></path>
-        <text x="55" y="53" font-size="15" text-anchor="middle" font-weight="bold" fill="currentColor">87</text>
-      </svg></div></div><p class="d-p"><strong>建议进入PoC验证</strong></p><div class="d-caption">评分仅用于辅助决策，不能代替安全审查、实际业务测试和成本测算。</div></div>
+        <path d="M10 55 A45 45 0 0 1 100 55" pathLength="100" stroke="" stroke-width="10" fill="none" stroke-dasharray="" stroke-linecap="round"></path>
+        <text x="55" y="53" font-size="15" text-anchor="middle" font-weight="bold" fill="currentColor"></text>
+      </svg>
 ```
+
+****
+
+评分仅用于辅助决策，不能代替安全审查、实际业务测试和成本测算。
 
 注意，即使综合评分达到95分，只要存在无法接受的重大安全风险，也应该暂缓项目。
 
@@ -356,8 +361,8 @@ $$
 
 TCO（Total Cost of Ownership）指一个系统在整个使用周期内产生的总成本。
 
-```svg
-<svg viewBox="0 0 340 280" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 280" width="100%">
     <rect x="132" y="8" width="76" height="38" rx="5" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
     <text x="170" y="31" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">模型费用</text>
     <path d="M0 63 Q42 55 85 63 T170 63 T255 63 T340 63 V280 H0Z" fill="#0891b2" fill-opacity=".08"></path>
@@ -379,10 +384,8 @@ TCO（Total Cost of Ownership）指一个系统在整个使用周期内产生的
       <text x="170" y="220" font-size="12" text-anchor="middle" fill="currentColor">运维、监控与版本升级</text>
 
     <text x="170" y="265" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">Agent 成本冰山</text>
-  </svg>
+  </svg><div class="d-caption">图3：模型调用费用只是 Agent 总拥有成本的一部分，图形不代表实际成本比例。</div></div>
 ```
-
-图3：模型调用费用只是 Agent 总拥有成本的一部分，图形不代表实际成本比例。
 
 ### 5.1 一次性成本与持续性成本
 
@@ -411,8 +414,8 @@ TCO（Total Cost of Ownership）指一个系统在整个使用周期内产生的
 
 ### 6.2 改造前后业务流程
 
-```svg
-<svg viewBox="0 0 340 340" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 340" width="100%">
     <text x="80" y="17" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">传统人工流程</text>
     <text x="260" y="17" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">Agent辅助流程</text>
 
@@ -464,10 +467,8 @@ TCO（Total Cost of Ownership）指一个系统在整个使用周期内产生的
 
     <text x="80" y="320" font-size="16" font-weight="bold" text-anchor="middle" fill="#64748b">15分钟</text>
     <text x="260" y="320" font-size="16" font-weight="bold" text-anchor="middle" fill="#059669">6分钟</text>
-  </svg>
+  </svg><div class="d-caption">图4：假设性业务改造案例，处理时间需要通过实际试点验证。</div></div>
 ```
-
-图4：假设性业务改造案例，处理时间需要通过实际试点验证。
 
 ### 6.3 Agent 的职责边界
 
@@ -722,8 +723,8 @@ Baseline（基线）是引入 Agent 之前的业务表现。
 
 ### 9.2 从 PoC 到正式上线
 
-```svg
-<svg viewBox="0 0 340 365" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 365" width="100%">
 
       <rect x="35" y="5" width="270" height="45" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
       <text x="170" y="23" font-size="13" font-weight="bold" text-anchor="middle" fill="#64748b">业务调研</text>
@@ -754,10 +755,8 @@ Baseline（基线）是引入 Agent 之前的业务表现。
       <text x="170" y="323" font-size="13" font-weight="bold" text-anchor="middle" fill="#059669">灰度上线</text>
       <text x="170" y="339" font-size="10" text-anchor="middle" fill="currentColor">逐步扩大流量并持续监控</text>
 
-  </svg>
+  </svg><div class="d-caption">图5：企业 Agent 从业务验证到正式上线的推荐路径。</div></div>
 ```
-
-图5：企业 Agent 从业务验证到正式上线的推荐路径。
 
 Shadow Mode 是一种很有价值的验证方式：真实业务仍然由原系统和人工处理，Agent 在旁路生成建议，但不直接影响真实业务。
 
@@ -1080,8 +1079,8 @@ python3 -m unittest -v
 
 它的毕业项目架构可以设计为：
 
-```svg
-<svg viewBox="0 0 340 345" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 345" width="100%">
     <rect x="90" y="5" width="160" height="35" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
     <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">企业IT工单</text>
     <path d="M170 40 V55" stroke="#94a3b8"></path>
@@ -1114,10 +1113,8 @@ python3 -m unittest -v
     <text x="170" y="297" font-size="10" text-anchor="middle" fill="currentColor">不自主修改生产环境</text>
     <rect x="5" y="320" width="330" height="22" rx="4" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="335" font-size="10" text-anchor="middle" fill="currentColor">日志 · 评测 · 计费 · 监控 · 审计</text>
-  </svg>
+  </svg><div class="d-caption">图6：建议的毕业项目架构，尚未正式确定选题。</div></div>
 ```
-
-图6：建议的毕业项目架构，尚未正式确定选题。
 
 ## 十二、今日作业
 

@@ -50,8 +50,8 @@ license: CC-BY-NC-SA-4.0
 
 大模型必须通过外部工具获取这些数据，才能基于真实业务情况回答问题。
 
-```svg
-<svg viewBox="0 0 340 295" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 295" width="100%">
     <text x="80" y="17" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">普通大模型</text>
     <text x="255" y="17" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">企业数据 Agent</text>
 
@@ -87,10 +87,8 @@ license: CC-BY-NC-SA-4.0
 
     <text x="80" y="280" text-anchor="middle" font-size="10" fill="#dc2626">缺少实时业务数据</text>
     <text x="255" y="290" text-anchor="middle" font-size="10" fill="#0d9488">具备业务数据来源</text>
-  </svg>
+  </svg><div class="d-caption">图1：大模型知识与企业实时数据的区别。</div></div>
 ```
-
-图1：大模型知识与企业实时数据的区别。
 
 从软件架构角度来看，大模型不应该成为企业业务数据的事实来源，而应该成为业务数据的理解者、查询意图生成者和结果解释者。
 
@@ -159,8 +157,8 @@ SQL 本质上也是一种具有明确语法规则的文本语言。模型在训�
 
 假设数据库中有以下三张表。
 
-```svg
-<svg viewBox="0 0 350 320" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 320" width="100%">
 
       <rect x="5" y="5" width="155" height="112" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".04"></rect>
       <rect x="5" y="5" width="155" height="27" rx="5" fill="#3b82f6" fill-opacity=".18"></rect>
@@ -207,10 +205,8 @@ SQL 本质上也是一种具有明确语法规则的文本语言。模型在训�
     <text x="180" y="82" font-size="9" fill="currentColor">N</text>
     <text x="275" y="175" font-size="9" fill="currentColor">1</text>
     <text x="275" y="199" font-size="9" fill="currentColor">N</text>
-  </svg>
+  </svg><div class="d-caption">图2：企业订单系统的简化实体关系图。</div></div>
 ```
-
-图2：企业订单系统的简化实体关系图。
 
 如果模型不知道这些表及字段的含义，它就只能猜测数据库结构。
 
@@ -396,18 +392,30 @@ WHERE status = ?
 
 ### 6.3 交互实验：参数化查询能解决越权吗？
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">数据库安全边界模拟器</div><span class="d-label">当前登录用户所属租户</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="A">企业 A</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="B">企业 B</button></div><label class="d-choice d-checkbox d-check sel" data-cbid="c2" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>使用参数化查询</span></label><label class="d-choice d-checkbox d-check sel" data-cbid="c3" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>强制租户隔离</span></label><hr class="d-divider"/><div class="d-caption">生成的查询示意</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">SELECT SUM(amount_cents)
-FROM orders
-WHERE status = ?
-AND tenant_id = ?;</span></div><table class="d-table"><tr><td><p class="d-p">订单</p></td><td><p class="d-p">所属租户</p></td><td><p class="d-p">金额</p></td></tr><tr><td><span style="color:default;">1001</span></td><td><span style="color:default;">企业 A</span></td><td><span style="color:default;">¥120</span></td></tr><tr><td><span style="color:default;">1002</span></td><td><span style="color:default;">企业 A</span></td><td><span style="color:default;">¥80</span></td></tr><tr><td><span style="color:tertiary;">1003</span></td><td><span style="color:tertiary;">企业 B</span></td><td><span style="color:tertiary;">不可见</span></td></tr><tr><td><span style="color:tertiary;">1004</span></td><td><span style="color:tertiary;">企业 B</span></td><td><span style="color:tertiary;">不可见</span></td></tr></table><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-caption">查询返回金额</div>
-      <div class="d-title" style="font-size:1.55em">¥200</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">正确授权范围金额</div>
-      <div class="d-title" style="font-size:1.55em">¥200</div>
-    </div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">已对示例值使用参数绑定</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><span style="font-size:.86em;">已限制租户数据范围</span></div><div class="d-caption">模拟器使用固定教学数据，不连接真实数据库。</div></div>
-```
+数据库安全边界模拟器
+当前登录用户所属租户
+
+- 使用参数化查询
+
+- 强制租户隔离
+
+---
+
+生成的查询示意
+
+订单
+所属租户
+金额
+
+查询返回金额
+¥
+
+正确授权范围金额
+¥
+
+---
+
+模拟器使用固定教学数据，不连接真实数据库。
 
 试着关闭租户隔离，但保留参数化查询。你会发现查询仍然能够返回其他企业的数据。
 
@@ -433,8 +441,8 @@ AND tenant_id = ?;</span></div><table class="d-table"><tr><td><p class="d-p">订
 
 一个真正可靠的企业数据库 Agent，需要建立多层防御。
 
-```svg
-<svg viewBox="0 0 340 340" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 340" width="100%">
 
       <rect x="8" y="5" width="324" height="46" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
       <text x="170" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">身份认证</text>
@@ -460,10 +468,8 @@ AND tenant_id = ?;</span></div><table class="d-table"><tr><td><p class="d-p">订
       <text x="170" y="298" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">资源限制与审计</text>
       <text x="170" y="314" text-anchor="middle" font-size="10" fill="currentColor">超时、结果限制、日志、监控</text>
 
-  </svg>
+  </svg><div class="d-caption">图3：企业数据库访问的纵深防御机制。</div></div>
 ```
-
-图3：企业数据库访问的纵深防御机制。
 
 不要将安全完全寄托在 Prompt 上。即使系统提示词明确告诉模型“不允许查询其他租户的数据”，程序也必须独立执行权限检查。
 
@@ -1044,8 +1050,8 @@ finally:
 
 整体流程如下：
 
-```svg
-<svg viewBox="0 0 350 270" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 270" width="100%">
 
       <rect x="1" y="5" width="68" height="30" rx="4" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
       <text x="35" y="24" font-size="9.5" text-anchor="middle" fill="currentColor">用户</text>
@@ -1088,10 +1094,8 @@ finally:
       <path d="M245 250 H105 l5 -4 m-5 4 l5 4" stroke="#0d9488" fill="none"></path>
       <text x="175" y="244" font-size="9" text-anchor="middle" fill="currentColor">查询结果</text>
 
-  </svg>
+  </svg><div class="d-caption">图4：模型负责生成调用意图，可信运行时负责执行工具并传递身份上下文。</div></div>
 ```
-
-图4：模型负责生成调用意图，可信运行时负责执行工具并传递身份上下文。
 
 提供给模型的工具 Schema 可以设计为：
 
@@ -1137,8 +1141,8 @@ finally:
 
 ## 十三、生产环境应该如何升级？
 
-```svg
-<svg viewBox="0 0 340 320" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 320" width="100%">
 
       <rect x="45" y="5" width="250" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".08"></rect>
       <text x="170" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Agent API Gateway</text>
@@ -1166,10 +1170,8 @@ finally:
     <rect x="175" y="255" width="160" height="55" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
     <text x="255" y="277" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">审计与监控系统</text>
     <text x="255" y="295" text-anchor="middle" font-size="10" fill="currentColor">记录查询与安全事件</text>
-  </svg>
+  </svg><div class="d-caption">图5：生产级企业 Agent 数据访问架构示意。</div></div>
 ```
-
-图5：生产级企业 Agent 数据访问架构示意。
 
 | 能力 | 本节课实现 | 生产环境 |
 |---|---|---|
@@ -1189,39 +1191,11 @@ finally:
 
 ## 十四、课后作业
 
-```widget
-<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">第50课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      <div class="d-box" style="">
-        **必做 A：运行数据库查询工具**
-        <div class="d-caption">验收标准：企业 A 查询金额为200元，企业 B 为450元，两个结果不得混合。</div>
-      </div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      <div class="d-box" style="">
-        **必做 B：执行安全测试**
-        <div class="d-caption">验收标准：七项单元测试全部通过，并保留终端输出。</div>
-      </div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      <div class="d-box" style="">
-        **必做 C：新增业务指标**
-        <div class="d-caption">验收标准：增加 refunded_amount 指标，企业 A 查询结果为5000分。</div>
-      </div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      <div class="d-box" style="">
-        **必做 D：验证只读限制**
-        <div class="d-caption">验收标准：尝试使用只读连接更新数据，必须失败，原始订单金额保持不变。</div>
-      </div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      <div class="d-box" style="">
-        **选做 E：扩展审计日志**
-        <div class="d-caption">验收标准：增加请求 ID、执行耗时、失败原因分类，不记录客户敏感信息。</div>
-      </div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      <div class="d-box" style="">
-        **选做 F：封装 FastAPI**
-        <div class="d-caption">验收标准：提供受控查询接口，身份上下文由服务端构建，不允许请求体覆盖租户 ID。</div>
-      </div>
-    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b7">提交作业自查记录</button></div>
-```
+第50课作业验收清单
+
+/6
+
+提交作业自查记录
 
 ## 十五、课后自测
 

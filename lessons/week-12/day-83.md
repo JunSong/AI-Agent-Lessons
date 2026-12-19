@@ -41,8 +41,8 @@ W12 Day6 · AI Agent 从零到企业实战 · 2026年12月16日
 
 这是因为 Agent 的行为不仅取决于业务代码，还取决于多个相互关联的组件。
 
-```svg
-<svg viewBox="0 0 340 310" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 310" width="100%">
 
       <rect x="5" y="5" width="155" height="48" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
       <text x="82.5" y="24" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">业务代码</text>
@@ -75,10 +75,8 @@ W12 Day6 · AI Agent 从零到企业实战 · 2026年12月16日
     <path d="M170 245 V260" stroke="#94a3b8"></path>
     <rect x="45" y="260" width="250" height="40" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
     <text x="170" y="284" font-size="12" text-anchor="middle" fill="currentColor">最终用户体验与系统行为</text>
-  </svg>
+  </svg><div class="d-caption">图1：Agent 的行为由多个版本化组件共同决定。</div></div>
 ```
-
-图1：Agent 的行为由多个版本化组件共同决定。
 
 因此，企业 Agent 的发布单位不应该只是一个 Docker 镜像，而应该是一组可追踪、可复现的组件配置。
 
@@ -86,10 +84,8 @@ W12 Day6 · AI Agent 从零到企业实战 · 2026年12月16日
 
 ## 三、四种常见的发布策略
 
-**3.1 全量发布（Big Bang Deployment）**
-
-```svg
-<svg viewBox="0 0 320 120" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>3.1 全量发布（Big Bang Deployment）</strong></p><svg viewBox="0 0 320 120" width="100%">
       <text x="80" y="15" font-size="11" text-anchor="middle" fill="currentColor">发布前</text>
       <text x="240" y="15" font-size="11" text-anchor="middle" fill="currentColor">发布后</text>
 
@@ -154,14 +150,8 @@ W12 Day6 · AI Agent 从零到企业实战 · 2026年12月16日
         <circle cx="290" cy="95" r="7" fill="#d97706"></circle>
 
       <path d="M143 60 H175 L167 54 M175 60 L167 66" stroke="currentColor" fill="none"></path>
-    </svg>
+    </svg><div class="d-row" style="justify-content:center;gap:calc(var(--d-unit)*4);"><div class="d-caption"><span style="color:#2563eb;">●</span> 旧版本</div><div class="d-caption"><span style="color:#d97706;">●</span> 新版本</div></div><p class="d-p">一次性将全部用户切换到新版本。实现简单，但发生故障时影响范围最大，不适合未经充分验证的高风险 Agent。</p></div>
 ```
-
-```widget
-<div class="d-row" style="justify-content:center;gap:calc(var(--d-unit)*4);"><div class="d-caption"><span style="color:#2563eb;">●</span> 旧版本</div><div class="d-caption"><span style="color:#d97706;">●</span> 新版本</div></div>
-```
-
-一次性将全部用户切换到新版本。实现简单，但发生故障时影响范围最大，不适合未经充分验证的高风险 Agent。
 
 **3.2 金丝雀发布（Canary Deployment）**
 
@@ -659,21 +649,9 @@ $$
 95\%\times1\%+5\%\times20\%=1.95\%
 $$
 
-灰度故障被整体指标掩盖
-
 ```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>%</strong></p></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">灰度故障被整体指标掩盖</div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">旧版本失败率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1%</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:22px;border-radius:4px;"><div class="d-box d-bar" style="background:#2563eb;width:5%;height:22px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">新版本失败率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>20%</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:22px;border-radius:4px;"><div class="d-box d-bar" style="background:#dc2626;width:100%;height:22px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">整体失败率</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1.95%</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:22px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:9.75%;height:22px;border-radius:4px;"></div></div></div><div class="d-caption">模拟数据：新版本已经严重退化，但整体失败率仍然低于2%。</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>%</strong></p></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>%</strong></p></div>
-```
-
-模拟数据：新版本已经严重退化，但整体失败率仍然低于2%。
 
 如果监控系统只统计整体失败率，就可能错过新版本的严重问题。
 
@@ -681,8 +659,8 @@ $$
 
 ## 七、完整的 Agent 发布流程
 
-```svg
-<svg viewBox="0 0 340 475" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 475" width="100%">
 
       <rect x="20" y="5" width="230" height="46" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
       <text x="135" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">构建不可变发布版本</text>
@@ -722,10 +700,8 @@ $$
     <rect x="20" y="405" width="205" height="50" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
     <text x="122" y="425" font-size="12" text-anchor="middle" fill="#059669" font-weight="bold">100% 全量发布</text>
     <text x="122" y="442" font-size="10" text-anchor="middle" fill="currentColor">持续监控与保留回滚能力</text>
-  </svg>
+  </svg><div class="d-caption">图2：企业 Agent 分阶段发布流程。</div></div>
 ```
-
-图2：企业 Agent 分阶段发布流程。
 
 需要特别注意，灰度发布不能代替安全验收。
 
@@ -944,8 +920,8 @@ tenant_id + task_id + operation_id
 
 常见的解决思路是 Expand-Contract 数据库迁移策略。
 
-```svg
-<svg viewBox="0 0 340 270" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 270" width="100%">
 
       <rect x="20" y="5" width="300" height="50" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
       <text x="170" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">阶段1：Expand</text>
@@ -966,10 +942,8 @@ tenant_id + task_id + operation_id
       <text x="170" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">阶段4：Contract</text>
       <text x="170" y="237" text-anchor="middle" font-size="11" fill="#64748b">回滚窗口结束后移除旧结构</text>
 
-  </svg>
+  </svg><div class="d-caption">图3：通过分阶段迁移保持数据库向后兼容。</div></div>
 ```
-
-图3：通过分阶段迁移保持数据库向后兼容。
 
 对于 Agent，向量数据库索引、Embedding 模型、记忆数据结构和工具 Schema 也存在类似的版本兼容问题。
 

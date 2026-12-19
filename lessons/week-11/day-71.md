@@ -154,8 +154,8 @@ Microsoft 的 Clean Architecture 架构指南也强调，应将业务逻辑置�
 
 下面是一套适合作为企业 Agent 系统设计起点的参考架构，并非唯一的行业标准。
 
-```svg
-<svg viewBox="0 0 360 570" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);"><svg viewBox="0 0 360 570" width="100%">
     <defs>
       <marker id="arr71" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#94a3b8"></path></marker>
     </defs>
@@ -239,10 +239,8 @@ Microsoft 的 Clean Architecture 架构指南也强调，应将业务逻辑置�
     <text x="180" y="514" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">06 外部资源与基础设施</text>
     <text x="180" y="533" font-size="10" text-anchor="middle" fill="currentColor">LLM Provider · PostgreSQL · Redis</text>
     <text x="180" y="548" font-size="10" text-anchor="middle" fill="currentColor">向量数据库 · 企业系统 · 消息队列</text>
-  </svg>
+  </svg><div class="d-caption">图1：企业 Agent 系统逻辑架构。箭头表示主要运行时调用方向，而非全部源码依赖关系。</div></div>
 ```
-
-图1：企业 Agent 系统逻辑架构。箭头表示主要运行时调用方向，而非全部源码依赖关系。
 
 ## 四、逐层理解系统职责
 
@@ -277,8 +275,8 @@ API 层需要知道用户是谁，但具体允许用户执行哪些业务操作�
 
 应用服务层需要处理的是任务生命周期，而不是如何生成报告中的每一句话。
 
-```svg
-<svg viewBox="0 0 340 205" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 205" width="100%">
 
       <rect x="10" y="15" width="100" height="38" rx="5" fill="#64748b" fill-opacity=".08" stroke="#94a3b8"></rect>
       <text x="60" y="30" font-size="10" font-weight="bold" text-anchor="middle" fill="currentColor">CREATED</text>
@@ -311,10 +309,8 @@ API 层需要知道用户是谁，但具体允许用户执行哪些业务操作�
     </g>
     <text x="108" y="75" font-size="9" fill="currentColor">需审批</text>
     <text x="193" y="75" font-size="9" fill="currentColor">恢复</text>
-  </svg>
+  </svg><div class="d-caption">图2：简化的任务生命周期。实际状态转换应由业务规则严格约束。</div></div>
 ```
-
-图2：简化的任务生命周期。实际状态转换应由业务规则严格约束。
 
 应用服务层负责创建任务、检查业务权限、管理会话、协调审批、保存任务状态，并决定任务何时结束。
 
@@ -352,8 +348,8 @@ while not task_finished:
 
 模型网关不是 Agent 的大脑，而是 Agent 访问模型能力的统一入口。
 
-```svg
-<svg viewBox="0 0 340 220" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 220" width="100%">
     <rect x="95" y="5" width="150" height="34" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
     <text x="170" y="26" text-anchor="middle" font-size="12" fill="currentColor">Agent Runtime</text>
     <path d="M170 39 V58" stroke="#94a3b8"></path>
@@ -389,10 +385,8 @@ while not task_finished:
       <rect x="235" y="184" width="100" height="31" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
       <text x="285" y="204" font-size="11" text-anchor="middle" fill="currentColor">其他模型</text>
 
-  </svg>
+  </svg><div class="d-caption">图3：模型网关将模型资源治理与 Agent 业务决策解耦。</div></div>
 ```
-
-图3：模型网关将模型资源治理与 Agent 业务决策解耦。
 
 结合之前 SuperAgent 大模型网关的设计，跨模型 Token 额度管理、Usage 统计、定时任务的 turnId 计费识别等能力，就属于这一类资源治理职责。
 
@@ -621,8 +615,8 @@ Agent 依赖的是模型能力接口，具体实现由系统启动时注入。
 
 > 帮我申请采购20台笔记本电脑，总金额12万元。
 
-```svg
-<svg viewBox="0 0 350 330" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 330" width="100%">
 
       <rect x="2" y="5" width="66" height="28" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".1"></rect>
       <text x="35" y="23" font-size="10" text-anchor="middle" fill="currentColor">员工</text>
@@ -676,10 +670,8 @@ Agent 依赖的是模型能力接口，具体实现由系统启动时注入。
       <rect x="8" y="295" width="125" height="12" fill="none"></rect>
       <text x="70" y="304" text-anchor="middle" font-size="9" fill="currentColor">通知员工</text>
 
-  </svg>
+  </svg><div class="d-caption">图4：采购 Agent 在需要审批时暂停执行的简化时序。</div></div>
 ```
-
-图4：采购 Agent 在需要审批时暂停执行的简化时序。
 
 在这个案例中，Agent 可以理解采购需求、提取数量和金额、生成采购申请草稿、请求审批并跟踪进度。
 

@@ -91,21 +91,9 @@ license: CC-BY-NC-SA-4.0
 例如，一次订单查询操作可以同时产生三种记录。
 
 ```widget
-<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">⌨️</span><p class="d-p"><strong>应用日志</strong></p></div>
-```
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">⌨️</span><p class="d-p"><strong>应用日志</strong></p></div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">INFO OrderService initialized
 
-INFO OrderService initialized
-
-INFO Query completed in 82ms
-
----
-
-```widget
-<div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">🔀</span><p class="d-p"><strong>链路追踪</strong></p></div>
-```
-
-```widget
-<div class="d-box" style=""><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">Agent 请求</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:100%;height:13px;border-radius:4px;"></div></div><div class="d-caption">920ms</div></div><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">↳ LLM 决策</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:70.65217391304348%;height:13px;border-radius:4px;"></div></div><div class="d-caption">650ms</div></div><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">↳ 权限检查</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:2%;height:13px;border-radius:4px;"></div></div><div class="d-caption">12ms</div></div><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">↳ 订单查询</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:8.91304347826087%;height:13px;border-radius:4px;"></div></div><div class="d-caption">82ms</div></div><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">↳ 结果生成</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:17.391304347826086%;height:13px;border-radius:4px;"></div></div><div class="d-caption">160ms</div></div></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">🛡️</span><p class="d-p"><strong>审计日志</strong></p></div><table class="d-table"><tr><td><div class="d-caption">操作人</div></td><td><p class="d-p">user-001</p></td></tr><tr><td><div class="d-caption">所属租户</div></td><td><p class="d-p">tenant-A</p></td></tr><tr><td><div class="d-caption">操作</div></td><td><p class="d-p">order.read</p></td></tr><tr><td><div class="d-caption">目标资源</div></td><td><p class="d-p">order-1001</p></td></tr><tr><td><div class="d-caption">授权结果</div></td><td><p class="d-p">Allowed</p></td></tr><tr><td><div class="d-caption">执行结果</div></td><td><p class="d-p">Success</p></td></tr></table><div class="d-caption">以上为教学模拟数据。</div>
+INFO Query completed in 82ms</span></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">🔀</span><p class="d-p"><strong>链路追踪</strong></p></div><div class="d-box" style=""><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">Agent 请求</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:100%;height:13px;border-radius:4px;"></div></div><div class="d-caption">920ms</div></div><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">↳ LLM 决策</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:70.65217391304348%;height:13px;border-radius:4px;"></div></div><div class="d-caption">650ms</div></div><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">↳ 权限检查</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:2%;height:13px;border-radius:4px;"></div></div><div class="d-caption">12ms</div></div><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">↳ 订单查询</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:8.91304347826087%;height:13px;border-radius:4px;"></div></div><div class="d-caption">82ms</div></div><div class="d-row" style=""><div class="d-box" style="width:100px;padding:0;margin:0;"><span style="font-size:.86em;">↳ 结果生成</span></div><div class="d-box d-col d-bar" style="height:13px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#64748b;width:17.391304347826086%;height:13px;border-radius:4px;"></div></div><div class="d-caption">160ms</div></div></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">🛡️</span><p class="d-p"><strong>审计日志</strong></p></div><table class="d-table"><tr><td><div class="d-caption">操作人</div></td><td><p class="d-p">user-001</p></td></tr><tr><td><div class="d-caption">所属租户</div></td><td><p class="d-p">tenant-A</p></td></tr><tr><td><div class="d-caption">操作</div></td><td><p class="d-p">order.read</p></td></tr><tr><td><div class="d-caption">目标资源</div></td><td><p class="d-p">order-1001</p></td></tr><tr><td><div class="d-caption">授权结果</div></td><td><p class="d-p">Allowed</p></td></tr><tr><td><div class="d-caption">执行结果</div></td><td><p class="d-p">Success</p></td></tr></table><div class="d-caption">以上为教学模拟数据。</div></div>
 ```
 
 三种机制并不是相互替代的关系。一个成熟的企业 Agent 系统通常需要同时具备这三种能力。
@@ -222,8 +210,8 @@ operation_id 始终保持不变
 
 这是 Agent 架构设计中非常重要的问题。
 
-```svg
-<svg viewBox="0 0 340 335" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 335" width="100%">
     <defs>
       <marker id="auditArrow55" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
     </defs>
@@ -267,10 +255,8 @@ operation_id 始终保持不变
       <path d="M185 223 H233"></path>
       <path d="M185 288 H211 V233 H233"></path>
     </g>
-  </svg>
+  </svg><div class="d-caption">审计事件由可信系统组件产生，而不是依赖 LLM 自行描述执行结果。</div></div>
 ```
-
-审计事件由可信系统组件产生，而不是依赖 LLM 自行描述执行结果。
 
 假如模型回答用户：“我已经帮你退款成功了。”
 
@@ -312,8 +298,8 @@ $$
 
 其中，$E_i$表示当前事件的确定性序列化内容，$H_{i-1}$表示上一条事件的哈希值。
 
-```svg
-<svg viewBox="0 0 340 240" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 240" width="100%">
 
       <rect x="22" y="5" width="296" height="64" rx="7" fill="#64748b" fill-opacity=".06" stroke="#94a3b8"></rect>
       <text x="34" y="22" font-size="12" font-weight="600" fill="currentColor">审计事件 1</text>
@@ -336,10 +322,8 @@ $$
       <text x="34" y="204" font-size="10" fill="currentColor">上一条 Hash：b93d7e…</text>
       <text x="34" y="220" font-size="10" fill="#16a34a">当前 Hash：c47a9b…</text>
 
-  </svg>
+  </svg><div class="d-caption">示意哈希值经过缩写，并非实际计算结果。</div></div>
 ```
-
-示意哈希值经过缩写，并非实际计算结果。
 
 如果第二条事件的内容被修改，那么重新计算出的哈希值就会与原先保存的哈希值不一致。
 

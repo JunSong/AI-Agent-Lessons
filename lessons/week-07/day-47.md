@@ -44,8 +44,8 @@ license: CC-BY-NC-SA-4.0
 
 一个 Agent 可以拥有很多工具，也可以完成相当复杂的任务。
 
-```svg
-<svg viewBox="0 0 340 280" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 280" width="100%">
     <rect x="95" y="5" width="150" height="32" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="25" text-anchor="middle" font-size="12" fill="currentColor">用户任务</text>
     <path d="M170 37 V58" stroke="#64748b"></path>
@@ -71,10 +71,8 @@ license: CC-BY-NC-SA-4.0
       <text x="295" y="209" font-size="10" text-anchor="middle" fill="currentColor">文件工具</text>
 
     <text x="170" y="253" font-size="11" text-anchor="middle" fill="currentColor">一个决策主体管理所有工具和任务</text>
-  </svg>
+  </svg><div class="d-caption">图1：拥有多个工具的单 Agent 系统。</div></div>
 ```
-
-图1：拥有多个工具的单 Agent 系统。
 
 随着任务复杂度增加，单 Agent 可能面临以下问题。
 
@@ -96,8 +94,8 @@ license: CC-BY-NC-SA-4.0
 
 多 Agent 的核心思想，是将复杂任务拆分给多个具有相对独立的任务上下文、决策能力和行动边界的执行单元。
 
-```svg
-<svg viewBox="0 0 340 295" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 295" width="100%">
     <rect x="105" y="5" width="130" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="24" font-size="11" text-anchor="middle" fill="currentColor">用户任务</text>
     <path d="M170 35 V52" stroke="#64748b"></path>
@@ -125,10 +123,8 @@ license: CC-BY-NC-SA-4.0
 
     <rect x="95" y="242" width="150" height="35" rx="6" stroke="#16a34a" fill="#16a34a" fill-opacity=".08"></rect>
     <text x="170" y="264" font-size="12" text-anchor="middle" fill="currentColor">汇总任务结果</text>
-  </svg>
+  </svg><div class="d-caption">图2：具有独立职责的多 Agent 协作系统。</div></div>
 ```
-
-图2：具有独立职责的多 Agent 协作系统。
 
 如果你有微服务开发经验，可以将多 Agent 的设计思想类比为服务职责拆分。
 
@@ -775,9 +771,7 @@ python day47.py
 
 ---
 
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
+****
 
 尝试将报告中的工单数量改成99，然后关闭程序级校验。
 

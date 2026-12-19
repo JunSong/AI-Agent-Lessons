@@ -144,8 +144,8 @@ def is_spam(email):
 
 神经网络可以通过多层计算，对输入数据进行逐步变换，从而学习复杂的特征。
 
-```svg
-<svg viewBox="0 0 340 220" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 2);"><svg viewBox="0 0 340 220" width="100%">
 
       <line x1="35" y1="65" x2="125" y2="43" stroke="#94a3b8" stroke-opacity=".45"></line>
 
@@ -245,10 +245,8 @@ def is_spam(email):
     <text x="125" y="204" text-anchor="middle" font-size="12" fill="currentColor">隐藏层 1</text>
     <text x="215" y="204" text-anchor="middle" font-size="12" fill="currentColor">隐藏层 2</text>
     <text x="305" y="204" text-anchor="middle" font-size="12" fill="currentColor">输出层</text>
-  </svg>
+  </svg><div class="d-caption">简化的多层神经网络示意图。真实大语言模型的结构比这个复杂得多。</div></div>
 ```
-
-简化的多层神经网络示意图。真实大语言模型的结构比这个复杂得多。
 
 以图片识别为例，神经网络可能逐步学习边缘、纹理、局部形状和物体相关特征，最终判断图片中的内容。
 
@@ -607,8 +605,8 @@ ai-agent-course/
 
 ## 九、今日知识总结
 
-```svg
-<svg viewBox="0 0 320 325" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 320 325" width="100%">
 
       <rect x="30" y="5" width="260" height="48" rx="8" fill="#64748b" fill-opacity=".10" stroke="#64748b"></rect>
       <text x="160" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#64748b">AI 人工智能</text>
@@ -638,10 +636,8 @@ ai-agent-course/
 
       <path d="M160 248 V264 M155 259 L160 264 L165 259" stroke="#94a3b8" fill="none"></path>
 
-  </svg>
+  </svg><div class="d-caption">从基础 AI 技术到 LLM Agent 应用的学习路径，并非严格的技术包含关系。</div></div>
 ```
-
-从基础 AI 技术到 LLM Agent 应用的学习路径，并非严格的技术包含关系。
 
 今天最重要的是建立以下认知：
 

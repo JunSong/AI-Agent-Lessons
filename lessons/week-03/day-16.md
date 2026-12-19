@@ -43,8 +43,8 @@ Workflow，即工作流，是将一个业务任务拆分为多个步骤，并按
 
 假设我们要开发一个企业报销审批系统。
 
-```svg
-<svg viewBox="0 0 340 345" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 345" width="100%">
     <defs><marker id="w16" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker></defs>
 
       <rect x="85" y="5" width="170" height="34" rx="7" fill="#2563eb"></rect>
@@ -71,10 +71,8 @@ Workflow，即工作流，是将一个业务任务拆分为多个步骤，并按
     <path d="M170 297 V310" stroke="#94a3b8" marker-end="url(#w16)"></path>
     <rect x="85" y="311" width="170" height="30" rx="6" fill="#64748b"></rect>
     <text x="170" y="330" text-anchor="middle" fill="white" font-size="12">结束并记录结果</text>
-  </svg>
+  </svg><div class="d-caption">传统报销工作流：审批通过的主路径示意。实际系统还需处理拒绝、退回及异常分支。</div></div>
 ```
-
-传统报销工作流：审批通过的主路径示意。实际系统还需处理拒绝、退回及异常分支。
 
 这个系统虽然存在条件判断，不同金额也会走不同路径，但所有可能的执行路径，主要由开发人员事先定义。
 
@@ -88,8 +86,8 @@ Workflow，即工作流，是将一个业务任务拆分为多个步骤，并按
 
 例如，我们对报销系统进行 AI 改造，让大模型帮助识别发票内容、判断报销类别和生成审批摘要。
 
-```svg
-<svg viewBox="0 0 340 220" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 220" width="100%">
 
       <rect x="12" y="4" width="215" height="32" rx="6" fill="#64748b"></rect>
       <text x="119" y="24" text-anchor="middle" fill="white" font-size="12">上传发票</text>
@@ -115,10 +113,8 @@ Workflow，即工作流，是将一个业务任务拆分为多个步骤，并按
       <text x="119" y="200" text-anchor="middle" fill="white" font-size="12">进入人工审批</text>
       <text x="239" y="200" fill="currentColor" font-size="11">审批系统</text>
 
-  </svg>
+  </svg><div class="d-caption">AI Workflow：紫色节点使用大模型，但整体执行顺序仍由程序控制。</div></div>
 ```
-
-AI Workflow：紫色节点使用大模型，但整体执行顺序仍由程序控制。
 
 大模型在这里负责处理传统程序不擅长的非结构化信息，而工作流仍然负责组织任务。
 
@@ -230,30 +226,8 @@ while not should_stop(state):
 ### 3.2 四种系统的自主程度
 
 ```widget
-<div class="d-row" style=""><p class="d-p"><strong> · </strong></p></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>L0 · 传统工作流</strong></p></div><div class="d-caption">程序控制流程，不依赖模型。</div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;width:15%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>L1 · AI 工作流</strong></p></div><div class="d-caption">模型处理局部任务，程序控制执行路径。</div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#2563eb;width:40%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>L2 · 受控 Agent</strong></p></div><div class="d-caption">模型动态选择工具，程序严格限制权限和预算。</div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:70%;height:9px;border-radius:999px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><p class="d-p"><strong>L3 · 高自主性 Agent</strong></p></div><div class="d-caption">模型可在更大的任务范围内规划、调整和执行。</div><div class="d-box d-bar" style="background:var(--d-track);height:9px;border-radius:999px;"><div class="d-box d-bar" style="background:#7c3aed;width:95%;height:9px;border-radius:999px;"></div></div></div><div class="d-caption">本课程自定义的教学分级，用于说明自主程度，不是行业标准或量化测评结果。</div></div>
 ```
-
-程序控制流程，不依赖模型。
-
-```widget
-<div class="d-row" style=""><p class="d-p"><strong> · </strong></p></div>
-```
-
-模型处理局部任务，程序控制执行路径。
-
-```widget
-<div class="d-row" style=""><p class="d-p"><strong> · </strong></p></div>
-```
-
-模型动态选择工具，程序严格限制权限和预算。
-
-```widget
-<div class="d-row" style=""><p class="d-p"><strong> · </strong></p></div>
-```
-
-模型可在更大的任务范围内规划、调整和执行。
-
-本课程自定义的教学分级，用于说明自主程度，不是行业标准或量化测评结果。
 
 需要特别注意：自主程度越高，不代表系统越先进，也不代表商业价值越大。
 
@@ -348,8 +322,8 @@ Workflow 与 Agent 执行路径对比实验
 
 **Workflow 管控业务流程，Agent 处理不确定性，确定性程序执行权限和业务规则。**
 
-```svg
-<svg viewBox="0 0 340 395" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 395" width="100%">
     <rect x="4" y="4" width="332" height="387" rx="12" fill="#2563eb" fill-opacity=".025" stroke="#2563eb" stroke-dasharray="5 4"></rect>
     <text x="17" y="24" fill="#2563eb" font-size="12" font-weight="bold">企业业务 Workflow</text>
     <rect x="85" y="35" width="170" height="30" rx="5" fill="#64748b"></rect>
@@ -382,10 +356,8 @@ Workflow 与 Agent 执行路径对比实验
     <path d="M170 333 V346" stroke="#94a3b8"></path>
     <rect x="85" y="346" width="170" height="30" rx="5" fill="#0d9488"></rect>
     <text x="170" y="365" text-anchor="middle" fill="white" font-size="12">业务系统执行退款</text>
-  </svg>
+  </svg><div class="d-caption">混合架构的审批通过路径。拒绝、证据不足、权限失败等情况应进入相应的终止或人工处理分支。</div></div>
 ```
-
-混合架构的审批通过路径。拒绝、证据不足、权限失败等情况应进入相应的终止或人工处理分支。
 
 在这个架构中，Agent 可以决定调查哪些信息，但不能决定是否绕过审批。
 

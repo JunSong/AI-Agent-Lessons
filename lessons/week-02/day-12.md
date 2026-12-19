@@ -58,8 +58,8 @@ license: CC-BY-NC-SA-4.0
 
 如果采用流式响应，用户可能在约 800ms 后就开始看到生成内容。
 
-```svg
-<svg viewBox="0 0 350 252" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 252" width="100%">
     <text x="12" y="19" font-size="13" font-weight="bold" fill="currentColor">普通响应（Non-streaming）</text>
     <rect x="12" y="35" width="326" height="37" rx="5" fill="#94a3b8" fill-opacity=".15" stroke="#94a3b8"></rect>
     <text x="175" y="58" text-anchor="middle" font-size="12" fill="currentColor">等待模型生成完整回答</text>
@@ -114,10 +114,8 @@ license: CC-BY-NC-SA-4.0
     <circle cx="25" cy="203" r="5" fill="#0d9488"></circle>
     <text x="25" y="220" font-size="10" fill="#0d9488">0.8s：开始显示</text>
     <text x="338" y="239" font-size="10" text-anchor="end" fill="currentColor">20.8s：生成结束</text>
-  </svg>
+  </svg><div class="d-caption">流式响应主要缩短用户感知到的等待时间，不代表模型本身的生成速度一定变快。</div></div>
 ```
-
-流式响应主要缩短用户感知到的等待时间，不代表模型本身的生成速度一定变快。
 
 ### 2.2 三个重要的性能指标
 
@@ -299,8 +297,8 @@ id":"IT-
 
 大模型应用不仅依赖自身代码，还依赖模型服务、网络、工具服务、数据库等多个组件。
 
-```svg
-<svg viewBox="0 0 340 305" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 305" width="100%">
 
       <rect x="8" y="5" width="140" height="42" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
       <text x="78" y="31" text-anchor="middle" font-size="12" fill="currentColor">客户端</text>
@@ -336,10 +334,8 @@ id":"IT-
       <rect x="165" y="241" width="168" height="42" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".05"></rect>
       <text x="249" y="266" text-anchor="middle" font-size="10" fill="currentColor">数据库故障、权限不足、执行失败</text>
 
-  </svg>
+  </svg><div class="d-caption">一次 Agent 请求可能经过多个独立的故障域。</div></div>
 ```
-
-一次 Agent 请求可能经过多个独立的故障域。
 
 ### 5.1 常见 HTTP 错误分类
 

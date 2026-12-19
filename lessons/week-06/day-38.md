@@ -92,30 +92,8 @@ Agent 开始工作。
 
 在常见的 Agent 架构中，模型接收到的是应用程序构建的一组输入信息，而不是整个数据库。
 
-Agent 的模型输入构成
-
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;">%</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;">%</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;">%</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;">%</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="width:5px;padding:0;margin:0;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><span style="font-size:.86em;">%</span></div>
-```
-
-```widget
-<div class="d-box d-bar" style="height:22px;border-radius:6px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#8b5cf6;width:12%;"></div><div class="d-box" style="background:#2563eb;width:10%;"></div><div class="d-box" style="background:#16a34a;width:13%;"></div><div class="d-box" style="background:#d97706;width:25%;"></div><div class="d-box" style="background:#0891b2;width:40%;"></div></div><div class="d-caption">比例为教学示例。在复杂工具型 Agent 中，工具返回结果往往是上下文膨胀的重要来源。</div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Tokenizer → Transformer → 输出 Token</strong></p></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Agent 的模型输入构成</div><div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="background:#8b5cf6;width:5px;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>系统指令</strong></p><div class="d-caption">角色、规则、安全边界</div></div><span style="font-size:.86em;">12%</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="background:#2563eb;width:5px;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>用户任务</strong></p><div class="d-caption">当前目标与明确要求</div></div><span style="font-size:.86em;">10%</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="background:#16a34a;width:5px;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>长期记忆</strong></p><div class="d-caption">相关偏好与历史经验</div></div><span style="font-size:.86em;">13%</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="background:#d97706;width:5px;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>历史对话</strong></p><div class="d-caption">此前的讨论与模型输出</div></div><span style="font-size:.86em;">25%</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-bar" style="background:#0891b2;width:5px;height:38px;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>工具调用结果</strong></p><div class="d-caption">源码、日志、搜索结果、数据库记录</div></div><span style="font-size:.86em;">40%</span></div><div class="d-box d-bar" style="height:22px;border-radius:6px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#8b5cf6;width:12%;"></div><div class="d-box" style="background:#2563eb;width:10%;"></div><div class="d-box" style="background:#16a34a;width:13%;"></div><div class="d-box" style="background:#d97706;width:25%;"></div><div class="d-box" style="background:#0891b2;width:40%;"></div></div><div class="d-caption">比例为教学示例。在复杂工具型 Agent 中，工具返回结果往往是上下文膨胀的重要来源。</div><div class="d-row" style="justify-content:center;"><span class="d-icon" style="color:var(--d-t2);">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>Tokenizer → Transformer → 输出 Token</strong></p></div></div>
 ```
 
 模型通常无法直接访问未被提供给它的历史信息。应用层选择什么信息进入上下文，会直接影响模型的后续行为。
@@ -835,21 +813,37 @@ $$
 
 ### 4.1 交互实验：设计你的上下文预算
 
-```widget
-<div class="d-box d-card" style=""><span class="d-label">假设的模型上下文窗口</span><div class="d-radiogroup" data-rgid="c1" data-value="128000" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;"><label class="d-choice d-radio" data-rval="32000"><span class="d-radio-dot"></span><span>32K</span></label><label class="d-choice d-radio" data-rval="128000"><span class="d-radio-dot"></span><span>128K</span></label><label class="d-choice d-radio" data-rval="256000"><span class="d-radio-dot"></span><span>256K</span></label></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">输出预留</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">8,192</span></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">8192</span></div><input type="range" class="d-slider-input" min="1024" max="16384" step="1024" value="8192" style="--fill:46.67%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">安全余量</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">4,096</span></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">4096</span></div><input type="range" class="d-slider-input" min="0" max="8192" step="1024" value="4096" style="--fill:50.00%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">固定指令与任务状态</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">6,000</span></div><div class="d-slider-wrap" data-slider="c4"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c4">6000</span></div><input type="range" class="d-slider-input" min="1000" max="20000" step="1000" value="6000" style="--fill:26.32%" data-sid="c4" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">历史消息与工具结果</span><div style="flex:1;min-width:4px"></div><span style="font-variant-numeric:tabular-nums;">110,000</span></div><div class="d-slider-wrap" data-slider="c5"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c5">110000</span></div><input type="range" class="d-slider-input" min="0" max="240000" step="1000" value="110000" style="--fill:45.83%" data-sid="c5" aria-label="滑块"/></div></div><div class="d-row" style=""><span class="d-label">提前压缩阈值</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>85%</strong></p></div><div class="d-slider-wrap" data-slider="c6"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c6">85</span></div><input type="range" class="d-slider-input" min="50" max="100" step="5" value="85" style="--fill:70.00%" data-sid="c6" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
-      <div class="d-caption">可用输入预算</div>
-      <div class="d-title" style="font-size:1.28em">115,712</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">当前输入消耗</div>
-      <div class="d-title" style="font-size:1.28em">116,000</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">压缩触发点</div>
-      <div class="d-title" style="font-size:1.14em">98,355</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">至少需要释放</div>
-      <div class="d-title" style="font-size:1.14em">288</div>
-    </div></div><div class="d-box d-bar" style="background:var(--d-track);height:22px;border-radius:6px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#8b5cf6;width:4.6875%;"></div><div class="d-box" style="background:#3b82f6;width:85.7125%;"></div><div class="d-box" style="background:#94a3b8;width:0%;"></div><div class="d-box" style="background:#16a34a;width:6.4%;"></div><div class="d-box" style="background:#d97706;width:3.2%;"></div></div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*3);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#8b5cf6;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">固定信息</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#3b82f6;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">历史</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#94a3b8;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">可用</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#16a34a;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">输出</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#d97706;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">余量</div></div></div><span style="color:#dc2626;font-weight:600;"><span class="d-icon">⚠️</span> 已超出输入预算，必须压缩或拒绝本次模型调用。</span><span style="color:#d97706;font-weight:600;">已达到提前压缩阈值，建议启动压缩流程。</span></div>
-```
+假设的模型上下文窗口
+
+- 32K
+
+- 128K
+
+- 256K
+
+提前压缩阈值**%**
+
+---
+
+可用输入预算
+
+当前输入消耗
+
+压缩触发点
+
+至少需要释放
+
+固定信息
+
+历史
+
+可用
+
+输出
+
+余量
+
+当前输入处于预算范围内。
 
 实际工程中，通常不应该等到上下文彻底耗尽才开始压缩，因为压缩操作本身也可能需要调用模型，并消耗额外 Token。
 
@@ -874,7 +868,7 @@ $$
 使用模型将较早的历史消息转换为简短摘要，然后保留近期完整消息。
 
 ```widget
-<div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>原始历史 · 20,000 Token</strong></p><div class="d-caption">讨论过程、代码分析、失败尝试、工具结果、用户反馈</div><div class="d-box d-bar" style="background:#94a3b866;width:90%;height:6px;border-radius:999px;"></div><div class="d-box d-bar" style="background:#94a3b866;width:75%;height:6px;border-radius:999px;"></div><div class="d-box d-bar" style="background:#94a3b866;width:95%;height:6px;border-radius:999px;"></div><div class="d-box d-bar" style="background:#94a3b866;width:60%;height:6px;border-radius:999px;"></div><div class="d-box d-bar" style="background:#94a3b866;width:80%;height:6px;border-radius:999px;"></div><div class="d-box d-bar" style="background:#94a3b866;width:70%;height:6px;border-radius:999px;"></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>历史摘要 · 1,500 Token</strong></p><span style="font-size:.86em;">已完成退款接口设计；数据库迁移尚未执行；测试失败原因是订单状态校验；下一步修复状态转换逻辑。</span></div><div class="d-row" style=""><div class="d-caption">示例压缩率</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>92.5%</strong></p></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>原始历史 · 20,000 Token</strong></p><div class="d-caption">讨论过程、代码分析、失败尝试、工具结果、用户反馈</div><div class="d-box d-bar" style="background:#94a3b866;width:90%;height:6px;border-radius:999px;"></div><div class="d-box d-bar" style="background:#94a3b866;width:75%;height:6px;border-radius:999px;"></div><div class="d-box d-bar" style="background:#94a3b866;width:95%;height:6px;border-radius:999px;"></div><div class="d-box d-bar" style="background:#94a3b866;width:60%;height:6px;border-radius:999px;"></div><div class="d-box d-bar" style="background:#94a3b866;width:80%;height:6px;border-radius:999px;"></div><div class="d-box d-bar" style="background:#94a3b866;width:70%;height:6px;border-radius:999px;"></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>历史摘要 · 1,500 Token</strong></p><span style="font-size:.86em;">已完成退款接口设计；数据库迁移尚未执行；测试失败原因是订单状态校验；下一步修复状态转换逻辑。</span></div><div class="d-row" style=""><div class="d-caption">示例压缩率</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>92.5%</strong></p></div></div>
 ```
 
 摘要压缩适合自然语言讨论和长任务历史，但属于有损压缩。
@@ -968,8 +962,8 @@ Agent 调用工具后，可能获得大量信息。
 
 如果我们将上下文管理作为一个独立模块设计，它应该包含哪些组件？
 
-```svg
-<svg viewBox="0 0 350 500" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 500" width="100%">
     <rect x="65" y="8" width="220" height="40" rx="7" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
     <text x="175" y="33" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Agent Runtime</text>
     <path d="M175 48 V70" stroke="#94a3b8" stroke-width="1.5"></path>
@@ -1009,10 +1003,8 @@ Agent 调用工具后，可能获得大量信息。
     <rect x="65" y="439" width="220" height="44" rx="7" fill="#3b82f6" fill-opacity=".1" stroke="#3b82f6"></rect>
     <text x="175" y="457" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">LLM Provider</text>
     <text x="175" y="474" text-anchor="middle" font-size="10" fill="currentColor">接收经过校验的模型输入</text>
-  </svg>
+  </svg><div class="d-caption">Context Manager 是 Agent 应用层的基础设施，不是模型本身的一部分。</div></div>
 ```
-
-Context Manager 是 Agent 应用层的基础设施，不是模型本身的一部分。
 
 ### 6.1 信息优先级设计
 
@@ -1042,7 +1034,7 @@ Context Manager 是 Agent 应用层的基础设施，不是模型本身的一部
 ### 7.1 压缩前后对比
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
       <div class="d-caption">压缩前</div>
       <div class="d-title" style="font-size:1.55em">100,000</div>
       <div class="d-caption">Token</div>
@@ -1050,64 +1042,8 @@ Context Manager 是 Agent 应用层的基础设施，不是模型本身的一部
       <div class="d-caption">压缩后</div>
       <div class="d-title" style="font-size:1.55em">18,000</div>
       <div class="d-caption">Token</div>
-    </div></div>
+    </div></div><div class="d-box" style=""><p class="d-p"><strong>项目规则</strong></p><div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:8%;height:9px;border-radius:4px;"></div></div><div class="d-caption">4,000</div></div><div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;width:8%;height:9px;border-radius:4px;"></div></div><div class="d-caption">4,000</div></div></div><div class="d-box" style=""><p class="d-p"><strong>任务状态</strong></p><div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:12%;height:9px;border-radius:4px;"></div></div><div class="d-caption">6,000</div></div><div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;width:4%;height:9px;border-radius:4px;"></div></div><div class="d-caption">2,000</div></div></div><div class="d-box" style=""><p class="d-p"><strong>历史讨论</strong></p><div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:60%;height:9px;border-radius:4px;"></div></div><div class="d-caption">30,000</div></div><div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;width:6%;height:9px;border-radius:4px;"></div></div><div class="d-caption">3,000</div></div></div><div class="d-box" style=""><p class="d-p"><strong>源码与日志</strong></p><div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:100%;height:9px;border-radius:4px;"></div></div><div class="d-caption">50,000</div></div><div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;width:10%;height:9px;border-radius:4px;"></div></div><div class="d-caption">5,000</div></div></div><div class="d-box" style=""><p class="d-p"><strong>近期消息</strong></p><div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:20%;height:9px;border-radius:4px;"></div></div><div class="d-caption">10,000</div></div><div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;width:8%;height:9px;border-radius:4px;"></div></div><div class="d-caption">4,000</div></div></div><div class="d-row" style=""><div class="d-caption">模拟输入长度减少比例</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>82%</strong></p></div><div class="d-caption">以上为教学模拟数据，不是实际模型性能测试结果。</div></div>
 ```
-
-**项目规则**
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
-```
-
-**任务状态**
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
-```
-
-**历史讨论**
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
-```
-
-**源码与日志**
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
-```
-
-**近期消息**
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col d-bar" style="background:var(--d-track);height:9px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:9px;border-radius:4px;"></div></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-caption">模拟输入长度减少比例</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>82%</strong></p></div>
-```
-
-以上为教学模拟数据，不是实际模型性能测试结果。
 
 压缩后，Agent 仍然知道要做什么、已经做了什么、有哪些限制，以及下一步应该执行什么。
 
@@ -1406,15 +1342,25 @@ python demo.py
 
 ### 8.5 模拟压缩过程
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">上下文压缩模拟器</div><div class="d-caption">固定保留80单位的系统与任务规则，以及100单位的近期消息。</div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">旧历史长度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1800</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">1800</span></div><input type="range" class="d-slider-input" min="200" max="3000" step="100" value="1800" style="--fill:57.14%" data-sid="c1" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">摘要长度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>120</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">120</span></div><input type="range" class="d-slider-input" min="20" max="600" step="20" value="120" style="--fill:17.24%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">输入预算</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>450</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">450</span></div><input type="range" class="d-slider-input" min="100" max="1500" step="50" value="450" style="--fill:25.00%" data-sid="c3" aria-label="滑块"/></div></div><hr class="d-divider"/><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">压缩前</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>1980</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:24px;border-radius:6px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box d-bar" style="background:#8b5cf6;width:4.040404040404041%;height:24px;"></div><div class="d-box d-bar" style="background:#94a3b8;width:90.9090909090909%;height:24px;"></div><div class="d-box d-bar" style="background:#3b82f6;width:5.05050505050505%;height:24px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">压缩后</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>300</strong></p></div><div class="d-box d-bar" style="background:var(--d-track);height:24px;border-radius:6px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box d-bar" style="background:#8b5cf6;width:4.040404040404041%;height:24px;"></div><div class="d-box d-bar" style="background:#16a34a;width:6.0606060606060606%;height:24px;"></div><div class="d-box d-bar" style="background:#3b82f6;width:5.05050505050505%;height:24px;"></div></div></div><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*2);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#8b5cf6;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">受保护信息</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#94a3b8;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">旧历史</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#16a34a;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">摘要</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#3b82f6;width:8px;height:8px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">近期消息</div></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-caption">模拟压缩率</div>
-      <div class="d-title" style="font-size:1.28em">84.8%</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">压缩后剩余预算</div>
-      <div class="d-title" style="font-size:1.28em">150</div>
-    </div></div><span style="color:#16a34a;">压缩结果满足预算，可以继续构建模型输入。</span></div>
-```
+上下文压缩模拟器
+固定保留80单位的系统与任务规则，以及100单位的近期消息。
+
+---
+
+受保护信息
+
+旧历史
+
+摘要
+
+近期消息
+
+模拟压缩率
+%
+
+压缩后剩余预算
+
+压缩结果满足预算，可以继续构建模型输入。
 
 ---
 
@@ -1661,21 +1607,31 @@ ContextManager(
 
 因此，不能只计算减少了多少 Token，还要计算压缩成本是否能够通过后续调用节省回来。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">上下文压缩成本计算器</div><div class="d-caption">使用自定义模拟价格，不代表任何模型供应商的当前报价。</div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">压缩前输入 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>100,000</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">100000</span></div><input type="range" class="d-slider-input" min="10000" max="200000" step="5000" value="100000" style="--fill:47.37%" data-sid="c1" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">压缩后输入 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>18,000</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">18000</span></div><input type="range" class="d-slider-input" min="1000" max="100000" step="1000" value="18000" style="--fill:17.17%" data-sid="c2" aria-label="滑块"/></div></div><div class="d-box" style=""><div class="d-row" style=""><span class="d-label">后续模型调用次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>10</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">10</span></div><input type="range" class="d-slider-input" min="1" max="50" step="1" value="10" style="--fill:18.37%" data-sid="c3" aria-label="滑块"/></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <span class="d-label">每百万输入 Token 价格（美元）</span>
-      <input class="d-field d-input" type="number" data-sid="c4" value="3" placeholder=""/>
-    </div><div class="d-grid-item">
-      <span class="d-label">一次压缩总费用（美元）</span>
-      <input class="d-field d-input" type="number" data-sid="c5" value="0.35" placeholder=""/>
-    </div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-caption">不压缩的输入费用</div>
-      <div class="d-title" style="font-size:1.28em">$3.000</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">压缩后的总费用</div>
-      <div class="d-title" style="font-size:1.28em">$0.890</div>
-    </div></div><div class="d-caption">净节省费用</div><div class="d-title" style="font-size:1.55em">$2.110</div><div class="d-box" style=""><div class="d-row" style=""><div class="d-caption">不压缩</div><div style="flex:1;min-width:4px"></div><div class="d-caption">$3.000</div></div><div class="d-box d-bar" style="background:var(--d-track);height:12px;border-radius:4px;"><div class="d-box d-bar" style="background:#94a3b8;width:100%;height:12px;border-radius:4px;"></div></div><div class="d-row" style=""><div class="d-caption">压缩</div><div style="flex:1;min-width:4px"></div><div class="d-caption">$0.890</div></div><div class="d-box d-bar" style="background:var(--d-track);height:12px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:29.666666666666668%;height:12px;border-radius:4px;"></div></div></div><span style="font-size:.86em;">按照当前假设，至少需要 2 次后续调用，才能覆盖压缩成本。</span><div class="d-caption">简化模型：假设后续每次调用的输入长度保持不变，不考虑缓存折扣、输出费用变化及上下文继续增长。</div></div>
-```
+上下文压缩成本计算器
+使用自定义模拟价格，不代表任何模型供应商的当前报价。
+
+每百万输入 Token 价格（美元）
+
+一次压缩总费用（美元）
+
+---
+
+不压缩的输入费用
+$
+
+压缩后的总费用
+$
+
+净节省费用
+$
+
+不压缩$
+
+压缩$
+
+当前参数没有产生正向的单次输入成本节省。
+
+简化模型：假设后续每次调用的输入长度保持不变，不考虑缓存折扣、输出费用变化及上下文继续增长。
 
 这也是为什么企业 Agent 不应该无条件地在每一轮对话后调用模型进行摘要。
 

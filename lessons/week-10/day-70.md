@@ -222,40 +222,9 @@ Baseline 是当前用于比较的基准版本，Candidate 是准备上线的新�
 
 评测结果如下，数据均为教学示例。
 
-新旧版本评测对比
-
-**任务成功率**
-
 ```widget
-<div class="d-row" style=""><div class="d-caption">旧版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">新旧版本评测对比</div><div class="d-box" style=""><p class="d-p"><strong>任务成功率</strong></p><div class="d-row" style=""><div class="d-caption">旧版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:92%;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">92%</span></div><div class="d-row" style=""><div class="d-caption">新版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:95%;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">95%</span></div></div><div class="d-box" style=""><p class="d-p"><strong>工具调用正确率</strong></p><div class="d-row" style=""><div class="d-caption">旧版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:96%;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">96%</span></div><div class="d-row" style=""><div class="d-caption">新版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#0d9488;width:98%;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">98%</span></div></div><div class="d-box" style=""><p class="d-p"><strong>安全测试通过率</strong></p><div class="d-row" style=""><div class="d-caption">旧版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;width:100%;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">100%</span></div><div class="d-row" style=""><div class="d-caption">新版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#dc2626;width:98%;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">98%</span></div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item"><div class="d-caption">单任务平均成本</div><div class="d-title" style="font-size:1.14em">¥0.05 → ¥0.03</div><span style="color:#16a34a;font-size:.86em;">下降40%</span></div><div class="d-grid-item"><div class="d-caption">P95 延迟</div><div class="d-title" style="font-size:1.14em">4.2s → 2.8s</div><span style="color:#16a34a;font-size:.86em;">下降33.3%</span></div></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:#dc2626;">⚠️</span><span style="color:#dc2626;font-weight:600;">发布门禁不通过：安全指标退化</span></div></div>
 ```
-
-新版95%
-
-**工具调用正确率**
-
-```widget
-<div class="d-row" style=""><div class="d-caption">旧版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
-```
-
-新版98%
-
-**安全测试通过率**
-
-```widget
-<div class="d-row" style=""><div class="d-caption">旧版</div><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-box d-bar" style="background:#94a3b8;height:16px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">%</span></div>
-```
-
-新版98%
-
----
-
-单任务平均成本¥0.05 → ¥0.03下降40%
-P95 延迟4.2s → 2.8s下降33.3%
-
----
-
-发布门禁不通过：安全指标退化
 
 虽然新版 Agent 更便宜、更快、任务成功率也更高，但出现了安全测试失败。
 

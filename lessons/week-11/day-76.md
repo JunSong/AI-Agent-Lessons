@@ -47,37 +47,9 @@ license: CC-BY-NC-SA-4.0
 
 假设一个 Agent 请求耗时12秒，你需要进一步知道这12秒究竟消耗在哪里。
 
-一次 Agent 请求的耗时分布
-
 ```widget
-<div class="d-row" style="align-items:baseline;"><div class="d-title" style="font-size:1.55em">12.0 s</div><div class="d-caption">端到端总耗时</div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">一次 Agent 请求的耗时分布</div><div class="d-row" style="align-items:baseline;"><div class="d-title" style="font-size:1.55em">12.0 s</div><div class="d-caption">端到端总耗时</div></div><div class="d-box d-bar" style="height:24px;border-radius:4px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#94a3b8;width:2.5%;"></div><div class="d-box" style="background:#0891b2;width:10%;"></div><div class="d-box" style="background:#2563eb;width:37.5%;"></div><div class="d-box" style="background:#d97706;width:16.666666666666664%;"></div><div class="d-box" style="background:#7c3aed;width:31.666666666666664%;"></div><div class="d-box" style="background:#059669;width:1.6666666666666667%;"></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#94a3b8;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">请求解析与鉴权</span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#94a3b8;width:6.666666666666667%;height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.3s</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#0891b2;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">知识库检索</span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#0891b2;width:26.666666666666668%;height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">1.2s</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#2563eb;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">第一次模型推理</span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#2563eb;width:100%;height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">4.5s</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#d97706;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">业务工具调用</span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#d97706;width:44.44444444444444%;height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">2.0s</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#7c3aed;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">第二次模型推理</span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#7c3aed;width:84.44444444444444%;height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">3.8s</span></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#059669;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">输出校验</span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:4.444444444444445%;height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.2s</span></div><div class="d-caption">教学模拟数据。模型推理合计占总耗时的69.2%。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">s</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">s</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">s</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">s</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">s</span></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-box d-bar" style="background:var(--d-track);width:28%;height:7px;border-radius:999px;"><div class="d-box d-bar" style="height:7px;border-radius:999px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">s</span></div>
-```
-
-教学模拟数据。模型推理合计占总耗时的69.2%。
 
 如果只有一个总耗时指标，你只能知道系统慢了。如果拥有完整的调用链，就能知道应该优化模型、数据库、知识库还是工具执行器。
 
@@ -93,8 +65,8 @@ license: CC-BY-NC-SA-4.0
 
 ## 三、可观测性的三大核心信号
 
-```svg
-<svg viewBox="0 0 340 240" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 240" width="100%">
     <rect x="95" y="5" width="150" height="40" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b"></rect>
     <text x="170" y="29" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">企业 Agent 服务</text>
     <path d="M170 45 V65 H55 V85 M170 65 V85 M170 65 H285 V85" stroke="#94a3b8" fill="none"></path>
@@ -122,10 +94,8 @@ license: CC-BY-NC-SA-4.0
 
     <rect x="80" y="210" width="180" height="27" rx="5" fill="#64748b" fill-opacity=".1"></rect>
     <text x="170" y="228" font-size="12" text-anchor="middle" fill="currentColor">故障发现与根因定位</text>
-  </svg>
+  </svg><div class="d-caption">图1：Metrics、Logs、Traces 的协同关系。</div></div>
 ```
-
-图1：Metrics、Logs、Traces 的协同关系。
 
 ### 3.1 Metrics：指标
 
@@ -283,8 +253,8 @@ Prometheus是一个开源监控与告警系统，它将指标以带时间戳和�
 
 典型部署采用 Pull 模式，由 Prometheus 定期从应用的指标接口抓取数据。
 
-```svg
-<svg viewBox="0 0 340 285" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 285" width="100%">
 
       <rect x="5" y="5" width="100" height="45" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".06"></rect>
       <text x="55" y="23" font-size="11" text-anchor="middle" fill="currentColor">Agent API</text>
@@ -315,10 +285,8 @@ Prometheus是一个开源监控与告警系统，它将指标以带时间戳和�
     <path d="M260 228 V245" stroke="#94a3b8"></path>
     <rect x="190" y="245" width="140" height="32" rx="5" fill="#64748b" fill-opacity=".08"></rect>
     <text x="260" y="265" font-size="11" text-anchor="middle" fill="currentColor">企业微信 / 邮件 / 值班</text>
-  </svg>
+  </svg><div class="d-caption">图2：典型企业 Agent 监控架构。</div></div>
 ```
-
-图2：典型企业 Agent 监控架构。
 
 Prometheus 负责采集、存储和计算指标；Grafana 负责可视化；Alertmanager 负责告警分组、抑制、静默及通知路由。
 
@@ -677,8 +645,8 @@ $$
 
 假设网关统一接入多个模型供应商，负责模型路由、Token 额度、调用统计和限流。
 
-```svg
-<svg viewBox="0 0 340 265" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 265" width="100%">
     <rect x="85" y="5" width="170" height="33" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="26" font-size="12" text-anchor="middle" fill="currentColor">企业 Agent / 应用</text>
     <path d="M170 38 V55" stroke="#94a3b8"></path>
@@ -715,10 +683,8 @@ $$
       <text x="285" y="222" font-size="10" text-anchor="middle" fill="currentColor">模型供应商 C</text>
 
     <text x="170" y="258" font-size="11" text-anchor="middle" fill="currentColor">统一观测模型调用、额度与异常</text>
-  </svg>
+  </svg><div class="d-caption">图3：大模型网关是模型层监控的重要埋点位置。</div></div>
 ```
-
-图3：大模型网关是模型层监控的重要埋点位置。
 
 建议在网关层设计以下指标：
 
@@ -741,8 +707,8 @@ $$
 
 Prometheus 的采集过程中可能出现抓取失败、进程重启、数据缺失等情况。其官方文档也明确区分了监控统计与要求精确性的逐请求计费场景。
 
-```svg
-<svg viewBox="0 0 340 200" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 200" width="100%">
     <rect x="90" y="5" width="160" height="35" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
     <text x="170" y="27" font-size="12" text-anchor="middle" fill="currentColor">模型调用完成</text>
     <path d="M170 40 V60 H85 V75 M170 60 H255 V75" stroke="#94a3b8" fill="none"></path>
@@ -771,10 +737,8 @@ Prometheus 的采集过程中可能出现抓取失败、进程重启、数据缺
         <rect x="190" y="158" width="135" height="21" rx="3" fill="#059669" fill-opacity=".08"></rect>
         <text x="257" y="172" font-size="10" text-anchor="middle" fill="currentColor">告警与仪表盘</text>
 
-  </svg>
+  </svg><div class="d-caption">图4：精确计费与运行监控应当采用不同的数据保障机制。</div></div>
 ```
-
-图4：精确计费与运行监控应当采用不同的数据保障机制。
 
 对于你之前设计的按 Token 消耗管理月度额度的大模型网关，可以使用持久化用量记录作为计费依据，Prometheus 则用于观察整体消耗趋势、模型异常和预算风险。
 
@@ -1294,8 +1258,8 @@ promtool check config prometheus.yml
 
 假设生产环境 Agent 的 P95 延迟突然从2秒上升到12秒。
 
-```svg
-<svg viewBox="0 0 340 330" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 330" width="100%">
 
       <rect x="45" y="5" width="250" height="44" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".06"></rect>
       <text x="170" y="22" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">收到 Agent 高延迟告警</text>
@@ -1326,10 +1290,8 @@ promtool check config prometheus.yml
       <text x="170" y="292" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">验证恢复与复盘</text>
       <text x="170" y="308" font-size="10" text-anchor="middle" fill="currentColor">确认 SLI 恢复，记录根因</text>
 
-  </svg>
+  </svg><div class="d-caption">图5：企业 Agent 故障处理流程。</div></div>
 ```
-
-图5：企业 Agent 故障处理流程。
 
 这个过程通常称为 Incident Response，即事件响应。
 

@@ -29,8 +29,8 @@ license: CC-BY-NC-SA-4.0
 
 当用户发起一次任务时，整个系统可能产生十几种不同的数据。
 
-```svg
-<svg viewBox="0 0 340 340" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 340" width="100%">
     <rect x="100" y="5" width="140" height="36" rx="7" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
     <text x="170" y="27" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">企业 Agent Runtime</text>
     <path d="M170 41 V55 M85 55 H255 M85 55 V70 M255 55 V70 M170 55 V302 M85 152 H255 M85 152 V165 M255 152 V165 M85 247 H255 M85 247 V260 M255 247 V260" stroke="#94a3b8" fill="none"></path>
@@ -65,10 +65,8 @@ license: CC-BY-NC-SA-4.0
       <text x="260" y="300" text-anchor="middle" font-size="10" fill="currentColor">日志 · Trace · 指标</text>
       <text x="260" y="319" text-anchor="middle" font-size="10" fill="#0891b2">Loki / Tempo 等</text>
 
-  </svg>
+  </svg><div class="d-caption">图1：企业 Agent 系统的六类数据存储职责。并不意味着每个项目都必须部署六套组件。</div></div>
 ```
-
-图1：企业 Agent 系统的六类数据存储职责。并不意味着每个项目都必须部署六套组件。
 
 不同的存储系统之所以存在，本质上是因为不同的数据具有不同的访问模式、一致性要求、生命周期和性能要求。
 
@@ -140,8 +138,8 @@ Redis 主要通过内存数据结构提供低延迟的数据访问能力，也�
 
 在 Agent 系统中，适合承担热点缓存、限流计数、临时会话状态、短期协调数据等职责。
 
-```svg
-<svg viewBox="0 0 340 195" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 195" width="100%">
 
       <rect x="5" y="15" width="100" height="38" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
       <text x="55" y="38" text-anchor="middle" font-size="12" fill="currentColor">Agent API</text>
@@ -158,10 +156,8 @@ Redis 主要通过内存数据结构提供低延迟的数据访问能力，也�
     <text x="165" y="89" font-size="10" text-anchor="end" fill="currentColor">未命中</text>
     <text x="205" y="89" font-size="10" fill="currentColor">回填缓存</text>
     <text x="175" y="182" text-anchor="middle" font-size="11" fill="currentColor">数据库保存权威业务记录</text>
-  </svg>
+  </svg><div class="d-caption">图2：Cache Aside 缓存模式。</div></div>
 ```
-
-图2：Cache Aside 缓存模式。
 
 例如，查询用户的模型配置时，优先读取 Redis，未命中时再查询数据库，并将结果写回缓存。
 
@@ -187,8 +183,8 @@ WHERE title = '员工报销制度';
 
 向量检索系统通过比较文本 Embedding 的相似度，寻找语义上相关的内容。
 
-```svg
-<svg viewBox="0 0 340 210" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 210" width="100%">
     <path d="M25 15 V185 H325" stroke="#94a3b8" fill="none"></path>
     <ellipse cx="240" cy="55" rx="73" ry="42" fill="#2563eb" fill-opacity=".07" stroke="#2563eb" stroke-dasharray="4 3"></ellipse>
     <ellipse cx="85" cy="135" rx="48" ry="35" fill="#059669" fill-opacity=".07" stroke="#059669" stroke-dasharray="4 3"></ellipse>
@@ -218,10 +214,8 @@ WHERE title = '员工报销制度';
     <circle cx="245" cy="45" r="6" fill="#dc2626"></circle>
     <path d="M245 45 L215 39 M245 45 L265 72 M245 45 L208 78" stroke="#dc2626" stroke-dasharray="3 3"></path>
     <text x="245" y="17" text-anchor="middle" font-size="11" fill="#dc2626">用户问题</text>
-  </svg>
+  </svg><div class="d-caption">图3：语义相似度的二维示意。真实 Embedding 通常具有更高维度。</div></div>
 ```
-
-图3：语义相似度的二维示意。真实 Embedding 通常具有更高维度。
 
 向量数据库并不保证检索结果一定正确，也不能替代业务权限检查。
 
@@ -322,8 +316,8 @@ def create_task(prompt):
 
 看起来没有问题，但实际上，这两个操作分别发生在不同的系统中。
 
-```svg
-<svg viewBox="0 0 340 220" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 220" width="100%">
 
       <rect x="5" y="5" width="100" height="30" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
       <text x="55" y="24" text-anchor="middle" font-size="10" fill="currentColor">API Server</text>
@@ -346,10 +340,8 @@ def create_task(prompt):
     <text x="170" y="151" text-anchor="middle" font-size="10" fill="#dc2626">消息未发送</text>
     <rect x="110" y="180" width="220" height="30" rx="4" fill="#d97706" fill-opacity=".08" stroke="#d97706"></rect>
     <text x="220" y="199" font-size="11" text-anchor="middle" fill="currentColor">任务永久停留在 PENDING？</text>
-  </svg>
+  </svg><div class="d-caption">图4：数据库提交成功后、消息发送前发生故障。</div></div>
 ```
-
-图4：数据库提交成功后、消息发送前发生故障。
 
 数据库中存在任务，但是消息队列没有收到任务，Worker 就可能永远不会执行它。
 
@@ -375,10 +367,6 @@ def create_task(prompt):
 - 无故障
 
 ---
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"></div>
-```
 
 改变执行顺序，并不能从根本上消除两个系统之间的故障窗口。
 
@@ -463,8 +451,8 @@ Outbox 的重要价值是将一个难以恢复的双写问题，转换成一个�
 
 考虑另一种故障：
 
-```svg
-<svg viewBox="0 0 340 180" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 180" width="100%">
 
       <rect x="5" y="5" width="100" height="30" rx="4" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"></rect>
       <text x="55" y="24" text-anchor="middle" font-size="11" fill="currentColor">Publisher</text>
@@ -487,10 +475,8 @@ Outbox 的重要价值是将一个难以恢复的双写问题，转换成一个�
     <text x="170" y="127" text-anchor="middle" font-size="10" fill="#dc2626">未标记已发送</text>
     <path d="M55 163 H170" stroke="#d97706"></path>
     <text x="112" y="157" text-anchor="middle" font-size="10" fill="#d97706">恢复后重复发送</text>
-  </svg>
+  </svg><div class="d-caption">图6：消息已发送，但 Publisher 尚未更新 Outbox 状态时崩溃。</div></div>
 ```
-
-图6：消息已发送，但 Publisher 尚未更新 Outbox 状态时崩溃。
 
 这时，同一个事件可能被发送两次。
 
@@ -905,15 +891,21 @@ python3 demo.py
 
 ## 九、交互实验：消息重复与业务幂等
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">消费幂等模拟器</div><div class="d-row" style="align-items:center;"><span class="d-label">同一个事件的投递次数</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3 次</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">3</span></div><input type="range" class="d-slider-input" min="1" max="10" step="1" value="3" style="--fill:22.22%" data-sid="c1" aria-label="滑块"/></div><label class="d-choice d-checkbox d-check sel" data-cbid="c2" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>启用 Inbox 幂等检查</span></label><hr class="d-divider"/><div class="d-caption">消息投递记录</div><div class="d-box" style="display:flex;flex-direction:row;"><div class="d-box d-border d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:#16a34a;">✉️</span><span style="font-size:.86em;">E001</span><div class="d-caption">执行</div></div><div class="d-box d-border d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">✉️</span><span style="font-size:.86em;">E001</span><div class="d-caption">跳过</div></div><div class="d-box d-border d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><span class="d-icon" style="color:var(--d-t2);">✉️</span><span style="font-size:.86em;">E001</span><div class="d-caption">跳过</div></div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-caption">消息投递次数</div>
-      <div class="d-title" style="font-size:1.55em">3</div>
-    </div><div class="d-grid-item">
-      <div class="d-caption">业务操作次数</div>
-      <div class="d-title" style="font-size:1.55em">1</div>
-    </div></div><span style="color:var(--d-t2);font-size:.86em;">重复消息仍然存在，但受本地事务保护的业务操作只产生一次效果。</span></div>
-```
+消费幂等模拟器
+
+同一个事件的投递次数
+
+**次**
+
+- 启用 Inbox 幂等检查
+
+---
+
+消息投递记录
+
+消息投递次数
+
+业务操作次数
 
 ## 十、企业 Agent 的存储选型路线
 

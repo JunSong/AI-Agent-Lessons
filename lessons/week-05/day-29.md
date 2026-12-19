@@ -192,27 +192,7 @@ Embedding 通常翻译为**嵌入**或**向量嵌入**。
 理解技术的发展过程，有助于我们理解为什么现代 Embedding 模型采用现在的架构。
 
 ```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption"></div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption"></div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption"></div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption"></div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption"></div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption"></div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="font-size:.86em;"></span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption">早期方法</div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-box d-bar" style="background:#88888845;width:1px;height:38px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>One-hot Encoding</strong></p><span style="font-size:.86em;">使用独立编号表示词语，无法直接体现语义关系。</span></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption">2013</div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-box d-bar" style="background:#88888845;width:1px;height:38px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Word2Vec</strong></p><span style="font-size:.86em;">通过上下文预测学习词语的稠密向量。</span></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption">2014</div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-box d-bar" style="background:#88888845;width:1px;height:38px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>GloVe</strong></p><span style="font-size:.86em;">利用全局词语共现统计学习词向量。</span></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption">2018</div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-box d-bar" style="background:#88888845;width:1px;height:38px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>BERT</strong></p><span style="font-size:.86em;">利用上下文生成动态的 Token 表示。</span></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption">2019</div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div><div class="d-box d-bar" style="background:#88888845;width:1px;height:38px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Sentence-BERT</strong></p><span style="font-size:.86em;">针对句子级语义相似度和检索任务优化。</span></div></div><div class="d-row" style="align-items:start;gap:calc(var(--d-unit)*3);"><div class="d-box d-center" style="width:65px;padding:0;margin:0;text-align:center;"><div class="d-caption">现代应用</div><div class="d-box d-dot" style="background:#64748b;width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;"></div></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>文本与多模态 Embedding</strong></p><span style="font-size:.86em;">支持文档、代码、图片及跨语言检索等任务。</span></div></div></div>
 ```
 
 ### 3.1 One-hot Encoding：让计算机认识文字
@@ -340,94 +320,9 @@ Transformer 的注意力机制允许一个 Token 的内部表示结合其他 Tok
 
 以常见的 Transformer 编码器型文本 Embedding 模型为例，其推理过程可以分为以下几个阶段。
 
-文本 Embedding 推理流程
-
-01 · 原始文本
-**笔记本电脑坏了怎么办**
-
 ```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">文本 Embedding 推理流程</div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-caption">01 · 原始文本</div><p class="d-p"><strong>笔记本电脑坏了怎么办</strong></p></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">02 · Tokenizer 分词与编码</div><div class="d-row" style="flex-wrap:wrap;justify-content:center;"><div class="d-box" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">笔记本</span></div><div class="d-box" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">电脑</span></div><div class="d-box" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">坏了</span></div><div class="d-box" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">怎么办</span></div></div><div class="d-caption">示意 Token IDs：[1024, 2087, 516, 892]</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">03 · 初始 Token Embedding</div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.2);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.8);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.3);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.6);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.1);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.5);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.9);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.4);height:17px;border-radius:4px;flex:1 1 0%;"></div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.8);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.2);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.6);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.3);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.7);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.1);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.4);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.9);height:17px;border-radius:4px;flex:1 1 0%;"></div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.4);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.6);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.2);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.8);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.3);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.9);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.1);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.5);height:17px;border-radius:4px;flex:1 1 0%;"></div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.7);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.3);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.9);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.2);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.5);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.4);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.8);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(37,99,235,0.1);height:17px;border-radius:4px;flex:1 1 0%;"></div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border d-center" style="background:#9333ea12;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>04 · Transformer 编码器</strong></p><div class="d-caption">注意力机制 · 前馈网络 · 上下文特征</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">05 · 上下文相关的 Token 表示</div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.8);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.6);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.3);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.7);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.4);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.5);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.9);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.2);height:17px;border-radius:4px;flex:1 1 0%;"></div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.7);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.8);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.5);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.6);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.3);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.4);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.8);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.3);height:17px;border-radius:4px;flex:1 1 0%;"></div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.6);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.7);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.4);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.8);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.2);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.6);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.7);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.5);height:17px;border-radius:4px;flex:1 1 0%;"></div></div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.8);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.5);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.6);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.7);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.3);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.7);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.9);height:17px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(147,51,234,0.4);height:17px;border-radius:4px;flex:1 1 0%;"></div></div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><p class="d-p"><strong>06 · Pooling 聚合</strong></p><div class="d-caption">将多个 Token 表示转换为一个文本表示</div></div><div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div><div class="d-box" style="background:#16a34a12;border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-caption">07 · 输出向量（可选归一化）</div><div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.8);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.6);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.4);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.7);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.3);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.5);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.8);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.4);height:24px;border-radius:4px;flex:1 1 0%;"></div></div><span style="font-size:.86em;">[0.32, -0.18, 0.56, …]</span></div><div class="d-caption">以上为一种典型架构，并非所有 Embedding 模型都使用相同的编码器、Pooling 或归一化方式。</div></div>
 ```
-
-02 · Tokenizer 分词与编码
-
-```widget
-<div class="d-row" style="flex-wrap:wrap;justify-content:center;"><div class="d-box" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">笔记本</span></div><div class="d-box" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">电脑</span></div><div class="d-box" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">坏了</span></div><div class="d-box" style="background:#2563eb18;border-radius:4px;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">怎么办</span></div></div>
-```
-
-示意 Token IDs：[1024, 2087, 516, 892]
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-03 · 初始 Token Embedding
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**04 · Transformer 编码器**
-注意力机制 · 前馈网络 · 上下文特征
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-05 · 上下文相关的 Token 表示
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-**06 · Pooling 聚合**
-将多个 Token 表示转换为一个文本表示
-
-```widget
-<div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
-```
-
-07 · 输出向量（可选归一化）
-
-```widget
-<div class="d-row" style="gap:calc(var(--d-unit)*1);"><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.8);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.6);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.4);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.7);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.3);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.5);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.8);height:24px;border-radius:4px;flex:1 1 0%;"></div><div class="d-box d-col d-bar" style="background:rgba(22,163,74,0.4);height:24px;border-radius:4px;flex:1 1 0%;"></div></div>
-```
-
-[0.32, -0.18, 0.56, …]
-
-以上为一种典型架构，并非所有 Embedding 模型都使用相同的编码器、Pooling 或归一化方式。
 
 这里有两个容易混淆的概念。
 
@@ -842,39 +737,28 @@ DOC-005 办公电脑采购申请流程 0.5
 
 下面的实验复现了上面 Python 代码的主要逻辑。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业知识库语义检索实验室</div><span class="d-label">输入你的问题</span><input class="d-field d-input" type="text" data-sid="c1" value="我的笔记本电脑坏了怎么办" placeholder="输入员工遇到的问题"/><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*1);"><button class="d-btn d-btn-outline" type="button"  data-bsid="b2">电脑坏了</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b3">我想请假</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4">VPN连不上</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b5">差旅报销</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b6">购买电脑</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b7">天气怎么样</button></div><div class="d-box" style=""><div class="d-caption">查询文本的六维特征向量</div><div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item">
-          <div class="d-box d-center" style="background:#2563eb25;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
-            <div class="d-caption">设备</div>
-            <div class="d-title" style="font-size:1.14em">1</div>
-          </div>
-        </div><div class="d-grid-item">
-          <div class="d-box d-center" style="background:#2563eb25;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
-            <div class="d-caption">维修</div>
-            <div class="d-title" style="font-size:1.14em">1</div>
-          </div>
-        </div><div class="d-grid-item">
-          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
-            <div class="d-caption">休假</div>
-            <div class="d-title" style="font-size:1.14em">0</div>
-          </div>
-        </div><div class="d-grid-item">
-          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
-            <div class="d-caption">网络</div>
-            <div class="d-title" style="font-size:1.14em">0</div>
-          </div>
-        </div><div class="d-grid-item">
-          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
-            <div class="d-caption">报销</div>
-            <div class="d-title" style="font-size:1.14em">0</div>
-          </div>
-        </div><div class="d-grid-item">
-          <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);">
-            <div class="d-caption">采购</div>
-            <div class="d-title" style="font-size:1.14em">0</div>
-          </div>
-        </div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><p class="d-p"><strong>检索结果</strong></p><div style="flex:1;min-width:4px"></div><select class="d-select" data-sid="c8" data-size="sm"><option value="1">Top 1</option><option value="3" selected>Top 3</option><option value="5">Top 5</option></select></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">#1 · DOC-001</div><p class="d-p"><strong>办公设备维修申请流程</strong></p></div><div class="d-title" style="font-size:1.14em">1.000</div></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:99.99999999999997%;height:10px;border-radius:4px;"></div></div><div class="d-caption">文档向量：[1, 1, 0, 0, 0, 0]</div></div><div class="d-box" style=""><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">#2 · DOC-005</div><p class="d-p"><strong>办公电脑采购申请流程</strong></p></div><div class="d-title" style="font-size:1.14em">0.500</div></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:4px;"><div class="d-box d-bar" style="background:#64748b;width:49.999999999999986%;height:10px;border-radius:4px;"></div></div><div class="d-caption">文档向量：[1, 0, 0, 0, 0, 1]</div></div><div class="d-caption">本实验使用人工定义的六维特征与余弦相似度，不调用真实模型。相似度不是正确率。</div></div>
-```
+企业知识库语义检索实验室
+输入你的问题
+
+电脑坏了
+
+我想请假
+
+VPN连不上
+
+差旅报销
+
+购买电脑
+
+天气怎么样
+
+查询文本的六维特征向量
+
+---
+
+**检索结果**
+
+本实验使用人工定义的六维特征与余弦相似度，不调用真实模型。相似度不是正确率。
 
 建议你输入“我的机器不能开机了”。
 
@@ -1049,47 +933,7 @@ Embedding 并不是万能的。
 ## 十一、今日知识结构图
 
 ```widget
-<div class="d-box d-center" style="background:#2563eb15;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Embedding</div><div class="d-caption">将对象映射为数值向量表示</div></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:20px;border-radius:999px;"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:20px;border-radius:999px;"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:20px;border-radius:999px;"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:20px;border-radius:999px;"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
-```
-
-```widget
-<div class="d-row" style=""><div class="d-box d-bar" style="width:4px;padding:0;margin:0;height:20px;border-radius:999px;"></div><p class="d-p">****</p></div>
-```
-
-```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"></div>
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:#2563eb15;border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Embedding</div><div class="d-caption">将对象映射为数值向量表示</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><div class="d-box d-bar" style="background:#2563eb;width:4px;height:20px;border-radius:999px;"></div><p class="d-p"><strong>表示方法</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:#2563eb10;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">One-hot</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#2563eb10;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">静态词向量</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#2563eb10;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">上下文向量</span></div></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><div class="d-box d-bar" style="background:#9333ea;width:4px;height:20px;border-radius:999px;"></div><p class="d-p"><strong>模型原理</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:#9333ea10;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Tokenizer</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#9333ea10;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Transformer</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#9333ea10;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Pooling</span></div></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><div class="d-box d-bar" style="background:#d97706;width:4px;height:20px;border-radius:999px;"></div><p class="d-p"><strong>训练机制</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:#d9770610;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">正负样本</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#d9770610;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">对比学习</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#d9770610;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">损失函数</span></div></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><div class="d-box d-bar" style="background:#16a34a;width:4px;height:20px;border-radius:999px;"></div><p class="d-p"><strong>企业应用</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:#16a34a10;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">语义检索</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#16a34a10;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">RAG</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#16a34a10;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">Agent记忆</span></div></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><div class="d-box d-bar" style="background:#64748b;width:4px;height:20px;border-radius:999px;"></div><p class="d-p"><strong>工程约束</strong></p></div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*1);"><div class="d-grid-item"><div class="d-box d-center" style="background:#64748b10;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">权限控制</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#64748b10;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">版本管理</span></div></div><div class="d-grid-item"><div class="d-box d-center" style="background:#64748b10;border-radius:4px;text-align:center;padding:calc(var(--d-unit) * 2);"><span style="font-size:.86em;">成本评测</span></div></div></div></div></div>
 ```
 
 今天最重要的认知是：Embedding 模型不是把文本简单地翻译成数字，而是学习一种适合特定任务的数值表示方式。

@@ -120,8 +120,8 @@ license: CC-BY-NC-SA-4.0
 
 ## 三、一次模型 API 调用经历了什么？
 
-```svg
-<svg viewBox="0 0 340 495" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 495" width="100%">
 
       <rect x="20" y="5" width="300" height="43" rx="7" fill="#64748b" fill-opacity=".08" stroke="#64748b"></rect>
       <text x="170" y="22" font-size="12" font-weight="bold" text-anchor="middle" fill="#64748b">业务应用</text>
@@ -169,10 +169,8 @@ license: CC-BY-NC-SA-4.0
 
       <path d="M170 420 v19 m-4 -5 l4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
 
-  </svg>
+  </svg><div class="d-caption">典型模型推理服务的逻辑架构，不代表某个供应商的实际内部部署。</div></div>
 ```
-
-典型模型推理服务的逻辑架构，不代表某个供应商的实际内部部署。
 
 ### 3.1 Prefill：处理输入
 
@@ -188,8 +186,8 @@ license: CC-BY-NC-SA-4.0
 
 生成一个 Token，再根据更新后的上下文生成下一个 Token，直到满足停止条件。
 
-```svg
-<svg viewBox="0 0 340 150" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 150" width="100%">
     <text x="10" y="16" font-size="11" fill="currentColor">Prefill：处理输入序列</text>
 
       <rect x="10" y="27" width="58" height="32" rx="5" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"></rect>
@@ -225,10 +223,8 @@ license: CC-BY-NC-SA-4.0
       <rect x="256" y="107" width="67" height="30" rx="5" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"></rect>
       <text x="289" y="126" font-size="11" text-anchor="middle" fill="currentColor">连接</text>
 
-  </svg>
+  </svg><div class="d-caption">Token 划分仅用于教学示意，不代表真实 Tokenizer 的分词结果。</div></div>
 ```
-
-Token 划分仅用于教学示意，不代表真实 Tokenizer 的分词结果。
 
 ### 3.3 为什么输出 Token 往往比输入 Token 贵？
 
@@ -365,36 +361,28 @@ $$
 
 ### 5.2 交互式成本计算器
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">LLM API 成本实验室</div><div class="d-caption">以下价格均为教学假设，不代表任何模型当前官方报价。</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <span class="d-label">单次输入 Token</span>
-      <input class="d-field d-input" type="number" data-sid="c1" value="2000" placeholder=""/>
-    </div><div class="d-grid-item">
-      <span class="d-label">其中缓存 Token</span>
-      <input class="d-field d-input" type="number" data-sid="c2" value="1000" placeholder=""/>
-    </div><div class="d-grid-item">
-      <span class="d-label">单次输出 Token</span>
-      <input class="d-field d-input" type="number" data-sid="c3" value="500" placeholder=""/>
-    </div><div class="d-grid-item">
-      <span class="d-label">每月请求次数</span>
-      <input class="d-field d-input" type="number" data-sid="c4" value="10000" placeholder=""/>
-    </div></div><hr class="d-divider"/><div class="d-caption">单价（美元 / 百万 Token）</div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
-      <span class="d-label">普通输入</span>
-      <input class="d-field d-input" type="number" data-sid="c5" value="2" placeholder=""/>
-    </div><div class="d-grid-item">
-      <span class="d-label">缓存输入</span>
-      <input class="d-field d-input" type="number" data-sid="c6" value="0.2" placeholder=""/>
-    </div><div class="d-grid-item">
-      <span class="d-label">输出</span>
-      <input class="d-field d-input" type="number" data-sid="c7" value="8" placeholder=""/>
-    </div></div><hr class="d-divider"/><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-        <div class="d-caption">单次调用成本</div>
-        <div class="d-title" style="font-size:1.28em">$0.006200</div>
-      </div><div class="d-grid-item">
-        <div class="d-caption">预计每月成本</div>
-        <div class="d-title" style="font-size:1.55em">$62.00</div>
-      </div></div><div class="d-box d-bar" style="background:var(--d-track);height:22px;border-radius:4px;display:flex;flex-direction:row;overflow:hidden;"><div class="d-box" style="background:#2563eb;width:32.25806451612903%;"></div><div class="d-box" style="background:#0d9488;width:3.225806451612903%;"></div><div class="d-box" style="background:#d97706;width:64.51612903225806%;"></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#2563eb;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span style="font-size:.86em;">普通输入</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">$20.00</span><div class="d-caption">32.3%</div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#0d9488;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span style="font-size:.86em;">缓存输入</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">$2.00</span><div class="d-caption">3.2%</div></div><div class="d-row" style="align-items:center;"><div class="d-box d-dot" style="background:#d97706;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><span style="font-size:.86em;">输出</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">$40.00</span><div class="d-caption">64.5%</div></div><hr class="d-divider"/><div class="d-caption">预计月度总消耗：25,000,000 Token</div><span style="color:#16a34a;font-size:.86em;">相比无缓存计费，每月节省 $18.00</span></div>
-```
+LLM API 成本实验室
+以下价格均为教学假设，不代表任何模型当前官方报价。
+
+单次输入 Token
+
+其中缓存 Token
+
+单次输出 Token
+
+每月请求次数
+
+---
+
+单价（美元 / 百万 Token）
+
+普通输入
+
+缓存输入
+
+输出
+
+请输入有效的非负数值，缓存 Token 不得超过输入 Token。
 
 你可以尝试将输出 Token 从 500 增加到 2,000，观察费用变化；也可以将缓存 Token 改为 0，观察缓存带来的成本差异。
 
@@ -475,9 +463,22 @@ Prompt Cache 并不是将之前的答案直接返回给用户。
 
 ### 7.2 限流模拟实验
 
-```widget
-<div class="d-box d-card" style=""><p class="d-p"><strong>模型 API 限流模拟器</strong></p><div class="d-caption">假设服务商限制为 60 RPM、100,000 TPM。</div><div class="d-row" style="align-items:center;"><span class="d-label">每分钟请求数量</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>30 次</strong></p></div><div class="d-slider-wrap" data-slider="c1"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c1">30</span></div><input type="range" class="d-slider-input" min="1" max="100" step="1" value="30" style="--fill:29.29%" data-sid="c1" aria-label="滑块"/></div><div class="d-row" style="align-items:center;"><span class="d-label">每次请求的计量 Token</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3,000</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3000</span></div><input type="range" class="d-slider-input" min="100" max="10000" step="100" value="3000" style="--fill:29.29%" data-sid="c2" aria-label="滑块"/></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">RPM 使用率</span><div style="flex:1;min-width:4px"></div><span style="color:default;font-size:.86em;">30 / 60</span></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:50%;height:10px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;"><span style="font-size:.86em;">TPM 使用率</span><div style="flex:1;min-width:4px"></div><span style="color:default;font-size:.86em;">90,000 / 100,000</span></div><div class="d-box d-bar" style="background:var(--d-track);height:10px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:90%;height:10px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><p class="d-p"><strong>处于模拟服务限制内</strong></p></div><div class="d-caption">按当前单次 Token 数，理论上每分钟最多允许 33 次请求。真实供应商的限流计量规则可能不同。</div></div>
-```
+**模型 API 限流模拟器**
+假设服务商限制为 60 RPM、100,000 TPM。
+
+每分钟请求数量
+
+**次**
+
+每次请求的计量 Token
+
+****
+
+---
+
+****
+
+按当前单次 Token 数，理论上每分钟最多允许 次请求。真实供应商的限流计量规则可能不同。
 
 这解释了为什么传统 API 网关只依靠 QPS 或 RPM，往往无法完整解决大模型服务的资源治理问题。
 

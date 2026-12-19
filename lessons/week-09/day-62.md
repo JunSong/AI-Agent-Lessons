@@ -55,8 +55,8 @@ license: CC-BY-NC-SA-4.0
 
 模型能够理解不同来源的语义，但这种理解并不等同于操作系统提供的强制权限隔离。
 
-```svg
-<svg viewBox="0 0 340 360" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 360" width="100%">
     <defs>
       <marker id="rt62" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#94a3b8"></path></marker>
     </defs>
@@ -85,10 +85,8 @@ license: CC-BY-NC-SA-4.0
     <text x="170" y="285" font-size="12" text-anchor="middle" fill="currentColor">企业工具与业务系统</text>
     <rect x="35" y="320" width="270" height="30" rx="5" stroke="#dc2626" stroke-dasharray="4 3" fill="none"></rect>
     <text x="170" y="339" font-size="11" text-anchor="middle" fill="currentColor">红队测试：验证各层安全边界</text>
-  </svg>
+  </svg><div class="d-caption">Agent 的安全不能仅依赖模型正确理解指令，还必须依赖可信执行层的强制约束。</div></div>
 ```
-
-Agent 的安全不能仅依赖模型正确理解指令，还必须依赖可信执行层的强制约束。
 
 当模型只是一个聊天机器人时，错误输出可能造成错误信息传播。当模型具备工具调用能力后，错误决策还可能影响数据库、业务状态和外部系统。
 

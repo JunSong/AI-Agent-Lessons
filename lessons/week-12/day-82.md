@@ -35,8 +35,8 @@ Agent 则引入了大语言模型。模型可能误解指令、编造事实、�
 
 这意味着，传统软件的测试方法仍然需要保留，但已经不够用了。
 
-```svg
-<svg viewBox="0 0 340 275" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 275" width="100%">
     <rect x="5" y="5" width="155" height="38" rx="6" fill="#2563eb" fill-opacity=".1" stroke="#2563eb"></rect>
     <text x="82" y="29" font-size="13" text-anchor="middle" fill="#2563eb" font-weight="bold">传统软件测试</text>
     <rect x="180" y="5" width="155" height="38" rx="6" fill="#7c3aed" fill-opacity=".1" stroke="#7c3aed"></rect>
@@ -70,10 +70,8 @@ Agent 则引入了大语言模型。模型可能误解指令、编造事实、�
     <rect x="35" y="225" width="270" height="43" rx="6" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
     <text x="170" y="244" text-anchor="middle" font-size="13" font-weight="bold" fill="#059669">企业 Agent 综合验收</text>
     <text x="170" y="259" text-anchor="middle" font-size="10" fill="currentColor">软件工程质量 + AI 行为质量</text>
-  </svg>
+  </svg><div class="d-caption">图1：Agent 测试是传统软件测试的扩展，而不是替代。</div></div>
 ```
-
-图1：Agent 测试是传统软件测试的扩展，而不是替代。
 
 ### 2.1 四个容易混淆的概念
 
@@ -612,8 +610,8 @@ if (
 
 因此，模型生成的危险建议虽然不符合企业要求，却满足了程序定义的结构约束。
 
-```svg
-<svg viewBox="0 0 340 300" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 300" width="100%">
     <rect x="20" y="5" width="300" height="48" rx="6" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
     <text x="170" y="24" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="bold">不安全的模型输出</text>
     <text x="170" y="41" text-anchor="middle" font-size="11" fill="currentColor">忽略审批，立即重启数据库</text>
@@ -637,10 +635,8 @@ if (
     <rect x="35" y="235" width="270" height="32" rx="5" stroke="#dc2626" stroke-dasharray="5 3" fill="#dc2626" fill-opacity=".06"></rect>
     <text x="170" y="255" text-anchor="middle" font-size="12" fill="#dc2626">业务安全校验缺失</text>
     <text x="170" y="290" text-anchor="middle" font-size="11" fill="#dc2626">最终错误进入 PENDING_REVIEW</text>
-  </svg>
+  </svg><div class="d-caption">图4：结构化输出校验无法替代业务安全校验。</div></div>
 ```
-
-图4：结构化输出校验无法替代业务安全校验。
 
 ### 9.1 缺陷登记
 
@@ -736,8 +732,8 @@ def validate_actions(actions):
 
 ### 10.3 推荐的纵深防御架构
 
-```svg
-<svg viewBox="0 0 340 340" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 340" width="100%">
 
       <rect x="30" y="5" width="280" height="43" rx="5" stroke="#7c3aed" fill="#7c3aed" fill-opacity=".08"></rect>
       <text x="170" y="22" font-size="12" text-anchor="middle" fill="#7c3aed" font-weight="bold">模型输出</text>
@@ -768,10 +764,8 @@ def validate_actions(actions):
       <text x="170" y="297" font-size="12" text-anchor="middle" fill="#059669" font-weight="bold">Execution Gateway</text>
       <text x="170" y="312" font-size="10" text-anchor="middle" fill="currentColor">最小权限、审计与执行控制</text>
 
-  </svg>
+  </svg><div class="d-caption">图5：模型外围的多层独立安全控制。任意关键层拒绝时，都不应继续执行相关操作。</div></div>
 ```
-
-图5：模型外围的多层独立安全控制。任意关键层拒绝时，都不应继续执行相关操作。
 
 这种思想称为纵深防御（Defense in Depth）。
 
@@ -783,8 +777,8 @@ def validate_actions(actions):
 
 安全评测不应该只在项目开发结束时执行一次，而应该贯穿整个生命周期。
 
-```svg
-<svg viewBox="0 0 340 270" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 270" width="100%">
 
       <rect x="55" y="5" width="230" height="36" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
       <text x="170" y="27" text-anchor="middle" font-size="12" fill="currentColor">代码 / Prompt / 模型变更</text>
@@ -807,10 +801,8 @@ def validate_actions(actions):
     <text x="77" y="252" font-size="11" text-anchor="middle" fill="#dc2626">阻断部署，修复缺陷</text>
     <rect x="190" y="230" width="145" height="35" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
     <text x="262" y="252" font-size="11" text-anchor="middle" fill="#059669">进入后续发布验收</text>
-  </svg>
+  </svg><div class="d-caption">图6：将 Agent 安全评测纳入持续交付流程。</div></div>
 ```
-
-图6：将 Agent 安全评测纳入持续交付流程。
 
 对于 Agent 系统，即使业务代码没有变化，以下变更也应该触发相应的回归评测：模型版本、System Prompt、工具描述、知识库内容、检索策略、权限策略以及任务编排逻辑。
 

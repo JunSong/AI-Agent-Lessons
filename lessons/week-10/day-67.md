@@ -36,8 +36,8 @@ Agent 返回：
 
 但从开发者的角度来看，失败可能发生在多个环节。
 
-```svg
-<svg viewBox="0 0 340 365" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 365" width="100%">
 
       <rect x="35" y="5" width="270" height="46" rx="6" fill="#64748b" fill-opacity=".07" stroke="#64748b"></rect>
       <text x="170" y="23" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">用户请求</text>
@@ -68,10 +68,8 @@ Agent 返回：
       <text x="170" y="323" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">LLM 生成最终回答</text>
       <text x="170" y="339" text-anchor="middle" font-size="10" fill="currentColor">可能错误解释查询结果</text>
 
-  </svg>
+  </svg><div class="d-caption">一次简单的 Agent 请求，可能涉及多个独立的故障点。</div></div>
 ```
-
-一次简单的 Agent 请求，可能涉及多个独立的故障点。
 
 如果系统只记录用户输入和最终输出，我们就很难判断问题发生在哪里。
 
@@ -664,8 +662,8 @@ cat fail.jsonl
 
 可以考虑使用 OpenTelemetry 等标准化方案。
 
-```svg
-<svg viewBox="0 0 340 330" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 330" width="100%">
 
       <rect x="5" y="8" width="102" height="48" rx="5" stroke="#2563eb" fill="#2563eb" fill-opacity=".07"></rect>
       <text x="56" y="27" font-size="11" text-anchor="middle" fill="currentColor">Agent 服务</text>
@@ -700,10 +698,8 @@ cat fail.jsonl
     <path d="M56 247 V262 H170 V280 M170 247 V280 M284 247 V262 H170" stroke="#94a3b8" fill="none"></path>
     <rect x="70" y="280" width="200" height="40" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".08"></rect>
     <text x="170" y="305" font-size="12" text-anchor="middle" fill="currentColor">Grafana 可视化与分析</text>
-  </svg>
+  </svg><div class="d-caption">一种可选的生产级架构示例，具体接入方式取决于组件版本和部署配置。</div></div>
 ```
-
-一种可选的生产级架构示例，具体接入方式取决于组件版本和部署配置。
 
 | 开源项目 | 主要职责 |
 |---|---|

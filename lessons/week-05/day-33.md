@@ -440,27 +440,8 @@ RAG 是一种系统架构与技术方法，并不是某个特定的大模型，�
 
 假设得到以下结果：
 
-Top-5 检索结果
-以下分数均为教学假设值
-
 ```widget
-<div class="d-row" style=""><span style="font-size:.86em;">. </span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;">. </span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;">. </span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;">. </span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;">. </span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;"></span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">Top-5 检索结果</div><div class="d-caption">以下分数均为教学假设值</div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">1. 普通员工住宿上限400元/晚</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.96</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:96%;height:8px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">2. 出差住宿发票报销要求</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.88</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:4px;"><div class="d-box d-bar" style="background:#16a34a;width:88%;height:8px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">3. 出差交通费用报销制度</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.75</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:4px;"><div class="d-box d-bar" style="background:#94a3b8;width:75%;height:8px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">4. 酒店预订流程</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.64</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:4px;"><div class="d-box d-bar" style="background:#94a3b8;width:64%;height:8px;border-radius:4px;"></div></div></div><div class="d-box" style=""><div class="d-row" style=""><span style="font-size:.86em;">5. 员工年假申请制度</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.21</span></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:4px;"><div class="d-box d-bar" style="background:#94a3b8;width:21%;height:8px;border-radius:4px;"></div></div></div></div>
 ```
 
 注意：相似度0.96不意味着答案有96%的概率正确。
@@ -597,9 +578,35 @@ Reranker 不是每套 RAG 系统都必须具备的组件。是否引入，应由
 
 下面是一个简化的交互实验。你可以调整检索参数和制度过滤规则，观察知识证据如何影响最终结果。
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业 RAG 检索生成实验</div><div class="d-caption">当前用户：企业 A 员工</div><span class="d-label">用户问题</span><div class="d-radiogroup" data-rgid="c1" data-value="hotel" style=""><label class="d-choice d-radio" data-rval="hotel"><span class="d-radio-dot"></span><span>住宿报销上限是多少？</span></label><label class="d-choice d-radio" data-rval="leave"><span class="d-radio-dot"></span><span>如何申请年假？</span></label><label class="d-choice d-radio" data-rval="parking"><span class="d-radio-dot"></span><span>公司停车收费标准是多少？</span></label></div><div class="d-row" style=""><span class="d-label">Top-K</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>3</strong></p></div><div class="d-slider-wrap" data-slider="c2"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c2">3</span></div><input type="range" class="d-slider-input" min="1" max="5" step="1" value="3" style="--fill:50.00%" data-sid="c2" aria-label="滑块"/></div><div class="d-row" style=""><span class="d-label">相似度阈值</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>0.70</strong></p></div><div class="d-slider-wrap" data-slider="c3"><div class="d-slider-top"><span class="d-slider-readout" data-readout="c3">0.7</span></div><input type="range" class="d-slider-input" min="0" max="1" step="0.05" value="0.7" style="--fill:70.00%" data-sid="c3" aria-label="滑块"/></div><label class="d-choice d-checkbox d-check sel" data-cbid="c4" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>仅检索生效制度</span></label><label class="d-choice d-checkbox d-check sel" data-cbid="c5" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>启用租户权限过滤</span></label><hr class="d-divider"/><p class="d-p"><strong>第一阶段：检索证据（2条）</strong></p><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span style="font-size:.86em;font-weight:600;">[S1] 住宿报销上限400元/晚</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.96</span></div><div class="d-caption">企业 A · 生效</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);"><div class="d-row" style=""><span style="font-size:.86em;font-weight:600;">[S2] 住宿报销需要提供有效发票</span><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">0.85</span></div><div class="d-caption">企业 A · 生效</div></div><hr class="d-divider"/><p class="d-p"><strong>第二阶段：模拟生成答案</strong></p><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><p class="d-p">根据首条检索证据：住宿报销上限400元/晚。来源：[S1]</p></div><div class="d-caption">这是确定性 Mock 实验，不是真实 Embedding 或 LLM 推理。相似度及企业数据均为教学构造。</div></div>
-```
+企业 RAG 检索生成实验
+当前用户：企业 A 员工
+用户问题
+
+- 住宿报销上限是多少？
+
+- 如何申请年假？
+
+- 公司停车收费标准是多少？
+
+Top-K****
+
+相似度阈值****
+
+- 仅检索生效制度
+
+- 启用租户权限过滤
+
+---
+
+**第一阶段：检索证据（条）**
+
+---
+
+**第二阶段：模拟生成答案**
+
+根据首条检索证据：。来源：[]
+
+这是确定性 Mock 实验，不是真实 Embedding 或 LLM 推理。相似度及企业数据均为教学构造。
 
 建议重点观察三个现象：关闭租户过滤后会发生什么；关闭制度状态过滤后会发生什么；当知识库没有停车收费制度时，系统是否应该继续生成一个具体金额。
 
@@ -1091,17 +1098,9 @@ result = ask(
 
 建议将评测拆分成三个层次，而不是只看最终答案。
 
-第一层：检索评测
-**是否找到正确的业务证据？**
-Evidence Recall@K、MRR、检索延迟
-
-第二层：生成评测
-**是否正确理解并使用证据？**
-事实正确率、忠实度、引用准确率
-
-第三层：系统评测
-**是否满足真实企业业务要求？**
-任务成功率、拒答质量、权限隔离、成本
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="color:#2563eb;font-weight:600;">第一层：检索评测</span><p class="d-p"><strong>是否找到正确的业务证据？</strong></p><div class="d-caption">Evidence Recall@K、MRR、检索延迟</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="color:#9333ea;font-weight:600;">第二层：生成评测</span><p class="d-p"><strong>是否正确理解并使用证据？</strong></p><div class="d-caption">事实正确率、忠实度、引用准确率</div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="color:#16a34a;font-weight:600;">第三层：系统评测</span><p class="d-p"><strong>是否满足真实企业业务要求？</strong></p><div class="d-caption">任务成功率、拒答质量、权限隔离、成本</div></div></div>
+```
 
 例如，知识库中没有某个问题的答案，系统能够明确拒答，而不是编造一个答案，也应该被视为一种正确行为。
 

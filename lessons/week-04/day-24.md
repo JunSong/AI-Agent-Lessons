@@ -341,8 +341,8 @@ AND order_id = ?
 
 假设 Agent 调用了退款 API，但等待响应时发生网络超时。
 
-```svg
-<svg viewBox="0 0 340 230" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 230" width="100%">
 
       <rect x="11" y="5" width="88" height="32" rx="6" fill="#64748b18" stroke="#64748b"></rect>
       <text x="55" y="25" text-anchor="middle" font-size="12" fill="currentColor">Agent</text>
@@ -367,10 +367,8 @@ AND order_id = ?
     <text x="128" y="163" font-size="11" fill="#dc2626" text-anchor="middle">响应丢失</text>
     <rect x="8" y="190" width="95" height="28" rx="5" fill="#dc262615" stroke="#dc2626"></rect>
     <text x="55" y="208" font-size="11" text-anchor="middle" fill="currentColor">Agent 超时</text>
-  </svg>
+  </svg><div class="d-caption">Agent 没有收到成功响应，但业务操作可能已经完成。</div></div>
 ```
-
-Agent 没有收到成功响应，但业务操作可能已经完成。
 
 如果 Agent 因为超时而直接再次申请退款，就可能造成重复退款。
 

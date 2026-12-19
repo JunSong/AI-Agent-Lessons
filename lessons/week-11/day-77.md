@@ -22,11 +22,7 @@ license: CC-BY-NC-SA-4.0
 | 掌握容器部署、上线验收、故障恢复与版本回滚 | 20分钟 |
 
 ```widget
-<div class="d-row" style="align-items:center;"><p class="d-p"><strong>课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.14em">77 / 84</div></div>
-```
-
-```widget
-<div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:91.67%;height:8px;border-radius:999px;"></div></div><div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box" style=""><div class="d-row" style="align-items:center;"><p class="d-p"><strong>课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.14em">77 / 84</div></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#059669;width:91.67%;height:8px;border-radius:999px;"></div></div><div class="d-grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-center" style="text-align:center;">
           <div class="d-box d-bar d-center" style="background:#059669;width:100%;height:30px;border-radius:4px;text-align:center;">
             <span class="d-icon">✓</span>
@@ -110,7 +106,7 @@ license: CC-BY-NC-SA-4.0
           </div>
           <div class="d-caption">W12</div>
         </div>
-      </div></div><div class="d-caption">正文推送进度91.67%，不代表作业完成率。</div>
+      </div></div><div class="d-caption">正文推送进度91.67%，不代表作业完成率。</div></div>
 ```
 
 ## 二、为什么 Agent 部署比普通 Web 服务复杂？
@@ -138,8 +134,8 @@ license: CC-BY-NC-SA-4.0
 
 ## 三、企业 Agent 整体部署架构
 
-```svg
-<svg viewBox="0 0 350 520" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);"><svg viewBox="0 0 350 520" width="100%">
     <rect x="85" y="8" width="180" height="38" rx="6" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
     <text x="175" y="31" font-size="12" text-anchor="middle" fill="currentColor">Web / 企业应用 / CLI</text>
     <path d="M175 46 V66" stroke="#94a3b8" stroke-width="1.5"></path>
@@ -190,10 +186,8 @@ license: CC-BY-NC-SA-4.0
     <rect x="5" y="475" width="340" height="38" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="175" y="491" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">横切基础设施</text>
     <text x="175" y="505" font-size="10" text-anchor="middle" fill="currentColor">日志 / Metrics / Traces / CI/CD / 告警</text>
-  </svg>
+  </svg><div class="d-caption">图1：企业 Agent 参考部署架构。今天实现其中的最小可运行子集。</div></div>
 ```
-
-图1：企业 Agent 参考部署架构。今天实现其中的最小可运行子集。
 
 ### 3.1 各组件为什么存在？
 
@@ -219,8 +213,8 @@ license: CC-BY-NC-SA-4.0
 
 假设用户提交一个耗时30秒的任务。如果服务器立即返回任务 ID，用户就可以通过任务 ID 查询执行状态，而不必一直保持原来的 HTTP 连接。
 
-```svg
-<svg viewBox="0 0 340 285" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 285" width="100%">
 
       <rect x="110" y="5" width="110" height="48" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
       <text x="165" y="24" font-size="11" font-weight="bold" text-anchor="middle" fill="#64748b">QUEUED</text>
@@ -248,10 +242,8 @@ license: CC-BY-NC-SA-4.0
     <rect x="20" y="230" width="300" height="45" rx="5" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="248" font-size="11" text-anchor="middle" fill="currentColor">状态转换必须由程序控制</text>
     <text x="170" y="264" font-size="10" text-anchor="middle" fill="currentColor">不能由模型任意修改任务状态</text>
-  </svg>
+  </svg><div class="d-caption">图2：本课使用的简化任务状态机。</div></div>
 ```
-
-图2：本课使用的简化任务状态机。
 
 实际生产系统还可能包含 `CANCELLED`、`WAITING_APPROVAL`、`RETRYING` 和 `EXPIRED` 等状态。
 
@@ -332,39 +324,7 @@ license: CC-BY-NC-SA-4.0
 ### 6.1 项目目录
 
 ```widget
-<div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>enterprise-agent/</strong></p></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;"></span></div><div class="d-caption"></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>enterprise-agent/</strong></p></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">store.py</span></div><div class="d-caption">数据库与任务队列</div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">agent.py</span></div><div class="d-caption">模型适配器与工具权限</div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">api.py</span></div><div class="d-caption">FastAPI 接口</div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">worker.py</span></div><div class="d-caption">任务执行进程</div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">test_agent.py</span></div><div class="d-caption">回归测试</div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">requirements.txt</span></div><div class="d-caption">Python 依赖</div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">Dockerfile</span></div><div class="d-caption">镜像构建</div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-size:.86em;">compose.yaml</span></div><div class="d-caption">容器编排</div></div></div>
 ```
 
 环境要求：
@@ -508,8 +468,8 @@ def recover():
 
 如果查询和更新之间没有原子性保障，就可能出现以下情况：
 
-```svg
-<svg viewBox="0 0 340 175" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 175" width="100%">
     <text x="50" y="15" font-size="12" text-anchor="middle" fill="currentColor">Worker A</text>
     <text x="170" y="15" font-size="12" text-anchor="middle" fill="currentColor">Database</text>
     <text x="290" y="15" font-size="12" text-anchor="middle" fill="currentColor">Worker B</text>
@@ -530,10 +490,8 @@ def recover():
     <text x="50" y="131" font-size="10" text-anchor="middle" fill="#dc2626">执行001</text>
     <text x="290" y="131" font-size="10" text-anchor="middle" fill="#dc2626">执行001</text>
     <text x="170" y="168" font-size="11" font-weight="bold" text-anchor="middle" fill="#dc2626">同一个任务被重复领取</text>
-  </svg>
+  </svg><div class="d-caption">图4：非原子任务领取可能导致重复执行。</div></div>
 ```
-
-图4：非原子任务领取可能导致重复执行。
 
 本例使用 `BEGIN IMMEDIATE` 在查询待执行任务之前开启写事务，避免两个领取者同时完成相同任务的领取操作。
 
@@ -1008,8 +966,8 @@ volumes:
 
 Docker Compose 官方文档明确区分了容器已经启动与服务已经就绪。使用 `healthcheck` 配合 `service_healthy`，可以让依赖服务在健康检查通过之后再启动。
 
-```svg
-<svg viewBox="0 0 340 250" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 250" width="100%">
     <rect x="5" y="5" width="330" height="240" rx="8" fill="#64748b" fill-opacity=".04" stroke="#94a3b8" stroke-dasharray="5 3"></rect>
     <text x="170" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Docker Host</text>
     <rect x="70" y="38" width="200" height="30" rx="5" fill="#64748b" fill-opacity=".1"></rect>
@@ -1029,10 +987,8 @@ Docker Compose 官方文档明确区分了容器已经启动与服务已经就�
     <rect x="65" y="190" width="210" height="43" rx="6" stroke="#0891b2" fill="#0891b2" fill-opacity=".08"></rect>
     <text x="170" y="207" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Named Volume</text>
     <text x="170" y="222" font-size="10" text-anchor="middle" fill="currentColor">/data/agent.db</text>
-  </svg>
+  </svg><div class="d-caption">图5：同一个镜像启动两种服务，共享持久化数据卷。</div></div>
 ```
-
-图5：同一个镜像启动两种服务，共享持久化数据卷。
 
 ### 9.3 启动容器
 
@@ -1094,8 +1050,8 @@ docker compose start worker
 
 ### 10.2 为什么任务恢复需要幂等性？
 
-```svg
-<svg viewBox="0 0 340 270" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 270" width="100%">
 
       <rect x="40" y="5" width="260" height="43" rx="5" fill="#2563eb" fill-opacity=".07" stroke="#2563eb"></rect>
       <text x="170" y="22" font-size="12" text-anchor="middle" fill="currentColor">Worker 领取任务</text>
@@ -1121,10 +1077,8 @@ docker compose start worker
       <text x="170" y="234" font-size="12" text-anchor="middle" fill="currentColor">重新执行</text>
       <text x="170" y="249" font-size="10" text-anchor="middle" fill="currentColor">可能重复产生业务副作用</text>
 
-  </svg>
+  </svg><div class="d-caption">图6：任务状态恢复并不能自动消除重复业务操作。</div></div>
 ```
-
-图6：任务状态恢复并不能自动消除重复业务操作。
 
 本课只开放只读订单查询，因此重复执行的风险相对较低。
 
@@ -1134,8 +1088,8 @@ docker compose start worker
 
 ## 十一、如何建立 CI/CD 发布流水线？
 
-```svg
-<svg viewBox="0 0 340 310" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 310" width="100%">
 
       <rect x="35" y="5" width="270" height="40" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
       <text x="170" y="21" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Git Commit / Pull Request</text>
@@ -1166,10 +1120,8 @@ docker compose start worker
       <text x="170" y="271" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Production：生产发布</text>
       <text x="170" y="285" font-size="10" text-anchor="middle" fill="currentColor">监控 / 灰度 / 回滚</text>
 
-  </svg>
+  </svg><div class="d-caption">图7：企业 Agent 的完整发布链路。</div></div>
 ```
-
-图7：企业 Agent 的完整发布链路。
 
 Agent 的 CI/CD 与普通软件最大的不同之一，是除了验证代码逻辑，还需要验证模型行为。
 

@@ -99,8 +99,8 @@ license: CC-BY-NC-SA-4.0
 
 沙箱（Sandbox）是一种受限制的执行环境。它通过隔离资源、限制权限和控制访问范围，使不可信程序只能在指定边界内运行。
 
-```svg
-<svg viewBox="0 0 340 310" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 310" width="100%">
     <rect x="5" y="5" width="330" height="300" rx="12" stroke="#94a3b8" fill="#64748b" fill-opacity=".04"></rect>
     <text x="20" y="27" font-size="12" font-weight="600" fill="currentColor">宿主机 Host</text>
     <rect x="20" y="42" width="185" height="246" rx="9" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 3" fill="#16a34a" fill-opacity=".05"></rect>
@@ -144,10 +144,8 @@ license: CC-BY-NC-SA-4.0
       <path d="M207 257 H224" stroke="#dc2626" stroke-dasharray="3 2"></path>
       <path d="M211 252 L219 262 M219 252 L211 262" stroke="#dc2626" stroke-width="1.5"></path>
 
-  </svg>
+  </svg><div class="d-caption">沙箱允许任务访问必要资源，同时限制对其他资源的访问。</div></div>
 ```
-
-沙箱允许任务访问必要资源，同时限制对其他资源的访问。
 
 ### 3.1 沙箱需要限制哪些能力？
 
@@ -258,8 +256,8 @@ Namespace 是 Linux 内核提供的一种资源视图隔离机制。
 
 例如，两个容器中的程序可能都认为自己是 PID 1，但它们在宿主机上的实际进程编号不同。
 
-```svg
-<svg viewBox="0 0 340 215" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 215" width="100%">
     <rect x="5" y="5" width="330" height="205" rx="10" stroke="#94a3b8" fill="#64748b" fill-opacity=".04"></rect>
     <text x="170" y="25" font-size="12" text-anchor="middle" fill="currentColor">宿主机 Linux Kernel</text>
 
@@ -277,10 +275,8 @@ Namespace 是 Linux 内核提供的一种资源视图隔离机制。
 
     <rect x="15" y="174" width="310" height="25" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".1"></rect>
     <text x="170" y="191" font-size="11" text-anchor="middle" fill="currentColor">共享宿主机内核</text>
-  </svg>
+  </svg><div class="d-caption">Namespace 改变进程能够看到的资源视图，但并没有为每个容器创建独立内核。</div></div>
 ```
-
-Namespace 改变进程能够看到的资源视图，但并没有为每个容器创建独立内核。
 
 ### 4.3 Cgroups
 
@@ -565,27 +561,8 @@ Agent 可以提出一个结构化工具请求：
 执行层根据预定义的权限策略读取当前任务目录中的文件，计算结果并返回。
 
 ```widget
-<div class="d-row" style=""><span class="d-icon">📊</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>sales.csv</strong></p><div class="d-caption">3条销售记录</div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon">📊</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>sales.csv</strong></p><div class="d-caption">3条销售记录</div></div></div><hr class="d-divider"/><div class="d-row" style=""><span style="font-size:.86em;">商品 A</span><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;width:40%;height:15px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">200元</span></div><div class="d-row" style=""><span style="font-size:.86em;">商品 B</span><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;width:100%;height:15px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">500元</span></div><div class="d-row" style=""><span style="font-size:.86em;">商品 C</span><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;width:80%;height:15px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">400元</span></div><hr class="d-divider"/><div class="d-caption">销售总额</div><div class="d-title" style="font-size:1.55em">¥1,100.00</div></div>
 ```
-
----
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:15px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">元</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:15px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">元</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:15px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#16a34a;height:15px;border-radius:4px;"></div></div><span style="font-size:.86em;font-variant-numeric:tabular-nums;">元</span></div>
-```
-
----
-
-销售总额
-¥1,100.00
 
 对于这个需求，根本没有必要提供一个可以执行任意 Python 或 Shell 代码的工具。
 

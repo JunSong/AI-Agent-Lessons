@@ -857,32 +857,8 @@ python3 -m unittest -v
 ### 9.2 测试覆盖范围
 
 ```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">项</span></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span style="font-size:.86em;">正常业务</span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:50%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">1项</span></div><div class="d-row" style=""><span style="font-size:.86em;">JSON 语法与重复字段</span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:100%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">2项</span></div><div class="d-row" style=""><span style="font-size:.86em;">严格类型校验</span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:100%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">2项</span></div><div class="d-row" style=""><span style="font-size:.86em;">事实一致性</span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:100%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">2项</span></div><div class="d-row" style=""><span style="font-size:.86em;">未知权限字段</span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:50%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">1项</span></div><div class="d-row" style=""><span style="font-size:.86em;">企业业务规则</span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;width:100%;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">2项</span></div><hr class="d-divider"/><div class="d-caption">共10项已编写的测试用例，不代表生产环境的完整安全测试覆盖率。</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">项</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">项</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">项</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">项</span></div>
-```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;"></span><div class="d-box d-col d-bar" style="background:var(--d-track);height:14px;border-radius:4px;flex:1 1 0%;"><div class="d-box d-bar" style="background:#2563eb;height:14px;border-radius:4px;"></div></div><span style="font-size:.86em;">项</span></div>
-```
-
----
-
-共10项已编写的测试用例，不代表生产环境的完整安全测试覆盖率。
 
 ## 十、如何将校验器集成到 Agent 控制循环？
 

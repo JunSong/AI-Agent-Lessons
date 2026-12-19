@@ -545,27 +545,7 @@ $$
 ## 十、动手实践：实现统一 Model Client
 
 ```widget
-<div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>day23-model-client/</strong></p></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:12px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:12px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:12px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:12px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:12px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>day23-model-client/</strong></p></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:12px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>model_client.py</strong></p><div class="d-caption">统一接口、数据结构和异常</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:12px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>adapters.py</strong></p><div class="d-caption">Mock 与 OpenAI 适配器</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:12px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>main.py</strong></p><div class="d-caption">工单分析业务代码</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:12px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>test_model.py</strong></p><div class="d-caption">无密钥单元测试</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:12px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>requirements.txt</strong></p><div class="d-caption">真实模型 SDK 依赖</div></div></div></div>
 ```
 
 本节提供两种运行模式：
@@ -962,8 +942,8 @@ unset MODEL_NAME
 
 ## 十三、一次模型调用的完整时序
 
-```svg
-<svg viewBox="0 0 350 355" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 355" width="100%">
 
       <rect x="3" y="5" width="74" height="30" rx="5" fill="#2563eb15" stroke="#648bc8"></rect>
       <text x="40" y="24" font-size="10" text-anchor="middle" fill="currentColor">Agent</text>
@@ -1010,10 +990,8 @@ unset MODEL_NAME
     <rect x="88" y="270" width="84" height="44" rx="5" fill="#0d948815" stroke="#0d9488"></rect>
     <text x="130" y="287" font-size="10" fill="currentColor" text-anchor="middle">响应转换</text>
     <text x="130" y="301" font-size="10" fill="currentColor" text-anchor="middle">Usage 提取</text>
-  </svg>
+  </svg><div class="d-caption">一次成功的非流式模型调用过程。</div></div>
 ```
-
-一次成功的非流式模型调用过程。
 
 如果模型调用失败，适配器就会进入异常转换分支，而不是返回一个伪造的成功响应。
 

@@ -56,8 +56,8 @@ Tool Calling 是理解现代 AI Agent、MCP、Agent Harness 等技术的重要�
 
 解决这个问题的方式之一，就是让模型能够提出工具调用请求，由外部程序完成真实操作。
 
-```svg
-<svg viewBox="0 0 340 290" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 290" width="100%">
     <rect x="90" y="8" width="160" height="35" rx="7" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="30" font-size="13" text-anchor="middle" fill="currentColor">用户提出业务需求</text>
     <path d="M170 43 V65 l-4 -5 m4 5 l4 -5" stroke="#94a3b8" fill="none"></path>
@@ -81,10 +81,8 @@ Tool Calling 是理解现代 AI Agent、MCP、Agent Harness 等技术的重要�
       <rect x="235" y="235" width="100" height="40" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".08"></rect>
       <text x="285" y="259" font-size="12" text-anchor="middle" fill="currentColor">本地函数</text>
 
-  </svg>
+  </svg><div class="d-caption">模型负责理解和决策，应用程序负责受控执行，外部系统提供真实数据与操作能力。</div></div>
 ```
-
-模型负责理解和决策，应用程序负责受控执行，外部系统提供真实数据与操作能力。
 
 ## 三、Tool Calling 的底层原理
 
@@ -304,20 +302,23 @@ Tool Calling 并不是一种替代 RPC 的通信协议。
 
 ### 交互实验：体验工具选择与权限校验
 
-```widget
-<div class="d-box d-card" style=""><span class="d-label">当前登录用户</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="alice">alice</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="bob">bob</button></div><span class="d-label">用户请求</span><textarea class="d-field d-textarea" data-sid="c2" rows="2" placeholder="">帮我查询 IT-1001 的状态</textarea><div class="d-row" style="flex-wrap:wrap;"><button class="d-btn d-btn-outline" type="button"  data-bsid="b3">查询 IT-1001</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b4">查询 IT-1003</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b5">关闭 IT-1001</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b6">计算 128 * 36</button><button class="d-btn d-btn-outline" type="button"  data-bsid="b7">计算 100 / 0</button></div><button class="d-btn d-btn-block" type="button"  data-bsid="b8">执行工具调用模拟</button><span class="d-cond" data-cond="run" data-on="0"><span class="d-cond-t" style="display:none"><hr class="d-divider"/><div class="d-caption">模型提出的工具请求</div><div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
-  "call_id": "call_001",
-  "name": "get_ticket",
-  "arguments": {
-    "ticket_id": "IT-1001"
-  }
-}</span></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.25em;color:#16a34a;">🛡️</span><p class="d-p"><strong>执行成功</strong></p></div><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 3);"><span style="white-space:pre-wrap;word-break:break-word;display:block;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55;">{
-  "ok": true,
-  "ticket_id": "IT-1001",
-  "status": "处理中",
-  "title": "VPN 无法连接"
-}</span></div><p class="d-p"><strong>最终回答</strong></p><p class="d-p">工单 IT-1001 当前状态为：处理中。</p></span><span class="d-cond-f" style="display:inline"></span></span><div class="d-caption">教学模拟：工具选择采用关键词规则，不调用真实大模型或企业数据库。</div></div>
-```
+当前登录用户
+
+用户请求
+
+查询 IT-1001
+
+查询 IT-1003
+
+关闭 IT-1001
+
+计算 128 * 36
+
+计算 100 / 0
+
+执行工具调用模拟
+
+教学模拟：工具选择采用关键词规则，不调用真实大模型或企业数据库。
 
 建议你重点测试 alice 查询 IT-1003，以及切换成 bob 后再次查询。
 
@@ -983,8 +984,8 @@ OK
 
 `call_id` 的作用类似于分布式系统中的请求关联标识，用来明确某个执行结果对应哪一次工具调用。
 
-```svg
-<svg viewBox="0 0 340 195" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 195" width="100%">
     <text x="85" y="15" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">模型调用请求</text>
     <text x="255" y="15" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">工具执行结果</text>
 
@@ -1012,10 +1013,8 @@ OK
       <text x="270" y="154" font-size="10" text-anchor="middle" fill="currentColor">call_003</text>
       <text x="270" y="170" font-size="11" text-anchor="middle" fill="currentColor">天气数据</text>
 
-  </svg>
+  </svg><div class="d-caption">当一次模型响应包含多个工具请求时，调用 ID 用于关联各自的执行结果。</div></div>
 ```
-
-当一次模型响应包含多个工具请求时，调用 ID 用于关联各自的执行结果。
 
 真实模型接入需要 API Key，并可能产生费用。
 

@@ -48,8 +48,8 @@ license: CC-BY-NC-SA-4.0
 
 最初的需求非常简单：接收用户问题，查询知识库，调用大模型生成答案。
 
-```svg
-<svg viewBox="0 0 340 95" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 95" width="100%">
 
       <rect x="3" y="23" width="76" height="40" rx="5" fill="#3b82f6" fill-opacity=".09" stroke="#3b82f6" stroke-opacity=".7"></rect>
       <text x="41" y="47" font-size="10" text-anchor="middle" fill="currentColor">用户问题</text>
@@ -69,10 +69,8 @@ license: CC-BY-NC-SA-4.0
       <rect x="261" y="23" width="76" height="40" rx="5" fill="#3b82f6" fill-opacity=".09" stroke="#3b82f6" stroke-opacity=".7"></rect>
       <text x="299" y="47" font-size="10" text-anchor="middle" fill="currentColor">返回答案</text>
 
-  </svg>
+  </svg><div class="d-caption">简单的线性工作流</div></div>
 ```
-
-简单的线性工作流
 
 使用普通 Python 函数就能完成：
 
@@ -104,8 +102,8 @@ def agent(question):
 
 ### 2.2 Agent 框架在系统中的位置
 
-```svg
-<svg viewBox="0 0 340 344" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 344" width="100%">
 
       <rect x="10" y="5" width="320" height="46" rx="6" fill="#64748b" fill-opacity=".09" stroke="#64748b" stroke-opacity=".7"></rect>
       <text x="170" y="24" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">企业应用层</text>
@@ -144,10 +142,8 @@ def agent(question):
 
       <path d="M170 264 v12 l-4 -4 m4 4 l4 -4" stroke="currentColor" opacity=".5" fill="none"></path>
 
-  </svg>
+  </svg><div class="d-caption">企业 Agent 系统概念分层：框架主要承担编排与运行时职责。</div></div>
 ```
-
-企业 Agent 系统概念分层：框架主要承担编排与运行时职责。
 
 框架不是大模型，也不是企业业务系统。
 
@@ -373,8 +369,8 @@ graph.invoke(initial_state)
 
 可以从概念上将运行过程理解为：
 
-```svg
-<svg viewBox="0 0 340 330" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 330" width="100%">
 
       <rect x="45" y="5" width="240" height="43" rx="5" fill="#3b82f6" fill-opacity=".07" stroke="#3b82f6" stroke-opacity=".65"></rect>
       <text x="165" y="22" font-size="12" text-anchor="middle" fill="currentColor">初始化 State</text>
@@ -408,10 +404,8 @@ graph.invoke(initial_state)
     <path d="M110 296 H53" stroke="#16a34a"></path>
     <text x="87" y="289" font-size="10" fill="#16a34a">否</text>
     <text x="8" y="300" font-size="11" fill="currentColor">结束</text>
-  </svg>
+  </svg><div class="d-caption">教学简化图，并非 LangGraph 内部源码的逐行调用关系。</div></div>
 ```
-
-教学简化图，并非 LangGraph 内部源码的逐行调用关系。
 
 LangGraph 使用受 Pregel 计算模型启发的 super-step 执行方式。可以并发执行的节点在同一个步骤内推进，状态更新按照运行时规则合并，再继续后续步骤。
 
@@ -773,16 +767,25 @@ LangGraph 的恢复机制可能涉及节点重新执行，因此不能把 Checkp
 
 ### 7.3 什么时候应该引入框架？
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">Agent 框架选型辅助评估</div><div class="d-caption">选择你的项目实际存在的需求。</div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>存在复杂条件分支与循环</span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>需要跨进程或服务重启恢复</span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>存在长时间人工审批</span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>多个业务共享工作流能力</span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>需要复杂的并发状态管理</span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>需要高度定制底层调度机制</span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>业务只是简单的线性流程</span></label><hr class="d-divider"/><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><div class="d-caption">框架引入倾向</div><div class="d-title" style="font-size:1.28em">较低</div></div><div class="d-title" style="font-size:1.55em">0 分</div></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;width:33.33333333333333%;height:8px;border-radius:999px;"></div></div><p class="d-p">建议优先使用普通函数、状态机或轻量级工作流执行器。</p><div class="d-caption">这是本课程设计的启发式评估工具，并非官方标准或经过统计验证的选型模型。</div></div>
-```
+Agent 框架选型辅助评估
+选择你的项目实际存在的需求。
+
+---
+
+框架引入倾向
+
+分
+
+建议优先使用普通函数、状态机或轻量级工作流执行器。
+
+这是本课程设计的启发式评估工具，并非官方标准或经过统计验证的选型模型。
 
 ## 八、企业级 Agent 的推荐架构
 
 无论最终选择 LangGraph 还是自主研发，都建议将核心业务能力与框架解耦。
 
-```svg
-<svg viewBox="0 0 340 385" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 385" width="100%">
     <rect x="10" y="5" width="320" height="42" rx="6" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
     <text x="170" y="22" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">应用接口层</text>
     <text x="170" y="37" font-size="10" text-anchor="middle" fill="currentColor">FastAPI / Web / 企业应用</text>
@@ -819,10 +822,8 @@ LangGraph 的恢复机制可能涉及节点重新执行，因此不能把 Checkp
     <text x="170" y="320" font-size="10" text-anchor="middle" fill="currentColor">权限 / 限额 / 审计 / Trace / 安全</text>
     <rect x="10" y="344" width="320" height="32" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b"></rect>
     <text x="170" y="364" font-size="11" text-anchor="middle" fill="currentColor">PostgreSQL / Redis / Queue / Infrastructure</text>
-  </svg>
+  </svg><div class="d-caption">推荐的概念架构：业务能力、模型网关和安全治理不应完全依赖编排框架。</div></div>
 ```
-
-推荐的概念架构：业务能力、模型网关和安全治理不应完全依赖编排框架。
 
 例如，可以先定义一个自己的工作流执行接口：
 

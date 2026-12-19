@@ -81,8 +81,8 @@ license: CC-BY-NC-SA-4.0
 
 ### 3.1 从模型到应用层记忆
 
-```svg
-<svg viewBox="0 0 350 390" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 390" width="100%">
     <rect x="80" y="8" width="190" height="44" rx="8" fill="#3b82f6" fill-opacity=".12" stroke="#3b82f6"></rect>
     <text x="175" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">用户当前任务</text>
     <text x="175" y="42" text-anchor="middle" font-size="10" fill="currentColor">当前问题与目标</text>
@@ -116,10 +116,8 @@ license: CC-BY-NC-SA-4.0
     <text x="175" y="363" text-anchor="middle" font-size="10" fill="currentColor">使用构建后的上下文生成回答</text>
     <path d="M295 99 H345 V350 H295" fill="none" stroke="#8b5cf6" stroke-width="1.5"></path>
     <path d="M301 345 L295 350 L301 355" fill="none" stroke="#8b5cf6"></path>
-  </svg>
+  </svg><div class="d-caption">Agent 记忆分层示意。数据库负责保存数据，Context Builder 负责将相关信息组织成模型能够使用的上下文。</div></div>
 ```
-
-Agent 记忆分层示意。数据库负责保存数据，Context Builder 负责将相关信息组织成模型能够使用的上下文。
 
 这里需要注意：模型并不是直接连接所有记忆数据库。
 
@@ -796,8 +794,8 @@ python demo.py ask "设计用户管理模块"
 
 ### 9.6 代码调用时序
 
-```svg
-<svg viewBox="0 0 350 330" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 2);"><svg viewBox="0 0 350 330" width="100%">
 
       <rect x="7" y="8" width="72" height="32" rx="5" fill="#64748b" fill-opacity=".09" stroke="#94a3b8"></rect>
       <text x="43" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">用户</text>
@@ -840,10 +838,8 @@ python demo.py ask "设计用户管理模块"
     <line x1="130" y1="295" x2="43" y2="295" stroke="#16a34a" stroke-width="1.5"></line>
     <path d="M49 291 L43 295 L49 299" fill="none" stroke="#16a34a"></path>
     <text x="86" y="288" text-anchor="middle" font-size="10" fill="currentColor">生成回答</text>
-  </svg>
+  </svg><div class="d-caption">读取记忆时序图：模型只接收应用层筛选出的记忆，而不是直接访问整个数据库。</div></div>
 ```
-
-读取记忆时序图：模型只接收应用层筛选出的记忆，而不是直接访问整个数据库。
 
 ---
 

@@ -53,10 +53,8 @@ license: CC-BY-NC-SA-4.0
 
 其生成机制本身，并不是一个具有强制事实约束的数据库查询引擎。
 
-传统业务系统与大模型的区别
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">传统业务系统与大模型的区别</div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*3);"><div class="d-grid-item">
       <div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><strong>传统业务系统</strong></div>
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">查询报销额度</div>
       <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
@@ -103,7 +101,7 @@ license: CC-BY-NC-SA-4.0
       <div class="d-row" style="justify-content:center;"><span class="d-icon">↓</span></div>
       <div class="d-box d-border d-center" style="border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 3);">可能生成错误金额</div>
       <div class="d-caption">教学假设概率，并非真实模型测量数据。</div>
-    </div></div>
+    </div></div></div>
 ```
 
 这里并不是说模型只会机械地预测文字，而是说：即使模型具备复杂的推理能力，其生成机制也不会天然保证每一项输出都符合企业业务事实。

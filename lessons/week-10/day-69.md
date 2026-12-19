@@ -457,8 +457,8 @@ TTL（Time To Live）用于限制缓存数据能够被复用的时间。
 
 这是传统后端开发中非常常见的缓存设计，也适用于 Agent 工具层。
 
-```svg
-<svg viewBox="0 0 340 250" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 250" width="100%">
 
       <rect x="5" y="8" width="95" height="30" rx="5" stroke="#94a3b8" fill="#64748b" fill-opacity=".1"></rect>
       <text x="52.5" y="27" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Agent</text>
@@ -490,10 +490,8 @@ TTL（Time To Live）用于限制缓存数据能够被复用的时间。
       <path d="M169 217 H52 l5 -4 m-5 4 l5 4" fill="none" stroke="#2563eb" stroke-width="1.2"></path>
       <text x="110.5" y="211" text-anchor="middle" font-size="10" fill="currentColor">6. 写入成功</text>
 
-  </svg>
+  </svg><div class="d-caption">缓存未命中时的读取流程。命中且满足复用条件时，可直接返回缓存结果。</div></div>
 ```
-
-缓存未命中时的读取流程。命中且满足复用条件时，可直接返回缓存结果。
 
 当真实数据更新时，可以通过主动删除缓存、更新版本号、发布失效事件等方式减少旧数据被继续使用的风险。
 

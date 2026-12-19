@@ -140,19 +140,7 @@ def process_ticket(ticket):
 可以从四个方面考虑。
 
 ```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p">****</p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><span style="color:var(--d-t2);font-size:.86em;"></span></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p"><strong>01</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>职责是否不同？</strong></p><span style="color:var(--d-t2);font-size:.86em;">信息提取、业务决策和实际执行属于不同职责。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p"><strong>02</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>结果是否能够独立验证？</strong></p><span style="color:var(--d-t2);font-size:.86em;">例如分类结果可以通过枚举值校验。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p"><strong>03</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>是否存在明确依赖？</strong></p><span style="color:var(--d-t2);font-size:.86em;">必须先知道故障类别，才能确定负责部门。</span></div></div><div class="d-row" style="align-items:start;"><div class="d-box d-dot d-center" style="background:var(--d-panel2);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;text-align:center;"><p class="d-p"><strong>04</strong></p></div><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>是否存在不同的风险等级？</strong></p><span style="color:var(--d-t2);font-size:.86em;">生成处理建议与执行服务器重启具有完全不同的风险。</span></div></div></div>
 ```
 
 不是拆分得越细越好。每增加一次模型调用，都可能增加延迟、成本和新的失败点。

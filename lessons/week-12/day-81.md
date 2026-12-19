@@ -37,8 +37,8 @@ Capstone Project，通常称为综合实践项目或毕业项目。
 
 我们的毕业项目是 **OpsAgent——企业智能运维故障分析助手**。
 
-```svg
-<svg viewBox="0 0 340 300" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 300" width="100%">
 
       <rect x="5" y="5" width="100" height="58" rx="6" fill="#7c3aed" fill-opacity=".08" stroke="#7c3aed"></rect>
       <text x="55" y="29" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3aed">LLM</text>
@@ -80,10 +80,8 @@ Capstone Project，通常称为综合实践项目或毕业项目。
     <rect x="35" y="240" width="270" height="52" rx="7" stroke="#059669" fill="#059669" fill-opacity=".09"></rect>
     <text x="170" y="261" font-size="17" font-weight="bold" fill="#059669" text-anchor="middle">OpsAgent</text>
     <text x="170" y="279" font-size="11" fill="currentColor" text-anchor="middle">企业智能运维故障分析系统</text>
-  </svg>
+  </svg><div class="d-caption">图1：将独立知识点整合为企业 Agent 系统。部分组件将在后续生产化过程中完善。</div></div>
 ```
-
-图1：将独立知识点整合为企业 Agent 系统。部分组件将在后续生产化过程中完善。
 
 对于有软件开发经验的你而言，这个阶段尤其重要。学习 Agent 并不是学习如何调用某个框架，而是学习如何设计一个包含概率性模型组件、同时具备确定性工程约束的软件系统。
 
@@ -117,8 +115,8 @@ Capstone Project，通常称为综合实践项目或毕业项目。
 
 系统需要完成身份校验、数据收集、报告生成、证据验证和人工审核。
 
-```svg
-<svg viewBox="0 0 340 540" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 540" width="100%">
 
       <rect x="50" y="5" width="240" height="45" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
       <text x="170" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#64748b">运维工程师提交任务</text>
@@ -169,10 +167,8 @@ Capstone Project，通常称为综合实践项目或毕业项目。
     <path d="M290 327 H325 V267 H290" stroke="#d97706" fill="none" stroke-dasharray="4 3"></path>
     <text x="314" y="301" font-size="9" text-anchor="middle" fill="#d97706">重试</text>
     <text x="170" y="532" text-anchor="middle" font-size="10" fill="currentColor">权限失败或重试耗尽时终止任务</text>
-  </svg>
+  </svg><div class="d-caption">图2：OpsAgent 端到端业务处理流程。</div></div>
 ```
-
-图2：OpsAgent 端到端业务处理流程。
 
 需要注意的是，今天的教学原型采用固定工作流，模型只负责报告生成，并不拥有自由选择和执行任意工具的能力。
 
@@ -182,8 +178,8 @@ Capstone Project，通常称为综合实践项目或毕业项目。
 
 ### 4.1 目标架构
 
-```svg
-<svg viewBox="0 0 360 490" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 360 490" width="100%">
     <rect x="60" y="5" width="240" height="40" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="180" y="30" text-anchor="middle" font-size="12" fill="currentColor">Web / CLI / 企业业务入口</text>
     <path d="M180 45 V62" stroke="#94a3b8"></path>
@@ -224,10 +220,8 @@ Capstone Project，通常称为综合实践项目或毕业项目。
     <text x="180" y="414" text-anchor="middle" font-size="12" fill="#d97706">Security · 权限 / 隔离 / 安全策略</text>
     <rect x="25" y="438" width="310" height="38" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
     <text x="180" y="462" text-anchor="middle" font-size="12" fill="#059669">Observability · 日志 / Trace / 评测</text>
-  </svg>
+  </svg><div class="d-caption">图3：OpsAgent 生产化目标架构，并非本课所有组件均已实现。</div></div>
 ```
-
-图3：OpsAgent 生产化目标架构，并非本课所有组件均已实现。
 
 ### 4.2 模块职责划分
 
@@ -256,8 +250,8 @@ Agent 开发并没有使这些传统工程能力失去价值，反而更加依�
 
 状态机可以为这些问题提供明确的工程约束。
 
-```svg
-<svg viewBox="0 0 340 365" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 365" width="100%">
 
       <rect x="70" y="5" width="200" height="48" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
       <text x="170" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">COLLECTING</text>
@@ -291,10 +285,8 @@ Agent 开发并没有使这些传统工程能力失去价值，反而更加依�
 
     <text x="170" y="332" font-size="11" text-anchor="middle" fill="currentColor">权限拒绝进入独立 DENIED 终态</text>
     <text x="170" y="350" font-size="11" text-anchor="middle" fill="currentColor">终态禁止重复审核</text>
-  </svg>
+  </svg><div class="d-caption">图4：本课任务状态转换模型。</div></div>
 ```
-
-图4：本课任务状态转换模型。
 
 ### 5.2 状态转换规则
 
@@ -353,8 +345,8 @@ OpsAgent 执行模拟器
 
 更合理的设计是定义统一的模型接口。
 
-```svg
-<svg viewBox="0 0 340 210" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 210" width="100%">
     <rect x="65" y="5" width="210" height="38" rx="6" stroke="#2563eb" fill="#2563eb" fill-opacity=".08"></rect>
     <text x="170" y="28" font-size="12" text-anchor="middle" fill="currentColor">Agent Runtime</text>
     <path d="M170 43 V63" stroke="#94a3b8"></path>
@@ -372,10 +364,8 @@ OpsAgent 执行模拟器
       <rect x="230" y="150" width="106" height="45" rx="5" stroke="#059669" fill="#059669" fill-opacity=".08"></rect>
       <text x="283" y="177" text-anchor="middle" font-size="11" fill="currentColor">本地模型</text>
 
-  </svg>
+  </svg><div class="d-caption">图5：通过统一接口降低模型与业务逻辑之间的耦合。</div></div>
 ```
-
-图5：通过统一接口降低模型与业务逻辑之间的耦合。
 
 本课使用一个 Python 函数作为最小模型接口：
 

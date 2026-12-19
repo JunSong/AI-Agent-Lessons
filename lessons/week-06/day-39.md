@@ -43,8 +43,8 @@ license: CC-BY-NC-SA-4.0
 
 一个订单从创建到完成，可能经历以下状态：
 
-```svg
-<svg viewBox="0 0 340 270" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 270" width="100%">
 
       <rect x="96" y="8" width="148" height="40" rx="7" fill="#3b82f615" stroke="#3b82f6"></rect>
       <text x="170" y="33" font-size="13" text-anchor="middle" fill="currentColor">待支付</text>
@@ -67,10 +67,8 @@ license: CC-BY-NC-SA-4.0
     <text x="184" y="64" font-size="10" fill="currentColor">支付成功</text>
     <text x="184" y="132" font-size="10" fill="currentColor">开始配送</text>
     <text x="184" y="200" font-size="10" fill="currentColor">确认收货</text>
-  </svg>
+  </svg><div class="d-caption">传统订单系统通过明确的状态和状态转换规则维护业务连续性。</div></div>
 ```
-
-传统订单系统通过明确的状态和状态转换规则维护业务连续性。
 
 服务器重启后，订单不会重新变成待支付，因为订单状态已经保存到了数据库。
 
@@ -196,8 +194,8 @@ Checkpoint 是任务执行过程中某个时刻的可恢复状态记录。
 
 ### 3.7 六个概念之间的关系
 
-```svg
-<svg viewBox="0 0 350 360" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 360" width="100%">
     <rect x="100" y="8" width="150" height="40" rx="6" fill="#8b5cf618" stroke="#8b5cf6"></rect>
     <text x="175" y="25" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Session</text>
     <text x="175" y="39" font-size="10" text-anchor="middle" fill="currentColor">用户交互容器</text>
@@ -231,10 +229,8 @@ Checkpoint 是任务执行过程中某个时刻的可恢复状态记录。
     <text x="265" y="307" font-size="10" text-anchor="middle" fill="currentColor">可恢复状态记录</text>
     <path d="M157 296 H193" stroke="#94a3b8" stroke-dasharray="4 3"></path>
     <text x="175" y="345" text-anchor="middle" font-size="10" fill="currentColor">Task State 可跨多个 Run 持续存在</text>
-  </svg>
+  </svg><div class="d-caption">本课程采用的概念模型，并非所有 Agent 框架统一遵循的数据结构。</div></div>
 ```
-
-本课程采用的概念模型，并非所有 Agent 框架统一遵循的数据结构。
 
 | 概念 | 解决的问题 |
 |---|---|
@@ -279,8 +275,8 @@ Checkpoint 是任务执行过程中某个时刻的可恢复状态记录。
 
 ### 5.1 常见的任务生命周期
 
-```svg
-<svg viewBox="0 0 350 340" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 340" width="100%">
 
       <rect x="110" y="10" width="130" height="46" rx="7" fill="#64748b15" stroke="#64748b"></rect>
       <text x="175" y="28" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">CREATED</text>
@@ -314,10 +310,8 @@ Checkpoint 是任务执行过程中某个时刻的可恢复状态记录。
     <text x="20" y="104" font-size="10" fill="currentColor">恢复</text>
     <text x="292" y="104" font-size="10" fill="currentColor">重试</text>
     <text x="184" y="252" font-size="10" fill="currentColor">全部完成</text>
-  </svg>
+  </svg><div class="d-caption">简化状态机。生产系统通常还需要取消、超时、部分完成等状态。</div></div>
 ```
-
-简化状态机。生产系统通常还需要取消、超时、部分完成等状态。
 
 状态机的意义在于限制非法的状态转换。
 
@@ -983,23 +977,17 @@ python agent.py task-002
 
 ## 11. 交互实验：观察检查点与任务恢复
 
-```widget
-<div class="d-box d-card" style=""><div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">Agent 断点恢复模拟器</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/4</div></div><div class="d-box d-bar" style="background:var(--d-track);height:8px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:8px;border-radius:999px;"></div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">读取工单</p></div><div class="d-caption">待执行</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">分析问题</p></div><div class="d-caption">待执行</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">生成建议</p></div><div class="d-caption">待执行</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*2);"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">保存报告</p></div><div class="d-caption">待执行</div></div><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);">
-        <div class="d-caption">内存执行进度</div>
-        <div class="d-title" style="font-size:1.28em">0</div>
-      </div>
-    </div><div class="d-grid-item">
-      <div class="d-box" style="background:var(--d-panel2);border-radius:6px;padding:calc(var(--d-unit) * 3);">
-        <div class="d-caption">数据库检查点</div>
-        <div class="d-title" style="font-size:1.28em">0</div>
-      </div>
-    </div></div><span class="d-cond" data-cond="offline" data-on="0"><span class="d-cond-t" style="display:none"><button class="d-btn d-btn-block" type="button"  data-bsid="b1">重启并恢复任务</button><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"><div class="d-grid-item">
-        <button class="d-btn d-btn-block" type="button"  data-bsid="b2">执行下一步</button>
-      </div><div class="d-grid-item">
-        <button class="d-btn d-btn-outline d-btn-block" type="button" disabled data-bsid="b3">提交检查点</button>
-      </div></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b4">模拟服务器崩溃</button></span><span class="d-cond-f" style="display:inline"><span style="color:#16a34a;font-weight:600;">所有步骤已成功提交，任务完成。</span></span></span><div class="d-box d-border" style="background:var(--d-panel);border-radius:6px;padding:calc(var(--d-unit) * 2);"><span style="color:var(--d-t2);font-size:.86em;">1. 任务已创建，Checkpoint=0</span></div><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b5">重置实验</button></div>
-```
+Agent 断点恢复模拟器
+
+/4
+
+内存执行进度
+
+数据库检查点
+
+所有步骤已成功提交，任务完成。
+
+重置实验
 
 建议你先执行并提交前两个步骤，然后执行第三步但不要提交检查点，直接模拟服务器崩溃。
 

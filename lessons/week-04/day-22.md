@@ -340,8 +340,8 @@ class AgentRequest(BaseModel):
 
 ## 六、一次 Agent API 请求是如何运行的？
 
-```svg
-<svg viewBox="0 0 340 350" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 350" width="100%">
 
       <rect x="4" y="5" width="72" height="30" rx="5" fill="#2563eb15" stroke="#648bc8"></rect>
       <text x="40" y="24" font-size="11" text-anchor="middle" fill="currentColor">Client</text>
@@ -388,10 +388,8 @@ class AgentRequest(BaseModel):
     <text x="125" y="111" font-size="10" text-anchor="middle" fill="currentColor">Schema 校验</text>
     <rect x="85" y="278" width="80" height="28" rx="5" fill="#0d948815" stroke="#0d9488"></rect>
     <text x="125" y="296" font-size="10" text-anchor="middle" fill="currentColor">响应校验</text>
-  </svg>
+  </svg><div class="d-caption">Agent API 请求生命周期（简化时序图）</div></div>
 ```
-
-Agent API 请求生命周期（简化时序图）
 
 整个过程可以划分为六个阶段：
 
@@ -476,27 +474,7 @@ python -m pip install -r requirements.txt
 ### 8.2 项目目录结构
 
 ```widget
-<div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>day22-agent-api/</strong></p></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon">📁</span><p class="d-p"><strong>day22-agent-api/</strong></p></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📁</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>.venv/</strong></p><div class="d-caption">Python 虚拟环境</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>requirements.txt</strong></p><div class="d-caption">依赖版本声明</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>main.py</strong></p><div class="d-caption">API 路由与请求响应模型</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>service.py</strong></p><div class="d-caption">独立的业务分析服务</div></div></div><div class="d-row" style="align-items:center;"><div class="d-box" style="width:16px;padding:0;margin:0;"></div><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>test_api.py</strong></p><div class="d-caption">API 自动化测试</div></div></div></div>
 ```
 
 为什么要将 `main.py` 和 `service.py` 分开？
@@ -757,10 +735,8 @@ async def example():
 
 但在 Agent 系统中，选择哪一种非常重要，因为模型请求、数据库查询和工具调用都可能涉及等待。
 
-阻塞式串行执行示意
-
-```svg
-<svg viewBox="0 0 320 115" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">阻塞式串行执行示意</div><svg viewBox="0 0 320 115" width="100%">
 
       <text x="0" y="24" font-size="10" fill="currentColor">请求 1</text>
       <rect x="47" y="10" width="18" height="20" rx="3" fill="#2563eb"></rect>
@@ -778,13 +754,7 @@ async def example():
       <rect x="283" y="72" width="18" height="20" rx="3" fill="#0d9488"></rect>
 
     <path d="M45 106 H315" stroke="currentColor" opacity=".5"></path>
-  </svg>
-```
-
-异步 I/O 交错执行示意
-
-```svg
-<svg viewBox="0 0 320 115" width="100%">
+  </svg><div class="d-title" style="font-size:1.14em">异步 I/O 交错执行示意</div><svg viewBox="0 0 320 115" width="100%">
 
       <text x="0" y="24" font-size="10" fill="currentColor">请求 1</text>
       <rect x="47" y="10" width="18" height="20" rx="3" fill="#2563eb"></rect>
@@ -802,14 +772,8 @@ async def example():
       <rect x="248" y="72" width="18" height="20" rx="3" fill="#0d9488"></rect>
 
     <path d="M45 106 H315" stroke="currentColor" opacity=".5"></path>
-  </svg>
+  </svg><div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*3);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#2563eb;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">发起操作</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#d9770645;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">等待 I/O</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#0d9488;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">处理结果</div></div></div><div class="d-caption">概念示意，不代表实际性能测试结果。同步接口也可以通过线程等方式并发处理。</div></div>
 ```
-
-```widget
-<div class="d-row" style="flex-wrap:wrap;gap:calc(var(--d-unit)*3);"><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#2563eb;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">发起操作</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#d9770645;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">等待 I/O</div></div><div class="d-row" style="align-items:center;gap:calc(var(--d-unit)*1);"><div class="d-box d-dot" style="background:#0d9488;width:10px;height:10px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;"></div><div class="d-caption">处理结果</div></div></div>
-```
-
-概念示意，不代表实际性能测试结果。同步接口也可以通过线程等方式并发处理。
 
 异步编程的优势在于：当一个任务等待网络响应时，可以让出执行机会给其他任务。
 
@@ -1003,41 +967,11 @@ python -m pytest -q
 
 ## 十六、每日作业与验收标准
 
-```widget
-<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第22课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/8</div></div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:0%;height:7px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **必做：创建独立 Python 虚拟环境**
-      <div class="d-caption">which python 指向项目 .venv/bin/python。</div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **必做：启动 FastAPI 服务**
-      <div class="d-caption">访问 /health 返回 HTTP 200。</div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **必做：完成合法工单分析请求**
-      <div class="d-caption">返回6条工单、2条高风险工单，分类数量之和等于总数。</div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **必做：验证非法请求**
-      <div class="d-caption">缺少字段、非法目标和额外字段均返回422。</div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **必做：查看自动接口文档**
-      <div class="d-caption">能够在 /docs 中执行 POST /runs。</div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **必做：运行自动化测试**
-      <div class="d-caption">4项基础测试全部通过。</div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c7" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **选做：增加风险比例字段**
-      <div class="d-caption">返回 high_risk_ratio，当前数据约为0.3333，并增加测试。</div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c8" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      **选做：集成第21课 Executor**
-      <div class="d-caption">将 Mock 业务函数替换为上一课执行器适配层，保留请求校验与执行预算。</div>
-    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-copy-text="第22课作业验收记录
-- [ ] 创建独立 Python 虚拟环境：which python 指向项目 .venv/bin/python。
-- [ ] 启动 FastAPI 服务：访问 /health 返回 HTTP 200。
-- [ ] 完成合法工单分析请求：返回6条工单、2条高风险工单，分类数量之和等于总数。
-- [ ] 验证非法请求：缺少字段、非法目标和额外字段均返回422。
-- [ ] 查看自动接口文档：能够在 /docs 中执行 POST /runs。
-- [ ] 运行自动化测试：4项基础测试全部通过。
-- [ ] 增加风险比例字段：返回 high_risk_ratio，当前数据约为0.3333，并增加测试。
-- [ ] 集成第21课 Executor：将 Mock 业务函数替换为上一课执行器适配层，保留请求校验与执行预算。"><span class="d-icon" style="font-size:0.9em;">⧉</span> 复制验收记录</button></div>
-```
+第22课作业验收清单
+
+/8
+
+复制验收记录
 
 本次课程代码测试通过，不代表你的课后作业已经完成。实际学习状态仍然需要根据你提交的运行结果确认。
 

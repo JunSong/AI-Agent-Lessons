@@ -51,8 +51,8 @@ license: CC-BY-NC-SA-4.0
 
 它还可能涉及工单编号生成、员工身份验证、部门权限检查、优先级计算、服务等级协议（SLA）、运维人员分配以及消息通知。
 
-```svg
-<svg viewBox="0 0 350 310" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 350 310" width="100%">
     <text x="82" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">直接操作数据库</text>
     <text x="260" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">通过业务 API</text>
 
@@ -93,10 +93,8 @@ license: CC-BY-NC-SA-4.0
     <text x="260" y="282" font-size="11" text-anchor="middle" fill="currentColor">工单创建成功</text>
     <text x="82" y="255" text-anchor="middle" font-size="11" fill="#dc2626">可能绕过业务规则</text>
     <text x="82" y="272" text-anchor="middle" font-size="10" fill="#dc2626">破坏业务数据一致性</text>
-  </svg>
+  </svg><div class="d-caption">图1：直接修改数据库与调用业务 API 的区别。</div></div>
 ```
-
-图1：直接修改数据库与调用业务 API 的区别。
 
 企业 API 的重要价值，是将数据操作封装成具有明确业务语义的能力。
 
@@ -179,8 +177,8 @@ Authorization: Bearer <access_token>
 
 这是因为模型需要的是完成任务的业务能力，而不是控制底层系统的全部权限。
 
-```svg
-<svg viewBox="0 0 340 300" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 300" width="100%">
 
       <rect x="30" y="5" width="280" height="45" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".07"></rect>
       <text x="170" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">LLM</text>
@@ -206,10 +204,8 @@ Authorization: Bearer <access_token>
       <text x="170" y="263" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">Enterprise API</text>
       <text x="170" y="279" font-size="10.5" text-anchor="middle" fill="currentColor">执行业务规则与数据操作</text>
 
-  </svg>
+  </svg><div class="d-caption">图2：Agent Tool 到企业业务 API 的分层关系。</div></div>
 ```
-
-图2：Agent Tool 到企业业务 API 的分层关系。
 
 一个 Agent Tool 可以调用一个 API，也可以组合多个 API。反过来，一个业务 API 也可以被多个不同的 Agent Tool 使用。
 
@@ -319,8 +315,8 @@ except TimeoutError:
 
 原因在于客户端超时不等于服务端执行失败。
 
-```svg
-<svg viewBox="0 0 340 280" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 280" width="100%">
 
       <rect x="5" y="5" width="100" height="32" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
       <text x="55" y="25" text-anchor="middle" font-size="12" fill="currentColor">Agent</text>
@@ -353,10 +349,8 @@ except TimeoutError:
     <text x="112" y="147" text-anchor="middle" font-size="10" fill="#dc2626">响应丢失</text>
     <rect x="235" y="242" width="100" height="27" rx="4" stroke="#dc2626" fill="#dc2626" fill-opacity=".08"></rect>
     <text x="285" y="259" text-anchor="middle" font-size="10" fill="#dc2626">产生两张工单</text>
-  </svg>
+  </svg><div class="d-caption">图4：服务端已执行成功，但客户端没有收到响应，重试导致重复操作。</div></div>
 ```
-
-图4：服务端已执行成功，但客户端没有收到响应，重试导致重复操作。
 
 这就是为什么企业 Agent 必须理解幂等性。
 
@@ -495,8 +489,8 @@ turn-001
 
 这种问题与安全领域中的 Confused Deputy（混淆代理）风险有关：具有较高权限的组件被低权限调用者利用，执行了调用者本身无权执行的操作。
 
-```svg
-<svg viewBox="0 0 340 250" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 250" width="100%">
     <text x="80" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">危险设计</text>
     <text x="260" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d9488">受控设计</text>
 
@@ -530,10 +524,8 @@ turn-001
       <rect x="180" y="197" width="155" height="37" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
       <text x="257" y="220" text-anchor="middle" font-size="11" fill="currentColor">企业 API 再次授权</text>
 
-  </svg>
+  </svg><div class="d-caption">图5：共享高权限凭证与受限身份委托的区别。</div></div>
 ```
-
-图5：共享高权限凭证与受限身份委托的区别。
 
 企业可以采用用户授权令牌、受限服务账号、OAuth Token Exchange 或由可信服务执行的细粒度授权等方案。
 
@@ -560,8 +552,8 @@ turn-001
 
 ### 执行流程
 
-```svg
-<svg viewBox="0 0 340 410" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 410" width="100%">
 
       <rect x="70" y="5" width="200" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".07"></rect>
       <text x="170" y="27" text-anchor="middle" font-size="12" fill="currentColor">员工描述故障</text>
@@ -596,10 +588,8 @@ turn-001
       <rect x="60" y="370" width="220" height="35" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".07"></rect>
       <text x="170" y="392" text-anchor="middle" font-size="11.5" fill="currentColor">返回工单编号与执行结果</text>
 
-  </svg>
+  </svg><div class="d-caption">图6：具有人工确认和幂等控制的业务执行流程。</div></div>
 ```
-
-图6：具有人工确认和幂等控制的业务执行流程。
 
 ## 十、代码实践：实现幂等工单工具
 
@@ -939,8 +929,8 @@ UNIQUE(tenant_id, user_id, action_id)
 
 如果程序先查询是否存在，再插入数据，却没有可靠的并发控制，两个请求都可能发现记录不存在。
 
-```svg
-<svg viewBox="0 0 340 220" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 220" width="100%">
     <text x="85" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">请求 A</text>
     <text x="255" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">请求 B</text>
 
@@ -962,10 +952,8 @@ UNIQUE(tenant_id, user_id, action_id)
       <text x="255" y="167" text-anchor="middle" font-size="11" fill="currentColor">插入工单</text>
 
     <text x="170" y="207" text-anchor="middle" font-size="11" fill="#dc2626">没有并发控制时可能产生重复记录</text>
-  </svg>
+  </svg><div class="d-caption">图7：先查询后插入可能出现的竞态条件。</div></div>
 ```
-
-图7：先查询后插入可能出现的竞态条件。
 
 本例通过 SQLite 的 `BEGIN IMMEDIATE` 提前获取写事务，并使用数据库唯一约束作为额外保障。
 
@@ -1207,8 +1195,8 @@ Content-Type: application/json
 
 对于企业业务写入工具，建议显式记录执行状态，而不是仅仅使用成功和失败两个布尔值。
 
-```svg
-<svg viewBox="0 0 340 365" width="100%">
+```widget
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><svg viewBox="0 0 340 365" width="100%">
 
       <rect x="90" y="5" width="160" height="42" rx="6" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".07"></rect>
       <text x="170" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">PENDING</text>
@@ -1245,10 +1233,8 @@ Content-Type: application/json
     <path d="M170 305 V320" stroke="#64748b"></path>
     <rect x="75" y="320" width="190" height="35" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".08"></rect>
     <text x="170" y="342" font-size="11" text-anchor="middle" fill="currentColor">确认最终结果 / 人工处理</text>
-  </svg>
+  </svg><div class="d-caption">图8：企业业务工具的简化执行状态机。</div></div>
 ```
-
-图8：企业业务工具的简化执行状态机。
 
 其中 `UNKNOWN` 是特别重要的状态。
 
@@ -1260,39 +1246,11 @@ Content-Type: application/json
 
 ## 十五、课后作业
 
-```widget
-<div class="d-box d-card" style=""><div class="d-row" style=""><div class="d-title" style="font-size:1.14em">第51课作业验收清单</div><div style="flex:1;min-width:4px"></div><div class="d-caption">0/6</div></div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#0d9488;width:0%;height:6px;border-radius:999px;"></div></div><label class="d-choice d-checkbox d-check" data-cbid="c1" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      <div class="d-box" style="">
-        **必做 A：运行工单 Agent**
-        <div class="d-caption">验收标准：输入故障描述，拒绝确认时不创建工单；确认后成功创建。</div>
-      </div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c2" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      <div class="d-box" style="">
-        **必做 B：运行自动化测试**
-        <div class="d-caption">验收标准：七项测试全部通过，保留真实终端输出。</div>
-      </div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c3" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      <div class="d-box" style="">
-        **必做 C：模拟响应丢失**
-        <div class="d-caption">验收标准：第一次创建成功后主动抛出 TimeoutError，使用原 Action ID 重试，数据库只有一张工单。</div>
-      </div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c4" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      <div class="d-box" style="">
-        **必做 D：分析标识设计**
-        <div class="d-caption">验收标准：画出一个 Turn 包含两个 Action，每个 Action 包含多个 Attempt 的结构图。</div>
-      </div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c5" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      <div class="d-box" style="">
-        **选做 E：实现执行状态持久化**
-        <div class="d-caption">验收标准：支持 PENDING、EXECUTING、UNKNOWN、SUCCEEDED 等状态，进程重启后仍可恢复原 Action ID。</div>
-      </div>
-    </span></label><label class="d-choice d-checkbox d-check" data-cbid="c6" data-checked="0"><span class="d-radio-dot d-check-dot"></span><span>
-      <div class="d-box" style="">
-        **选做 F：封装 HTTP API**
-        <div class="d-caption">验收标准：使用 FastAPI 暴露工单接口，支持幂等请求头、权限校验和参数冲突响应。</div>
-      </div>
-    </span></label><button class="d-btn d-btn-outline d-btn-block" type="button"  data-bsid="b7">提交作业自查记录</button></div>
-```
+第51课作业验收清单
+
+/6
+
+提交作业自查记录
 
 ## 十六、课后自测
 

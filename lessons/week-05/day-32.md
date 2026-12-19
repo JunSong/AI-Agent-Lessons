@@ -322,7 +322,7 @@ ANN 的全称是 Approximate Nearest Neighbor，即近似最近邻搜索。
 **不必遍历所有向量，而是通过提前建立的索引结构，优先寻找最有可能与查询向量相近的候选记录。**
 
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:12px;padding:calc(var(--d-unit) * 3);"><div class="d-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
       <strong>精确搜索</strong>
       <svg viewBox="0 0 160 170" width="100%">
 
@@ -597,10 +597,8 @@ ANN 的全称是 Approximate Nearest Neighbor，即近似最近邻搜索。
         <circle cx="80" cy="78" r="7" fill="#d97706" stroke="#fff" stroke-width="1.5"></circle>
       </svg>
       <div class="d-caption">优先检查部分候选向量</div>
-    </div></div>
+    </div></div><div class="d-caption">概念示意图。实际 ANN 算法并非简单地画一个圆进行搜索。</div></div>
 ```
-
-概念示意图。实际 ANN 算法并非简单地画一个圆进行搜索。
 
 ANN 用可能损失部分检索召回率的代价，换取更快的查询速度。
 
@@ -1332,9 +1330,22 @@ python3 day32.py
 
 ### 12.5 交互实验：验证元数据过滤
 
-```widget
-<div class="d-box d-card" style=""><div class="d-title" style="font-size:1.14em">企业知识库检索实验</div><span class="d-label">当前员工所属企业</span><div class="d-seg" data-sid="c1"><button class="d-seg-btn sel" type="button" data-sid="c1" data-val="A">企业 A</button><button class="d-seg-btn" type="button" data-sid="c1" data-val="B">企业 B</button></div><span class="d-label">查询问题</span><div class="d-radiogroup" data-rgid="c2" data-value="stay" style=""><label class="d-choice d-radio" data-rval="stay"><span class="d-radio-dot"></span><span>住宿费报销上限是多少？</span></label><label class="d-choice d-radio" data-rval="leave"><span class="d-radio-dot"></span><span>如何申请年假？</span></label></div><label class="d-choice d-checkbox d-check sel" data-cbid="c3" data-checked="1"><span class="d-radio-dot d-check-dot"></span><span>启用租户与制度状态过滤</span></label><hr class="d-divider"/><p class="d-p"><strong>Top-2 检索结果</strong></p><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>1. 住宿上限400元</strong></p><div style="flex:1;min-width:4px"></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">0.9950</span></div><div class="d-caption">企业 A · 现行制度</div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:99.50371902099893%;height:6px;border-radius:999px;"></div></div></div><div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><p class="d-p"><strong>2. 年假申请</strong></p><div style="flex:1;min-width:4px"></div><span style="font-weight:600;font-variant-numeric:tabular-nums;">0.0995</span></div><div class="d-caption">企业 A · 现行制度</div><div class="d-box d-bar" style="background:var(--d-track);height:6px;border-radius:999px;"><div class="d-box d-bar" style="background:#16a34a;width:9.950371902099892%;height:6px;border-radius:999px;"></div></div></div><div class="d-caption">使用虚构企业数据和手工构造的二维向量，演示过滤与相似度排序的关系。</div></div>
-```
+企业知识库检索实验
+当前员工所属企业
+
+查询问题
+
+- 住宿费报销上限是多少？
+
+- 如何申请年假？
+
+- 启用租户与制度状态过滤
+
+---
+
+**Top-2 检索结果**
+
+使用虚构企业数据和手工构造的二维向量，演示过滤与相似度排序的关系。
 
 建议你关闭过滤条件，观察系统返回了什么结果。
 

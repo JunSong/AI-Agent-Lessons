@@ -69,17 +69,10 @@ assert calculate_total(100, 3) == 300
 
 即使输入完全相同，也可能得到以下三种回答。
 
-**相同的 Prompt**
-请解释什么是 API 网关
-
-```svg
-<svg viewBox="0 0 320 35" width="100%">
-    <path d="M160 0 V15 H53 V35 M160 15 V35 M160 15 H267 V35" fill="none" stroke="currentColor" opacity=".5"></path>
-  </svg>
-```
-
 ```widget
-<div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-box d-center" style="background:var(--d-panel2);border-radius:6px;text-align:center;padding:calc(var(--d-unit) * 2);"><p class="d-p"><strong>相同的 Prompt</strong></p><div class="d-caption">请解释什么是 API 网关</div></div><svg viewBox="0 0 320 35" width="100%">
+    <path d="M160 0 V15 H53 V35 M160 15 V35 M160 15 H267 V35" fill="none" stroke="currentColor" opacity=".5"></path>
+  </svg><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--d-unit)*2);"><div class="d-grid-item">
         <div class="d-box d-border" style="border-radius:6px;padding:calc(var(--d-unit) * 2);">
           <div class="d-caption">第1次调用</div>
           <span style="font-size:.86em;">API 网关是客户端访问后端服务的统一入口。</span>
@@ -97,7 +90,7 @@ assert calculate_total(100, 3) == 300
           <span style="font-size:.86em;">可以把 API 网关理解为微服务系统的门卫。</span>
           <span style="color:#16a34a;font-size:.86em;">语义基本正确</span>
         </div>
-      </div></div>
+      </div></div></div>
 ```
 
 如果我们这样编写测试：
@@ -657,37 +650,9 @@ OK
 
 ### 9.3 测试覆盖矩阵
 
-本课设计的测试场景
-
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
+<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-title" style="font-size:1.14em">本课设计的测试场景</div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>正常查询</strong></p><div class="d-caption">ok</div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用 1 次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;width:100%;height:7px;border-radius:999px;"></div></div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>非法工具</strong></p><div class="d-caption">forbidden_tool</div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用 0 次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;width:0%;height:7px;border-radius:999px;"></div></div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>非法参数</strong></p><div class="d-caption">invalid_argument</div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用 0 次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;width:0%;height:7px;border-radius:999px;"></div></div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>无访问权限</strong></p><div class="d-caption">permission_denied</div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用 0 次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;width:0%;height:7px;border-radius:999px;"></div></div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>非法模型输出</strong></p><div class="d-caption">invalid_decision</div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用 0 次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;width:0%;height:7px;border-radius:999px;"></div></div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>模型超时</strong></p><div class="d-caption">model_timeout</div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用 0 次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;width:0%;height:7px;border-radius:999px;"></div></div></div></div><div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>工具超时</strong></p><div class="d-caption">tool_timeout</div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用 1 次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;width:100%;height:7px;border-radius:999px;"></div></div></div></div><div class="d-caption">以上为测试设计与预期行为，不代表实际运行结果。</div></div>
 ```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p">****</p><div class="d-caption"></div></div><div class="d-box" style="width:100px;padding:0;margin:0;"><div class="d-caption">工具调用  次</div><div class="d-box d-bar" style="background:#88888825;height:7px;border-radius:999px;"><div class="d-box d-bar" style="background:#64748b;height:7px;border-radius:999px;"></div></div></div></div>
-```
-
-以上为测试设计与预期行为，不代表实际运行结果。
 
 ---
 
