@@ -7,12 +7,9 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 24 课：Agent 工具执行层（Tool Execution Layer）
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day3｜Agent 工程开发</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>24 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day3｜Agent 工程开发</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
 ```
 
 28.6% · 从模型调用走向真实业务执行

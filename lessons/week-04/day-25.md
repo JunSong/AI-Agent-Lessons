@@ -7,12 +7,9 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 25 课：文件与网页检索工具
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day4｜Agent 工程开发</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：70分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>25 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day4｜Agent 工程开发</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：70分钟</div></div>
 ```
 
 29.8% · 让 Agent 获取外部世界的信息

@@ -9,14 +9,11 @@ license: CC-BY-NC-SA-4.0
 # 第 84 课：最终答辩与后续学习路线图
 W12 Day7 · AI Agent 从零到企业实战 · 2026年12月16日
 
-```widget
-<div class="d-row" style="align-items:center;"><p class="d-p"><strong>课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.55em">84 / 84</div></div>
-```
-
 固定课程全部推送完毕。课程推送完成不等于学习、作业及项目验收完成。
 
 **第84课 Markdown 课程文档**
 包含 YAML 元数据、Mermaid 架构图、实践源码及课后作业
+
 ```widget
 <div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>企业 Agent 验收门禁源码</strong></p><div class="d-caption">Python · 无第三方依赖 · 已执行5项测试</div><p class="d-p"><a href="sandbox:/mnt/data/day84/defense.py" target="_blank" rel="noopener">下载 defense.py</a></p></div></div>
 ```
@@ -435,6 +432,7 @@ python3 defense.py
 ```widget
 <div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-box" style=""><div class="d-title" style="font-size:1.28em">5 / 5</div><div class="d-caption">模拟验收门禁测试全部通过</div></div></div>
 ```
+
 这里的100个样本和95%成功率是教学阈值，不是通用的生产标准。实际系统还需要验证评测数据的代表性、报告完整性、发布版本绑定、输入 Schema 和审批者身份。
 
 模拟报告中的布尔值也不能作为真实的安全验收证据。
@@ -625,19 +623,6 @@ $$
 提交毕业自测
 
 ## 十八、课程结语
-
-```widget
-<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 4);"><div class="d-title" style="font-size:1.55em">AI Agent 从零到企业实战</div><div class="d-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));"><div class="d-grid-item">
-      <div class="d-title" style="font-size:1.55em">12</div>
-      <span style="color:var(--d-t2);font-size:.86em;">学习周次</span>
-    </div><div class="d-grid-item">
-      <div class="d-title" style="font-size:1.55em">84</div>
-      <span style="color:var(--d-t2);font-size:.86em;">固定课次</span>
-    </div><div class="d-grid-item">
-      <div class="d-title" style="font-size:1.55em">100%</div>
-      <span style="color:var(--d-t2);font-size:.86em;">推送进度</span>
-    </div></div><hr class="d-divider"/><span style="font-weight:600;">从理解大模型，到构建企业级 Agent 系统</span><div class="d-caption">课程结束，工程实践继续。</div></div>
-```
 
 整个固定课程到此结束，不再安排第85课。
 

@@ -7,15 +7,10 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 34 课：引用溯源与幻觉：如何让企业 AI 的答案可信？
+
 ```widget
 <div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day6｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>34 / 84</strong></p></div>
-```
-
-40.48% · 推送进度，不代表实际学习完成度
 
 **第34课 Markdown 课程文档**
 包含 YAML 元数据、Mermaid 图解、完整源码、作业及答案

@@ -7,12 +7,9 @@ duration: "60分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 30 课：向量相似度：计算机如何衡量语义距离？
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day2｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：60分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>30 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day2｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：60分钟</div></div>
 ```
 
 35.7% · 学习完成情况以作业验收为准

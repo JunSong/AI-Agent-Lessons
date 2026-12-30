@@ -6,6 +6,7 @@ title: "结构化输出 JSON——让大模型真正接入业务程序"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 05 课：结构化输出 JSON——让大模型真正接入业务程序
+
 ```widget
 <div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">W1 · Day 5 · 大模型基础篇</div><p class="d-p"><strong>5 / 84 课</strong></p></div>
 ```
@@ -1421,10 +1422,6 @@ def validate_evidence(description, evidence):
 ```
 
 ## 十七、企业 Agent 项目累计进度
-
-```widget
-<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 01</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">AI 与企业应用基础</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 02</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">Bigram 语言模型</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 03</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">Tokenizer 与上下文预算</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 04</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">消息管理与 Chat Template</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 05</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;">结构化输出与业务校验</span></div><div class="d-caption">本课</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-caption">Day 06</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">模型 API 客户端与成本管理</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-caption">Day 07</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">完整 LLM 问答 CLI</span></div></div><hr class="d-divider"/><div class="d-caption">以上为课程内容推送进度，不代表作业已完成或全部代码已经通过实测。</div></div>
-```
 
 经过今天的学习，我们已经具备了构建 LLM 应用基础层所需的大部分理论知识。
 

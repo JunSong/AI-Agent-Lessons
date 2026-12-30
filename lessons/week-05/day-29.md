@@ -7,12 +7,9 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 29 课：Embedding：计算机如何理解文本的语义？
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day1｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>29 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day1｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
 ```
 
 34.5% · 正式进入企业知识库技术

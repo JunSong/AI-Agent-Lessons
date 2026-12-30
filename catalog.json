@@ -1,48 +1,48 @@
 {
   "total": 84,
-  "total_chars": 1106167,
+  "total_chars": 1105809,
   "lessons": [
     {
       "n": 1,
       "w": 1,
       "title": "认识 AI、机器学习、深度学习与生成式 AI",
       "file": "lessons/week-01/day-01.md",
-      "chars": 6799
+      "chars": 6798
     },
     {
       "n": 2,
       "w": 1,
       "title": "大语言模型究竟是如何生成文字的？",
       "file": "lessons/week-01/day-02.md",
-      "chars": 14543
+      "chars": 14542
     },
     {
       "n": 3,
       "w": 1,
       "title": "Token、Tokenizer 与上下文窗口",
       "file": "lessons/week-01/day-03.md",
-      "chars": 20554
+      "chars": 20553
     },
     {
       "n": 4,
       "w": 1,
       "title": "提示词与角色消息——大模型如何理解指令？",
       "file": "lessons/week-01/day-04.md",
-      "chars": 18028
+      "chars": 18027
     },
     {
       "n": 5,
       "w": 1,
       "title": "结构化输出 JSON——让大模型真正接入业务程序",
       "file": "lessons/week-01/day-05.md",
-      "chars": 20168
+      "chars": 20167
     },
     {
       "n": 6,
       "w": 1,
       "title": "模型 API 与成本管理",
       "file": "lessons/week-01/day-06.md",
-      "chars": 18638
+      "chars": 18637
     },
     {
       "n": 7,
@@ -56,42 +56,42 @@
       "w": 2,
       "title": "Prompt Engineering——提示词设计的基本原则",
       "file": "lessons/week-02/day-08.md",
-      "chars": 14172
+      "chars": 14173
     },
     {
       "n": 9,
       "w": 2,
       "title": "Few-shot Prompting——大模型如何通过示例学习任务",
       "file": "lessons/week-02/day-09.md",
-      "chars": 13235
+      "chars": 13236
     },
     {
       "n": 10,
       "w": 2,
       "title": "复杂任务的分步执行与边界控制",
       "file": "lessons/week-02/day-10.md",
-      "chars": 14342
+      "chars": 14343
     },
     {
       "n": 11,
       "w": 2,
       "title": "Tool Calling——大模型如何调用外部工具？",
       "file": "lessons/week-02/day-11.md",
-      "chars": 18587
+      "chars": 18588
     },
     {
       "n": 12,
       "w": 2,
       "title": "流式响应与错误处理",
       "file": "lessons/week-02/day-12.md",
-      "chars": 18339
+      "chars": 18340
     },
     {
       "n": 13,
       "w": 2,
       "title": "模型评测：如何判断 AI 应用到底好不好用？",
       "file": "lessons/week-02/day-13.md",
-      "chars": 9977,
+      "chars": 9976,
       "duration": "70 分钟"
     },
     {
@@ -107,7 +107,7 @@
       "w": 3,
       "title": "什么才是真正的 AI Agent？",
       "file": "lessons/week-03/day-15.md",
-      "chars": 10541,
+      "chars": 10540,
       "duration": "65分钟"
     },
     {
@@ -139,7 +139,7 @@
       "w": 3,
       "title": "工具注册与 Schema：构建 Agent 的能力体系",
       "file": "lessons/week-03/day-19.md",
-      "chars": 12876,
+      "chars": 12875,
       "duration": "65 分钟"
     },
     {
@@ -147,7 +147,7 @@
       "w": 3,
       "title": "失败重试与终止条件：防止 Agent 失控",
       "file": "lessons/week-03/day-20.md",
-      "chars": 14155,
+      "chars": 14154,
       "duration": "70 分钟"
     },
     {
@@ -155,7 +155,7 @@
       "w": 3,
       "title": "周综合项目：从零实现任务分解 Agent",
       "file": "lessons/week-03/day-21.md",
-      "chars": 18722,
+      "chars": 18721,
       "duration": "75 分钟"
     },
     {
@@ -163,7 +163,7 @@
       "w": 4,
       "title": "Python 工程环境与 FastAPI：让 Agent 成为一个服务",
       "file": "lessons/week-04/day-22.md",
-      "chars": 10898,
+      "chars": 10897,
       "duration": "65分钟"
     },
     {
@@ -171,7 +171,7 @@
       "w": 4,
       "title": "LLM SDK 封装与模型适配器",
       "file": "lessons/week-04/day-23.md",
-      "chars": 15896,
+      "chars": 15895,
       "duration": "70分钟"
     },
     {
@@ -179,7 +179,7 @@
       "w": 4,
       "title": "Agent 工具执行层（Tool Execution Layer）",
       "file": "lessons/week-04/day-24.md",
-      "chars": 8744,
+      "chars": 8743,
       "duration": "65分钟"
     },
     {
@@ -187,7 +187,7 @@
       "w": 4,
       "title": "文件与网页检索工具",
       "file": "lessons/week-04/day-25.md",
-      "chars": 11273,
+      "chars": 11272,
       "duration": "70分钟"
     },
     {
@@ -195,7 +195,7 @@
       "w": 4,
       "title": "Agent 日志与 Trace",
       "file": "lessons/week-04/day-26.md",
-      "chars": 10529,
+      "chars": 10528,
       "duration": "65分钟"
     },
     {
@@ -203,7 +203,7 @@
       "w": 4,
       "title": "Agent 单元测试与 Mock",
       "file": "lessons/week-04/day-27.md",
-      "chars": 12009,
+      "chars": 12008,
       "duration": "70分钟"
     },
     {
@@ -211,7 +211,7 @@
       "w": 4,
       "title": "构建个人 Agent API 服务",
       "file": "lessons/week-04/day-28.md",
-      "chars": 17143,
+      "chars": 17142,
       "duration": "75分钟"
     },
     {
@@ -219,7 +219,7 @@
       "w": 5,
       "title": "Embedding：计算机如何理解文本的语义？",
       "file": "lessons/week-05/day-29.md",
-      "chars": 13046,
+      "chars": 13045,
       "duration": "65分钟"
     },
     {
@@ -227,7 +227,7 @@
       "w": 5,
       "title": "向量相似度：计算机如何衡量语义距离？",
       "file": "lessons/week-05/day-30.md",
-      "chars": 8387,
+      "chars": 8386,
       "duration": "60分钟"
     },
     {
@@ -235,7 +235,7 @@
       "w": 5,
       "title": "文档分块 Chunking：为什么不能直接把整篇文档向量化？",
       "file": "lessons/week-05/day-31.md",
-      "chars": 10887,
+      "chars": 10886,
       "duration": "65分钟"
     },
     {
@@ -243,7 +243,7 @@
       "w": 5,
       "title": "向量数据库：百万级向量如何实现快速检索？",
       "file": "lessons/week-05/day-32.md",
-      "chars": 9725,
+      "chars": 9724,
       "duration": "65分钟"
     },
     {
@@ -251,7 +251,7 @@
       "w": 5,
       "title": "RAG 检索增强生成：让大模型真正使用企业私有知识",
       "file": "lessons/week-05/day-33.md",
-      "chars": 12629,
+      "chars": 12600,
       "duration": "70分钟"
     },
     {
@@ -259,7 +259,7 @@
       "w": 5,
       "title": "引用溯源与幻觉：如何让企业 AI 的答案可信？",
       "file": "lessons/week-05/day-34.md",
-      "chars": 10578,
+      "chars": 10551,
       "duration": "65分钟"
     },
     {
@@ -267,7 +267,7 @@
       "w": 5,
       "title": "周实践：构建企业知识库问答系统",
       "file": "lessons/week-05/day-35.md",
-      "chars": 13251,
+      "chars": 13221,
       "duration": "75分钟"
     },
     {
@@ -275,7 +275,7 @@
       "w": 6,
       "title": "Agent 短期记忆：为什么 AI 会忘记刚才发生的事情？",
       "file": "lessons/week-06/day-36.md",
-      "chars": 12905,
+      "chars": 12904,
       "duration": "65分钟"
     },
     {
@@ -283,7 +283,7 @@
       "w": 6,
       "title": "Agent 持久化记忆：如何让 AI 在重启后依然记得过去？",
       "file": "lessons/week-06/day-37.md",
-      "chars": 18741,
+      "chars": 18713,
       "duration": "70分钟"
     },
     {
@@ -291,7 +291,7 @@
       "w": 6,
       "title": "上下文压缩：如何让 Agent 用更少的 Token 完成复杂任务？",
       "file": "lessons/week-06/day-38.md",
-      "chars": 16704,
+      "chars": 16677,
       "duration": "70分钟"
     },
     {
@@ -299,7 +299,7 @@
       "w": 6,
       "title": "会话状态：Agent 如何知道自己执行到了哪一步？",
       "file": "lessons/week-06/day-39.md",
-      "chars": 16721,
+      "chars": 16692,
       "duration": "70分钟"
     },
     {
@@ -307,7 +307,7 @@
       "w": 6,
       "title": "任务规划：Agent 如何将复杂目标拆解成可执行步骤？",
       "file": "lessons/week-06/day-40.md",
-      "chars": 17096,
+      "chars": 17069,
       "duration": "70分钟"
     },
     {
@@ -315,7 +315,7 @@
       "w": 6,
       "title": "Human-in-the-loop：如何让人类参与 Agent 的决策与执行？",
       "file": "lessons/week-06/day-41.md",
-      "chars": 21642,
+      "chars": 21613,
       "duration": "65分钟"
     },
     {
@@ -323,7 +323,7 @@
       "w": 6,
       "title": "周实战：构建一个支持多轮交互的企业任务助手",
       "file": "lessons/week-06/day-42.md",
-      "chars": 20384,
+      "chars": 20382,
       "duration": "75分钟"
     },
     {
@@ -339,7 +339,7 @@
       "w": 7,
       "title": "并发与异步：让 Agent 工作流高效执行",
       "file": "lessons/week-07/day-44.md",
-      "chars": 11918
+      "chars": 11917
     },
     {
       "n": 45,
@@ -354,7 +354,7 @@
       "w": 7,
       "title": "Agent 状态持久化与断点恢复",
       "file": "lessons/week-07/day-46.md",
-      "chars": 9033,
+      "chars": 9034,
       "duration": "65分钟"
     },
     {
@@ -370,7 +370,7 @@
       "w": 7,
       "title": "MCP 工具协议：让 Agent 标准化接入外部世界",
       "file": "lessons/week-07/day-48.md",
-      "chars": 14305,
+      "chars": 14304,
       "duration": "70分钟"
     },
     {
@@ -378,7 +378,7 @@
       "w": 7,
       "title": "周实战：构建研究与总结 Agent 工作流",
       "file": "lessons/week-07/day-49.md",
-      "chars": 14091,
+      "chars": 14063,
       "duration": "75分钟"
     },
     {
@@ -386,7 +386,7 @@
       "w": 8,
       "title": "SQL 与数据访问：让 Agent 安全地查询企业数据库",
       "file": "lessons/week-08/day-50.md",
-      "chars": 15985,
+      "chars": 15956,
       "duration": "65分钟"
     },
     {
@@ -394,7 +394,7 @@
       "w": 8,
       "title": "企业业务 API：如何让 Agent 调用真实业务系统",
       "file": "lessons/week-08/day-51.md",
-      "chars": 19362,
+      "chars": 19334,
       "duration": "70分钟"
     },
     {
@@ -402,7 +402,7 @@
       "w": 8,
       "title": "身份认证与 RBAC：如何控制企业 Agent 的访问权限",
       "file": "lessons/week-08/day-52.md",
-      "chars": 8849,
+      "chars": 8848,
       "duration": "65 分钟"
     },
     {
@@ -410,7 +410,7 @@
       "w": 8,
       "title": "租户隔离：如何防止企业 Agent 跨租户数据泄露",
       "file": "lessons/week-08/day-53.md",
-      "chars": 11014,
+      "chars": 11013,
       "duration": "70 分钟"
     },
     {
@@ -418,7 +418,7 @@
       "w": 8,
       "title": "审批链：让 Agent 安全执行高风险操作",
       "file": "lessons/week-08/day-54.md",
-      "chars": 9760,
+      "chars": 9759,
       "duration": "65 分钟"
     },
     {
@@ -426,7 +426,7 @@
       "w": 8,
       "title": "审计日志：让企业 Agent 的每一次操作都有迹可循",
       "file": "lessons/week-08/day-55.md",
-      "chars": 8221,
+      "chars": 8222,
       "duration": "60分钟"
     },
     {
@@ -450,28 +450,28 @@
       "w": 9,
       "title": "工具与权限隔离：如何给 Agent 建立真正的权限边界？",
       "file": "lessons/week-09/day-58.md",
-      "chars": 8273
+      "chars": 8271
     },
     {
       "n": 59,
       "w": 9,
       "title": "敏感数据与 PII：如何防止企业 Agent 泄露敏感信息？",
       "file": "lessons/week-09/day-59.md",
-      "chars": 9112
+      "chars": 9110
     },
     {
       "n": 60,
       "w": 9,
       "title": "沙箱与最小权限：如何限制 Agent 的实际执行能力？",
       "file": "lessons/week-09/day-60.md",
-      "chars": 13421
+      "chars": 13419
     },
     {
       "n": 61,
       "w": 9,
       "title": "输出校验：为什么不能直接信任大模型生成的结果？",
       "file": "lessons/week-09/day-61.md",
-      "chars": 15718
+      "chars": 15716
     },
     {
       "n": 62,
@@ -587,7 +587,7 @@
       "w": 11,
       "title": "实战：部署企业级 Agent 服务",
       "file": "lessons/week-11/day-77.md",
-      "chars": 16522,
+      "chars": 16520,
       "duration": "75分钟"
     },
     {
@@ -595,7 +595,7 @@
       "w": 12,
       "title": "企业 AI Agent 的业务场景选择与 ROI",
       "file": "lessons/week-12/day-78.md",
-      "chars": 12458,
+      "chars": 12456,
       "duration": "65分钟"
     },
     {
@@ -603,7 +603,7 @@
       "w": 12,
       "title": "企业 Agent 的需求分析与验收标准",
       "file": "lessons/week-12/day-79.md",
-      "chars": 13409,
+      "chars": 13407,
       "duration": "70分钟"
     },
     {
@@ -611,7 +611,7 @@
       "w": 12,
       "title": "企业知识库与业务系统集成",
       "file": "lessons/week-12/day-80.md",
-      "chars": 12027,
+      "chars": 12025,
       "duration": "70分钟"
     },
     {
@@ -619,7 +619,7 @@
       "w": 12,
       "title": "端到端 Capstone 企业 Agent 开发",
       "file": "lessons/week-12/day-81.md",
-      "chars": 10148,
+      "chars": 10146,
       "duration": "75分钟"
     },
     {
@@ -627,7 +627,7 @@
       "w": 12,
       "title": "企业 Agent 安全与评测验收",
       "file": "lessons/week-12/day-82.md",
-      "chars": 11436,
+      "chars": 11434,
       "duration": "70分钟"
     },
     {
@@ -635,7 +635,7 @@
       "w": 12,
       "title": "企业 Agent 灰度上线与回滚",
       "file": "lessons/week-12/day-83.md",
-      "chars": 7550,
+      "chars": 7548,
       "duration": "65分钟"
     },
     {
@@ -643,7 +643,7 @@
       "w": 12,
       "title": "最终答辩与后续学习路线图",
       "file": "lessons/week-12/day-84.md",
-      "chars": 7548,
+      "chars": 7546,
       "duration": "70分钟"
     }
   ]

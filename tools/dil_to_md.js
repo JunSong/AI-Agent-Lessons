@@ -21,6 +21,12 @@ const IGNORE = new Set(['svg', 'Chart', 'Cite', 'icon', 'spacer', 'slider',
 // 用渲染器以默认状态渲染成静态 HTML 快照，落到 ```widget 代码块。
 // 静态课页据此原样输出；真正的鼠标交互仍由 reader.html 提供。
 const INTERACTIVE = /<slider\b|<segmented-control\b|width=\{`\$\{/;
+// 会话过程噪音（课程推送进度 / 下一课预告等）：早先已按用户要求清除，
+// 但组件化后这些状态以 widget 形式进入课文，重建时会回归。
+// 与 tools/clean_source.py 的 COMPACT_NOISE_KEYS 保持一致。
+const WIDGET_NOISE = /课程推送进度|正文推送进度|当前课程进度|课程内容推送进度|周课程推送进度|课程进度与归档|学习状态：未开始|不代表实际学习|推送进度|已推送|下一课预告/;
+// 含真正教学内容/交互的容器不整块删除，避免误伤。
+const WIDGET_PROTECTED = /<slider\b|<segmented-control\b|<CodeBlock\b|<chart\b|<Chart\b|<svg\b|onChange|onClick|\{\@body|<select\b|<checkbox\b|<radio\b|<textarea\b|<input\b/;
 function findCardEnd(src, from) {
   let depth = 0;
   const re = /<\/?card(?:\s[^>]*)?>/g;
@@ -335,17 +341,27 @@ for (const k of Object.keys(lessons)) {
   // 1) 先把交互 card 切出并渲染成静态 HTML，用占位符穿过 SVG 提取与 AST。
   // 试渲染并过滤：渲染失败的块不切走，让原文继续走 AST 降级，避免内容凭空消失。
   const widgets = [];
+  const drops = [];
   for (const [s, e] of extractWidgets(src)) {
-    const html = renderWidget(src.slice(s, e));
+    const block = src.slice(s, e);
+    // 进度/预告类噪音 widget 整块剔除，不留快照也不留 AST 降级残片
+    if (WIDGET_NOISE.test(block) && !WIDGET_PROTECTED.test(block)) {
+      drops.push([s, e]);
+      continue;
+    }
+    const html = renderWidget(block);
     if (html) widgets.push([s, e, html]);
   }
+  const segments = [...widgets.map(([s, e, html]) => [s, e, '\n\n@@DILWIDGET' + widgets.findIndex(w => w[0] === s) + '@@\n\n']),
+                    ...drops.map(([s, e]) => [s, e, ''])].sort((a, b) => a[0] - b[0]);
   const parts = [];
   let last = 0;
-  widgets.forEach(([s, e], idx) => {
+  for (const [s, e, rep] of segments) {
+    if (s < last) continue;
     parts.push(src.slice(last, s));
-    parts.push('\n\n@@DILWIDGET' + idx + '@@\n\n');
+    parts.push(rep);
     last = e;
-  });
+  }
   parts.push(src.slice(last));
   const masked = parts.join('');
 

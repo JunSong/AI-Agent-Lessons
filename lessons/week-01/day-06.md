@@ -6,6 +6,7 @@ title: "模型 API 与成本管理"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 06 课：模型 API 与成本管理
+
 ```widget
 <div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">W1 · Day 6 · 大模型基础篇</div><p class="d-p"><strong>6 / 84 课</strong></p></div>
 ```
@@ -1319,10 +1320,6 @@ assert total_cost == Decimal("0.0336")
 ```
 
 ## 十八、课程累计进度
-
-```widget
-<div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 01</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">AI、机器学习与深度学习</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 02</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">大语言模型如何生成文字</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 03</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">Token 与上下文窗口</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 04</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">提示词与角色消息</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 05</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">结构化输出 JSON</span></div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:#16a34a;">✅</span><div class="d-caption">Day 06</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="font-weight:600;">模型 API 与成本管理</span></div><div class="d-caption">本课</div></div><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">○</span><div class="d-caption">Day 07</div><div class="d-box d-col" style="flex:1 1 0%;"><span style="">项目：LLM 问答 CLI</span></div></div><hr class="d-divider"/><div class="d-caption">第一周课程内容推送进度：6 / 7。不是作业完成进度。</div></div>
-```
 
 ## 十九、参考资料
 

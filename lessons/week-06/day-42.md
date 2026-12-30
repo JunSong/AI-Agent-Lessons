@@ -7,10 +7,6 @@ duration: "75分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 42 课：周实战：构建一个支持多轮交互的企业任务助手
-```widget
-<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>42 / 84</strong></p></div>
-```
-
 课程已推进至50%，实际学习完成度以作业和项目验收为准。
 
 今天是整个课程的一个重要分水岭。前六周，我们分别学习了大模型、工具调用、Agent 控制循环、RAG、记忆、任务规划以及人工审批。

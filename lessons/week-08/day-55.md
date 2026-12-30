@@ -7,6 +7,7 @@ duration: "60分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 55 课：审计日志：让企业 Agent 的每一次操作都有迹可循
+
 ```widget
 <div class="d-row" style=""><p class="d-p"><strong>W8 Day6 · 企业业务系统集成</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">55 / 84 课</div></div>
 ```

@@ -9,10 +9,6 @@ license: CC-BY-NC-SA-4.0
 # 第 83 课：企业 Agent 灰度上线与回滚
 W12 Day6 · AI Agent 从零到企业实战 · 2026年12月16日
 
-```widget
-<div class="d-row" style="align-items:center;"><p class="d-p"><strong>课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">83 / 84</div></div>
-```
-
 上一课，我们对 OpsAgent 企业运维助手进行了安全验收，发现了 OPS-SEC-001 缺陷：模型生成的不安全操作建议能够通过输出校验。
 
 今天，我们要解决企业 Agent 从开发环境走向生产环境的最后一个工程问题：

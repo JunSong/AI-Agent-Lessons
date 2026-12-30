@@ -7,12 +7,6 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 38 课：上下文压缩：如何让 Agent 用更少的 Token 完成复杂任务？
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>38 / 84</strong></p></div>
-```
-
-45.24% · 推送进度不代表实际学习完成度
-
 上一课，我们解决了 Agent 如何跨会话保存和读取记忆的问题。
 
 但即使拥有一个容量几乎不受限制的数据库，Agent 仍然面临另一个问题：**大语言模型每次能够处理的信息是有限的，而且处理信息需要付出计算成本。**

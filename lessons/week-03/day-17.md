@@ -7,9 +7,7 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 17 课：深入理解 Agent Loop：智能体控制循环
-```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>17 / 84</strong></p></div>
-```
+
 上一课，我们学习了 Workflow 与 Agent 的区别，知道了 Agent 可以根据目标和环境反馈动态决定下一步行动。
 
 那么，这种动态决策究竟是怎么实现的？为什么普通的大模型只能回答问题，而 Claude Code、Codex 等智能体却可以不断读取文件、修改代码、执行测试，并根据测试结果继续修复问题？

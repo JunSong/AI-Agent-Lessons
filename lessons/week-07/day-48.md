@@ -7,12 +7,9 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 48 课：MCP 工具协议：让 Agent 标准化接入外部世界
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">第7周 · Day 6 · 工作流编排</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：70分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>48 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">第7周 · Day 6 · 工作流编排</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：70分钟</div></div>
 ```
 57.14%，实际学习进度以作业和学习记录为准。
 

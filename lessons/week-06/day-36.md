@@ -7,12 +7,9 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 36 课：Agent 短期记忆：为什么 AI 会忘记刚才发生的事情？
-```widget
-<div class="d-row" style=""><div class="d-caption">第6周 · Day1 · Agent 记忆与任务管理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计65分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>36 / 84</strong></p></div>
+<div class="d-row" style=""><div class="d-caption">第6周 · Day1 · Agent 记忆与任务管理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计65分钟</div></div>
 ```
 
 42.86% · 推送进度不等于实际学习完成度

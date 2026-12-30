@@ -7,12 +7,9 @@ duration: "70 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 20 课：失败重试与终止条件：防止 Agent 失控
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">W3 · Day6｜Agent 核心原理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计 70 分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>20 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">W3 · Day6｜Agent 核心原理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计 70 分钟</div></div>
 ```
 
 上一节课，我们学习了工具注册中心、Schema 和工具执行层。现在，Agent 已经具备了发现工具、选择工具和执行工具的基础能力。

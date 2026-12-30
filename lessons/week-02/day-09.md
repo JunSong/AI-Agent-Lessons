@@ -6,6 +6,7 @@ title: "Few-shot Prompting——大模型如何通过示例学习任务"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 09 课：Few-shot Prompting——大模型如何通过示例学习任务
+
 ```widget
 <div class="d-row" style="align-items:center;"><div class="d-caption">W2 · Day 2 · Prompt 与工具调用</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>09 / 84 课</strong></p></div>
 ```

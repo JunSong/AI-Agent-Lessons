@@ -6,6 +6,7 @@ title: "认识 AI、机器学习、深度学习与生成式 AI"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 01 课：认识 AI、机器学习、深度学习与生成式 AI
+
 ```widget
 <div class="d-row" style="align-items:center;"><span class="d-badge">W1 · Day 1</span><div class="d-caption">基础理论篇 · 2026.12.10</div></div>
 ```
@@ -648,10 +649,6 @@ ai-agent-course/
 这些就是未来 12 周我们要逐步掌握的知识。
 
 ---
-
-```widget
-<div class="d-box" style=""><div class="d-caption">下一课预告 · W1 Day 2</div><div class="d-title" style="font-size:1.28em">大语言模型到底是怎么生成文字的？</div><p class="d-p">下一节课将讲解语言模型、Next Token Prediction、概率分布、自回归生成、Temperature，以及为什么大模型会产生幻觉。我们还会使用 Python 实现一个简单的文本生成模型，亲自体验文字是如何逐步生成的。</p></div>
-```
 
 ## 参考答案
 

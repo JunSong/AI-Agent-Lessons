@@ -6,6 +6,7 @@ title: "Tool Calling——大模型如何调用外部工具？"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 11 课：Tool Calling——大模型如何调用外部工具？
+
 ```widget
 <div class="d-row" style="align-items:center;"><div class="d-caption">W2 · Day 4 · AI Agent 从零到企业实战</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>11 / 84 课</strong></p></div>
 ```

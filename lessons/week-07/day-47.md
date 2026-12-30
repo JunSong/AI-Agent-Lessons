@@ -7,13 +7,11 @@ duration: "60分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 47 课：多 Agent 协作的原理与适用场景
+
 ```widget
 <div class="d-row" style="align-items:center;"><div class="d-caption">第7周 · Day 5 · 工作流编排</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计60分钟</div></div>
 ```
 
-```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>47 / 84</strong></p></div>
-```
 ```widget
 <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/Day47-多Agent协作.md" target="_blank" rel="noopener">下载本节课 Markdown 文档</a></strong></p><div class="d-caption">包含 YAML 元数据、Mermaid 图解、实践源码及作业。</div></div></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong><a href="sandbox:/mnt/data/day47.py" target="_blank" rel="noopener">下载 Python 实践源码</a></strong></p><div class="d-caption">无需 API Key，三个运行测试已通过。</div></div></div></div>
 ```

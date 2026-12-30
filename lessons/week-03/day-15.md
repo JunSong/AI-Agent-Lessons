@@ -7,12 +7,9 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 15 课：什么才是真正的 AI Agent？
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-badge">W3 · Day1</span><div class="d-caption">预计学习时间：65分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>15 / 84（17.9%）</strong></p></div>
+<div class="d-row" style="align-items:center;"><span class="d-badge">W3 · Day1</span><div class="d-caption">预计学习时间：65分钟</div></div>
 ```
 
 从今天开始，我们正式进入 AI Agent 的核心知识体系。

@@ -6,12 +6,9 @@ title: "提示词与角色消息——大模型如何理解指令？"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 04 课：提示词与角色消息——大模型如何理解指令？
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">W1 · Day 4 · 大模型基础篇</div></div>
-```
 
 ```widget
-<div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">课程推送进度</div><p class="d-p"><strong>4 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">W1 · Day 4 · 大模型基础篇</div></div>
 ```
 
 ```widget

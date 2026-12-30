@@ -6,6 +6,7 @@ title: "Prompt Engineering——提示词设计的基本原则"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 08 课：Prompt Engineering——提示词设计的基本原则
+
 ```widget
 <div class="d-row" style="align-items:center;"><div class="d-caption">W2 · Day 1 · Prompt 与工具调用</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>08 / 84 课</strong></p></div>
 ```

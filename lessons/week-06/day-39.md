@@ -7,12 +7,6 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 39 课：会话状态：Agent 如何知道自己执行到了哪一步？
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>39 / 84</strong></p></div>
-```
-
-46.43% · 课程推送进度不代表实际学习完成度
-
 上一课，我们学习了上下文压缩，解决了 Agent 长时间执行任务时上下文不断膨胀的问题。
 
 今天，我们来解决另一个更加重要的工程问题：假设 Agent 正在执行一项包含20个步骤的任务，执行到第12步时，服务器突然重启了。重新启动之后，Agent 怎么知道前11步已经完成？怎么判断第12步是否需要重新执行？如何避免重复操作？

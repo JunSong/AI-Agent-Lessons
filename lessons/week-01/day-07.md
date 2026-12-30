@@ -6,6 +6,7 @@ title: "从零实现 LLM 问答 CLI"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 07 课：从零实现 LLM 问答 CLI
+
 ```widget
 <div class="d-row" style="align-items:center;"><div class="d-caption">W1 · Day 7 · 第一周综合实践</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>7 / 84 课</strong></p></div>
 ```
@@ -464,6 +465,7 @@ history = []
 ## 十一、动手实践
 
 ### 11.1 实践源码说明
+
 ```widget
 <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>cli.py</strong></p><div class="d-caption">完整可运行的 CLI 主程序</div></div><button class="d-btn d-btn-outline" type="button" >下载</button></div><hr class="d-divider"/><div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>test_cli.py</strong></p><div class="d-caption">7 项自动化测试</div></div><button class="d-btn d-btn-outline" type="button" >下载</button></div></div>
 ```
@@ -1113,10 +1115,6 @@ if q == "/stats":
     <text x="170" y="315" font-size="13" font-weight="bold" text-anchor="middle" fill="#0d9488">第一个完整 LLM 应用</text>
     <text x="170" y="333" font-size="10" text-anchor="middle" fill="currentColor">会话 · 模型适配 · 预算 · 持久化 · 测试</text>
   </svg>
-```
-
-```widget
-<div class="d-row" style="align-items:center;"><p class="d-p"><strong>12 周课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-caption">8.33%</div></div>
 ```
 
 ```widget

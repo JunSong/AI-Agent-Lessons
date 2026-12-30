@@ -7,12 +7,6 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 40 课：任务规划：Agent 如何将复杂目标拆解成可执行步骤？
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>40 / 84</strong></p></div>
-```
-
-47.62% · 推送进度不代表实际学习完成度
-
 上一课，我们实现了一个能够保存任务状态、断点恢复的任务执行器。但是，执行器中的 STEPS 是由开发人员提前定义的。
 
 如果用户提出一个事先没有预设执行流程的复杂任务，Agent 应该如何处理？如何决定先做什么、后做什么？如果执行过程中发现原来的方案不可行，又该怎么办？

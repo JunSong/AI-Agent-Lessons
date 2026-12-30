@@ -6,12 +6,9 @@ title: "大语言模型究竟是如何生成文字的？"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 02 课：大语言模型究竟是如何生成文字的？
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-badge">W1 · Day 2</span><div class="d-caption">2026 年 12 月 12 日 · 大模型基础篇</div></div>
-```
 
 ```widget
-<div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">课程推送进度</div><span style="font-size:.86em;font-weight:600;">2 / 84（2.38%）</span></div>
+<div class="d-row" style="align-items:center;"><span class="d-badge">W1 · Day 2</span><div class="d-caption">2026 年 12 月 12 日 · 大模型基础篇</div></div>
 ```
 
 ```widget

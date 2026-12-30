@@ -7,9 +7,7 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 43 课：工作流编排：Workflow Orchestration 的原理与实现
-```widget
-<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>43 / 84</strong></p></div>
-```
+
 从今天开始，我们正式进入课程的后半程：企业级 Agent 工程。
 
 上一课，我们实现了一个具有多轮交互、任务状态持久化和人工确认能力的 IT 工单助手。但是，当企业需要接入几十种业务流程、数百个工具以及不同的审批规则时，继续在原来的 Agent Runtime 中堆叠 `if/else`，就会逐渐出现架构问题。

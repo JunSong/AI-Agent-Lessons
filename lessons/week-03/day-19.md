@@ -7,12 +7,9 @@ duration: "65 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 19 课：工具注册与 Schema：构建 Agent 的能力体系
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-badge">W3 · Day5</span><div class="d-caption">第三周：Agent 核心原理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计 65 分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">课程推送进度（非学习完成进度）</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>19 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><span class="d-badge">W3 · Day5</span><div class="d-caption">第三周：Agent 核心原理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计 65 分钟</div></div>
 ```
 
 累计推送 22.6% · 剩余 65 课

@@ -7,12 +7,9 @@ duration: "75分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 28 课：构建个人 Agent API 服务
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day7｜第四周综合实践</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：75分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>28 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day7｜第四周综合实践</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：75分钟</div></div>
 ```
 
 33.3% · 从独立功能走向完整的 Agent 服务

@@ -7,12 +7,9 @@ duration: "70 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 13 课：模型评测：如何判断 AI 应用到底好不好用？
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-badge">W2 · Day 6</span><div class="d-caption">预计学习时间：70 分钟 · 理论 + 编程实践</div></div>
-```
 
 ```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;">13 / 84 · 15.5%</span></div>
+<div class="d-row" style="align-items:center;"><span class="d-badge">W2 · Day 6</span><div class="d-caption">预计学习时间：70 分钟 · 理论 + 编程实践</div></div>
 ```
 
 上一课我们学习了流式响应和错误处理，解决的是如何让模型调用更加可靠。今天，我们解决另一个企业 AI 开发中非常重要的问题：**如何证明自己开发的 AI 应用是有效的？**

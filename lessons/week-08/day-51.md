@@ -7,15 +7,10 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 51 课：企业业务 API：如何让 Agent 调用真实业务系统
+
 ```widget
 <div class="d-row" style=""><div class="d-caption">第8周 · Day 2 · 企业业务系统集成</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：70分钟</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>51 / 84</strong></p></div>
-```
-
-课程推送进度为60.71%，不代表实际学习完成度。
 
 上一节课，我们解决了 Agent 如何安全访问企业数据库的问题。今天进一步解决如何让 Agent 与企业现有业务系统交互的问题。
 

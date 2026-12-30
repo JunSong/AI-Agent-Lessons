@@ -7,12 +7,6 @@ duration: "75分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 35 课：周实践：构建企业知识库问答系统
-```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>35 / 84</strong></p></div>
-```
-
-41.67% · 课程推送进度，不代表实际学习完成度
-
 过去六节课，我们分别学习了 Embedding、向量相似度、Chunking、向量数据库、RAG 和引用溯源。
 
 今天不再孤立地学习某个技术概念，而是站在企业软件开发者的角度，将这些知识串联起来，理解如何从零搭建一个能够解决实际业务问题的知识库问答系统。

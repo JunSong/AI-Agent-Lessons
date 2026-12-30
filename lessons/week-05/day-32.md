@@ -7,12 +7,9 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 32 课：向量数据库：百万级向量如何实现快速检索？
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day4｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>32 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day4｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
 ```
 
 38.1% · 推送进度不等于实际学习进度

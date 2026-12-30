@@ -7,9 +7,7 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 18 课：状态机：让 Agent 的执行过程可控
-```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>18 / 84</strong></p></div>
-```
+
 上一课，我们实现了一个简单的 Agent Loop，让 Agent 能够根据工具返回的结果不断调整下一步行动。
 
 但如果我们要将这个 Agent 部署到企业环境中，就会遇到一些新的问题：

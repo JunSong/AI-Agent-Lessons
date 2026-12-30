@@ -7,12 +7,9 @@ duration: "65 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 52 课：身份认证与 RBAC：如何控制企业 Agent 的访问权限
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-badge">W8 · Day3</span><div class="d-caption">企业业务系统集成</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><span style="font-size:.86em;font-weight:600;">52 / 84（61.9%）</span></div>
+<div class="d-row" style="align-items:center;"><span class="d-badge">W8 · Day3</span><div class="d-caption">企业业务系统集成</div></div>
 ```
 
 预计学习时间：65 分钟

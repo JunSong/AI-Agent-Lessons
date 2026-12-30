@@ -7,16 +7,14 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 14 课：实战：从零开发一个能够调用天气和计算器的 AI 助理
+
 ```widget
 <div class="d-row" style="align-items:center;"><span class="d-badge">W2 · Day7</span><div class="d-caption">预计65分钟 · 第二周综合实战</div></div>
 ```
 
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>14 / 84（16.7%）</strong></p></div>
-```
-
 **本课 Markdown 讲义**
 包含 YAML 元数据、Mermaid 图解、源码及课后作业
+
 ```widget
 <div class="d-row" style="align-items:center;"><span class="d-icon" style="font-size:1.5em;color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实战源码</strong></p><div class="d-caption">已实际运行，5 项测试通过</div><p class="d-p"><a href="sandbox:/mnt/data/day14.py" target="_blank" rel="noopener">下载 day14.py</a></p></div></div>
 ```

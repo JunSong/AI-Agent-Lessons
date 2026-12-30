@@ -7,12 +7,9 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 31 课：文档分块 Chunking：为什么不能直接把整篇文档向量化？
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day3｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>31 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">W5 · Day3｜企业知识库与 RAG</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
 ```
 
 前两节课，我们学习了 Embedding 和向量相似度，解决了如何将文本转换成向量，以及如何比较向量之间的相关性。

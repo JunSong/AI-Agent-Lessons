@@ -11,10 +11,6 @@ W12 Day4 · AI Agent 从零到企业实战 · 2026年12月16日
 
 上一课，我们实现了 OpsAgent 的企业知识库与业务系统集成模块。今天，我们将数据访问、模型适配、任务编排、输出校验、人工审核等能力串联起来，构建一个端到端的企业运维 Agent 教学原型。
 
-```widget
-<div class="d-row" style="align-items:center;"><p class="d-p"><strong>课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">81 / 84</div></div>
-```
-
 ## 一、学习目标
 
 预计学习时间：75分钟。

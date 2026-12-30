@@ -7,12 +7,9 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 22 课：Python 工程环境与 FastAPI：让 Agent 成为一个服务
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day1｜Agent 工程开发</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>22 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day1｜Agent 工程开发</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：65分钟</div></div>
 ```
 
 26.2% · 正式进入第四周工程开发阶段

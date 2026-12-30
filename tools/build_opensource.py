@@ -114,6 +114,15 @@ def strip_progress_noise(text):
     剩余6节课程，不代表实际学习完成进度""学习状态：未开始"之类的推送状态，
     它们对学习者没有意义，且学习时间/难度/费用已收录进 frontmatter。
     """
+    # 行级规则按行匹配，若命中 widget 代码块里恰好承载 </div> 的 HTML 行，
+    # 会截掉闭合标签导致整页布局崩坏（第78课曾因此吞掉后面全部正文）。
+    # 清洗前先把所有 fenced 代码块暂存为占位符，结束后原样还原。
+    blocks = []
+    def _stash(m):
+        blocks.append(m.group(0))
+        return '\n@@DILBLOCK%d@@\n' % (len(blocks) - 1)
+    text = re.sub(r'```[^\n]*\n.*?\n```', _stash, text, flags=re.S)
+
     # 整行型
     text = re.sub(r'^\s*(?:\*\*)?(?:课程推送进度|总课程进度|正文推送进度)(?:\*\*)?\s*$\n?',
                   '', text, flags=re.M)
@@ -130,7 +139,7 @@ def strip_progress_noise(text):
     text = re.sub(r'\s*·\s*学习状态[：:]\s*未开始', '', text)
     text = re.sub(r'^\s*学习状态[：:].*$\n?', '', text, flags=re.M)
     # 推送进度汇总句
-    text = re.sub(r'^\s*[^\n]*?不代表实际学习(?:及作业)?完成(?:进度|情况)[^\n]*\n?',
+    text = re.sub(r'^\s*[^\n]*?不代表实际学习(?:及作业)?完成(?:度|率|进度|情况)[^\n]*\n?',
                   '', text, flags=re.M)
     # 一行式复合状态："课程推送进度：66.7%｜预计学习时间：75分钟｜学习状态：未开始"
     text = re.sub(r'^\s*课程推送进度[：:][^\n]*\n?', '', text, flags=re.M)
@@ -168,6 +177,8 @@ def strip_progress_noise(text):
         '', text, flags=re.M)
     # "预计学习时间：70 分钟｜学习状态：未开始" —— 学习时间已在 frontmatter
     text = re.sub(r'\s*｜\s*学习状态[：:]\s*未开始', '', text)
+    for i, b in enumerate(blocks):
+        text = text.replace('@@DILBLOCK%d@@' % i, b)
     return text
 
 

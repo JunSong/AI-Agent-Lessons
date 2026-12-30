@@ -15,10 +15,6 @@ license: CC-BY-NC-SA-4.0
 ```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度：69.05%</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习：60分钟</div></div>
-```
-
-```widget
 <div class="d-box d-border" style="border-radius:8px;padding:calc(var(--d-unit) * 3);"><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Markdown 课程讲义</strong></p><div class="d-caption">YAML 元数据、Mermaid 图解、理论、源码及作业</div><p class="d-p"><a href="sandbox:/mnt/data/Day58-工具与权限隔离.md" target="_blank" rel="noopener">下载 Day58-工具与权限隔离.md</a></p></div></div><hr class="d-divider"/><div class="d-row" style=""><span class="d-icon" style="color:var(--d-t2);">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实践源码</strong></p><div class="d-caption">无需 API Key，7项自动化测试通过</div><p class="d-p"><a href="sandbox:/mnt/data/day58.py" target="_blank" rel="noopener">下载 day58.py</a></p></div></div></div>
 ```
 

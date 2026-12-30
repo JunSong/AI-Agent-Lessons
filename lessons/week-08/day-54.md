@@ -7,12 +7,9 @@ duration: "65 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 54 课：审批链：让 Agent 安全执行高风险操作
-```widget
-<div class="d-row" style=""><span style="font-weight:600;">第 8 周 · Day 5</span><div style="flex:1;min-width:4px"></div><div class="d-caption">企业业务系统集成</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>54 / 84（64.3%）</strong></p></div>
+<div class="d-row" style=""><span style="font-weight:600;">第 8 周 · Day 5</span><div style="flex:1;min-width:4px"></div><div class="d-caption">企业业务系统集成</div></div>
 ```
 
 预计学习时间：65 分钟

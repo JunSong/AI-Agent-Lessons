@@ -7,13 +7,11 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 16 课：工作流与 Agent 的本质区别
+
 ```widget
 <div class="d-row" style="align-items:center;"><div class="d-caption">W3 · Day2｜Agent 核心原理｜预计学习时间：70分钟</div></div>
 ```
 
-```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>16 / 84</strong></p></div>
-```
 上一课，我们认识了 Agent 的核心组成：目标、观察、决策、行动、状态和终止条件。
 
 今天要解决一个在企业 AI 系统架构设计中非常重要的问题：

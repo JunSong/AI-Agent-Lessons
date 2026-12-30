@@ -9,10 +9,6 @@ license: CC-BY-NC-SA-4.0
 # 第 82 课：企业 Agent 安全与评测验收
 W12 Day5 · AI Agent 从零到企业实战 · 2026年12月16日
 
-```widget
-<div class="d-row" style="align-items:center;"><p class="d-p"><strong>课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">82 / 84</div></div>
-```
-
 上一课，我们完成了 OpsAgent 企业运维助手的端到端教学原型。今天，我们换一个身份：不再只是系统开发者，而是负责决定这个系统能否上线的技术负责人。
 
 本次实际复用了第81课的源码，并编写了新的安全验收程序。测试发现了一个真实的安全缺陷，我们将围绕这个缺陷展开学习。

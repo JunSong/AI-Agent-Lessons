@@ -6,12 +6,9 @@ title: "并发与异步：让 Agent 工作流高效执行"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 44 课：并发与异步：让 Agent 工作流高效执行
-```widget
-<div class="d-row" style="flex-wrap:wrap;align-items:center;"><span class="d-badge">第7周 · Day 2</span><div class="d-caption">预计学习时间：65～75分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>44 / 84</strong></p></div>
+<div class="d-row" style="flex-wrap:wrap;align-items:center;"><span class="d-badge">第7周 · Day 2</span><div class="d-caption">预计学习时间：65～75分钟</div></div>
 ```
 52.38%的课程，实际学习及作业完成情况另行统计。
 

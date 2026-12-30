@@ -6,12 +6,9 @@ title: "Token、Tokenizer 与上下文窗口"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 03 课：Token、Tokenizer 与上下文窗口
-```widget
-<div class="d-row" style="align-items:center;"><span class="d-badge">W1 · Day 3</span><div class="d-caption">2026 年 12 月 12 日 · 大模型基础篇</div></div>
-```
 
 ```widget
-<div class="d-row" style="align-items:center;justify-content:between;"><div class="d-caption">课程推送进度（非学习完成进度）</div><p class="d-p"><strong>3 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><span class="d-badge">W1 · Day 3</span><div class="d-caption">2026 年 12 月 12 日 · 大模型基础篇</div></div>
 ```
 
 ```widget

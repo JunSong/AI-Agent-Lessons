@@ -7,12 +7,9 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 23 课：LLM SDK 封装与模型适配器
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day2｜Agent 工程开发</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：70分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>23 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">W4 · Day2｜Agent 工程开发</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：70分钟</div></div>
 ```
 
 27.4% · 从业务服务走向可替换的模型能力

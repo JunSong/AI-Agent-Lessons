@@ -7,15 +7,10 @@ duration: "75分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 49 课：周实战：构建研究与总结 Agent 工作流
+
 ```widget
 <div class="d-row" style="align-items:center;"><div class="d-caption">第7周 · Day 7 · 综合项目实践</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计学习时间：75分钟</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>49 / 84</strong></p></div>
-```
-
-课程推送进度 58.33%，不代表实际学习完成度。
 
 今天是第7周的综合实战课。我们不再单独学习某个技术概念，而是将工作流编排、异步并发、状态持久化、多 Agent 协作和 MCP 工具接入等知识组合起来。
 

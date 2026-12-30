@@ -7,12 +7,9 @@ duration: "75 分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 21 课：周综合项目：从零实现任务分解 Agent
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-caption">W3 · Day7｜Agent 核心原理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计 75 分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><span style="color:var(--d-t2);font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>21 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><div class="d-caption">W3 · Day7｜Agent 核心原理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计 75 分钟</div></div>
 ```
 
 课程已推进至25% · 第三周收官 · 实际学习进度待确认

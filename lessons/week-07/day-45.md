@@ -7,17 +7,15 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 45 课：LangGraph 与无框架开发对比
-```widget
-<div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;">第7周 · Day 3 · 工作流编排</span><div style="flex:1;min-width:4px"></div><div class="d-caption">预计65分钟</div></div>
-```
 
 ```widget
-<div class="d-row" style=""><div class="d-caption">课程推送进度</div><p class="d-p"><strong>45 / 84</strong></p></div>
+<div class="d-row" style="align-items:center;"><span style="color:var(--d-t2);font-size:.86em;">第7周 · Day 3 · 工作流编排</span><div style="flex:1;min-width:4px"></div><div class="d-caption">预计65分钟</div></div>
 ```
 53.57%，实际学习完成情况以作业验收为准。
 
 **本节课程 Markdown 文档**
 包含 YAML 元数据、Mermaid 图解、完整源码、作业及参考资料
+
 ```widget
 <div class="d-row" style="align-items:center;"><span class="d-icon">📜</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>Python 实践源码</strong></p><div class="d-caption">包含纯 Python 和 LangGraph 两种实现</div><p class="d-p"><a href="sandbox:/mnt/data/day45.py" target="_blank" rel="noopener">下载 day45.py</a></p></div></div>
 ```

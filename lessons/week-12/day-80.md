@@ -14,10 +14,6 @@ W12 Day3 · AI Agent 从零到企业实战 · 2026年12月16日
 今天的实践代码已实际运行验证，源码以代码块形式给出，请按上文步骤创建文件。
 
 ```widget
-<div class="d-row" style="align-items:center;"><p class="d-p"><strong>课程推送进度</strong></p><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">80 / 84</div></div>
-```
-
-```widget
 <div class="d-row" style="align-items:center;"><span class="d-icon" style="color:var(--d-t2);">📄</span><div class="d-box d-col" style="flex:1 1 0%;"><p class="d-p"><strong>第80课 Markdown 课程文档</strong></p><div class="d-caption">包含理论、Mermaid 图解、完整源码、测试及作业</div></div><button class="d-btn d-btn-outline" type="button" >下载</button></div>
 ```
 

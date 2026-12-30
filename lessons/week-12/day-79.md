@@ -11,10 +11,6 @@ license: CC-BY-NC-SA-4.0
 
 今天，我们要解决从商业价值到工程交付之间的关键问题：**如何将一个模糊的 AI 需求，转化为开发人员能够实施、测试人员能够验证、企业负责人能够验收的技术项目。**
 
-```widget
-<div class="d-row" style="align-items:center;"><div class="d-title" style="font-size:1.14em">课程推送进度</div><div style="flex:1;min-width:4px"></div><div class="d-title" style="font-size:1.28em">79 / 84</div></div>
-```
-
 ## 一、学习目标
 
 | 学习目标 | 时间 |

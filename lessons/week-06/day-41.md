@@ -7,12 +7,6 @@ duration: "65分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 41 课：Human-in-the-loop：如何让人类参与 Agent 的决策与执行？
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>41 / 84</strong></p></div>
-```
-
-48.81% · 课程推送进度不等于实际学习完成度
-
 上一课，我们学习了如何让 Agent 自主制定计划、执行任务，以及根据环境反馈重新规划。
 
 但是，如果 Agent 具备了修改数据库、发送邮件、操作生产环境、发起退款的能力，我们是否应该允许它自主执行所有操作？

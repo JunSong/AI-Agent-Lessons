@@ -6,6 +6,7 @@ title: "流式响应与错误处理"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 12 课：流式响应与错误处理
+
 ```widget
 <div class="d-row" style="align-items:center;"><div class="d-caption">W2 · Day 5 · AI Agent 从零到企业实战</div><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>12 / 84 课</strong></p></div>
 ```

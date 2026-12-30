@@ -7,15 +7,10 @@ duration: "70分钟"
 license: CC-BY-NC-SA-4.0
 ---
 # 第 37 课：Agent 持久化记忆：如何让 AI 在重启后依然记得过去？
+
 ```widget
 <div class="d-row" style=""><div class="d-caption">第6周 · Day2 · Agent 记忆与任务管理</div><div style="flex:1;min-width:4px"></div><div class="d-caption">预计70分钟</div></div>
 ```
-
-```widget
-<div class="d-row" style=""><span style="font-size:.86em;">课程推送进度</span><div style="flex:1;min-width:4px"></div><p class="d-p"><strong>37 / 84</strong></p></div>
-```
-
-44.05% · 课程推送进度不代表实际学习完成度
 
 上一课，我们使用 Python 实现了 Agent 的短期记忆模块。但那个模块存在一个明显的问题：所有历史信息都保存在内存中，一旦程序重启，记忆就会全部丢失。
 
